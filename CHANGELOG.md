@@ -6,6 +6,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2026.11.32] - 2026-11-29
+
 ### Added
 
 - Nine more languages for the settings screens, entity names, state values and the card: German, French,
@@ -542,7 +544,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.31...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.32...HEAD
+[2026.11.32]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.31...2026.11.32
 [2026.11.31]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.30...2026.11.31
 [2026.11.30]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.29...2026.11.30
 [2026.11.29]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.28...2026.11.29
