@@ -178,9 +178,14 @@ also shift a little each day so the house looks lived in. See [Away and holiday]
 
 ![Base controller Language options](images/ha-config-language.png)
 
+The settings screens, entity names, state values and repairs come in the same eleven languages; Home Assistant
+shows them in your profile language. A region variant uses the nearest set: Brazilian Portuguese (`pt-BR`)
+shows Portuguese, Traditional Chinese (`zh-Hant`) shows Simplified Chinese, Swiss German shows German. Any other
+language shows English.
+
 | Setting | Default | Effect |
 |---|---|---|
-| Language | System language | the language of the card and of the entity names: system, English or Nederlands. Settings screens and state values in Home Assistant's own cards always follow your profile language |
+| Language | System language | the language of the card and of the entity names: system or one of eleven languages (English, Nederlands, Deutsch, Français, Español, Português, Italiano, 简体中文 (Simplified Chinese), 한국어 (Korean), 日本語 (Japanese) and ไทย (Thai)). Settings screens and state values in Home Assistant's own cards always follow your profile language |
 
 ## A shutter
 

@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "smart_shutter_control"
 
 # calls that can block Home Assistant's event loop (disk, sleep, synchronous network)
@@ -60,7 +62,30 @@ def test_strings_json_is_the_english_translation():
     assert _load("strings.json") == _load("translations/en.json")
 
 
-def test_dutch_translation_has_the_same_keys():
-    english, dutch = _keys(_load("translations/en.json")), _keys(_load("translations/nl.json"))
-    assert sorted(english - dutch) == [], "missing in nl.json"
-    assert sorted(dutch - english) == [], "not in en.json"
+LANGUAGES = sorted(p.stem for p in (ROOT / "translations").glob("*.json") if p.stem != "en")
+PLACEHOLDER = re.compile(r"\{\w+\}")
+
+
+def _strings(data, prefix=""):
+    if not isinstance(data, dict):
+        return {prefix: data}
+    return {k: v for key, value in data.items() for k, v in _strings(value, f"{prefix}/{key}").items()}
+
+
+def test_every_language_of_the_setting_has_a_translation():
+    source = (ROOT / "const.py").read_text(encoding="utf-8")
+    text_languages = ast.literal_eval(re.search(r"^TEXT_LANGUAGES = (\[.*?\])", source, re.M).group(1))
+    assert sorted(text_languages) == sorted(["en", *LANGUAGES])
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_translation_has_the_same_keys_and_placeholders(language):
+    english, other = _strings(_load("translations/en.json")), _strings(_load(f"translations/{language}.json"))
+    assert sorted(english.keys() - other.keys()) == [], f"missing in {language}.json"
+    assert sorted(other.keys() - english.keys()) == [], "not in en.json"
+    wrong = [
+        k
+        for k, v in english.items()
+        if sorted(PLACEHOLDER.findall(v)) != sorted(PLACEHOLDER.findall(other[k]))
+    ]
+    assert wrong == [], f"other placeholders in {language}.json"

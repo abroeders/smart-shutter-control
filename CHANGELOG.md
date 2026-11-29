@@ -6,6 +6,12 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Added
+
+- Nine more languages for the settings screens, entity names, state values and the card: German, French,
+  Spanish, Portuguese, Italian, Simplified Chinese, Korean, Japanese and Thai (#119). Region variants use the
+  nearest set (`pt-BR` → Portuguese, `zh-Hant` → Simplified Chinese); other languages show English.
+
 ## [2026.11.31] - 2026-11-25
 
 ### Added

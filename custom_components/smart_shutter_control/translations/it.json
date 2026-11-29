@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "Il controller base contiene le impostazioni di tutte le tapparelle. Aggiungi le tapparelle in seguito dalla pagina dell'integrazione.",
+        "data": {
+          "name": "Nome"
+        }
+      },
+      "sources": {
+        "title": "Sorgenti",
+        "data": {
+          "outdoor_temperature": "Temperatura esterna",
+          "weather": "Meteo",
+          "wind_speed": "Sensore della velocità del vento",
+          "wind_gust": "Sensore delle raffiche di vento",
+          "sun_source": "Sorgente del sole"
+        },
+        "data_description": {
+          "wind_gust": "Facoltativo; il limite di tempesta si applica alla velocità del vento e alle raffiche.",
+          "sun_source": "C'è il sole? Dalla potenza FV o da sensori di luce, mai entrambi. Nessuna: l'entità meteo, altrimenti solo la posizione del sole."
+        }
+      },
+      "reconfigure": {
+        "title": "Sorgenti",
+        "data": {
+          "outdoor_temperature": "Temperatura esterna",
+          "weather": "Meteo",
+          "wind_speed": "Sensore della velocità del vento",
+          "wind_gust": "Sensore delle raffiche di vento",
+          "sun_source": "Sorgente del sole"
+        },
+        "data_description": {
+          "wind_gust": "Facoltativo; il limite di tempesta si applica alla velocità del vento e alle raffiche.",
+          "sun_source": "C'è il sole? Dalla potenza FV o da sensori di luce, mai entrambi. Nessuna: l'entità meteo, altrimenti solo la posizione del sole."
+        }
+      },
+      "pv": {
+        "title": "Potenza FV",
+        "description": "La potenza FV indica quanto splende il sole: l'integrazione impara la potenza a cielo sereno per ogni posizione del sole.",
+        "data": {
+          "pv_power": "Sensori di potenza FV",
+          "pv_peak": "Potenza di picco FV",
+          "pv_tilt": "Inclinazione dei pannelli",
+          "pv_azimuth": "Orientamento dei pannelli"
+        },
+        "data_description": {
+          "pv_power": "Uno o più sensori; vengono sommati. Usata come misura della nuvolosità.",
+          "pv_peak": "Potenza di picco totale dei pannelli dietro i sensori di potenza FV: la somma dei loro valori in Wp (20 × 400 Wp = 8 kWp), non la potenza dell'inverter. Usata per la potenza attesa a cielo sereno finché l'integrazione sta ancora imparando.",
+          "pv_tilt": "Gradi dall'orizzontale: 0 = piatto, 90 = verticale. Per la potenza attesa a cielo sereno finché l'integrazione sta ancora imparando.",
+          "pv_azimuth": "Direzione verso cui sono rivolti i pannelli: 0 = nord, 90 = est, 180 = sud, 270 = ovest."
+        }
+      },
+      "light": {
+        "title": "Sensori di luce",
+        "description": "Conta il sensore di luce più alto. L'integrazione impara il valore a cielo sereno per ogni posizione del sole; fino ad allora c'è il sole a partire dal limite qui sotto.\n\nMassimo degli ultimi 30 giorni:\n{maxima}\n\nIl sole diretto dà 50 000–100 000 lx. Un sensore che non supera mai circa 10 000 lx probabilmente si satura e non distingue il sole da una nuvola luminosa.",
+        "data": {
+          "light_sensors": "Sensori di luce",
+          "lux_limit": "Soleggiato da (finché non impara)"
+        },
+        "data_description": {
+          "light_sensors": "Sensori con classe di dispositivo illuminamento; conta il valore più alto.",
+          "lux_limit": "Usato nei primi giorni, finché l'integrazione non ha imparato il valore a cielo sereno."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Le impostazioni sono state salvate."
+    },
+    "error": {
+      "saturates": "Un sensore resta sotto 10 000 lx negli ultimi 30 giorni e probabilmente si satura. Scegli un altro sensore, oppure invia di nuovo per usarlo comunque."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni",
+        "menu_options": {
+          "storm": "Tempesta e gelo",
+          "sun": "Sole",
+          "schedule": "Programma",
+          "holidays": "Festività",
+          "winter": "Inverno",
+          "language": "Lingua",
+          "away": "Assenza e vacanza"
+        }
+      },
+      "storm": {
+        "title": "Tempesta e gelo",
+        "description": "In caso di tempesta le tapparelle con controllo automatico sono solo completamente aperte o completamente chiuse; con il gelo non si muovono.",
+        "data": {
+          "storm_wind_limit": "Tempesta: velocità del vento da",
+          "storm_gust_limit": "Tempesta: raffiche da",
+          "storm_release": "La tempesta termina dopo",
+          "frost_limit": "Gelo a o sotto",
+          "frost_release": "Il gelo termina dopo",
+          "close_above": "Chiudi sopra",
+          "close_below": "Chiudi sotto"
+        },
+        "data_description": {
+          "storm_wind_limit": "Massimo degli ultimi 30 giorni: {wind_max}. Vuoto: non usato.",
+          "storm_gust_limit": "Massimo degli ultimi 30 giorni: {gust_max}. Vuoto: non usato.",
+          "storm_release": "Minuti dopo l'ultimo valore sopra un limite.",
+          "frost_limit": "Con il gelo le tapparelle non si muovono automaticamente (potrebbero essere ghiacciate).",
+          "close_above": "Temperatura esterna; vuoto: disattivato.",
+          "close_below": "Temperatura esterna; vuoto: disattivato."
+        }
+      },
+      "sun": {
+        "title": "Sole",
+        "data": {
+          "sunny_threshold": "Soleggiato da",
+          "max_incidence": "Massimo angolo di incidenza",
+          "heat_outdoor": "Protezione dal caldo da (esterno)",
+          "heat_room": "Protezione dal caldo da (stanza)",
+          "hot_day": "Giornata calda da (previsione)",
+          "close_delay": "Chiudi dopo",
+          "open_delay": "Apri dopo"
+        },
+        "data_description": {
+          "sunny_threshold": "Potenza FV o luce (lux) come quota del suo valore a cielo sereno in questa posizione del sole. Con i sensori di luce vale il limite fisso in lux finché il valore a cielo sereno non è stato appreso.",
+          "max_incidence": "Il sole con un angolo maggiore rispetto alla finestra conta come non incidente su di essa.",
+          "heat_room": "Solo per tapparelle con sensore di temperatura della stanza.",
+          "hot_day": "Massimo previsto da cui la protezione dal caldo non aspetta più la temperatura esterna o della stanza. Vuoto: disattivato.",
+          "close_delay": "Minuti di sole sulla finestra prima che la tapparella scenda.",
+          "open_delay": "Minuti senza sole prima che risalga."
+        }
+      },
+      "schedule": {
+        "title": "Programma base",
+        "description": "Il programma che ogni tapparella segue, a meno che non sostituisca un'impostazione nella propria pagina del programma.",
+        "data": {
+          "weekday_slit": "Fessura nei giorni feriali",
+          "weekday_open": "Apertura nei giorni feriali",
+          "weekend_slit": "Fessura nei fine settimana e nelle festività",
+          "weekend_open": "Apertura nei fine settimana e nelle festività",
+          "slit_phase": "Fase della fessura",
+          "not_before_sunrise": "Non prima dell'alba",
+          "sunrise_offset": "Minuti dopo l'alba",
+          "dusk_phase": "Fase del crepuscolo",
+          "dusk_offset": "Crepuscolo: minuti dopo il tramonto",
+          "dusk_position": "Posizione del crepuscolo",
+          "close_offset": "Chiusura: minuti dopo il tramonto",
+          "close_earliest": "Chiudi non prima di",
+          "close_latest": "Chiudi non dopo",
+          "open_position": "Posizione aperta",
+          "slit_module": "Fessura (posizione del modulo, non calibrata)",
+          "sleep_in_until": "Dormire di più fino a",
+          "manual_mode": "Dopo un'azione manuale",
+          "manual_duration": "Pausa dopo un'azione manuale",
+          "storm_position": "Posizione di tempesta",
+          "winter": "Modalità inverno",
+          "winter_closed_below": "Inverno: chiusa tutto il giorno a o sotto"
+        },
+        "data_description": {
+          "slit_module": "Usata solo quando la tapparella non è calibrata; con una calibrazione la fessura è il punto di sollevamento misurato.",
+          "manual_duration": "Solo per «Per un po'».",
+          "sunrise_offset": "Solo con «Non prima dell'alba».",
+          "winter_closed_below": "Vuoto: disattivato. Un'azione manuale lo sostituisce."
+        }
+      },
+      "holidays": {
+        "title": "Festività",
+        "description": "Nei giorni del fine settimana e nelle festività i programmi usano gli orari del fine settimana. Scegli il calendario con le festività; le sue festività sono mostrate nella pagina successiva.",
+        "data": {
+          "holiday_calendar": "Calendario delle festività",
+          "weekend_days": "Giorni del fine settimana"
+        },
+        "data_description": {
+          "holiday_calendar": "Un calendario dell'integrazione Festività di Home Assistant (Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Holiday)."
+        }
+      },
+      "holiday_days": {
+        "title": "Festività del calendario",
+        "description": "{count} giorni letti dal calendario. Seleziona quelli che devono contare come giorni normali (ogni anno).\n\nFestività di quest'anno:\n{list}",
+        "data": {
+          "holidays_disabled": "Festività del calendario da ignorare",
+          "holidays_extra": "Festività aggiuntive",
+          "holidays_excluded": "Non è una festività"
+        },
+        "data_description": {
+          "holidays_disabled": "Le festività selezionate contano come giorni normali, ogni anno. L'elenco mostra le festività del calendario scelto (dopo averlo salvato una volta).",
+          "holidays_extra": "Una data per riga: 2026-12-24 (una volta) o 12-31 (ogni anno), eventualmente seguita da un nome.",
+          "holidays_excluded": "Date del calendario che contano come giorni normali, stesso formato."
+        }
+      },
+      "winter": {
+        "title": "Inverno",
+        "description": "La modalità inverno è attiva finché la temperatura esterna media delle ultime 24 ore è sotto il limite (con il selettore Modalità inverno su auto).",
+        "data": {
+          "winter_limit": "Inverno sotto (media su 24 ore)"
+        }
+      },
+      "language": {
+        "title": "Lingua",
+        "description": "Lingua della scheda e dei nomi delle entità. Le schermate delle impostazioni e i valori di stato nelle schede di Home Assistant seguono la lingua del tuo profilo.",
+        "data": {
+          "language": "Lingua"
+        }
+      },
+      "away": {
+        "title": "Assenza e vacanza",
+        "description": "Quando non c'è nessuno in casa, la protezione dal caldo parte a temperature più basse e la protezione antiabbagliamento viene saltata. In vacanza anche la casa conta come assente, e gli orari del programma si spostano a caso per giorno e per tapparella, così la casa sembra abitata.",
+        "data": {
+          "presence": "Entità di presenza",
+          "away_delay": "Assente dopo",
+          "away_heat_offset": "Assente: protezione dal caldo più bassa di",
+          "holiday_shift": "Vacanza: spostamento orario fino a"
+        },
+        "data_description": {
+          "presence": "Una zona (numero di persone al suo interno), una persona o device tracker, un gruppo, o un sensore binario attivo mentre qualcuno è in casa. Vuoto: mai assente, a meno che l'interruttore Vacanza sia attivo.",
+          "away_delay": "Minuti in cui non deve esserci nessuno in casa prima che la casa conti come assente. Il rientro conta subito.",
+          "away_heat_offset": "Entrambi i limiti della protezione dal caldo (esterno e stanza) sono più bassi di tanto mentre sei assente.",
+          "holiday_shift": "Gli orari del mattino e della sera si spostano di un numero casuale di minuti fino a questo valore, prima o dopo, per giorno e per tapparella."
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "Non è stato possibile leggere le righe {lines}: usa 2026-12-24 o 12-31."
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "Tapparella",
+      "initiate_flow": {
+        "user": "Aggiungi tapparella",
+        "reconfigure": "Modifica tapparella"
+      },
+      "step": {
+        "user": {
+          "title": "Tapparella",
+          "data": {
+            "cover": "Tapparella",
+            "name": "Nome",
+            "azimuth": "Orientamento della finestra",
+            "tilt": "Inclinazione della finestra",
+            "min_elevation": "Elevazione minima del sole",
+            "max_elevation": "Elevazione massima del sole",
+            "room_temperature": "Sensore di temperatura della stanza",
+            "max_position": "Posizione massima",
+            "heat_protection": "Protezione dal caldo",
+            "shading_position": "Posizione di protezione dal caldo",
+            "window_sill": "Parte inferiore della finestra sopra il pavimento",
+            "window_height": "Altezza della finestra",
+            "sun_depth": "Sole nella stanza",
+            "heat_outdoor": "Protezione dal caldo da (esterno)",
+            "heat_room": "Protezione dal caldo da (stanza)",
+            "hot_day": "Giornata calda da (previsione)",
+            "glare_protection": "Protezione antiabbagliamento",
+            "glare_position": "Posizione antiabbagliamento",
+            "glare_from": "Abbagliamento da",
+            "motor_power": "Sensore di potenza del motore",
+            "travel_time": "Tempo di corsa",
+            "light_sensor": "Sensore di luce della facciata"
+          },
+          "data_description": {
+            "cover": "L'entità cover esistente che muove la tapparella. Deve supportare una posizione.",
+            "name": "Lascia vuoto per usare il nome della tapparella.",
+            "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
+            "tilt": "90 = finestra verticale; meno per una finestra da tetto.",
+            "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
+            "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
+            "max_position": "Il controllo automatico non apre mai di più la tapparella; a mano si può.",
+            "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
+            "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
+            "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
+            "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la tapparella solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
+            "heat_outdoor": "Lascia vuoto per usare il valore del controller base.",
+            "heat_room": "Lascia vuoto per usare il valore del controller base.",
+            "hot_day": "Sostituisce il valore base. Vuoto: il valore base.",
+            "glare_protection": "Abbassa la tapparella mentre il sole intenso batte su questa finestra, qualunque sia la temperatura (anche in inverno).",
+            "glare_position": "Posizione mentre il sole abbaglia.",
+            "glare_from": "Fattore sole (potenza FV o luce come quota del suo valore a cielo sereno) da cui il sole conta come intenso.",
+            "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
+            "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
+            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
+          }
+        },
+        "settings": {
+          "title": "Tapparella",
+          "data": {
+            "cover": "Tapparella",
+            "name": "Nome",
+            "azimuth": "Orientamento della finestra",
+            "tilt": "Inclinazione della finestra",
+            "min_elevation": "Elevazione minima del sole",
+            "max_elevation": "Elevazione massima del sole",
+            "room_temperature": "Sensore di temperatura della stanza",
+            "max_position": "Posizione massima",
+            "heat_protection": "Protezione dal caldo",
+            "shading_position": "Posizione di protezione dal caldo",
+            "window_sill": "Parte inferiore della finestra sopra il pavimento",
+            "window_height": "Altezza della finestra",
+            "sun_depth": "Sole nella stanza",
+            "heat_outdoor": "Protezione dal caldo da (esterno)",
+            "heat_room": "Protezione dal caldo da (stanza)",
+            "hot_day": "Giornata calda da (previsione)",
+            "glare_protection": "Protezione antiabbagliamento",
+            "glare_position": "Posizione antiabbagliamento",
+            "glare_from": "Abbagliamento da",
+            "motor_power": "Sensore di potenza del motore",
+            "travel_time": "Tempo di corsa",
+            "light_sensor": "Sensore di luce della facciata"
+          },
+          "data_description": {
+            "cover": "L'entità cover esistente che muove la tapparella. Deve supportare una posizione.",
+            "name": "Lascia vuoto per usare il nome della tapparella.",
+            "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
+            "tilt": "90 = finestra verticale; meno per una finestra da tetto.",
+            "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
+            "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
+            "max_position": "Il controllo automatico non apre mai di più la tapparella; a mano si può.",
+            "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
+            "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
+            "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
+            "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la tapparella solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
+            "heat_outdoor": "Lascia vuoto per usare il valore del controller base.",
+            "heat_room": "Lascia vuoto per usare il valore del controller base.",
+            "hot_day": "Sostituisce il valore base. Vuoto: il valore base.",
+            "glare_protection": "Abbassa la tapparella mentre il sole intenso batte su questa finestra, qualunque sia la temperatura (anche in inverno).",
+            "glare_position": "Posizione mentre il sole abbaglia.",
+            "glare_from": "Fattore sole (potenza FV o luce come quota del suo valore a cielo sereno) da cui il sole conta come intenso.",
+            "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
+            "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
+            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
+          }
+        },
+        "reconfigure": {
+          "title": "Tapparella",
+          "menu_options": {
+            "settings": "Impostazioni",
+            "calibrate": "Calibra",
+            "add_point": "Aggiungi un punto di calibrazione",
+            "horizon": "Orizzonte",
+            "schedule": "Sostituzioni del programma",
+            "schedule_reset": "Ripristina il programma base",
+            "contacts": "Contatti di finestre e porte"
+          }
+        },
+        "horizon": {
+          "title": "Orizzonte",
+          "description": "Imposta l'elevazione minima del sole per ogni direzione del sole. I valori sono interpolati tra i punti. Premi «Il sole ha lasciato la finestra» quando il sole scompare dietro un ostacolo per registrare un punto.",
+          "data": {
+            "rows": "Punti dell'orizzonte"
+          },
+          "data_description": {
+            "rows": "Aggiungi, modifica o rimuovi righe. Lascia la tabella vuota per non avere un profilo dell'orizzonte."
+          }
+        },
+        "add_point": {
+          "title": "Aggiungi un punto di calibrazione",
+          "description": "La tapparella si muove prima in posizione chiusa (↑) o aperta (↓), poi alla posizione del modulo, e chiede l'apertura.",
+          "data": {
+            "module": "Posizione del modulo",
+            "direction": "Direzione"
+          }
+        },
+        "cal_measure": {
+          "title": "Misura",
+          "description": "La tapparella è alla posizione del modulo {position} % ({direction}) {reached}. Di quanto è aperta la finestra sotto la barra inferiore ({unit})? 0 se la barra è ancora sul davanzale.",
+          "data": {
+            "opening": "Apertura"
+          }
+        },
+        "cal_lift": {
+          "title": "Barra inferiore",
+          "description": "Posizione del modulo {position} % da chiusa. La barra inferiore ha lasciato il davanzale?",
+          "data": {
+            "lifted": "La barra inferiore si è sollevata"
+          }
+        },
+        "cal_review": {
+          "title": "Risultato",
+          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %. Fino a circa il 2 % il motore è ugualmente veloce in salita e in discesa; oltre il 5 % di solito significa che è più lento in una direzione, e la calibrazione lo corregge.\n\nSalvare la calibrazione?"
+        },
+        "schedule": {
+          "title": "Sostituzioni del programma",
+          "description": "Lascia un campo vuoto (o «Eredita») per seguire il programma base; il valore base è mostrato sotto ogni campo.",
+          "data": {
+            "weekday_slit": "Fessura nei giorni feriali",
+            "weekday_open": "Apertura nei giorni feriali",
+            "weekend_slit": "Fessura nei fine settimana e nelle festività",
+            "weekend_open": "Apertura nei fine settimana e nelle festività",
+            "slit_phase": "Fase della fessura",
+            "not_before_sunrise": "Non prima dell'alba",
+            "sunrise_offset": "Minuti dopo l'alba",
+            "dusk_phase": "Fase del crepuscolo",
+            "dusk_offset": "Crepuscolo: minuti dopo il tramonto",
+            "dusk_position": "Posizione del crepuscolo",
+            "close_offset": "Chiusura: minuti dopo il tramonto",
+            "close_earliest": "Chiudi non prima di",
+            "close_latest": "Chiudi non dopo",
+            "open_position": "Posizione aperta",
+            "slit_module": "Fessura (posizione del modulo, non calibrata)",
+            "sleep_in_until": "Dormire di più fino a",
+            "manual_mode": "Dopo un'azione manuale",
+            "manual_duration": "Pausa dopo un'azione manuale",
+            "storm_position": "Posizione di tempesta",
+            "winter": "Modalità inverno",
+            "winter_closed_below": "Inverno: chiusa tutto il giorno a o sotto"
+          },
+          "data_description": {
+            "weekday_slit": "Programma base: {base_weekday_slit}",
+            "weekday_open": "Programma base: {base_weekday_open}",
+            "weekend_slit": "Programma base: {base_weekend_slit}",
+            "weekend_open": "Programma base: {base_weekend_open}",
+            "slit_phase": "Programma base: {base_slit_phase}",
+            "not_before_sunrise": "Programma base: {base_not_before_sunrise}",
+            "sunrise_offset": "Programma base: {base_sunrise_offset}",
+            "dusk_phase": "Programma base: {base_dusk_phase}",
+            "dusk_offset": "Programma base: {base_dusk_offset}",
+            "dusk_position": "Programma base: {base_dusk_position}",
+            "close_offset": "Programma base: {base_close_offset}",
+            "close_earliest": "Programma base: {base_close_earliest}",
+            "close_latest": "Programma base: {base_close_latest}",
+            "open_position": "Programma base: {base_open_position}",
+            "slit_module": "Programma base: {base_slit_module}",
+            "sleep_in_until": "Programma base: {base_sleep_in_until}",
+            "manual_mode": "Programma base: {base_manual_mode}",
+            "manual_duration": "Programma base: {base_manual_duration}",
+            "storm_position": "Programma base: {base_storm_position}",
+            "winter": "Programma base: {base_winter}",
+            "winter_closed_below": "Programma base: {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "Calibra",
+          "description": "Lascia che l'assistente muova la tapparella e chieda le misure, oppure modifica tu stesso i punti misurati.",
+          "menu_options": {
+            "cal_assistant": "Assistente",
+            "cal_table": "Modifica tabella"
+          }
+        },
+        "cal_assistant": {
+          "title": "Calibra",
+          "description": "Prima l'assistente cerca il punto in cui la barra inferiore lascia il davanzale: da chiusa sale a piccoli passi e chiede se la barra si è sollevata. Poi misura quattro punti distribuiti lungo la corsa sopra quel punto, da chiusa e da aperta, e chiede ogni volta di quanto è aperta la finestra sotto la barra inferiore. Nel frattempo il controllo automatico di questa tapparella è in pausa.\n\nInserisci l'altezza della finestra da misurare in cm o pollici, oppure lascia vuoto per stimare in % della finestra.",
+          "data": {
+            "window_height_cm": "Altezza della finestra"
+          }
+        },
+        "cal_table": {
+          "title": "Tabella di calibrazione",
+          "description": "Una riga per posizione del modulo (la posizione indicata dal modulo, %), con l'apertura misurata sotto la barra inferiore in % della finestra: in salita (la tapparella veniva dal basso) e in discesa (veniva dall'alto). Una cella può restare vuota. Servono almeno due punti in una direzione; una direzione con meno punti usa l'altra.",
+          "data": {
+            "rows": "Punti misurati",
+            "slit_up": "Fessura in salita",
+            "slit_down": "Fessura in discesa"
+          },
+          "data_description": {
+            "rows": "Aggiungi, modifica o rimuovi righe.",
+            "slit_up": "Posizione del modulo con le fessure delle lamelle aperte e la barra inferiore ancora sul davanzale. Facoltativo.",
+            "slit_down": "Posizione del modulo con le fessure delle lamelle aperte e la barra inferiore ancora sul davanzale. Facoltativo."
+          }
+        },
+        "cal_table_review": {
+          "title": "Risultato",
+          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %.\n\nSalvare questa calibrazione?"
+        },
+        "contacts": {
+          "title": "Contatti di finestre e porte",
+          "description": "Non chiudere mai la tapparella davanti a una porta aperta, e lasciare una fessura per una finestra a vasistas. Quando il contatto si chiude, la tapparella segue di nuovo le sue regole dopo 1 minuto.",
+          "data": {
+            "opened_contact": "Contatto aperto",
+            "tilted_contact": "Contatto a vasistas",
+            "lockout_position": "Posizione anti-chiusura fuori",
+            "ventilation_position": "Posizione di ventilazione"
+          },
+          "data_description": {
+            "opened_contact": "Attivo finché la porta o la finestra è aperta. Il controllo automatico alza allora la tapparella alla posizione anti-chiusura fuori e ve la mantiene, anche in caso di tempesta.",
+            "tilted_contact": "Attivo finché la finestra è a vasistas.",
+            "lockout_position": "Finché è aperto, il controllo automatico mantiene la tapparella almeno a questa altezza.",
+            "ventilation_position": "Finché è a vasistas, il controllo automatico mantiene la tapparella almeno a questa altezza. Lascia vuoto per la fessura."
+          }
+        }
+      },
+      "error": {
+        "no_position": "Questa cover non può essere impostata su una posizione.",
+        "already_configured": "Questa cover ha già un controller della tapparella.",
+        "elevation_order": "L'elevazione massima del sole deve essere sopra la minima.",
+        "module_range": "Una posizione del modulo deve essere tra 1 e 99 %.",
+        "module_twice": "Una posizione del modulo compare due volte.",
+        "opening_range": "Un'apertura deve essere tra 0 e 100 %.",
+        "too_few_points": "Servono almeno due punti in una direzione.",
+        "opening_falls": "In una direzione l'apertura diminuisce mentre la posizione del modulo aumenta; controlla i valori.",
+        "azimuth_range": "Una direzione del sole deve essere tra 0 e 360°.",
+        "azimuth_twice": "Una direzione del sole compare due volte.",
+        "elevation_range": "Un'elevazione minima deve essere tra 0 e 60°."
+      },
+      "abort": {
+        "reconfigure_successful": "La tapparella è stata salvata.",
+        "not_loaded": "L'integrazione non è caricata; riprova dopo che si è avviata.",
+        "storm": "Non durante una tempesta: la calibrazione sposta la tapparella in posizioni intermedie."
+      },
+      "progress": {
+        "moving": "La tapparella si sposta alla posizione del modulo {position} %…",
+        "timing": "Misurazione del tempo di corsa: la tapparella si apre completamente e poi si chiude completamente…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name} non ha raggiunto la sua posizione",
+      "description": "{name} non ha raggiunto {target} % (è a {position} %), neppure dopo un secondo tentativo. Controlla la tapparella e il suo modulo. Questo messaggio scompare al prossimo movimento che arriva a destinazione."
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "Tapparella"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Controllo automatico"
+      },
+      "heat_protection": {
+        "name": "Protezione dal caldo"
+      },
+      "glare_protection": {
+        "name": "Protezione antiabbagliamento"
+      },
+      "sleep_in": {
+        "name": "Dormire di più"
+      },
+      "sleep_in_all": {
+        "name": "Dormire di più (tutte le tapparelle)"
+      },
+      "automatic_all": {
+        "name": "Controllo automatico (tutte le tapparelle)"
+      },
+      "holiday_mode": {
+        "name": "Vacanza"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "Posizione massima"
+      },
+      "shading_position": {
+        "name": "Posizione di protezione dal caldo"
+      },
+      "glare_position": {
+        "name": "Posizione antiabbagliamento"
+      },
+      "glare_from": {
+        "name": "Abbagliamento da"
+      },
+      "opening": {
+        "name": "Apertura"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "Motivo",
+        "state": {
+          "idle": "Inattiva",
+          "off": "Controllo automatico spento",
+          "paused": "Controllo automatico in pausa",
+          "manual": "Manuale",
+          "calibrating": "Calibrazione in corso",
+          "sun": "Sole",
+          "schedule": "Programma",
+          "sleep_in": "Dormire di più",
+          "storm": "Tempesta",
+          "frost": "Gelo",
+          "heat_limit": "Limite di caldo",
+          "cold_limit": "Limite di freddo",
+          "winter": "Inverno",
+          "glare": "Abbagliamento",
+          "lockout": "Protezione anti-chiusura fuori",
+          "ventilation": "Ventilazione",
+          "locked": "Bloccata"
+        }
+      },
+      "next_action": {
+        "name": "Prossima azione"
+      },
+      "calibration": {
+        "name": "Calibrazione",
+        "state": {
+          "calibrated": "Calibrata",
+          "not_calibrated": "Non calibrata"
+        }
+      },
+      "sun_factor": {
+        "name": "Fattore sole"
+      },
+      "forecast_max": {
+        "name": "Massimo previsto"
+      },
+      "stand": {
+        "name": "Stato",
+        "state": {
+          "closed": "Chiusa",
+          "slit": "Fessura",
+          "partly_open": "Parzialmente aperta",
+          "open": "Aperta"
+        }
+      },
+      "phase": {
+        "name": "Fase",
+        "state": {
+          "night": "Notte",
+          "slit": "Fessura",
+          "day": "Giorno",
+          "dusk": "Crepuscolo"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "Soleggiato"
+      },
+      "stuck": {
+        "name": "Bloccata"
+      },
+      "sun_on_window": {
+        "name": "Sole sulla finestra"
+      },
+      "holiday": {
+        "name": "Fine settimana o festività"
+      },
+      "manual_pause": {
+        "name": "Pausa manuale"
+      },
+      "storm": {
+        "name": "Tempesta"
+      },
+      "frost": {
+        "name": "Gelo"
+      },
+      "winter": {
+        "name": "Inverno"
+      },
+      "hot_day": {
+        "name": "Giornata calda"
+      },
+      "away": {
+        "name": "Assente",
+        "state_attributes": {
+          "since": {
+            "name": "Da"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "Riprendi il controllo automatico"
+      },
+      "sun_left": {
+        "name": "Il sole ha lasciato la finestra"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "Modalità inverno",
+        "state": {
+          "auto": "Auto",
+          "on": "Acceso",
+          "off": "Spento"
+        }
+      },
+      "lock": {
+        "name": "Blocco",
+        "state": {
+          "none": "Nessuno",
+          "hold": "Mantieni",
+          "force_open": "Forza apertura",
+          "force_closed": "Forza chiusura"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "Imposta blocco",
+      "description": "Mantiene ferma una tapparella, oppure la forza completamente aperta o completamente chiusa, per un po' o finché non lo termini. Tempesta e gelo hanno comunque la precedenza; una porta aperta o una finestra a vasistas alza comunque una tapparella chiusa.",
+      "fields": {
+        "device_id": {
+          "name": "Tapparelle",
+          "description": "I controller delle tapparelle da bloccare o sbloccare."
+        },
+        "mode": {
+          "name": "Modalità",
+          "description": "Nessuno termina il blocco; mantieni: il controller non muove la tapparella; forza apertura: completamente aperta (100 %); forza chiusura: completamente chiusa (0 %)."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il blocco. Lascia vuoto per mantenerlo finché non viene terminato."
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ da chiusa",
+        "down": "↓ da aperta"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "Eredita",
+        "on": "Acceso",
+        "off": "Spento"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "Pausa fino alla fase successiva",
+        "for_duration": "Pausa per un po'",
+        "ignore": "Ignora",
+        "inherit": "Eredita"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Lunedì",
+        "tue": "Martedì",
+        "wed": "Mercoledì",
+        "thu": "Giovedì",
+        "fri": "Venerdì",
+        "sat": "Sabato",
+        "sun": "Domenica"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "Eredita",
+        "nearest": "Estremo più vicino",
+        "open": "Completamente aperta",
+        "closed": "Completamente chiusa"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "Lingua di sistema",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-Hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "Potenza FV",
+        "light": "Sensori di luce (lux)",
+        "none": "Nessuna"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "Nessuno",
+        "hold": "Mantieni",
+        "force_open": "Forza apertura",
+        "force_closed": "Forza chiusura"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "Il dispositivo {device_id} non è una tapparella di Smart Shutter Control."
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { build } from "esbuild";
 import { statSync } from "node:fs";
 
 const OUT = "../custom_components/smart_shutter_control/frontend/smart-shutter-card.js";
-const BUDGET = 80 * 1024;
+const BUDGET = 128 * 1024; // 80 kB before the nine extra languages (#119)
 
 await build({
   entryPoints: ["src/index.ts"],
