@@ -174,6 +174,13 @@ SURFACE = ", ".join(
 )
 
 
+# web fonts for the language names in their own script (#119)
+NOTO = (
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC&family=Noto+Sans+KR&family=Noto+Sans+JP"
+    "&family=Noto+Sans+Thai&display=block"
+)
+FONTS = "Roboto, 'Noto Sans SC', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans Thai', sans-serif"
+
 # only the dialog: the page behind it and the dimmed backdrop hidden, so the rounded corners are transparent
 ALONE = """() => {
   const root = document.querySelector("home-assistant").shadowRoot;
@@ -312,6 +319,29 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         browser.choose(item)
         browser.dialog(name, tall=True)
 
+    def language() -> None:
+        """The Language options with the list of languages open (#119)."""
+        browser.open(f"/config/integrations/integration/{DOMAIN}")
+        page.get_by_role("button", name="Configure").first.click()
+        browser.choose("Language")
+        page.set_viewport_size({"width": 1280, "height": 1400})  # room for the whole list below the dialog
+        browser.wait()
+        page.locator(DIALOG).last.get_by_text("System language").filter(visible=True).first.click()
+        browser.wait()
+        page.evaluate(ALONE)
+        page.add_style_tag(url=NOTO)  # the system has no Chinese, Korean, Japanese or Thai fonts
+        page.add_style_tag(
+            content=f":root {{ --ha-font-family-body: {FONTS}; --mdc-typography-font-family: {FONTS}; }}"
+        )
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(1500)
+        box = page.locator(SURFACE).last.bounding_box()
+        last = page.get_by_text("ไทย").filter(visible=True).last.bounding_box()  # the list's last language
+        bottom = max(box["y"] + box["height"], last["y"] + last["height"] + 16)
+        clip = {"x": box["x"], "y": box["y"], "width": box["width"], "height": bottom - box["y"]}
+        page.screenshot(path=OUT / "ha-config-language.png", clip=clip, omit_background=True)
+        page.set_viewport_size({"width": 1280, "height": 900})
+
     def living_room(item: str) -> None:
         """The reconfigure menu of the shutter 'Living room' (the third, alphabetically)."""
         browser.open(f"/config/integrations/integration/{DOMAIN}")
@@ -392,7 +422,7 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         # (#114)
         "schedule": lambda: options("Schedule", "ha-config-schedule.png"),
         "holidays": lambda: options("Holidays", "ha-config-holidays.png"),
-        "language": lambda: options("Language", "ha-config-language.png"),
+        "language": language,
         "away": lambda: options("Away and holiday", "ha-config-away.png"),
         "contacts": lambda: shutter_part("Window and door contacts", "ha-config-contacts.png"),
         "horizon": lambda: shutter_part("Horizon", "ha-config-horizon.png"),

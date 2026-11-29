@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "O controlador base contém as definições de todos os estores. Adicione os estores depois na página da integração.",
+        "data": {
+          "name": "Nome"
+        }
+      },
+      "sources": {
+        "title": "Fontes",
+        "data": {
+          "outdoor_temperature": "Temperatura exterior",
+          "weather": "Meteorologia",
+          "wind_speed": "Sensor de velocidade do vento",
+          "wind_gust": "Sensor de rajadas de vento",
+          "sun_source": "Fonte de sol"
+        },
+        "data_description": {
+          "wind_gust": "Opcional; o limite de tempestade aplica-se à velocidade do vento e às rajadas.",
+          "sun_source": "Está sol? A partir da potência FV ou de sensores de luz, nunca ambos. Nenhuma: a entidade de meteorologia; caso contrário, apenas a posição do sol."
+        }
+      },
+      "reconfigure": {
+        "title": "Fontes",
+        "data": {
+          "outdoor_temperature": "Temperatura exterior",
+          "weather": "Meteorologia",
+          "wind_speed": "Sensor de velocidade do vento",
+          "wind_gust": "Sensor de rajadas de vento",
+          "sun_source": "Fonte de sol"
+        },
+        "data_description": {
+          "wind_gust": "Opcional; o limite de tempestade aplica-se à velocidade do vento e às rajadas.",
+          "sun_source": "Está sol? A partir da potência FV ou de sensores de luz, nunca ambos. Nenhuma: a entidade de meteorologia; caso contrário, apenas a posição do sol."
+        }
+      },
+      "pv": {
+        "title": "Potência FV",
+        "description": "A potência FV indica a intensidade do sol: a integração aprende a potência com céu limpo para cada posição do sol.",
+        "data": {
+          "pv_power": "Sensores de potência FV",
+          "pv_peak": "Potência de pico FV",
+          "pv_tilt": "Inclinação dos painéis",
+          "pv_azimuth": "Orientação dos painéis"
+        },
+        "data_description": {
+          "pv_power": "Um ou mais sensores; são somados. Usada como medida da nebulosidade.",
+          "pv_peak": "Potência de pico total dos painéis por trás dos sensores de potência FV: a soma dos seus valores em Wp (20 × 400 Wp = 8 kWp), não a potência do inversor. Usada para a potência esperada com céu limpo enquanto a integração ainda está a aprender.",
+          "pv_tilt": "Graus a partir da horizontal: 0 = plano, 90 = vertical. Para a potência esperada com céu limpo enquanto a integração ainda está a aprender.",
+          "pv_azimuth": "Direção para a qual os painéis estão virados: 0 = norte, 90 = este, 180 = sul, 270 = oeste."
+        }
+      },
+      "light": {
+        "title": "Sensores de luz",
+        "description": "Conta o sensor de luz mais alto. A integração aprende o valor com céu limpo para cada posição do sol; até lá, está sol a partir do limite abaixo.\n\nMáximo dos últimos 30 dias:\n{maxima}\n\nO sol direto dá 50 000–100 000 lx. Um sensor que nunca passa de cerca de 10 000 lx provavelmente satura e não consegue distinguir o sol de uma nuvem brilhante.",
+        "data": {
+          "light_sensors": "Sensores de luz",
+          "lux_limit": "Sol a partir de (até aprender)"
+        },
+        "data_description": {
+          "light_sensors": "Sensores com a classe de dispositivo iluminância; conta o valor mais alto.",
+          "lux_limit": "Usado durante os primeiros dias, até a integração ter aprendido o valor com céu limpo."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "As definições foram guardadas."
+    },
+    "error": {
+      "saturates": "Um sensor fica abaixo de 10 000 lx nos últimos 30 dias e provavelmente satura. Escolha outro sensor ou envie novamente para o usar mesmo assim."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Definições",
+        "menu_options": {
+          "storm": "Tempestade e geada",
+          "sun": "Sol",
+          "schedule": "Horário",
+          "holidays": "Feriados",
+          "winter": "Inverno",
+          "language": "Idioma",
+          "away": "Ausente e férias"
+        }
+      },
+      "storm": {
+        "title": "Tempestade e geada",
+        "description": "Numa tempestade, os estores com controlo automático ficam apenas totalmente abertos ou totalmente fechados; com geada não se movem.",
+        "data": {
+          "storm_wind_limit": "Tempestade: velocidade do vento a partir de",
+          "storm_gust_limit": "Tempestade: rajadas a partir de",
+          "storm_release": "A tempestade termina após",
+          "frost_limit": "Geada a ou abaixo de",
+          "frost_release": "A geada termina após",
+          "close_above": "Fechar acima de",
+          "close_below": "Fechar abaixo de"
+        },
+        "data_description": {
+          "storm_wind_limit": "Máximo dos últimos 30 dias: {wind_max}. Vazio: não utilizado.",
+          "storm_gust_limit": "Máximo dos últimos 30 dias: {gust_max}. Vazio: não utilizado.",
+          "storm_release": "Minutos após o último valor acima de um limite.",
+          "frost_limit": "Com geada, os estores não se movem automaticamente (podem estar congelados).",
+          "close_above": "Temperatura exterior; vazio: desligado.",
+          "close_below": "Temperatura exterior; vazio: desligado."
+        }
+      },
+      "sun": {
+        "title": "Sol",
+        "data": {
+          "sunny_threshold": "Sol a partir de",
+          "max_incidence": "Maior ângulo de incidência",
+          "heat_outdoor": "Proteção contra o calor a partir de (exterior)",
+          "heat_room": "Proteção contra o calor a partir de (divisão)",
+          "hot_day": "Dia quente a partir de (previsão)",
+          "close_delay": "Fechar após",
+          "open_delay": "Abrir após"
+        },
+        "data_description": {
+          "sunny_threshold": "Potência FV ou luz (lux) como proporção do seu valor com céu limpo nesta posição do sol. Com sensores de luz, aplica-se o limite fixo em lux até o valor com céu limpo ser aprendido.",
+          "max_incidence": "O sol com um ângulo maior em relação à janela conta como não incidindo sobre ela.",
+          "heat_room": "Apenas para estores com sensor de temperatura da divisão.",
+          "hot_day": "Máximo previsto a partir do qual a proteção contra o calor deixa de esperar pela temperatura exterior ou da divisão. Vazio: desligado.",
+          "close_delay": "Minutos de sol na janela antes de o estore descer.",
+          "open_delay": "Minutos sem sol antes de voltar a subir."
+        }
+      },
+      "schedule": {
+        "title": "Horário base",
+        "description": "O horário que cado estore segue, a menos que substitua uma definição na sua própria página de horário.",
+        "data": {
+          "weekday_slit": "Fresta nos dias úteis",
+          "weekday_open": "Abrir nos dias úteis",
+          "weekend_slit": "Fresta aos fins de semana e feriados",
+          "weekend_open": "Abrir aos fins de semana e feriados",
+          "slit_phase": "Fase de fresta",
+          "not_before_sunrise": "Não antes do nascer do sol",
+          "sunrise_offset": "Minutos após o nascer do sol",
+          "dusk_phase": "Fase do crepúsculo",
+          "dusk_offset": "Crepúsculo: minutos após o pôr do sol",
+          "dusk_position": "Posição do crepúsculo",
+          "close_offset": "Fechar: minutos após o pôr do sol",
+          "close_earliest": "Fechar não antes de",
+          "close_latest": "Fechar não depois de",
+          "open_position": "Posição aberta",
+          "slit_module": "Fresta (posição do módulo, não calibrada)",
+          "sleep_in_until": "Dormir até mais tarde até",
+          "manual_mode": "Após uma ação manual",
+          "manual_duration": "Pausa após uma ação manual",
+          "storm_position": "Posição de tempestade",
+          "winter": "Modo de inverno",
+          "winter_closed_below": "Inverno: fechado todo o dia a ou abaixo de"
+        },
+        "data_description": {
+          "slit_module": "Usada apenas quando o estore não está calibrado; com uma calibração, a fresta é o ponto de elevação medido.",
+          "manual_duration": "Apenas para «Durante algum tempo».",
+          "sunrise_offset": "Apenas com «Não antes do nascer do sol».",
+          "winter_closed_below": "Vazio: desligado. Uma ação manual substitui-o."
+        }
+      },
+      "holidays": {
+        "title": "Feriados",
+        "description": "Aos fins de semana e feriados, os horários usam as suas horas de fim de semana. Escolha o calendário com os feriados; os seus feriados são mostrados na página seguinte.",
+        "data": {
+          "holiday_calendar": "Calendário de feriados",
+          "weekend_days": "Dias de fim de semana"
+        },
+        "data_description": {
+          "holiday_calendar": "Um calendário da integração Feriados do Home Assistant (Definições → Dispositivos e serviços → Adicionar integração → Holiday)."
+        }
+      },
+      "holiday_days": {
+        "title": "Feriados do calendário",
+        "description": "{count} dias lidos do calendário. Marque os que devem contar como dias normais (todos os anos).\n\nFeriados deste ano:\n{list}",
+        "data": {
+          "holidays_disabled": "Feriados do calendário a ignorar",
+          "holidays_extra": "Feriados adicionais",
+          "holidays_excluded": "Não é feriado"
+        },
+        "data_description": {
+          "holidays_disabled": "Os feriados marcados contam como dias normais, todos os anos. A lista mostra os feriados do calendário escolhido (depois de o guardar uma vez).",
+          "holidays_extra": "Uma data por linha: 2026-12-24 (uma vez) ou 12-31 (todos os anos), opcionalmente seguida de um nome.",
+          "holidays_excluded": "Datas do calendário que contam como dias normais, no mesmo formato."
+        }
+      },
+      "winter": {
+        "title": "Inverno",
+        "description": "O modo de inverno está ativo enquanto a temperatura exterior média das últimas 24 horas estiver abaixo do limite (com o seletor Modo de inverno em auto).",
+        "data": {
+          "winter_limit": "Inverno abaixo de (média de 24 horas)"
+        }
+      },
+      "language": {
+        "title": "Idioma",
+        "description": "Idioma do cartão e dos nomes das entidades. Os ecrãs de definições e os valores de estado nos cartões do próprio Home Assistant seguem o idioma do seu perfil.",
+        "data": {
+          "language": "Idioma"
+        }
+      },
+      "away": {
+        "title": "Ausente e férias",
+        "description": "Quando não está ninguém em casa, a proteção contra o calor começa a temperaturas mais baixas e a proteção contra o ofuscamento é ignorada. Em férias, a casa também conta como ausente, e as horas do horário deslocam-se aleatoriamente por dia e por estore, para que a casa pareça habitada.",
+        "data": {
+          "presence": "Entidade de presença",
+          "away_delay": "Ausente após",
+          "away_heat_offset": "Ausente: proteção contra o calor mais baixa em",
+          "holiday_shift": "Férias: deslocamento horário até"
+        },
+        "data_description": {
+          "presence": "Uma zona (número de pessoas nela), uma pessoa ou device tracker, um grupo, ou um sensor binário que está ligado enquanto alguém está em casa. Vazio: nunca ausente, a menos que o interruptor Férias esteja ligado.",
+          "away_delay": "Minutos em que não deve estar ninguém em casa antes de a casa contar como ausente. Chegar a casa conta de imediato.",
+          "away_heat_offset": "Ambos os limites da proteção contra o calor (exterior e divisão) ficam tanto mais baixos enquanto está ausente.",
+          "holiday_shift": "As horas da manhã e da noite deslocam-se um número aleatório de minutos até este valor, mais cedo ou mais tarde, por dia e por estore."
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "Não foi possível ler as linhas {lines}: use 2026-12-24 ou 12-31."
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "Estore",
+      "initiate_flow": {
+        "user": "Adicionar estore",
+        "reconfigure": "Alterar estore"
+      },
+      "step": {
+        "user": {
+          "title": "Estore",
+          "data": {
+            "cover": "Estore",
+            "name": "Nome",
+            "azimuth": "Orientação da janela",
+            "tilt": "Inclinação da janela",
+            "min_elevation": "Elevação mínima do sol",
+            "max_elevation": "Elevação máxima do sol",
+            "room_temperature": "Sensor de temperatura da divisão",
+            "max_position": "Posição máxima",
+            "heat_protection": "Proteção contra o calor",
+            "shading_position": "Posição de proteção contra o calor",
+            "window_sill": "Parte inferior da janela acima do chão",
+            "window_height": "Altura da janela",
+            "sun_depth": "Sol dentro da divisão",
+            "heat_outdoor": "Proteção contra o calor a partir de (exterior)",
+            "heat_room": "Proteção contra o calor a partir de (divisão)",
+            "hot_day": "Dia quente a partir de (previsão)",
+            "glare_protection": "Proteção contra o ofuscamento",
+            "glare_position": "Posição contra o ofuscamento",
+            "glare_from": "Ofuscamento a partir de",
+            "motor_power": "Sensor de potência do motor",
+            "travel_time": "Tempo de curso",
+            "light_sensor": "Sensor de luz da fachada"
+          },
+          "data_description": {
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
+            "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
+            "tilt": "90 = janela vertical; menos para uma janela de telhado.",
+            "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
+            "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
+            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
+            "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
+            "window_sill": "A margem inferior do vidro acima do chão.",
+            "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
+            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
+            "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
+            "heat_room": "Deixe vazio para usar o valor do controlador base.",
+            "hot_day": "Substitui o valor base. Vazio: o valor base.",
+            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
+            "glare_position": "Posição enquanto o sol ofusca.",
+            "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
+            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
+            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
+          }
+        },
+        "settings": {
+          "title": "Estore",
+          "data": {
+            "cover": "Estore",
+            "name": "Nome",
+            "azimuth": "Orientação da janela",
+            "tilt": "Inclinação da janela",
+            "min_elevation": "Elevação mínima do sol",
+            "max_elevation": "Elevação máxima do sol",
+            "room_temperature": "Sensor de temperatura da divisão",
+            "max_position": "Posição máxima",
+            "heat_protection": "Proteção contra o calor",
+            "shading_position": "Posição de proteção contra o calor",
+            "window_sill": "Parte inferior da janela acima do chão",
+            "window_height": "Altura da janela",
+            "sun_depth": "Sol dentro da divisão",
+            "heat_outdoor": "Proteção contra o calor a partir de (exterior)",
+            "heat_room": "Proteção contra o calor a partir de (divisão)",
+            "hot_day": "Dia quente a partir de (previsão)",
+            "glare_protection": "Proteção contra o ofuscamento",
+            "glare_position": "Posição contra o ofuscamento",
+            "glare_from": "Ofuscamento a partir de",
+            "motor_power": "Sensor de potência do motor",
+            "travel_time": "Tempo de curso",
+            "light_sensor": "Sensor de luz da fachada"
+          },
+          "data_description": {
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
+            "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
+            "tilt": "90 = janela vertical; menos para uma janela de telhado.",
+            "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
+            "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
+            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
+            "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
+            "window_sill": "A margem inferior do vidro acima do chão.",
+            "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
+            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
+            "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
+            "heat_room": "Deixe vazio para usar o valor do controlador base.",
+            "hot_day": "Substitui o valor base. Vazio: o valor base.",
+            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
+            "glare_position": "Posição enquanto o sol ofusca.",
+            "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
+            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
+            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
+          }
+        },
+        "reconfigure": {
+          "title": "Estore",
+          "menu_options": {
+            "settings": "Definições",
+            "calibrate": "Calibrar",
+            "add_point": "Adicionar um ponto de calibração",
+            "horizon": "Horizonte",
+            "schedule": "Substituições do horário",
+            "schedule_reset": "Repor o horário base",
+            "contacts": "Contactos de janela e porta"
+          }
+        },
+        "horizon": {
+          "title": "Horizonte",
+          "description": "Defina a elevação mínima do sol para cada direção do sol. Os valores são interpolados entre pontos. Prima «O sol deixou a janela» quando o sol desaparecer atrás de um obstáculo para registar um ponto.",
+          "data": {
+            "rows": "Pontos do horizonte"
+          },
+          "data_description": {
+            "rows": "Adicione, altere ou remova linhas. Deixe a tabela vazia para não ter perfil de horizonte."
+          }
+        },
+        "add_point": {
+          "title": "Adicionar um ponto de calibração",
+          "description": "O estore move-se primeiro para fechado (↑) ou aberto (↓), depois para a posição do módulo, e pergunta pela abertura.",
+          "data": {
+            "module": "Posição do módulo",
+            "direction": "Direção"
+          }
+        },
+        "cal_measure": {
+          "title": "Medir",
+          "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.",
+          "data": {
+            "opening": "Abertura"
+          }
+        },
+        "cal_lift": {
+          "title": "Barra inferior",
+          "description": "Posição do módulo {position} % desde fechado. A barra inferior saiu do peitoril?",
+          "data": {
+            "lifted": "A barra inferior levantou"
+          }
+        },
+        "cal_review": {
+          "title": "Resultado",
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %. Até cerca de 2 % o motor é igualmente rápido a subir e a descer; mais de 5 % costuma significar que é mais lento numa direção, e a calibração corrige isso.\n\nGuardar a calibração?"
+        },
+        "schedule": {
+          "title": "Substituições do horário",
+          "description": "Deixe um campo vazio (ou «Herdar») para seguir o horário base; o valor base é mostrado sob cada campo.",
+          "data": {
+            "weekday_slit": "Fresta nos dias úteis",
+            "weekday_open": "Abrir nos dias úteis",
+            "weekend_slit": "Fresta aos fins de semana e feriados",
+            "weekend_open": "Abrir aos fins de semana e feriados",
+            "slit_phase": "Fase de fresta",
+            "not_before_sunrise": "Não antes do nascer do sol",
+            "sunrise_offset": "Minutos após o nascer do sol",
+            "dusk_phase": "Fase do crepúsculo",
+            "dusk_offset": "Crepúsculo: minutos após o pôr do sol",
+            "dusk_position": "Posição do crepúsculo",
+            "close_offset": "Fechar: minutos após o pôr do sol",
+            "close_earliest": "Fechar não antes de",
+            "close_latest": "Fechar não depois de",
+            "open_position": "Posição aberta",
+            "slit_module": "Fresta (posição do módulo, não calibrada)",
+            "sleep_in_until": "Dormir até mais tarde até",
+            "manual_mode": "Após uma ação manual",
+            "manual_duration": "Pausa após uma ação manual",
+            "storm_position": "Posição de tempestade",
+            "winter": "Modo de inverno",
+            "winter_closed_below": "Inverno: fechado todo o dia a ou abaixo de"
+          },
+          "data_description": {
+            "weekday_slit": "Horário base: {base_weekday_slit}",
+            "weekday_open": "Horário base: {base_weekday_open}",
+            "weekend_slit": "Horário base: {base_weekend_slit}",
+            "weekend_open": "Horário base: {base_weekend_open}",
+            "slit_phase": "Horário base: {base_slit_phase}",
+            "not_before_sunrise": "Horário base: {base_not_before_sunrise}",
+            "sunrise_offset": "Horário base: {base_sunrise_offset}",
+            "dusk_phase": "Horário base: {base_dusk_phase}",
+            "dusk_offset": "Horário base: {base_dusk_offset}",
+            "dusk_position": "Horário base: {base_dusk_position}",
+            "close_offset": "Horário base: {base_close_offset}",
+            "close_earliest": "Horário base: {base_close_earliest}",
+            "close_latest": "Horário base: {base_close_latest}",
+            "open_position": "Horário base: {base_open_position}",
+            "slit_module": "Horário base: {base_slit_module}",
+            "sleep_in_until": "Horário base: {base_sleep_in_until}",
+            "manual_mode": "Horário base: {base_manual_mode}",
+            "manual_duration": "Horário base: {base_manual_duration}",
+            "storm_position": "Horário base: {base_storm_position}",
+            "winter": "Horário base: {base_winter}",
+            "winter_closed_below": "Horário base: {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "Calibrar",
+          "description": "Deixe o assistente mover o estore e pedir medições, ou edite você mesmo os pontos medidos.",
+          "menu_options": {
+            "cal_assistant": "Assistente",
+            "cal_table": "Editar tabela"
+          }
+        },
+        "cal_assistant": {
+          "title": "Calibrar",
+          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.",
+          "data": {
+            "window_height_cm": "Altura da janela"
+          }
+        },
+        "cal_table": {
+          "title": "Tabela de calibração",
+          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.",
+          "data": {
+            "rows": "Pontos medidos",
+            "slit_up": "Fresta a subir",
+            "slit_down": "Fresta a descer"
+          },
+          "data_description": {
+            "rows": "Adicione, altere ou remova linhas.",
+            "slit_up": "Posição do módulo com as frestas das lâminas abertas e a barra inferior ainda no peitoril. Opcional.",
+            "slit_down": "Posição do módulo com as frestas das lâminas abertas e a barra inferior ainda no peitoril. Opcional."
+          }
+        },
+        "cal_table_review": {
+          "title": "Resultado",
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %.\n\nGuardar esta calibração?"
+        },
+        "contacts": {
+          "title": "Contactos de janela e porta",
+          "description": "Nunca fechar o estore à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, o estore volta a seguir as suas regras após 1 minuto.",
+          "data": {
+            "opened_contact": "Contacto de aberto",
+            "tilted_contact": "Contacto de basculante",
+            "lockout_position": "Posição anti-bloqueio",
+            "ventilation_position": "Posição de ventilação"
+          },
+          "data_description": {
+            "opened_contact": "Ligado enquanto a porta ou a janela está aberta. O controlo automático sobe então o estore para a posição anti-bloqueio e mantém-no aí, também numa tempestade.",
+            "tilted_contact": "Ligado enquanto a janela está basculante.",
+            "lockout_position": "Enquanto aberto, o controlo automático mantém o estore pelo menos a esta altura.",
+            "ventilation_position": "Enquanto basculante, o controlo automático mantém o estore pelo menos a esta altura. Deixe vazio para a fresta."
+          }
+        }
+      },
+      "error": {
+        "no_position": "Esta cover não pode ser definida para uma posição.",
+        "already_configured": "Esta cover já tem um controlador de estore.",
+        "elevation_order": "A elevação máxima do sol tem de estar acima da mínima.",
+        "module_range": "Uma posição do módulo tem de estar entre 1 e 99 %.",
+        "module_twice": "Uma posição do módulo aparece duas vezes.",
+        "opening_range": "Uma abertura tem de estar entre 0 e 100 %.",
+        "too_few_points": "São necessários pelo menos dois pontos numa direção.",
+        "opening_falls": "Numa direção a abertura diminui enquanto a posição do módulo aumenta; verifique os valores.",
+        "azimuth_range": "Uma direção do sol tem de estar entre 0 e 360°.",
+        "azimuth_twice": "Uma direção do sol aparece duas vezes.",
+        "elevation_range": "Uma elevação mínima tem de estar entre 0 e 60°."
+      },
+      "abort": {
+        "reconfigure_successful": "O estore foi guardado.",
+        "not_loaded": "A integração não está carregada; tente novamente depois de ter iniciado.",
+        "storm": "Não durante uma tempestade: calibrar move o estore para posições intermédias."
+      },
+      "progress": {
+        "moving": "O estore move-se para a posição do módulo {position} %…",
+        "timing": "A medir o tempo de curso: o estore abre totalmente e depois fecha totalmente…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name} não atingiu a sua posição",
+      "description": "{name} não atingiu {target} % (está em {position} %), nem após uma segunda tentativa. Verifique o estore e o seu módulo. Este aviso desaparece no próximo movimento que chegar ao destino."
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "Estore"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Controlo automático"
+      },
+      "heat_protection": {
+        "name": "Proteção contra o calor"
+      },
+      "glare_protection": {
+        "name": "Proteção contra o ofuscamento"
+      },
+      "sleep_in": {
+        "name": "Dormir até mais tarde"
+      },
+      "sleep_in_all": {
+        "name": "Dormir até mais tarde (todos os estores)"
+      },
+      "automatic_all": {
+        "name": "Controlo automático (todos os estores)"
+      },
+      "holiday_mode": {
+        "name": "Férias"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "Posição máxima"
+      },
+      "shading_position": {
+        "name": "Posição de proteção contra o calor"
+      },
+      "glare_position": {
+        "name": "Posição contra o ofuscamento"
+      },
+      "glare_from": {
+        "name": "Ofuscamento a partir de"
+      },
+      "opening": {
+        "name": "Abertura"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "Motivo",
+        "state": {
+          "idle": "Inativa",
+          "off": "Controlo automático desligado",
+          "paused": "Controlo automático em pausa",
+          "manual": "Manual",
+          "calibrating": "A calibrar",
+          "sun": "Sol",
+          "schedule": "Horário",
+          "sleep_in": "Dormir até mais tarde",
+          "storm": "Tempestade",
+          "frost": "Geada",
+          "heat_limit": "Limite de calor",
+          "cold_limit": "Limite de frio",
+          "winter": "Inverno",
+          "glare": "Ofuscamento",
+          "lockout": "Proteção anti-bloqueio",
+          "ventilation": "Ventilação",
+          "locked": "Bloqueado"
+        }
+      },
+      "next_action": {
+        "name": "Próxima ação"
+      },
+      "calibration": {
+        "name": "Calibração",
+        "state": {
+          "calibrated": "Calibrada",
+          "not_calibrated": "Não calibrada"
+        }
+      },
+      "sun_factor": {
+        "name": "Fator solar"
+      },
+      "forecast_max": {
+        "name": "Máximo previsto"
+      },
+      "stand": {
+        "name": "Estado",
+        "state": {
+          "closed": "Fechado",
+          "slit": "Fresta",
+          "partly_open": "Parcialmente aberto",
+          "open": "Aberto"
+        }
+      },
+      "phase": {
+        "name": "Fase",
+        "state": {
+          "night": "Noite",
+          "slit": "Fresta",
+          "day": "Dia",
+          "dusk": "Crepúsculo"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "Sol"
+      },
+      "stuck": {
+        "name": "Encravada"
+      },
+      "sun_on_window": {
+        "name": "Sol na janela"
+      },
+      "holiday": {
+        "name": "Fim de semana ou feriado"
+      },
+      "manual_pause": {
+        "name": "Pausa manual"
+      },
+      "storm": {
+        "name": "Tempestade"
+      },
+      "frost": {
+        "name": "Geada"
+      },
+      "winter": {
+        "name": "Inverno"
+      },
+      "hot_day": {
+        "name": "Dia quente"
+      },
+      "away": {
+        "name": "Ausente",
+        "state_attributes": {
+          "since": {
+            "name": "Desde"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "Retomar o controlo automático"
+      },
+      "sun_left": {
+        "name": "O sol deixou a janela"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "Modo de inverno",
+        "state": {
+          "auto": "Auto",
+          "on": "Ligado",
+          "off": "Desligado"
+        }
+      },
+      "lock": {
+        "name": "Bloqueio",
+        "state": {
+          "none": "Nenhum",
+          "hold": "Manter",
+          "force_open": "Forçar abertura",
+          "force_closed": "Forçar fecho"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "Definir bloqueio",
+      "description": "Mantém um estore, ou força-o totalmente aberto ou totalmente fechado, durante algum tempo ou até o terminar. A tempestade e a geada continuam a ter prioridade; uma porta aberta ou uma janela basculante continua a subir um estore fechado.",
+      "fields": {
+        "device_id": {
+          "name": "Estores",
+          "description": "Os controladores de estore a bloquear ou libertar."
+        },
+        "mode": {
+          "name": "Modo",
+          "description": "Nenhum termina o bloqueio; manter: o controlador não move o estore; forçar abertura: totalmente aberto (100 %); forçar fecho: totalmente fechado (0 %)."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto tempo dura o bloqueio. Deixe vazio para o manter até ser terminado."
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ desde fechado",
+        "down": "↓ desde aberto"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "Herdar",
+        "on": "Ligado",
+        "off": "Desligado"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "Pausa até à próxima fase",
+        "for_duration": "Pausa durante algum tempo",
+        "ignore": "Ignorar",
+        "inherit": "Herdar"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Segunda-feira",
+        "tue": "Terça-feira",
+        "wed": "Quarta-feira",
+        "thu": "Quinta-feira",
+        "fri": "Sexta-feira",
+        "sat": "Sábado",
+        "sun": "Domingo"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "Herdar",
+        "nearest": "Extremo mais próximo",
+        "open": "Totalmente aberta",
+        "closed": "Totalmente fechada"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "Idioma do sistema",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "Potência FV",
+        "light": "Sensores de luz (lux)",
+        "none": "Nenhuma"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "Nenhum",
+        "hold": "Manter",
+        "force_open": "Forçar abertura",
+        "force_closed": "Forçar fecho"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "O dispositivo {device_id} não é um estore do Smart Shutter Control."
+    }
+  }
+}

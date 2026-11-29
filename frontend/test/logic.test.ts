@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { baseOf, deviceEntities, integrationDevices, isShutter, shuttersOf } from "../src/entities";
 import { positionForY, snap, yForPosition } from "../src/geometry";
-import { localizer } from "../src/localize";
+import { LANGUAGES, TEXTS, languageKey, localizer } from "../src/localize";
+import { EN } from "../src/i18n/en";
 import { cardLanguage, decisionLines, formatTime, positionText, showSunLeft, shutterModel, statusLines } from "../src/viewmodel";
 import { BASE, KITCHEN, LIVING, fakeHass } from "./fixtures";
 
@@ -173,5 +174,28 @@ describe("view model", () => {
       { rule: "Window and door contacts", text: "closed", applied: false },
     ]);
     expect(decisionLines(decisions, localizer("nl"), "nl")[1].text).toBe("minstens de spleet (minder dan een minuut dicht)");
+  });
+});
+
+describe("languages (#119)", () => {
+  it("maps region variants to a text set", () => {
+    expect(languageKey("de-CH")).toBe("de");
+    expect(languageKey("pt-BR")).toBe("pt");
+    expect(languageKey("zh-Hant")).toBe("zh-Hans");
+    expect(languageKey("zh")).toBe("zh-Hans");
+    expect(languageKey("sv")).toBe("en");
+    expect(languageKey(undefined)).toBe("en");
+  });
+
+  it("has every text with the same placeholders in every language", () => {
+    const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+    expect(LANGUAGES).toHaveLength(11);
+    for (const lang of LANGUAGES) {
+      expect(Object.keys(TEXTS[lang]).sort(), lang).toEqual(Object.keys(EN).sort());
+      const t = localizer(lang);
+      for (const [key, text] of Object.entries(EN)) {
+        expect(placeholders(t(key)), `${lang}: ${key}`).toEqual(placeholders(text));
+      }
+    }
   });
 });

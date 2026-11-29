@@ -44,8 +44,18 @@ OPT_FROST_RELEASE = "frost_release"  # min
 OPT_CLOSE_ABOVE = "close_above"  # °C, optional
 OPT_CLOSE_BELOW = "close_below"  # °C, optional
 OPT_WINTER_LIMIT = "winter_limit"  # °C, 24-hour mean below which it is winter (#7)
-OPT_LANGUAGE = "language"  # system, en, nl: card texts and entity names (#9)
-LANGUAGES = ["system", "en", "nl"]
+OPT_LANGUAGE = "language"  # system or one of TEXT_LANGUAGES: card texts and entity names (#9)
+TEXT_LANGUAGES = ["en", "nl", "de", "fr", "es", "pt", "it", "zh-Hans", "ko", "ja", "th"]  # #119
+LANGUAGES = ["system", *(lang.lower() for lang in TEXT_LANGUAGES)]  # option keys must be lowercase
+
+
+def language_key(language: str | None) -> str:
+    """The text set for a Home Assistant language: `pt-BR` → `pt`, `zh-Hant` → `zh-Hans`, unknown → `en`."""
+    lang = (language or "").lower()
+    key = "zh-Hans" if lang.startswith("zh") else lang[:2]
+    return key if key in TEXT_LANGUAGES else "en"
+
+
 OPT_SUNNY_THRESHOLD = "sunny_threshold"  # % of the clear-sky PV power or lux
 OPT_MAX_INCIDENCE = "max_incidence"  # degrees
 OPT_HEAT_OUTDOOR = "heat_outdoor"  # °C

@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "Der Basis-Controller enthält die Einstellungen für alle Rollläden. Füge die Rollläden anschließend auf der Integrationsseite hinzu.",
+        "data": {
+          "name": "Name"
+        }
+      },
+      "sources": {
+        "title": "Quellen",
+        "data": {
+          "outdoor_temperature": "Außentemperatur",
+          "weather": "Wetter",
+          "wind_speed": "Windgeschwindigkeitssensor",
+          "wind_gust": "Windböensensor",
+          "sun_source": "Sonnenquelle"
+        },
+        "data_description": {
+          "wind_gust": "Optional; die Sturmgrenze gilt für die Windgeschwindigkeit und die Böen.",
+          "sun_source": "Scheint die Sonne? Aus der PV-Leistung oder von Lichtsensoren, nie von beiden. Keine: die Wetter-Entität, sonst nur der Sonnenstand."
+        }
+      },
+      "reconfigure": {
+        "title": "Quellen",
+        "data": {
+          "outdoor_temperature": "Außentemperatur",
+          "weather": "Wetter",
+          "wind_speed": "Windgeschwindigkeitssensor",
+          "wind_gust": "Windböensensor",
+          "sun_source": "Sonnenquelle"
+        },
+        "data_description": {
+          "wind_gust": "Optional; die Sturmgrenze gilt für die Windgeschwindigkeit und die Böen.",
+          "sun_source": "Scheint die Sonne? Aus der PV-Leistung oder von Lichtsensoren, nie von beiden. Keine: die Wetter-Entität, sonst nur der Sonnenstand."
+        }
+      },
+      "pv": {
+        "title": "PV-Leistung",
+        "description": "Die PV-Leistung zeigt, wie stark die Sonne scheint: Die Integration lernt die Leistung bei klarem Himmel für jeden Sonnenstand.",
+        "data": {
+          "pv_power": "PV-Leistungssensoren",
+          "pv_peak": "PV-Spitzenleistung",
+          "pv_tilt": "Modulneigung",
+          "pv_azimuth": "Modulausrichtung"
+        },
+        "data_description": {
+          "pv_power": "Ein oder mehrere Sensoren; sie werden addiert. Wird als Maß für die Bewölkung verwendet.",
+          "pv_peak": "Gesamte Spitzenleistung der Module hinter den PV-Leistungssensoren: die Summe ihrer Wp-Angaben (20 × 400 Wp = 8 kWp), nicht die Leistung des Wechselrichters. Wird für die erwartete Leistung bei klarem Himmel verwendet, solange die Integration noch lernt.",
+          "pv_tilt": "Grad von der Horizontalen: 0 = flach, 90 = senkrecht. Für die erwartete Leistung bei klarem Himmel, solange die Integration noch lernt.",
+          "pv_azimuth": "Richtung, in die die Module zeigen: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen."
+        }
+      },
+      "light": {
+        "title": "Lichtsensoren",
+        "description": "Der höchste Lichtsensor zählt. Die Integration lernt den Wert bei klarem Himmel für jeden Sonnenstand; bis dahin gilt es ab der unten genannten Grenze als sonnig.\n\nHöchstwerte der letzten 30 Tage:\n{maxima}\n\nDirekte Sonne ergibt 50 000–100 000 lx. Ein Sensor, der nie über etwa 10 000 lx kommt, sättigt wahrscheinlich und kann Sonne nicht von hellen Wolken unterscheiden.",
+        "data": {
+          "light_sensors": "Lichtsensoren",
+          "lux_limit": "Sonnig ab (bis gelernt)"
+        },
+        "data_description": {
+          "light_sensors": "Sensoren mit der Geräteklasse Beleuchtungsstärke; der höchste Wert zählt.",
+          "lux_limit": "Wird in den ersten Tagen verwendet, bis die Integration den Wert bei klarem Himmel gelernt hat."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Die Einstellungen wurden gespeichert."
+    },
+    "error": {
+      "saturates": "Ein Sensor bleibt in den letzten 30 Tagen unter 10 000 lx und sättigt wahrscheinlich. Wähle einen anderen Sensor oder sende erneut, um ihn trotzdem zu verwenden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "menu_options": {
+          "storm": "Sturm und Frost",
+          "sun": "Sonne",
+          "schedule": "Zeitplan",
+          "holidays": "Feiertage",
+          "winter": "Winter",
+          "language": "Sprache",
+          "away": "Abwesend und Urlaub"
+        }
+      },
+      "storm": {
+        "title": "Sturm und Frost",
+        "description": "Bei Sturm sind Rollläden mit automatischer Steuerung nur ganz offen oder ganz geschlossen; bei Frost bewegen sie sich nicht.",
+        "data": {
+          "storm_wind_limit": "Sturm: Windgeschwindigkeit ab",
+          "storm_gust_limit": "Sturm: Böen ab",
+          "storm_release": "Sturm endet nach",
+          "frost_limit": "Frost bei oder unter",
+          "frost_release": "Frost endet nach",
+          "close_above": "Schließen über",
+          "close_below": "Schließen unter"
+        },
+        "data_description": {
+          "storm_wind_limit": "Höchstwert der letzten 30 Tage: {wind_max}. Leer: nicht verwendet.",
+          "storm_gust_limit": "Höchstwert der letzten 30 Tage: {gust_max}. Leer: nicht verwendet.",
+          "storm_release": "Minuten nach dem letzten Wert über einer Grenze.",
+          "frost_limit": "Bei Frost bewegen sich die Rollläden nicht automatisch (sie könnten eingefroren sein).",
+          "close_above": "Außentemperatur; leer: aus.",
+          "close_below": "Außentemperatur; leer: aus."
+        }
+      },
+      "sun": {
+        "title": "Sonne",
+        "data": {
+          "sunny_threshold": "Sonnig ab",
+          "max_incidence": "Größter Einfallswinkel",
+          "heat_outdoor": "Hitzeschutz ab (außen)",
+          "heat_room": "Hitzeschutz ab (Raum)",
+          "hot_day": "Heißer Tag ab (Vorhersage)",
+          "close_delay": "Schließen nach",
+          "open_delay": "Öffnen nach"
+        },
+        "data_description": {
+          "sunny_threshold": "PV-Leistung oder Licht (Lux) als Anteil des Werts bei klarem Himmel für diesen Sonnenstand. Bei Lichtsensoren gilt die feste Lux-Grenze, bis der Wert bei klarem Himmel gelernt ist.",
+          "max_incidence": "Sonne in einem größeren Winkel zum Fenster gilt als nicht auf das Fenster scheinend.",
+          "heat_room": "Nur für Rollläden mit Raumtemperatursensor.",
+          "hot_day": "Vorhergesagtes Maximum, ab dem der Hitzeschutz nicht mehr auf die Außen- oder Raumtemperatur wartet. Leer: aus.",
+          "close_delay": "Minuten Sonne auf dem Fenster, bevor der Rollladen herunterfährt.",
+          "open_delay": "Minuten ohne Sonne, bevor er wieder hochfährt."
+        }
+      },
+      "schedule": {
+        "title": "Basis-Zeitplan",
+        "description": "Der Zeitplan, dem jeder Rollladen folgt, sofern er keine Einstellung auf seiner eigenen Zeitplanseite überschreibt.",
+        "data": {
+          "weekday_slit": "Spalt an Werktagen",
+          "weekday_open": "Öffnen an Werktagen",
+          "weekend_slit": "Spalt an Wochenenden und Feiertagen",
+          "weekend_open": "Öffnen an Wochenenden und Feiertagen",
+          "slit_phase": "Spaltphase",
+          "not_before_sunrise": "Nicht vor Sonnenaufgang",
+          "sunrise_offset": "Minuten nach Sonnenaufgang",
+          "dusk_phase": "Dämmerungsphase",
+          "dusk_offset": "Dämmerung: Minuten nach Sonnenuntergang",
+          "dusk_position": "Dämmerungsposition",
+          "close_offset": "Schließen: Minuten nach Sonnenuntergang",
+          "close_earliest": "Schließen nicht vor",
+          "close_latest": "Schließen nicht nach",
+          "open_position": "Offen-Position",
+          "slit_module": "Spalt (Modulposition, unkalibriert)",
+          "sleep_in_until": "Ausschlafen bis",
+          "manual_mode": "Nach einer manuellen Aktion",
+          "manual_duration": "Pause nach einer manuellen Aktion",
+          "storm_position": "Sturmposition",
+          "winter": "Wintermodus",
+          "winter_closed_below": "Winter: ganztägig geschlossen bei oder unter"
+        },
+        "data_description": {
+          "slit_module": "Wird nur verwendet, wenn der Rollladen nicht kalibriert ist; bei einer Kalibrierung ist der Spalt der gemessene Anhebepunkt.",
+          "manual_duration": "Nur für „Für eine Weile“.",
+          "sunrise_offset": "Nur mit „Nicht vor Sonnenaufgang“.",
+          "winter_closed_below": "Leer: aus. Eine manuelle Aktion hebt sie auf."
+        }
+      },
+      "holidays": {
+        "title": "Feiertage",
+        "description": "An Wochenendtagen und Feiertagen verwenden die Zeitpläne ihre Wochenendzeiten. Wähle den Kalender mit den Feiertagen; seine Feiertage werden auf der nächsten Seite angezeigt.",
+        "data": {
+          "holiday_calendar": "Feiertagskalender",
+          "weekend_days": "Wochenendtage"
+        },
+        "data_description": {
+          "holiday_calendar": "Ein Kalender der Home-Assistant-Integration Feiertage (Einstellungen → Geräte & Dienste → Integration hinzufügen → Holiday)."
+        }
+      },
+      "holiday_days": {
+        "title": "Feiertage des Kalenders",
+        "description": "{count} Tage aus dem Kalender gelesen. Markiere die, die als normale Tage gelten sollen (jedes Jahr).\n\nFeiertage in diesem Jahr:\n{list}",
+        "data": {
+          "holidays_disabled": "Zu ignorierende Kalenderfeiertage",
+          "holidays_extra": "Zusätzliche Feiertage",
+          "holidays_excluded": "Kein Feiertag"
+        },
+        "data_description": {
+          "holidays_disabled": "Markierte Feiertage gelten jedes Jahr als normale Tage. Die Liste zeigt die Feiertage des gewählten Kalenders (nachdem du ihn einmal gespeichert hast).",
+          "holidays_extra": "Ein Datum pro Zeile: 2026-12-24 (einmalig) oder 12-31 (jedes Jahr), optional gefolgt von einem Namen.",
+          "holidays_excluded": "Daten aus dem Kalender, die als normale Tage gelten, gleiches Format."
+        }
+      },
+      "winter": {
+        "title": "Winter",
+        "description": "Der Wintermodus ist aktiv, solange die mittlere Außentemperatur der letzten 24 Stunden unter der Grenze liegt (mit der Auswahl Wintermodus auf Auto).",
+        "data": {
+          "winter_limit": "Winter unter (24-Stunden-Mittel)"
+        }
+      },
+      "language": {
+        "title": "Sprache",
+        "description": "Sprache der Karte und der Entitätsnamen. Einstellungsbildschirme und Zustandswerte in den eigenen Karten von Home Assistant folgen deiner Profilsprache.",
+        "data": {
+          "language": "Sprache"
+        }
+      },
+      "away": {
+        "title": "Abwesend und Urlaub",
+        "description": "Wenn niemand zu Hause ist, beginnt der Hitzeschutz bei niedrigeren Temperaturen und der Blendschutz entfällt. Im Urlaub gilt das Haus ebenfalls als abwesend, und die Zeiten des Zeitplans verschieben sich zufällig pro Tag und pro Rollladen, damit das Haus bewohnt wirkt.",
+        "data": {
+          "presence": "Anwesenheits-Entität",
+          "away_delay": "Abwesend nach",
+          "away_heat_offset": "Abwesend: Hitzeschutz niedriger um",
+          "holiday_shift": "Urlaub: Zeitverschiebung bis zu"
+        },
+        "data_description": {
+          "presence": "Eine Zone (Anzahl der Personen darin), eine Person oder ein Device-Tracker, eine Gruppe oder ein Binärsensor, der an ist, solange jemand zu Hause ist. Leer: nie abwesend, außer der Schalter Urlaub ist an.",
+          "away_delay": "Minuten, die niemand zu Hause sein darf, bevor das Haus als abwesend gilt. Heimkommen zählt sofort.",
+          "away_heat_offset": "Beide Hitzeschutz-Grenzen (außen und Raum) sind in dieser Höhe niedriger, solange du abwesend bist.",
+          "holiday_shift": "Die Morgen- und Abendzeiten verschieben sich pro Tag und pro Rollladen um eine zufällige Zahl von Minuten bis zu diesem Wert, früher oder später."
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "Zeilen {lines} konnten nicht gelesen werden: Verwende 2026-12-24 oder 12-31."
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "Rollladen",
+      "initiate_flow": {
+        "user": "Rollladen hinzufügen",
+        "reconfigure": "Rollladen ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Rollladen",
+          "data": {
+            "cover": "Rollladen",
+            "name": "Name",
+            "azimuth": "Fensterrichtung",
+            "tilt": "Fensterneigung",
+            "min_elevation": "Niedrigster Sonnenstand",
+            "max_elevation": "Höchster Sonnenstand",
+            "room_temperature": "Raumtemperatursensor",
+            "max_position": "Maximale Position",
+            "heat_protection": "Hitzeschutz",
+            "shading_position": "Hitzeschutzposition",
+            "window_sill": "Fensterunterkante über dem Boden",
+            "window_height": "Fensterhöhe",
+            "sun_depth": "Sonne in den Raum",
+            "heat_outdoor": "Hitzeschutz ab (außen)",
+            "heat_room": "Hitzeschutz ab (Raum)",
+            "hot_day": "Heißer Tag ab (Vorhersage)",
+            "glare_protection": "Blendschutz",
+            "glare_position": "Blendschutzposition",
+            "glare_from": "Blendschutz ab",
+            "motor_power": "Motorleistungssensor",
+            "travel_time": "Laufzeit",
+            "light_sensor": "Fassaden-Lichtsensor"
+          },
+          "data_description": {
+            "cover": "Die vorhandene Cover-Entität, die den Rollladen bewegt. Sie muss eine Position unterstützen.",
+            "name": "Leer lassen, um den Namen des Rollladens zu verwenden.",
+            "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
+            "tilt": "90 = senkrechtes Fenster; weniger für ein Dachfenster.",
+            "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
+            "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
+            "max_position": "Die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es.",
+            "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
+            "window_sill": "Die Unterkante des Glases über dem Boden.",
+            "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
+            "sun_depth": "Hitze- und Blendschutz senken den Rollladen nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
+            "heat_outdoor": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "heat_room": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "hot_day": "Überschreibt den Basiswert. Leer: der Basiswert.",
+            "glare_protection": "Den Rollladen senken, solange helle Sonne auf dieses Fenster scheint, unabhängig von der Temperatur (auch im Winter).",
+            "glare_position": "Position, solange die Sonne blendet.",
+            "glare_from": "Sonnenfaktor (PV-Leistung oder Licht als Anteil des Werts bei klarem Himmel), ab dem die Sonne als hell gilt.",
+            "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann der Rollladen angehalten hat. Leer: ein Leistungssensor am selben Gerät wie der Rollladen wird verwendet.",
+            "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
+            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint."
+          }
+        },
+        "settings": {
+          "title": "Rollladen",
+          "data": {
+            "cover": "Rollladen",
+            "name": "Name",
+            "azimuth": "Fensterrichtung",
+            "tilt": "Fensterneigung",
+            "min_elevation": "Niedrigster Sonnenstand",
+            "max_elevation": "Höchster Sonnenstand",
+            "room_temperature": "Raumtemperatursensor",
+            "max_position": "Maximale Position",
+            "heat_protection": "Hitzeschutz",
+            "shading_position": "Hitzeschutzposition",
+            "window_sill": "Fensterunterkante über dem Boden",
+            "window_height": "Fensterhöhe",
+            "sun_depth": "Sonne in den Raum",
+            "heat_outdoor": "Hitzeschutz ab (außen)",
+            "heat_room": "Hitzeschutz ab (Raum)",
+            "hot_day": "Heißer Tag ab (Vorhersage)",
+            "glare_protection": "Blendschutz",
+            "glare_position": "Blendschutzposition",
+            "glare_from": "Blendschutz ab",
+            "motor_power": "Motorleistungssensor",
+            "travel_time": "Laufzeit",
+            "light_sensor": "Fassaden-Lichtsensor"
+          },
+          "data_description": {
+            "cover": "Die vorhandene Cover-Entität, die den Rollladen bewegt. Sie muss eine Position unterstützen.",
+            "name": "Leer lassen, um den Namen des Rollladens zu verwenden.",
+            "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
+            "tilt": "90 = senkrechtes Fenster; weniger für ein Dachfenster.",
+            "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
+            "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
+            "max_position": "Die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es.",
+            "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
+            "window_sill": "Die Unterkante des Glases über dem Boden.",
+            "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
+            "sun_depth": "Hitze- und Blendschutz senken den Rollladen nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
+            "heat_outdoor": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "heat_room": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "hot_day": "Überschreibt den Basiswert. Leer: der Basiswert.",
+            "glare_protection": "Den Rollladen senken, solange helle Sonne auf dieses Fenster scheint, unabhängig von der Temperatur (auch im Winter).",
+            "glare_position": "Position, solange die Sonne blendet.",
+            "glare_from": "Sonnenfaktor (PV-Leistung oder Licht als Anteil des Werts bei klarem Himmel), ab dem die Sonne als hell gilt.",
+            "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann der Rollladen angehalten hat. Leer: ein Leistungssensor am selben Gerät wie der Rollladen wird verwendet.",
+            "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
+            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint."
+          }
+        },
+        "reconfigure": {
+          "title": "Rollladen",
+          "menu_options": {
+            "settings": "Einstellungen",
+            "calibrate": "Kalibrieren",
+            "add_point": "Kalibrierungspunkt hinzufügen",
+            "horizon": "Horizont",
+            "schedule": "Zeitplan-Überschreibungen",
+            "schedule_reset": "Auf den Basis-Zeitplan zurücksetzen",
+            "contacts": "Fenster- und Türkontakte"
+          }
+        },
+        "horizon": {
+          "title": "Horizont",
+          "description": "Lege den niedrigsten Sonnenstand für jede Sonnenrichtung fest. Zwischen den Punkten wird interpoliert. Drücke „Sonne hat das Fenster verlassen“, wenn die Sonne hinter einem Hindernis verschwindet, um einen Punkt aufzuzeichnen.",
+          "data": {
+            "rows": "Horizontpunkte"
+          },
+          "data_description": {
+            "rows": "Zeilen hinzufügen, ändern oder entfernen. Lass die Tabelle leer, wenn es kein Horizontprofil geben soll."
+          }
+        },
+        "add_point": {
+          "title": "Kalibrierungspunkt hinzufügen",
+          "description": "Der Rollladen fährt zuerst ganz zu (↑) oder ganz auf (↓), dann zur Modulposition, und fragt nach der Öffnung.",
+          "data": {
+            "module": "Modulposition",
+            "direction": "Richtung"
+          }
+        },
+        "cal_measure": {
+          "title": "Messen",
+          "description": "Der Rollladen steht auf Modulposition {position} % ({direction}) {reached}. Wie weit ist das Fenster unter der Endleiste offen ({unit})? 0, wenn die Leiste noch auf der Fensterbank liegt.",
+          "data": {
+            "opening": "Öffnung"
+          }
+        },
+        "cal_lift": {
+          "title": "Endleiste",
+          "description": "Modulposition {position} % von geschlossen. Hat sich die Endleiste von der Fensterbank gelöst?",
+          "data": {
+            "lifted": "Die Endleiste hat sich gelöst"
+          }
+        },
+        "cal_review": {
+          "title": "Ergebnis",
+          "description": "Modulposition für 50 % offen: {summary}\n\nUnterschied zwischen den Richtungen: {difference} %. Bis etwa 2 % ist der Motor aufwärts und abwärts gleich schnell; mehr als 5 % bedeutet meist, dass er in einer Richtung langsamer ist, und die Kalibrierung gleicht das aus.\n\nKalibrierung speichern?"
+        },
+        "schedule": {
+          "title": "Zeitplan-Überschreibungen",
+          "description": "Lass ein Feld leer (oder auf „Erben“), um dem Basis-Zeitplan zu folgen; der Basiswert steht unter jedem Feld.",
+          "data": {
+            "weekday_slit": "Spalt an Werktagen",
+            "weekday_open": "Öffnen an Werktagen",
+            "weekend_slit": "Spalt an Wochenenden und Feiertagen",
+            "weekend_open": "Öffnen an Wochenenden und Feiertagen",
+            "slit_phase": "Spaltphase",
+            "not_before_sunrise": "Nicht vor Sonnenaufgang",
+            "sunrise_offset": "Minuten nach Sonnenaufgang",
+            "dusk_phase": "Dämmerungsphase",
+            "dusk_offset": "Dämmerung: Minuten nach Sonnenuntergang",
+            "dusk_position": "Dämmerungsposition",
+            "close_offset": "Schließen: Minuten nach Sonnenuntergang",
+            "close_earliest": "Schließen nicht vor",
+            "close_latest": "Schließen nicht nach",
+            "open_position": "Offen-Position",
+            "slit_module": "Spalt (Modulposition, unkalibriert)",
+            "sleep_in_until": "Ausschlafen bis",
+            "manual_mode": "Nach einer manuellen Aktion",
+            "manual_duration": "Pause nach einer manuellen Aktion",
+            "storm_position": "Sturmposition",
+            "winter": "Wintermodus",
+            "winter_closed_below": "Winter: ganztägig geschlossen bei oder unter"
+          },
+          "data_description": {
+            "weekday_slit": "Basis-Zeitplan: {base_weekday_slit}",
+            "weekday_open": "Basis-Zeitplan: {base_weekday_open}",
+            "weekend_slit": "Basis-Zeitplan: {base_weekend_slit}",
+            "weekend_open": "Basis-Zeitplan: {base_weekend_open}",
+            "slit_phase": "Basis-Zeitplan: {base_slit_phase}",
+            "not_before_sunrise": "Basis-Zeitplan: {base_not_before_sunrise}",
+            "sunrise_offset": "Basis-Zeitplan: {base_sunrise_offset}",
+            "dusk_phase": "Basis-Zeitplan: {base_dusk_phase}",
+            "dusk_offset": "Basis-Zeitplan: {base_dusk_offset}",
+            "dusk_position": "Basis-Zeitplan: {base_dusk_position}",
+            "close_offset": "Basis-Zeitplan: {base_close_offset}",
+            "close_earliest": "Basis-Zeitplan: {base_close_earliest}",
+            "close_latest": "Basis-Zeitplan: {base_close_latest}",
+            "open_position": "Basis-Zeitplan: {base_open_position}",
+            "slit_module": "Basis-Zeitplan: {base_slit_module}",
+            "sleep_in_until": "Basis-Zeitplan: {base_sleep_in_until}",
+            "manual_mode": "Basis-Zeitplan: {base_manual_mode}",
+            "manual_duration": "Basis-Zeitplan: {base_manual_duration}",
+            "storm_position": "Basis-Zeitplan: {base_storm_position}",
+            "winter": "Basis-Zeitplan: {base_winter}",
+            "winter_closed_below": "Basis-Zeitplan: {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "Kalibrieren",
+          "description": "Lass den Assistenten den Rollladen bewegen und nach Messwerten fragen, oder bearbeite die gemessenen Punkte selbst.",
+          "menu_options": {
+            "cal_assistant": "Assistent",
+            "cal_table": "Tabelle bearbeiten"
+          }
+        },
+        "cal_assistant": {
+          "title": "Kalibrieren",
+          "description": "Zuerst sucht der Assistent den Punkt, an dem sich die Endleiste von der Fensterbank löst: Von geschlossen fährt er in kleinen Schritten nach oben und fragt, ob sich die Leiste gelöst hat. Dann misst er vier Punkte, verteilt über den Verfahrweg oberhalb dieses Punkts, von geschlossen und von offen aus, und fragt jedes Mal, wie weit das Fenster unter der Endleiste offen ist. Die automatische Steuerung dieses Rollladens ist währenddessen pausiert.\n\nGib die zu messende Fensterhöhe in cm oder Zoll ein, oder lass das Feld leer, um in % des Fensters zu schätzen.",
+          "data": {
+            "window_height_cm": "Fensterhöhe"
+          }
+        },
+        "cal_table": {
+          "title": "Kalibrierungstabelle",
+          "description": "Eine Zeile pro Modulposition (die vom Modul gemeldete Position, %), mit der gemessenen Öffnung unter der Endleiste in % des Fensters: aufwärts (der Rollladen kam von unten) und abwärts (er kam von oben). Eine Zelle darf leer bleiben. Mindestens zwei Punkte in einer Richtung sind nötig; eine Richtung mit weniger verwendet die andere.",
+          "data": {
+            "rows": "Gemessene Punkte",
+            "slit_up": "Spalt aufwärts",
+            "slit_down": "Spalt abwärts"
+          },
+          "data_description": {
+            "rows": "Zeilen hinzufügen, ändern oder entfernen.",
+            "slit_up": "Modulposition bei geöffneten Lamellenspalten und noch auf der Fensterbank liegender Endleiste. Optional.",
+            "slit_down": "Modulposition bei geöffneten Lamellenspalten und noch auf der Fensterbank liegender Endleiste. Optional."
+          }
+        },
+        "cal_table_review": {
+          "title": "Ergebnis",
+          "description": "Modulposition für 50 % offen: {summary}\n\nUnterschied zwischen den Richtungen: {difference} %.\n\nDiese Kalibrierung speichern?"
+        },
+        "contacts": {
+          "title": "Fenster- und Türkontakte",
+          "description": "Den Rollladen nie vor einer offenen Tür schließen und bei einem gekippten Fenster einen Spalt lassen. Wenn der Kontakt schließt, folgt der Rollladen nach 1 Minute wieder seinen Regeln.",
+          "data": {
+            "opened_contact": "Kontakt „geöffnet“",
+            "tilted_contact": "Kontakt „gekippt“",
+            "lockout_position": "Aussperrschutz-Position",
+            "ventilation_position": "Lüftungsposition"
+          },
+          "data_description": {
+            "opened_contact": "An, solange die Tür oder das Fenster offen ist. Die automatische Steuerung fährt den Rollladen dann auf die Aussperrschutz-Position hoch und hält ihn dort, auch bei Sturm.",
+            "tilted_contact": "An, solange das Fenster gekippt ist.",
+            "lockout_position": "Solange geöffnet, hält die automatische Steuerung den Rollladen mindestens so hoch.",
+            "ventilation_position": "Solange gekippt, hält die automatische Steuerung den Rollladen mindestens so hoch. Leer lassen für den Spalt."
+          }
+        }
+      },
+      "error": {
+        "no_position": "Dieses Cover kann nicht auf eine Position gestellt werden.",
+        "already_configured": "Dieses Cover hat bereits einen Rollladen-Controller.",
+        "elevation_order": "Der höchste Sonnenstand muss über dem niedrigsten liegen.",
+        "module_range": "Eine Modulposition muss zwischen 1 und 99 % liegen.",
+        "module_twice": "Eine Modulposition kommt doppelt vor.",
+        "opening_range": "Eine Öffnung muss zwischen 0 und 100 % liegen.",
+        "too_few_points": "Mindestens zwei Punkte in einer Richtung sind nötig.",
+        "opening_falls": "In einer Richtung sinkt die Öffnung, während die Modulposition steigt; prüfe die Werte.",
+        "azimuth_range": "Eine Sonnenrichtung muss zwischen 0 und 360° liegen.",
+        "azimuth_twice": "Eine Sonnenrichtung kommt doppelt vor.",
+        "elevation_range": "Ein niedrigster Sonnenstand muss zwischen 0 und 60° liegen."
+      },
+      "abort": {
+        "reconfigure_successful": "Der Rollladen wurde gespeichert.",
+        "not_loaded": "Die Integration ist nicht geladen; versuche es erneut, nachdem sie gestartet ist.",
+        "storm": "Nicht bei Sturm: Das Kalibrieren fährt den Rollladen auf Zwischenpositionen."
+      },
+      "progress": {
+        "moving": "Der Rollladen fährt auf Modulposition {position} %…",
+        "timing": "Die Laufzeit wird gemessen: Der Rollladen öffnet ganz und schließt dann ganz…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name} hat seine Position nicht erreicht",
+      "description": "{name} hat {target} % nicht erreicht (er steht bei {position} %), auch nicht nach einem zweiten Versuch. Prüfe den Rollladen und sein Modul. Diese Meldung verschwindet bei der nächsten Fahrt, die ankommt."
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "Rollladen"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatische Steuerung"
+      },
+      "heat_protection": {
+        "name": "Hitzeschutz"
+      },
+      "glare_protection": {
+        "name": "Blendschutz"
+      },
+      "sleep_in": {
+        "name": "Ausschlafen"
+      },
+      "sleep_in_all": {
+        "name": "Ausschlafen (alle Rollläden)"
+      },
+      "automatic_all": {
+        "name": "Automatische Steuerung (alle Rollläden)"
+      },
+      "holiday_mode": {
+        "name": "Urlaub"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "Maximale Position"
+      },
+      "shading_position": {
+        "name": "Hitzeschutzposition"
+      },
+      "glare_position": {
+        "name": "Blendschutzposition"
+      },
+      "glare_from": {
+        "name": "Blendschutz ab"
+      },
+      "opening": {
+        "name": "Öffnung"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "Grund",
+        "state": {
+          "idle": "Leerlauf",
+          "off": "Automatische Steuerung aus",
+          "paused": "Automatische Steuerung pausiert",
+          "manual": "Manuell",
+          "calibrating": "Kalibrierung läuft",
+          "sun": "Sonne",
+          "schedule": "Zeitplan",
+          "sleep_in": "Ausschlafen",
+          "storm": "Sturm",
+          "frost": "Frost",
+          "heat_limit": "Hitzegrenze",
+          "cold_limit": "Kältegrenze",
+          "winter": "Winter",
+          "glare": "Blendung",
+          "lockout": "Aussperrschutz",
+          "ventilation": "Lüftung",
+          "locked": "Gesperrt"
+        }
+      },
+      "next_action": {
+        "name": "Nächste Aktion"
+      },
+      "calibration": {
+        "name": "Kalibrierung",
+        "state": {
+          "calibrated": "Kalibriert",
+          "not_calibrated": "Nicht kalibriert"
+        }
+      },
+      "sun_factor": {
+        "name": "Sonnenfaktor"
+      },
+      "forecast_max": {
+        "name": "Vorhergesagtes Maximum"
+      },
+      "stand": {
+        "name": "Zustand",
+        "state": {
+          "closed": "Geschlossen",
+          "slit": "Spalt",
+          "partly_open": "Teilweise offen",
+          "open": "Offen"
+        }
+      },
+      "phase": {
+        "name": "Phase",
+        "state": {
+          "night": "Nacht",
+          "slit": "Spalt",
+          "day": "Tag",
+          "dusk": "Dämmerung"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "Sonnig"
+      },
+      "stuck": {
+        "name": "Blockiert"
+      },
+      "sun_on_window": {
+        "name": "Sonne am Fenster"
+      },
+      "holiday": {
+        "name": "Wochenende oder Feiertag"
+      },
+      "manual_pause": {
+        "name": "Manuelle Pause"
+      },
+      "storm": {
+        "name": "Sturm"
+      },
+      "frost": {
+        "name": "Frost"
+      },
+      "winter": {
+        "name": "Winter"
+      },
+      "hot_day": {
+        "name": "Heißer Tag"
+      },
+      "away": {
+        "name": "Abwesend",
+        "state_attributes": {
+          "since": {
+            "name": "Seit"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "Automatische Steuerung fortsetzen"
+      },
+      "sun_left": {
+        "name": "Sonne hat das Fenster verlassen"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "Wintermodus",
+        "state": {
+          "auto": "Auto",
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "lock": {
+        "name": "Sperre",
+        "state": {
+          "none": "Keine",
+          "hold": "Halten",
+          "force_open": "Öffnen erzwingen",
+          "force_closed": "Schließen erzwingen"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "Sperre setzen",
+      "description": "Hält einen Rollladen oder erzwingt ganz offen oder ganz geschlossen, für eine Weile oder bis du es beendest. Sturm und Frost haben weiterhin Vorrang; eine offene Tür oder ein gekipptes Fenster hebt einen geschlossenen Rollladen weiterhin an.",
+      "fields": {
+        "device_id": {
+          "name": "Rollläden",
+          "description": "Die Rollladen-Controller, die gesperrt oder freigegeben werden sollen."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Keine beendet die Sperre; Halten: Der Controller bewegt den Rollladen nicht; Öffnen erzwingen: ganz offen (100 %); Schließen erzwingen: ganz geschlossen (0 %)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Sperre gilt. Leer lassen, um sie bis zum Beenden beizubehalten."
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ von geschlossen",
+        "down": "↓ von offen"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "Erben",
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "Pause bis zur nächsten Phase",
+        "for_duration": "Für eine Weile pausieren",
+        "ignore": "Ignorieren",
+        "inherit": "Erben"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Montag",
+        "tue": "Dienstag",
+        "wed": "Mittwoch",
+        "thu": "Donnerstag",
+        "fri": "Freitag",
+        "sat": "Samstag",
+        "sun": "Sonntag"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "Erben",
+        "nearest": "Nächstes Ende",
+        "open": "Ganz offen",
+        "closed": "Ganz geschlossen"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "Systemsprache",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "PV-Leistung",
+        "light": "Lichtsensoren (Lux)",
+        "none": "Keine"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "Keine",
+        "hold": "Halten",
+        "force_open": "Öffnen erzwingen",
+        "force_closed": "Schließen erzwingen"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "Das Gerät {device_id} ist kein Rollladen von Smart Shutter Control."
+    }
+  }
+}

@@ -16,6 +16,7 @@ from .assistant import LIFT_STEP, Action, CalibrationSession
 from .const import (
     CONF_CALIBRATION,
     CONF_TRAVEL_TIME,
+    language_key,
 )
 from .core import calibration_table
 from .core.calibration import RollerCalibration
@@ -31,6 +32,15 @@ from .units import length_unit
 TABLE_LABELS = {
     "en": {"module": "Module position", "up": "Going up: opening", "down": "Going down: opening"},
     "nl": {"module": "Modulestand", "up": "Omhoog: opening", "down": "Omlaag: opening"},
+    "de": {"module": "Modulposition", "up": "Hoch: Öffnung", "down": "Runter: Öffnung"},
+    "fr": {"module": "Position du module", "up": "Montée : ouverture", "down": "Descente : ouverture"},
+    "es": {"module": "Posición del módulo", "up": "Subida: apertura", "down": "Bajada: apertura"},
+    "pt": {"module": "Posição do módulo", "up": "Subida: abertura", "down": "Descida: abertura"},
+    "it": {"module": "Posizione del modulo", "up": "Salita: apertura", "down": "Discesa: apertura"},
+    "zh-Hans": {"module": "模块位置", "up": "上升：开度", "down": "下降：开度"},
+    "ko": {"module": "모듈 위치", "up": "올라감: 개방도", "down": "내려감: 개방도"},
+    "ja": {"module": "モジュール位置", "up": "上昇：開度", "down": "下降：開度"},
+    "th": {"module": "ตำแหน่งโมดูล", "up": "ขึ้น: ระดับการเปิด", "down": "ลง: ระดับการเปิด"},
 }
 
 
@@ -116,7 +126,7 @@ class CalibrationSteps(_FlowBase):
     _table: dict[str, Any] | None = None  # the calibration from the table, waiting for the review
 
     def _table_schema(self) -> dict:
-        labels = TABLE_LABELS.get((self.hass.config.language or "en")[:2], TABLE_LABELS["en"])
+        labels = TABLE_LABELS.get(language_key(self.hass.config.language), TABLE_LABELS["en"])
         percent = {"number": {"min": 0, "max": 100, "step": 1, "mode": "box", "unit_of_measurement": "%"}}
         rows = selector.ObjectSelector(
             selector.ObjectSelectorConfig(

@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "ベースコントローラーはすべてのシャッターの設定を保持します。シャッターは後から統合のページで追加してください。",
+        "data": {
+          "name": "名前"
+        }
+      },
+      "sources": {
+        "title": "ソース",
+        "data": {
+          "outdoor_temperature": "屋外温度",
+          "weather": "天気",
+          "wind_speed": "風速センサー",
+          "wind_gust": "突風センサー",
+          "sun_source": "日射ソース"
+        },
+        "data_description": {
+          "wind_gust": "任意。暴風の上限は風速と突風の両方に適用されます。",
+          "sun_source": "晴れていますか？ PV 発電量または照度センサーから判断し、両方を同時に使うことはできません。なし: 天気エンティティを使い、なければ太陽の位置のみを使います。"
+        }
+      },
+      "reconfigure": {
+        "title": "ソース",
+        "data": {
+          "outdoor_temperature": "屋外温度",
+          "weather": "天気",
+          "wind_speed": "風速センサー",
+          "wind_gust": "突風センサー",
+          "sun_source": "日射ソース"
+        },
+        "data_description": {
+          "wind_gust": "任意。暴風の上限は風速と突風の両方に適用されます。",
+          "sun_source": "晴れていますか？ PV 発電量または照度センサーから判断し、両方を同時に使うことはできません。なし: 天気エンティティを使い、なければ太陽の位置のみを使います。"
+        }
+      },
+      "pv": {
+        "title": "PV 発電量",
+        "description": "PV 発電量は日射の強さを示します。統合は太陽の各位置における快晴時の発電量を学習します。",
+        "data": {
+          "pv_power": "PV 発電量センサー",
+          "pv_peak": "PV ピーク出力",
+          "pv_tilt": "パネルの傾斜",
+          "pv_azimuth": "パネルの向き"
+        },
+        "data_description": {
+          "pv_power": "センサーを 1 つ以上選択でき、値は合算されます。雲量の指標として使われます。",
+          "pv_peak": "PV 発電量センサーに接続されたパネルの合計ピーク出力、つまり各 Wp 定格の合計です（20 × 400 Wp = 8 kWp）。インバーターの定格ではありません。統合がまだ学習中のときの、想定される快晴時の発電量に使われます。",
+          "pv_tilt": "水平からの角度: 0 = 水平、90 = 垂直。統合がまだ学習中のときの、快晴時の想定発電量に使われます。",
+          "pv_azimuth": "パネルが向いている方角: 0 = 北、90 = 東、180 = 南、270 = 西。"
+        }
+      },
+      "light": {
+        "title": "照度センサー",
+        "description": "最も高い照度センサーの値が使われます。統合は太陽の各位置における快晴時の値を学習し、それまでは下の上限以上で晴れとみなします。\n\n過去 30 日間の最大値:\n{maxima}\n\n直射日光は 50 000～100 000 lx です。約 10 000 lx を超えないセンサーは飽和している可能性が高く、日光と明るい雲を区別できません。",
+        "data": {
+          "light_sensors": "照度センサー",
+          "lux_limit": "晴れの基準（学習完了まで）"
+        },
+        "data_description": {
+          "light_sensors": "デバイスクラスが照度のセンサーで、最も高い値が使われます。",
+          "lux_limit": "統合が快晴時の値を学習するまでの最初の数日間に使われます。"
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "設定を保存しました。"
+    },
+    "error": {
+      "saturates": "センサーが過去 30 日間 10 000 lx を下回ったままで、飽和している可能性が高いです。別のセンサーを選ぶか、そのまま使う場合は再度送信してください。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "設定",
+        "menu_options": {
+          "storm": "暴風と霜",
+          "sun": "日射",
+          "schedule": "スケジュール",
+          "holidays": "祝日",
+          "winter": "冬",
+          "language": "言語",
+          "away": "外出と休暇"
+        }
+      },
+      "storm": {
+        "title": "暴風と霜",
+        "description": "暴風時、自動制御のシャッターは全開か全閉のどちらかになります。霜の間は動きません。",
+        "data": {
+          "storm_wind_limit": "暴風: 風速の基準",
+          "storm_gust_limit": "暴風: 突風の基準",
+          "storm_release": "暴風の終了まで",
+          "frost_limit": "霜: この温度以下",
+          "frost_release": "霜の終了まで",
+          "close_above": "これを超えたら閉じる",
+          "close_below": "これを下回ったら閉じる"
+        },
+        "data_description": {
+          "storm_wind_limit": "過去 30 日間の最大値: {wind_max}。空欄: 使用しません。",
+          "storm_gust_limit": "過去 30 日間の最大値: {gust_max}。空欄: 使用しません。",
+          "storm_release": "上限を超えた最後の値からの分数です。",
+          "frost_limit": "霜の間、シャッターは自動では動きません（凍結している可能性があるため）。",
+          "close_above": "屋外温度。空欄: オフ。",
+          "close_below": "屋外温度。空欄: オフ。"
+        }
+      },
+      "sun": {
+        "title": "日射",
+        "data": {
+          "sunny_threshold": "晴れの基準",
+          "max_incidence": "最大入射角",
+          "heat_outdoor": "暑さ対策の開始温度（屋外）",
+          "heat_room": "暑さ対策の開始温度（室内）",
+          "hot_day": "猛暑日の基準（予報）",
+          "close_delay": "閉じるまでの待機",
+          "open_delay": "開けるまでの待機"
+        },
+        "data_description": {
+          "sunny_threshold": "太陽の現在位置における快晴時の値に対する、PV 発電量または照度（lux）の割合です。照度センサーの場合、快晴時の値を学習するまでは固定の lux 上限が適用されます。",
+          "max_incidence": "窓に対してこれより大きい角度の太陽は、窓に当たっていないものとみなします。",
+          "heat_room": "室温センサーのあるシャッターのみが対象です。",
+          "hot_day": "予報の最高気温がこの値以上になると、暑さ対策は屋外または室内の温度を待たなくなります。空欄: オフ。",
+          "close_delay": "シャッターが下がるまでに窓に日が当たっている分数です。",
+          "open_delay": "シャッターが再び上がるまでに日が当たっていない分数です。"
+        }
+      },
+      "schedule": {
+        "title": "ベーススケジュール",
+        "description": "シャッター独自のスケジュールページで設定を上書きしない限り、すべてのシャッターが従うスケジュールです。",
+        "data": {
+          "weekday_slit": "平日のスリット",
+          "weekday_open": "平日の開放",
+          "weekend_slit": "週末と祝日のスリット",
+          "weekend_open": "週末と祝日の開放",
+          "slit_phase": "スリットの時間帯",
+          "not_before_sunrise": "日の出より前は不可",
+          "sunrise_offset": "日の出からの分数",
+          "dusk_phase": "夕暮れの時間帯",
+          "dusk_offset": "夕暮れ: 日没からの分数",
+          "dusk_position": "夕暮れの位置",
+          "close_offset": "閉じる: 日没からの分数",
+          "close_earliest": "閉じる最早時刻",
+          "close_latest": "閉じる最遅時刻",
+          "open_position": "開放位置",
+          "slit_module": "スリット（モジュール位置、未キャリブレーション）",
+          "sleep_in_until": "朝寝坊の終了時刻",
+          "manual_mode": "手動操作の後",
+          "manual_duration": "手動操作後の一時停止",
+          "storm_position": "暴風時の位置",
+          "winter": "冬モード",
+          "winter_closed_below": "冬: この温度以下では終日閉じる"
+        },
+        "data_description": {
+          "slit_module": "シャッターがキャリブレーションされていない場合のみ使われます。キャリブレーションがある場合、スリットは測定された持ち上がり位置です。",
+          "manual_duration": "「しばらくの間」の場合のみ有効です。",
+          "sunrise_offset": "「日の出より前は不可」の場合のみ有効です。",
+          "winter_closed_below": "空欄: オフ。手動操作が優先されます。"
+        }
+      },
+      "holidays": {
+        "title": "祝日",
+        "description": "週末や祝日には、スケジュールは週末の時刻を使います。祝日のカレンダーを選択してください。その祝日は次のページに表示されます。",
+        "data": {
+          "holiday_calendar": "祝日カレンダー",
+          "weekend_days": "週末の曜日"
+        },
+        "data_description": {
+          "holiday_calendar": "Home Assistant の祝日統合のカレンダーです（設定 → デバイスとサービス → 統合を追加 → 祝日）。"
+        }
+      },
+      "holiday_days": {
+        "title": "カレンダーの祝日",
+        "description": "カレンダーから {count} 日を読み込みました。通常の日として扱う日付にチェックを入れてください（毎年）。\n\n今年の祝日:\n{list}",
+        "data": {
+          "holidays_disabled": "無視するカレンダーの祝日",
+          "holidays_extra": "追加の祝日",
+          "holidays_excluded": "祝日ではない日"
+        },
+        "data_description": {
+          "holidays_disabled": "チェックした祝日は毎年、通常の日として扱われます。一覧には選択したカレンダーの祝日が表示されます（一度保存した後）。",
+          "holidays_extra": "1 行に 1 つの日付: 2026-12-24（1 回のみ）または 12-31（毎年）。続けて名前を付けることもできます。",
+          "holidays_excluded": "通常の日として扱うカレンダーの日付で、形式は同じです。"
+        }
+      },
+      "winter": {
+        "title": "冬",
+        "description": "過去 24 時間の屋外平均温度が上限を下回っている間、冬モードがオンになります（選択項目「冬モード」が自動の場合）。",
+        "data": {
+          "winter_limit": "冬の基準（24 時間平均、未満）"
+        }
+      },
+      "language": {
+        "title": "言語",
+        "description": "カードとエンティティ名の言語です。設定画面と、Home Assistant 標準カードの状態値はプロフィールの言語に従います。",
+        "data": {
+          "language": "言語"
+        }
+      },
+      "away": {
+        "title": "外出と休暇",
+        "description": "誰も在宅していないと、暑さ対策はより低い温度で始まり、まぶしさ対策は行われません。休暇中は家も外出中とみなされ、スケジュールの時刻が日ごと・シャッターごとにランダムにずれるため、家に人がいるように見えます。",
+        "data": {
+          "presence": "在宅エンティティ",
+          "away_delay": "外出と判定するまで",
+          "away_heat_offset": "外出: 暑さ対策を下げる幅",
+          "holiday_shift": "休暇: 時刻のずれの最大"
+        },
+        "data_description": {
+          "presence": "ゾーン（その中の人数）、人またはデバイストラッカー、グループ、あるいは誰かが在宅のときにオンになるバイナリセンサーです。空欄: 休暇スイッチがオンでない限り、外出になりません。",
+          "away_delay": "家が外出中とみなされるまでに、誰も在宅していない必要がある分数です。帰宅はすぐに反映されます。",
+          "away_heat_offset": "外出中は、2 つの暑さ対策の上限（屋外と室内）がこの分だけ下がります。",
+          "holiday_shift": "朝と夕方の時刻が、日ごと・シャッターごとに、この値までのランダムな分数だけ早まったり遅れたりします。"
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "{lines} 行目を読み取れませんでした。2026-12-24 または 12-31 の形式を使ってください。"
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "シャッター",
+      "initiate_flow": {
+        "user": "シャッターを追加",
+        "reconfigure": "シャッターを変更"
+      },
+      "step": {
+        "user": {
+          "title": "シャッター",
+          "data": {
+            "cover": "シャッター",
+            "name": "名前",
+            "azimuth": "窓の向き",
+            "tilt": "窓の傾斜",
+            "min_elevation": "最低太陽高度",
+            "max_elevation": "最高太陽高度",
+            "room_temperature": "室温センサー",
+            "max_position": "最大位置",
+            "heat_protection": "暑さ対策",
+            "shading_position": "暑さ対策の位置",
+            "window_sill": "床から窓下端までの高さ",
+            "window_height": "窓の高さ",
+            "sun_depth": "室内への日差しの深さ",
+            "heat_outdoor": "暑さ対策の開始温度（屋外）",
+            "heat_room": "暑さ対策の開始温度（室内）",
+            "hot_day": "猛暑日の基準（予報）",
+            "glare_protection": "まぶしさ対策",
+            "glare_position": "まぶしさ対策の位置",
+            "glare_from": "まぶしさの基準",
+            "motor_power": "モーター電力センサー",
+            "travel_time": "動作時間",
+            "light_sensor": "ファサード照度センサー"
+          },
+          "data_description": {
+            "cover": "シャッターを動かす既存のカバーエンティティです。位置の設定に対応している必要があります。",
+            "name": "空欄の場合、シャッターの名前を使います。",
+            "azimuth": "角度: 0 = 北、90 = 東、180 = 南、270 = 西。",
+            "tilt": "90 = 垂直な窓。天窓はそれより小さい値です。",
+            "min_elevation": "この高度より低いと、建物などによって太陽が遮られます。",
+            "max_elevation": "この高度より高いと、庇などによって太陽が遮られます。",
+            "max_position": "自動制御ではシャッターをこれ以上開けません。手動なら開けられます。",
+            "shading_position": "暑さ対策中の位置: 窓に日が当たり、晴れて暖かいとき。",
+            "window_sill": "ガラスの下端の床からの高さです。",
+            "window_height": "ガラスの高さです。デフォルトはキャリブレーションの窓の高さです。",
+            "sun_depth": "暑さ対策とまぶしさ対策は、直射日光をこの深さ以内に収めるのに必要な分だけシャッターを下げ、固定の暑さ対策位置やまぶしさ対策位置より下げることはありません。",
+            "heat_outdoor": "空欄の場合、ベースコントローラーの値を使います。",
+            "heat_room": "空欄の場合、ベースコントローラーの値を使います。",
+            "hot_day": "ベース値の上書きです。空欄: ベース値を使います。",
+            "glare_protection": "気温に関係なく（冬も含む）、強い日差しがこの窓に当たっている間、シャッターを下げます。",
+            "glare_position": "日差しがまぶしいときの位置です。",
+            "glare_from": "日差しが強いとみなす太陽係数（快晴時の値に対する PV 発電量または照度の割合）です。",
+            "motor_power": "任意。モーターがいつ動くかを伝え、キャリブレーションがシャッターの停止を判断できるようにします。空欄の場合、シャッターと同じデバイスにある電力センサーを使います。",
+            "travel_time": "全開から全閉までの秒数です。モーター電力センサーがない場合はキャリブレーションアシスタントが測定し、手動で入力することもできます。",
+            "light_sensor": "任意。この窓にある照度センサーです。設定すると、このシャッターが晴れかどうかをこのセンサーで判断します。"
+          }
+        },
+        "settings": {
+          "title": "シャッター",
+          "data": {
+            "cover": "シャッター",
+            "name": "名前",
+            "azimuth": "窓の向き",
+            "tilt": "窓の傾斜",
+            "min_elevation": "最低太陽高度",
+            "max_elevation": "最高太陽高度",
+            "room_temperature": "室温センサー",
+            "max_position": "最大位置",
+            "heat_protection": "暑さ対策",
+            "shading_position": "暑さ対策の位置",
+            "window_sill": "床から窓下端までの高さ",
+            "window_height": "窓の高さ",
+            "sun_depth": "室内への日差しの深さ",
+            "heat_outdoor": "暑さ対策の開始温度（屋外）",
+            "heat_room": "暑さ対策の開始温度（室内）",
+            "hot_day": "猛暑日の基準（予報）",
+            "glare_protection": "まぶしさ対策",
+            "glare_position": "まぶしさ対策の位置",
+            "glare_from": "まぶしさの基準",
+            "motor_power": "モーター電力センサー",
+            "travel_time": "動作時間",
+            "light_sensor": "ファサード照度センサー"
+          },
+          "data_description": {
+            "cover": "シャッターを動かす既存のカバーエンティティです。位置の設定に対応している必要があります。",
+            "name": "空欄の場合、シャッターの名前を使います。",
+            "azimuth": "角度: 0 = 北、90 = 東、180 = 南、270 = 西。",
+            "tilt": "90 = 垂直な窓。天窓はそれより小さい値です。",
+            "min_elevation": "この高度より低いと、建物などによって太陽が遮られます。",
+            "max_elevation": "この高度より高いと、庇などによって太陽が遮られます。",
+            "max_position": "自動制御ではシャッターをこれ以上開けません。手動なら開けられます。",
+            "shading_position": "暑さ対策中の位置: 窓に日が当たり、晴れて暖かいとき。",
+            "window_sill": "ガラスの下端の床からの高さです。",
+            "window_height": "ガラスの高さです。デフォルトはキャリブレーションの窓の高さです。",
+            "sun_depth": "暑さ対策とまぶしさ対策は、直射日光をこの深さ以内に収めるのに必要な分だけシャッターを下げ、固定の暑さ対策位置やまぶしさ対策位置より下げることはありません。",
+            "heat_outdoor": "空欄の場合、ベースコントローラーの値を使います。",
+            "heat_room": "空欄の場合、ベースコントローラーの値を使います。",
+            "hot_day": "ベース値の上書きです。空欄: ベース値を使います。",
+            "glare_protection": "気温に関係なく（冬も含む）、強い日差しがこの窓に当たっている間、シャッターを下げます。",
+            "glare_position": "日差しがまぶしいときの位置です。",
+            "glare_from": "日差しが強いとみなす太陽係数（快晴時の値に対する PV 発電量または照度の割合）です。",
+            "motor_power": "任意。モーターがいつ動くかを伝え、キャリブレーションがシャッターの停止を判断できるようにします。空欄の場合、シャッターと同じデバイスにある電力センサーを使います。",
+            "travel_time": "全開から全閉までの秒数です。モーター電力センサーがない場合はキャリブレーションアシスタントが測定し、手動で入力することもできます。",
+            "light_sensor": "任意。この窓にある照度センサーです。設定すると、このシャッターが晴れかどうかをこのセンサーで判断します。"
+          }
+        },
+        "reconfigure": {
+          "title": "シャッター",
+          "menu_options": {
+            "settings": "設定",
+            "calibrate": "キャリブレーション",
+            "add_point": "キャリブレーションポイントを追加",
+            "horizon": "地平線",
+            "schedule": "スケジュールの上書き",
+            "schedule_reset": "ベーススケジュールにリセット",
+            "contacts": "窓とドアの接点"
+          }
+        },
+        "horizon": {
+          "title": "地平線",
+          "description": "太陽の方向ごとに最低太陽高度を設定します。ポイントの間の値は補間されます。太陽が障害物の陰に隠れたときに「太陽が窓から外れた」を押すと、ポイントが記録されます。",
+          "data": {
+            "rows": "地平線のポイント"
+          },
+          "data_description": {
+            "rows": "行を追加、変更、削除します。地平線プロファイルを使わない場合は、表を空のままにしてください。"
+          }
+        },
+        "add_point": {
+          "title": "キャリブレーションポイントを追加",
+          "description": "シャッターはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。",
+          "data": {
+            "module": "モジュール位置",
+            "direction": "方向"
+          }
+        },
+        "cal_measure": {
+          "title": "測定",
+          "description": "シャッターはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。",
+          "data": {
+            "opening": "開き具合"
+          }
+        },
+        "cal_lift": {
+          "title": "下桟",
+          "description": "全閉からのモジュール位置 {position} %。下桟は窓台から離れましたか？",
+          "data": {
+            "lifted": "下桟が持ち上がった"
+          }
+        },
+        "cal_review": {
+          "title": "結果",
+          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。約 2 % までならモーターは上下で同じ速さです。5 % を超えると通常は一方向の方が遅く、キャリブレーションがそれを補正します。\n\nキャリブレーションを保存しますか？"
+        },
+        "schedule": {
+          "title": "スケジュールの上書き",
+          "description": "ベーススケジュールに従う場合は、項目を空欄（または「継承」）にします。ベースの値は各項目の下に表示されます。",
+          "data": {
+            "weekday_slit": "平日のスリット",
+            "weekday_open": "平日の開放",
+            "weekend_slit": "週末と祝日のスリット",
+            "weekend_open": "週末と祝日の開放",
+            "slit_phase": "スリットの時間帯",
+            "not_before_sunrise": "日の出より前は不可",
+            "sunrise_offset": "日の出からの分数",
+            "dusk_phase": "夕暮れの時間帯",
+            "dusk_offset": "夕暮れ: 日没からの分数",
+            "dusk_position": "夕暮れの位置",
+            "close_offset": "閉じる: 日没からの分数",
+            "close_earliest": "閉じる最早時刻",
+            "close_latest": "閉じる最遅時刻",
+            "open_position": "開放位置",
+            "slit_module": "スリット（モジュール位置、未キャリブレーション）",
+            "sleep_in_until": "朝寝坊の終了時刻",
+            "manual_mode": "手動操作の後",
+            "manual_duration": "手動操作後の一時停止",
+            "storm_position": "暴風時の位置",
+            "winter": "冬モード",
+            "winter_closed_below": "冬: この温度以下では終日閉じる"
+          },
+          "data_description": {
+            "weekday_slit": "ベーススケジュール: {base_weekday_slit}",
+            "weekday_open": "ベーススケジュール: {base_weekday_open}",
+            "weekend_slit": "ベーススケジュール: {base_weekend_slit}",
+            "weekend_open": "ベーススケジュール: {base_weekend_open}",
+            "slit_phase": "ベーススケジュール: {base_slit_phase}",
+            "not_before_sunrise": "ベーススケジュール: {base_not_before_sunrise}",
+            "sunrise_offset": "ベーススケジュール: {base_sunrise_offset}",
+            "dusk_phase": "ベーススケジュール: {base_dusk_phase}",
+            "dusk_offset": "ベーススケジュール: {base_dusk_offset}",
+            "dusk_position": "ベーススケジュール: {base_dusk_position}",
+            "close_offset": "ベーススケジュール: {base_close_offset}",
+            "close_earliest": "ベーススケジュール: {base_close_earliest}",
+            "close_latest": "ベーススケジュール: {base_close_latest}",
+            "open_position": "ベーススケジュール: {base_open_position}",
+            "slit_module": "ベーススケジュール: {base_slit_module}",
+            "sleep_in_until": "ベーススケジュール: {base_sleep_in_until}",
+            "manual_mode": "ベーススケジュール: {base_manual_mode}",
+            "manual_duration": "ベーススケジュール: {base_manual_duration}",
+            "storm_position": "ベーススケジュール: {base_storm_position}",
+            "winter": "ベーススケジュール: {base_winter}",
+            "winter_closed_below": "ベーススケジュール: {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "キャリブレーション",
+          "description": "アシスタントにシャッターを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。",
+          "menu_options": {
+            "cal_assistant": "アシスタント",
+            "cal_table": "表を編集"
+          }
+        },
+        "cal_assistant": {
+          "title": "キャリブレーション",
+          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このシャッターの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。",
+          "data": {
+            "window_height_cm": "窓の高さ"
+          }
+        },
+        "cal_table": {
+          "title": "キャリブレーション表",
+          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（シャッターが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。",
+          "data": {
+            "rows": "測定ポイント",
+            "slit_up": "上昇時のスリット",
+            "slit_down": "下降時のスリット"
+          },
+          "data_description": {
+            "rows": "行を追加、変更、削除します。",
+            "slit_up": "スラットの隙間が開き、下桟がまだ窓台にあるときのモジュール位置です。任意。",
+            "slit_down": "スラットの隙間が開き、下桟がまだ窓台にあるときのモジュール位置です。任意。"
+          }
+        },
+        "cal_table_review": {
+          "title": "結果",
+          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。\n\nこのキャリブレーションを保存しますか？"
+        },
+        "contacts": {
+          "title": "窓とドアの接点",
+          "description": "開いているドアの前ではシャッターを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にシャッターは再びルールに従います。",
+          "data": {
+            "opened_contact": "開放接点",
+            "tilted_contact": "傾斜接点",
+            "lockout_position": "締め出し防止位置",
+            "ventilation_position": "換気位置"
+          },
+          "data_description": {
+            "opened_contact": "ドアまたは窓が開いている間オンになります。このとき自動制御はシャッターを締め出し防止位置まで上げてそのまま保ち、暴風時も同様です。",
+            "tilted_contact": "窓が傾いている間オンになります。",
+            "lockout_position": "開いている間、自動制御はシャッターを少なくともこの高さに保ちます。",
+            "ventilation_position": "傾いている間、自動制御はシャッターを少なくともこの高さに保ちます。空欄の場合はスリット位置になります。"
+          }
+        }
+      },
+      "error": {
+        "no_position": "このカバーには位置を設定できません。",
+        "already_configured": "このカバーにはすでにシャッターコントローラーがあります。",
+        "elevation_order": "最高太陽高度は最低太陽高度より高くなければなりません。",
+        "module_range": "モジュール位置は 1～99 % の範囲でなければなりません。",
+        "module_twice": "モジュール位置が重複しています。",
+        "opening_range": "開き具合は 0～100 % の範囲でなければなりません。",
+        "too_few_points": "一方向につき少なくとも 2 つのポイントが必要です。",
+        "opening_falls": "一方向で、モジュール位置が上がっているのに開き具合が減っています。値を確認してください。",
+        "azimuth_range": "太陽の方向は 0～360° の範囲でなければなりません。",
+        "azimuth_twice": "太陽の方向が重複しています。",
+        "elevation_range": "最低高度は 0～60° の範囲でなければなりません。"
+      },
+      "abort": {
+        "reconfigure_successful": "シャッターを保存しました。",
+        "not_loaded": "統合が読み込まれていません。起動してからもう一度お試しください。",
+        "storm": "暴風中は実行できません。キャリブレーションではシャッターを中間位置に動かします。"
+      },
+      "progress": {
+        "moving": "シャッターがモジュール位置 {position} % に移動しています…",
+        "timing": "動作時間を測定しています。シャッターは全開になってから全閉になります…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name} が位置に到達しませんでした",
+      "description": "{name} が {target} % に到達しませんでした（現在 {position} %）。再試行でも同様でした。シャッターとそのモジュールを確認してください。次の動作が到達すると、このメッセージは消えます。"
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "シャッター"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "自動制御"
+      },
+      "heat_protection": {
+        "name": "暑さ対策"
+      },
+      "glare_protection": {
+        "name": "まぶしさ対策"
+      },
+      "sleep_in": {
+        "name": "朝寝坊"
+      },
+      "sleep_in_all": {
+        "name": "朝寝坊（全シャッター）"
+      },
+      "automatic_all": {
+        "name": "自動制御（全シャッター）"
+      },
+      "holiday_mode": {
+        "name": "休暇"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "最大位置"
+      },
+      "shading_position": {
+        "name": "暑さ対策の位置"
+      },
+      "glare_position": {
+        "name": "まぶしさ対策の位置"
+      },
+      "glare_from": {
+        "name": "まぶしさの基準"
+      },
+      "opening": {
+        "name": "開き具合"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "理由",
+        "state": {
+          "idle": "待機中",
+          "off": "自動制御オフ",
+          "paused": "自動制御一時停止中",
+          "manual": "手動",
+          "calibrating": "キャリブレーション中",
+          "sun": "日射",
+          "schedule": "スケジュール",
+          "sleep_in": "朝寝坊",
+          "storm": "暴風",
+          "frost": "霜",
+          "heat_limit": "暑さの上限",
+          "cold_limit": "寒さの上限",
+          "winter": "冬",
+          "glare": "まぶしさ",
+          "lockout": "締め出し防止",
+          "ventilation": "換気",
+          "locked": "ロック中"
+        }
+      },
+      "next_action": {
+        "name": "次のアクション"
+      },
+      "calibration": {
+        "name": "キャリブレーション",
+        "state": {
+          "calibrated": "キャリブレーション済み",
+          "not_calibrated": "未キャリブレーション"
+        }
+      },
+      "sun_factor": {
+        "name": "太陽係数"
+      },
+      "forecast_max": {
+        "name": "予報最高気温"
+      },
+      "stand": {
+        "name": "状態",
+        "state": {
+          "closed": "全閉",
+          "slit": "スリット",
+          "partly_open": "一部開放",
+          "open": "開放"
+        }
+      },
+      "phase": {
+        "name": "時間帯",
+        "state": {
+          "night": "夜",
+          "slit": "スリット",
+          "day": "昼",
+          "dusk": "夕暮れ"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "晴れ"
+      },
+      "stuck": {
+        "name": "動作不良"
+      },
+      "sun_on_window": {
+        "name": "窓に日が当たっている"
+      },
+      "holiday": {
+        "name": "週末または祝日"
+      },
+      "manual_pause": {
+        "name": "手動による一時停止"
+      },
+      "storm": {
+        "name": "暴風"
+      },
+      "frost": {
+        "name": "霜"
+      },
+      "winter": {
+        "name": "冬"
+      },
+      "hot_day": {
+        "name": "猛暑日"
+      },
+      "away": {
+        "name": "外出",
+        "state_attributes": {
+          "since": {
+            "name": "開始"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "自動制御を再開"
+      },
+      "sun_left": {
+        "name": "太陽が窓から外れた"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "冬モード",
+        "state": {
+          "auto": "自動",
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "lock": {
+        "name": "ロック",
+        "state": {
+          "none": "なし",
+          "hold": "保持",
+          "force_open": "強制開放",
+          "force_closed": "強制閉鎖"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "ロックを設定",
+      "description": "シャッターを保持するか、しばらくの間または解除するまで全開・全閉に強制します。暴風と霜が引き続き優先されます。開いたドアや傾けた窓は、閉じたシャッターを引き続き上げます。",
+      "fields": {
+        "device_id": {
+          "name": "シャッター",
+          "description": "ロックまたは解除するシャッターコントローラーです。"
+        },
+        "mode": {
+          "name": "モード",
+          "description": "なしはロックを解除します。保持: コントローラーはシャッターを動かしません。強制開放: 全開（100 %）。強制閉鎖: 全閉（0 %）。"
+        },
+        "duration": {
+          "name": "期間",
+          "description": "ロックが続く時間です。空欄の場合、解除するまで続きます。"
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ 全閉から",
+        "down": "↓ 全開から"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "継承",
+        "on": "オン",
+        "off": "オフ"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "次の時間帯まで一時停止",
+        "for_duration": "しばらく一時停止",
+        "ignore": "無視",
+        "inherit": "継承"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "月曜日",
+        "tue": "火曜日",
+        "wed": "水曜日",
+        "thu": "木曜日",
+        "fri": "金曜日",
+        "sat": "土曜日",
+        "sun": "日曜日"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "継承",
+        "nearest": "近い方の端",
+        "open": "全開",
+        "closed": "全閉"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "System language",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "PV 発電量",
+        "light": "照度センサー（lux）",
+        "none": "なし"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "なし",
+        "hold": "保持",
+        "force_open": "強制開放",
+        "force_closed": "強制閉鎖"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "デバイス {device_id} は Smart Shutter Control のシャッターではありません。"
+    }
+  }
+}
