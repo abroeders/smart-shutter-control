@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "기본 컨트롤러는 모든 셔터의 설정을 보관합니다. 셔터는 나중에 통합 구성요소 페이지에서 추가하세요.",
+        "data": {
+          "name": "이름"
+        }
+      },
+      "sources": {
+        "title": "소스",
+        "data": {
+          "outdoor_temperature": "실외 온도",
+          "weather": "날씨",
+          "wind_speed": "풍속 센서",
+          "wind_gust": "돌풍 센서",
+          "sun_source": "햇빛 소스"
+        },
+        "data_description": {
+          "wind_gust": "선택 사항. 폭풍 한계는 풍속과 돌풍에 모두 적용됩니다.",
+          "sun_source": "해가 나 있나요? PV 발전량 또는 조도 센서로 판단하며, 둘을 함께 쓸 수는 없습니다. 없음: 날씨 엔티티를 사용하고, 없으면 태양 위치만 사용합니다."
+        }
+      },
+      "reconfigure": {
+        "title": "소스",
+        "data": {
+          "outdoor_temperature": "실외 온도",
+          "weather": "날씨",
+          "wind_speed": "풍속 센서",
+          "wind_gust": "돌풍 센서",
+          "sun_source": "햇빛 소스"
+        },
+        "data_description": {
+          "wind_gust": "선택 사항. 폭풍 한계는 풍속과 돌풍에 모두 적용됩니다.",
+          "sun_source": "해가 나 있나요? PV 발전량 또는 조도 센서로 판단하며, 둘을 함께 쓸 수는 없습니다. 없음: 날씨 엔티티를 사용하고, 없으면 태양 위치만 사용합니다."
+        }
+      },
+      "pv": {
+        "title": "PV 발전량",
+        "description": "PV 발전량은 햇빛의 세기를 알려 줍니다. 통합 구성요소가 태양의 각 위치에 대한 맑은 날 발전량을 학습합니다.",
+        "data": {
+          "pv_power": "PV 발전량 센서",
+          "pv_peak": "PV 최대 출력",
+          "pv_tilt": "패널 경사각",
+          "pv_azimuth": "패널 방향"
+        },
+        "data_description": {
+          "pv_power": "센서를 하나 이상 선택할 수 있으며 값이 합산됩니다. 구름의 척도로 사용됩니다.",
+          "pv_peak": "PV 발전량 센서에 연결된 패널의 총 최대 출력, 즉 Wp 정격의 합계입니다(20 × 400 Wp = 8 kWp). 인버터의 정격이 아닙니다. 통합 구성요소가 아직 학습 중일 때 예상되는 맑은 날 발전량에 사용됩니다.",
+          "pv_tilt": "수평면으로부터의 각도: 0 = 수평, 90 = 수직. 통합 구성요소가 아직 학습 중일 때 예상되는 맑은 날 발전량에 사용됩니다.",
+          "pv_azimuth": "패널이 향하는 방향: 0 = 북, 90 = 동, 180 = 남, 270 = 서."
+        }
+      },
+      "light": {
+        "title": "조도 센서",
+        "description": "가장 높은 조도 센서 값이 사용됩니다. 통합 구성요소가 태양의 각 위치에 대한 맑은 날 값을 학습하며, 그때까지는 아래 한계 이상이면 맑은 것으로 봅니다.\n\n최근 30일 중 최고값:\n{maxima}\n\n직사광선은 50 000–100 000 lx입니다. 약 10 000 lx를 넘은 적이 없는 센서는 포화 상태일 가능성이 높아 햇빛과 밝은 구름을 구별할 수 없습니다.",
+        "data": {
+          "light_sensors": "조도 센서",
+          "lux_limit": "맑음 기준(학습 전까지)"
+        },
+        "data_description": {
+          "light_sensors": "기기 클래스가 조도인 센서이며, 가장 높은 값이 사용됩니다.",
+          "lux_limit": "통합 구성요소가 맑은 날 값을 학습할 때까지 처음 며칠 동안 사용됩니다."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "설정이 저장되었습니다."
+    },
+    "error": {
+      "saturates": "센서가 최근 30일 동안 10 000 lx 아래에 머물러 포화 상태일 가능성이 높습니다. 다른 센서를 선택하거나, 그대로 사용하려면 다시 제출하세요."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "설정",
+        "menu_options": {
+          "storm": "폭풍 및 서리",
+          "sun": "햇빛",
+          "schedule": "일정",
+          "holidays": "공휴일",
+          "winter": "겨울",
+          "language": "언어",
+          "away": "외출 및 휴가"
+        }
+      },
+      "storm": {
+        "title": "폭풍 및 서리",
+        "description": "폭풍이 불면 자동 제어 중인 셔터는 완전히 열리거나 완전히 닫히기만 하며, 서리가 내리면 움직이지 않습니다.",
+        "data": {
+          "storm_wind_limit": "폭풍: 풍속 기준",
+          "storm_gust_limit": "폭풍: 돌풍 기준",
+          "storm_release": "폭풍 종료까지",
+          "frost_limit": "서리 기준 온도(이하)",
+          "frost_release": "서리 종료까지",
+          "close_above": "이 값을 넘으면 닫기",
+          "close_below": "이 값 아래면 닫기"
+        },
+        "data_description": {
+          "storm_wind_limit": "최근 30일 중 최고값: {wind_max}. 비워 두면 사용하지 않습니다.",
+          "storm_gust_limit": "최근 30일 중 최고값: {gust_max}. 비워 두면 사용하지 않습니다.",
+          "storm_release": "한계를 넘은 마지막 값 이후의 분 수입니다.",
+          "frost_limit": "서리가 내리면 셔터가 자동으로 움직이지 않습니다(얼어붙었을 수 있음).",
+          "close_above": "실외 온도이며, 비워 두면 꺼짐입니다.",
+          "close_below": "실외 온도이며, 비워 두면 꺼짐입니다."
+        }
+      },
+      "sun": {
+        "title": "햇빛",
+        "data": {
+          "sunny_threshold": "맑음 기준",
+          "max_incidence": "최대 입사각",
+          "heat_outdoor": "열 차단 기준(실외)",
+          "heat_room": "열 차단 기준(실내)",
+          "hot_day": "무더운 날 기준(예보)",
+          "close_delay": "닫기까지 대기",
+          "open_delay": "열기까지 대기"
+        },
+        "data_description": {
+          "sunny_threshold": "태양의 현재 위치에서 맑은 날 값 대비 PV 발전량 또는 조도(lux)의 비율입니다. 조도 센서를 쓸 때는 맑은 날 값을 학습할 때까지 고정 lux 한계가 적용됩니다.",
+          "max_incidence": "창문에 대해 이 각도보다 큰 각도의 햇빛은 창문에 비치지 않는 것으로 봅니다.",
+          "heat_room": "실내 온도 센서가 있는 셔터에만 해당합니다.",
+          "hot_day": "예보된 최고 기온이 이 값 이상이면 열 차단이 실외 또는 실내 온도를 기다리지 않습니다. 비워 두면 꺼짐입니다.",
+          "close_delay": "셔터가 내려가기 전까지 창문에 햇빛이 비친 시간(분)입니다.",
+          "open_delay": "셔터가 다시 올라가기 전까지 햇빛이 없던 시간(분)입니다."
+        }
+      },
+      "schedule": {
+        "title": "기본 일정",
+        "description": "셔터가 자체 일정 페이지에서 설정을 재정의하지 않는 한, 모든 셔터가 따르는 일정입니다.",
+        "data": {
+          "weekday_slit": "평일 틈새 열기",
+          "weekday_open": "평일 열기",
+          "weekend_slit": "주말 및 공휴일 틈새 열기",
+          "weekend_open": "주말 및 공휴일 열기",
+          "slit_phase": "틈새 단계",
+          "not_before_sunrise": "일출 이전에는 안 함",
+          "sunrise_offset": "일출 후 경과 분",
+          "dusk_phase": "해질녘 단계",
+          "dusk_offset": "해질녘: 일몰 후 경과 분",
+          "dusk_position": "해질녘 위치",
+          "close_offset": "닫기: 일몰 후 경과 분",
+          "close_earliest": "닫기 가장 이른 시각",
+          "close_latest": "닫기 가장 늦은 시각",
+          "open_position": "열림 위치",
+          "slit_module": "틈새(모듈 위치, 보정 안 됨)",
+          "sleep_in_until": "늦잠 해제 시각",
+          "manual_mode": "수동 조작 후",
+          "manual_duration": "수동 조작 후 일시 중지",
+          "storm_position": "폭풍 위치",
+          "winter": "겨울 모드",
+          "winter_closed_below": "겨울: 이 온도 이하에서는 하루 종일 닫힘"
+        },
+        "data_description": {
+          "slit_module": "셔터가 보정되지 않았을 때만 사용되며, 보정이 있으면 틈새는 측정된 들림 지점입니다.",
+          "manual_duration": "‘잠시 동안’에만 해당합니다.",
+          "sunrise_offset": "‘일출 이전에는 안 함’과 함께 쓸 때만 해당합니다.",
+          "winter_closed_below": "비워 두면 꺼짐입니다. 수동 조작이 우선합니다."
+        }
+      },
+      "holidays": {
+        "title": "공휴일",
+        "description": "주말과 공휴일에는 일정이 주말 시간을 사용합니다. 공휴일이 들어 있는 캘린더를 선택하세요. 해당 공휴일은 다음 페이지에 표시됩니다.",
+        "data": {
+          "holiday_calendar": "공휴일 캘린더",
+          "weekend_days": "주말 요일"
+        },
+        "data_description": {
+          "holiday_calendar": "Home Assistant 휴일 통합 구성요소의 캘린더입니다(설정 → 기기 및 서비스 → 통합 구성요소 추가 → 휴일)."
+        }
+      },
+      "holiday_days": {
+        "title": "캘린더의 공휴일",
+        "description": "캘린더에서 {count}일을 읽었습니다. 평일로 취급할 날짜를 선택하세요(매년).\n\n올해의 공휴일:\n{list}",
+        "data": {
+          "holidays_disabled": "무시할 캘린더 공휴일",
+          "holidays_extra": "추가 공휴일",
+          "holidays_excluded": "공휴일 아님"
+        },
+        "data_description": {
+          "holidays_disabled": "선택한 공휴일은 매년 평일로 취급됩니다. 목록에는 선택한 캘린더의 공휴일이 표시됩니다(한 번 저장한 후).",
+          "holidays_extra": "한 줄에 날짜 하나: 2026-12-24(한 번) 또는 12-31(매년), 뒤에 이름을 붙일 수 있습니다.",
+          "holidays_excluded": "평일로 취급할 캘린더의 날짜이며, 형식은 같습니다."
+        }
+      },
+      "winter": {
+        "title": "겨울",
+        "description": "최근 24시간의 평균 실외 온도가 한계보다 낮으면 겨울 모드가 켜집니다(‘겨울 모드’ 선택이 자동일 때).",
+        "data": {
+          "winter_limit": "겨울 기준(24시간 평균, 미만)"
+        }
+      },
+      "language": {
+        "title": "언어",
+        "description": "카드와 엔티티 이름의 언어입니다. 설정 화면과 Home Assistant 기본 카드의 상태 값은 프로필 언어를 따릅니다.",
+        "data": {
+          "language": "언어"
+        }
+      },
+      "away": {
+        "title": "외출 및 휴가",
+        "description": "집에 아무도 없으면 열 차단이 더 낮은 온도에서 시작되고 눈부심 방지는 건너뜁니다. 휴가 중에는 집도 외출 상태로 간주되며, 일정 시간이 날마다 셔터마다 무작위로 달라져 집에 사람이 있는 것처럼 보입니다.",
+        "data": {
+          "presence": "재실 엔티티",
+          "away_delay": "외출 판정까지",
+          "away_heat_offset": "외출: 열 차단 기준 낮춤",
+          "holiday_shift": "휴가: 시간 변동 최대"
+        },
+        "data_description": {
+          "presence": "존(그 안의 사람 수), 사람 또는 기기 트래커, 그룹, 또는 누군가 집에 있을 때 켜지는 이진 센서입니다. 비워 두면 휴가 스위치가 켜져 있지 않은 한 외출 상태가 되지 않습니다.",
+          "away_delay": "집이 외출 상태로 간주되기 전에 아무도 없어야 하는 시간(분)입니다. 귀가는 즉시 반영됩니다.",
+          "away_heat_offset": "외출 중에는 두 열 차단 한계(실외 및 실내)가 이만큼 낮아집니다.",
+          "holiday_shift": "아침과 저녁 시간이 날마다 셔터마다 이 값까지의 무작위 분만큼 앞당겨지거나 늦춰집니다."
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "{lines}번째 줄을 읽을 수 없습니다. 2026-12-24 또는 12-31 형식을 사용하세요."
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "셔터",
+      "initiate_flow": {
+        "user": "셔터 추가",
+        "reconfigure": "셔터 변경"
+      },
+      "step": {
+        "user": {
+          "title": "셔터",
+          "data": {
+            "cover": "셔터",
+            "name": "이름",
+            "azimuth": "창문 방향",
+            "tilt": "창문 경사각",
+            "min_elevation": "최저 태양 고도",
+            "max_elevation": "최고 태양 고도",
+            "room_temperature": "실내 온도 센서",
+            "max_position": "최대 위치",
+            "heat_protection": "열 차단",
+            "shading_position": "열 차단 위치",
+            "window_sill": "바닥에서 창문 하단까지 높이",
+            "window_height": "창문 높이",
+            "sun_depth": "실내로 들어오는 햇빛 깊이",
+            "heat_outdoor": "열 차단 기준(실외)",
+            "heat_room": "열 차단 기준(실내)",
+            "hot_day": "무더운 날 기준(예보)",
+            "glare_protection": "눈부심 방지",
+            "glare_position": "눈부심 방지 위치",
+            "glare_from": "눈부심 기준",
+            "motor_power": "모터 전력 센서",
+            "travel_time": "이동 시간",
+            "light_sensor": "외벽 조도 센서"
+          },
+          "data_description": {
+            "cover": "셔터를 움직이는 기존 커버 엔티티입니다. 위치 설정을 지원해야 합니다.",
+            "name": "비워 두면 셔터의 이름을 사용합니다.",
+            "azimuth": "각도: 0 = 북, 90 = 동, 180 = 남, 270 = 서.",
+            "tilt": "90 = 수직 창문이며, 지붕창은 더 작은 값입니다.",
+            "min_elevation": "이 고도 아래에서는 건물 등에 의해 햇빛이 가려집니다.",
+            "max_elevation": "이 고도 위에서는 처마 등에 의해 햇빛이 가려집니다.",
+            "max_position": "자동 제어는 셔터를 이보다 더 열지 않지만, 수동으로는 더 열 수 있습니다.",
+            "shading_position": "열 차단 중의 위치: 창문에 햇빛이 비치고 맑고 따뜻할 때.",
+            "window_sill": "유리 아래쪽 모서리의 바닥으로부터의 높이입니다.",
+            "window_height": "유리 높이입니다. 기본값은 보정에 사용된 창문 높이입니다.",
+            "sun_depth": "열 차단과 눈부심 방지는 직사광선이 이 깊이 안에 머물도록 필요한 만큼만 셔터를 내리며, 고정된 열 차단 위치나 눈부심 위치보다 더 낮추지 않습니다.",
+            "heat_outdoor": "비워 두면 기본 컨트롤러의 값을 사용합니다.",
+            "heat_room": "비워 두면 기본 컨트롤러의 값을 사용합니다.",
+            "hot_day": "기본값을 재정의합니다. 비워 두면 기본값을 사용합니다.",
+            "glare_protection": "온도와 관계없이(겨울에도) 강한 햇빛이 이 창문에 비치는 동안 셔터를 내립니다.",
+            "glare_position": "햇빛이 눈부실 때의 위치입니다.",
+            "glare_from": "햇빛이 강하다고 보는 태양 계수(맑은 날 값 대비 PV 발전량 또는 조도의 비율)입니다.",
+            "motor_power": "선택 사항. 모터가 언제 작동하는지 알려 주어 보정이 셔터가 멈춘 시점을 알 수 있게 합니다. 비워 두면 셔터와 같은 기기에 있는 전력 센서를 사용합니다.",
+            "travel_time": "완전히 열린 상태에서 완전히 닫힐 때까지의 초입니다. 모터 전력 센서가 없으면 보정 도우미가 측정하며, 직접 입력할 수도 있습니다.",
+            "light_sensor": "선택 사항. 이 창문에 설치된 조도 센서로, 이 센서가 이 셔터에 해가 나 있는지를 결정합니다."
+          }
+        },
+        "settings": {
+          "title": "셔터",
+          "data": {
+            "cover": "셔터",
+            "name": "이름",
+            "azimuth": "창문 방향",
+            "tilt": "창문 경사각",
+            "min_elevation": "최저 태양 고도",
+            "max_elevation": "최고 태양 고도",
+            "room_temperature": "실내 온도 센서",
+            "max_position": "최대 위치",
+            "heat_protection": "열 차단",
+            "shading_position": "열 차단 위치",
+            "window_sill": "바닥에서 창문 하단까지 높이",
+            "window_height": "창문 높이",
+            "sun_depth": "실내로 들어오는 햇빛 깊이",
+            "heat_outdoor": "열 차단 기준(실외)",
+            "heat_room": "열 차단 기준(실내)",
+            "hot_day": "무더운 날 기준(예보)",
+            "glare_protection": "눈부심 방지",
+            "glare_position": "눈부심 방지 위치",
+            "glare_from": "눈부심 기준",
+            "motor_power": "모터 전력 센서",
+            "travel_time": "이동 시간",
+            "light_sensor": "외벽 조도 센서"
+          },
+          "data_description": {
+            "cover": "셔터를 움직이는 기존 커버 엔티티입니다. 위치 설정을 지원해야 합니다.",
+            "name": "비워 두면 셔터의 이름을 사용합니다.",
+            "azimuth": "각도: 0 = 북, 90 = 동, 180 = 남, 270 = 서.",
+            "tilt": "90 = 수직 창문이며, 지붕창은 더 작은 값입니다.",
+            "min_elevation": "이 고도 아래에서는 건물 등에 의해 햇빛이 가려집니다.",
+            "max_elevation": "이 고도 위에서는 처마 등에 의해 햇빛이 가려집니다.",
+            "max_position": "자동 제어는 셔터를 이보다 더 열지 않지만, 수동으로는 더 열 수 있습니다.",
+            "shading_position": "열 차단 중의 위치: 창문에 햇빛이 비치고 맑고 따뜻할 때.",
+            "window_sill": "유리 아래쪽 모서리의 바닥으로부터의 높이입니다.",
+            "window_height": "유리 높이입니다. 기본값은 보정에 사용된 창문 높이입니다.",
+            "sun_depth": "열 차단과 눈부심 방지는 직사광선이 이 깊이 안에 머물도록 필요한 만큼만 셔터를 내리며, 고정된 열 차단 위치나 눈부심 위치보다 더 낮추지 않습니다.",
+            "heat_outdoor": "비워 두면 기본 컨트롤러의 값을 사용합니다.",
+            "heat_room": "비워 두면 기본 컨트롤러의 값을 사용합니다.",
+            "hot_day": "기본값을 재정의합니다. 비워 두면 기본값을 사용합니다.",
+            "glare_protection": "온도와 관계없이(겨울에도) 강한 햇빛이 이 창문에 비치는 동안 셔터를 내립니다.",
+            "glare_position": "햇빛이 눈부실 때의 위치입니다.",
+            "glare_from": "햇빛이 강하다고 보는 태양 계수(맑은 날 값 대비 PV 발전량 또는 조도의 비율)입니다.",
+            "motor_power": "선택 사항. 모터가 언제 작동하는지 알려 주어 보정이 셔터가 멈춘 시점을 알 수 있게 합니다. 비워 두면 셔터와 같은 기기에 있는 전력 센서를 사용합니다.",
+            "travel_time": "완전히 열린 상태에서 완전히 닫힐 때까지의 초입니다. 모터 전력 센서가 없으면 보정 도우미가 측정하며, 직접 입력할 수도 있습니다.",
+            "light_sensor": "선택 사항. 이 창문에 설치된 조도 센서로, 이 센서가 이 셔터에 해가 나 있는지를 결정합니다."
+          }
+        },
+        "reconfigure": {
+          "title": "셔터",
+          "menu_options": {
+            "settings": "설정",
+            "calibrate": "보정",
+            "add_point": "보정 지점 추가",
+            "horizon": "지평선",
+            "schedule": "일정 재정의",
+            "schedule_reset": "기본 일정으로 재설정",
+            "contacts": "창문 및 문 접점"
+          }
+        },
+        "horizon": {
+          "title": "지평선",
+          "description": "태양 방향별로 최저 태양 고도를 설정합니다. 지점 사이의 값은 보간됩니다. 태양이 장애물 뒤로 사라질 때 ‘태양이 창문을 벗어남’을 눌러 지점을 기록하세요.",
+          "data": {
+            "rows": "지평선 지점"
+          },
+          "data_description": {
+            "rows": "행을 추가, 변경 또는 삭제합니다. 지평선 프로필을 쓰지 않으려면 표를 비워 두세요."
+          }
+        },
+        "add_point": {
+          "title": "보정 지점 추가",
+          "description": "셔터가 먼저 닫힘(↑) 또는 열림(↓) 위치로 이동한 다음 모듈 위치로 이동하고, 열린 정도를 묻습니다.",
+          "data": {
+            "module": "모듈 위치",
+            "direction": "방향"
+          }
+        },
+        "cal_measure": {
+          "title": "측정",
+          "description": "셔터가 모듈 위치 {position} %({direction}) {reached}에 있습니다. 하단 바 아래로 창문이 얼마나 열려 있나요({unit})? 바가 아직 창턱에 있으면 0입니다.",
+          "data": {
+            "opening": "열린 정도"
+          }
+        },
+        "cal_lift": {
+          "title": "하단 바",
+          "description": "닫힘 기준 모듈 위치 {position} %. 하단 바가 창턱에서 떨어졌나요?",
+          "data": {
+            "lifted": "하단 바가 떨어졌음"
+          }
+        },
+        "cal_review": {
+          "title": "결과",
+          "description": "50 % 열림의 모듈 위치: {summary}\n\n방향 간 차이: {difference} %. 약 2 %까지는 모터가 위아래로 같은 속도이며, 5 % 이상이면 보통 한 방향이 더 느린 것으로, 보정이 이를 바로잡습니다.\n\n보정을 저장할까요?"
+        },
+        "schedule": {
+          "title": "일정 재정의",
+          "description": "기본 일정을 따르려면 필드를 비워 두거나 ‘상속’을 선택하세요. 기본값은 각 필드 아래에 표시됩니다.",
+          "data": {
+            "weekday_slit": "평일 틈새 열기",
+            "weekday_open": "평일 열기",
+            "weekend_slit": "주말 및 공휴일 틈새 열기",
+            "weekend_open": "주말 및 공휴일 열기",
+            "slit_phase": "틈새 단계",
+            "not_before_sunrise": "일출 이전에는 안 함",
+            "sunrise_offset": "일출 후 경과 분",
+            "dusk_phase": "해질녘 단계",
+            "dusk_offset": "해질녘: 일몰 후 경과 분",
+            "dusk_position": "해질녘 위치",
+            "close_offset": "닫기: 일몰 후 경과 분",
+            "close_earliest": "닫기 가장 이른 시각",
+            "close_latest": "닫기 가장 늦은 시각",
+            "open_position": "열림 위치",
+            "slit_module": "틈새(모듈 위치, 보정 안 됨)",
+            "sleep_in_until": "늦잠 해제 시각",
+            "manual_mode": "수동 조작 후",
+            "manual_duration": "수동 조작 후 일시 중지",
+            "storm_position": "폭풍 위치",
+            "winter": "겨울 모드",
+            "winter_closed_below": "겨울: 이 온도 이하에서는 하루 종일 닫힘"
+          },
+          "data_description": {
+            "weekday_slit": "기본 일정: {base_weekday_slit}",
+            "weekday_open": "기본 일정: {base_weekday_open}",
+            "weekend_slit": "기본 일정: {base_weekend_slit}",
+            "weekend_open": "기본 일정: {base_weekend_open}",
+            "slit_phase": "기본 일정: {base_slit_phase}",
+            "not_before_sunrise": "기본 일정: {base_not_before_sunrise}",
+            "sunrise_offset": "기본 일정: {base_sunrise_offset}",
+            "dusk_phase": "기본 일정: {base_dusk_phase}",
+            "dusk_offset": "기본 일정: {base_dusk_offset}",
+            "dusk_position": "기본 일정: {base_dusk_position}",
+            "close_offset": "기본 일정: {base_close_offset}",
+            "close_earliest": "기본 일정: {base_close_earliest}",
+            "close_latest": "기본 일정: {base_close_latest}",
+            "open_position": "기본 일정: {base_open_position}",
+            "slit_module": "기본 일정: {base_slit_module}",
+            "sleep_in_until": "기본 일정: {base_sleep_in_until}",
+            "manual_mode": "기본 일정: {base_manual_mode}",
+            "manual_duration": "기본 일정: {base_manual_duration}",
+            "storm_position": "기본 일정: {base_storm_position}",
+            "winter": "기본 일정: {base_winter}",
+            "winter_closed_below": "기본 일정: {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "보정",
+          "description": "도우미가 셔터를 움직이고 측정값을 묻게 하거나, 측정한 지점을 직접 편집합니다.",
+          "menu_options": {
+            "cal_assistant": "도우미",
+            "cal_table": "표 편집"
+          }
+        },
+        "cal_assistant": {
+          "title": "보정",
+          "description": "도우미는 먼저 하단 바가 창턱에서 떨어지는 지점을 찾습니다. 닫힘 상태에서 작은 단계로 올라가며 바가 떨어졌는지 묻습니다. 그런 다음 그 지점 위의 이동 구간에 걸쳐 고르게 분포된 네 지점을 닫힘 방향과 열림 방향에서 측정하며, 매번 하단 바 아래로 창문이 얼마나 열려 있는지 묻습니다. 그동안 이 셔터의 자동 제어는 일시 중지됩니다.\n\n측정할 창문 높이를 cm 또는 인치로 입력하거나, 비워 두면 창문의 %로 추정합니다.",
+          "data": {
+            "window_height_cm": "창문 높이"
+          }
+        },
+        "cal_table": {
+          "title": "보정 표",
+          "description": "모듈 위치(모듈이 보고하는 위치, %)마다 한 행이며, 하단 바 아래의 측정된 열린 정도를 창문의 %로 나타냅니다. 올라갈 때(셔터가 아래에서 왔을 때)와 내려갈 때(위에서 왔을 때)입니다. 셀은 비워 둘 수 있습니다. 한 방향에 최소 두 지점이 필요하며, 지점이 부족한 방향은 다른 방향을 사용합니다.",
+          "data": {
+            "rows": "측정 지점",
+            "slit_up": "올라갈 때 틈새",
+            "slit_down": "내려갈 때 틈새"
+          },
+          "data_description": {
+            "rows": "행을 추가, 변경 또는 삭제합니다.",
+            "slit_up": "슬랫 틈이 열려 있고 하단 바가 아직 창턱에 있을 때의 모듈 위치입니다. 선택 사항.",
+            "slit_down": "슬랫 틈이 열려 있고 하단 바가 아직 창턱에 있을 때의 모듈 위치입니다. 선택 사항."
+          }
+        },
+        "cal_table_review": {
+          "title": "결과",
+          "description": "50 % 열림의 모듈 위치: {summary}\n\n방향 간 차이: {difference} %.\n\n이 보정을 저장할까요?"
+        },
+        "contacts": {
+          "title": "창문 및 문 접점",
+          "description": "열린 문 앞에서는 셔터를 닫지 않으며, 기울어진 창문에는 틈을 남깁니다. 접점이 닫히면 1분 후 셔터가 다시 규칙을 따릅니다.",
+          "data": {
+            "opened_contact": "열림 접점",
+            "tilted_contact": "기울임 접점",
+            "lockout_position": "잠김 방지 위치",
+            "ventilation_position": "환기 위치"
+          },
+          "data_description": {
+            "opened_contact": "문이나 창문이 열려 있는 동안 켜집니다. 이때 자동 제어는 셔터를 잠김 방지 위치까지 올려 그대로 유지하며, 폭풍 중에도 마찬가지입니다.",
+            "tilted_contact": "창문이 기울어져 있는 동안 켜집니다.",
+            "lockout_position": "열려 있는 동안 자동 제어는 셔터를 최소한 이 높이로 유지합니다.",
+            "ventilation_position": "기울어져 있는 동안 자동 제어는 셔터를 최소한 이 높이로 유지합니다. 비워 두면 틈새 위치를 사용합니다."
+          }
+        }
+      },
+      "error": {
+        "no_position": "이 커버는 위치를 설정할 수 없습니다.",
+        "already_configured": "이 커버에는 이미 셔터 컨트롤러가 있습니다.",
+        "elevation_order": "최고 태양 고도는 최저 고도보다 높아야 합니다.",
+        "module_range": "모듈 위치는 1에서 99 % 사이여야 합니다.",
+        "module_twice": "모듈 위치가 중복되었습니다.",
+        "opening_range": "열린 정도는 0에서 100 % 사이여야 합니다.",
+        "too_few_points": "한 방향에 최소 두 지점이 필요합니다.",
+        "opening_falls": "한 방향에서 모듈 위치가 올라가는데 열린 정도가 줄어듭니다. 값을 확인하세요.",
+        "azimuth_range": "태양 방향은 0에서 360° 사이여야 합니다.",
+        "azimuth_twice": "태양 방향이 중복되었습니다.",
+        "elevation_range": "최저 고도는 0에서 60° 사이여야 합니다."
+      },
+      "abort": {
+        "reconfigure_successful": "셔터가 저장되었습니다.",
+        "not_loaded": "통합 구성요소가 로드되지 않았습니다. 시작된 후 다시 시도하세요.",
+        "storm": "폭풍 중에는 불가능합니다. 보정은 셔터를 중간 위치로 움직입니다."
+      },
+      "progress": {
+        "moving": "셔터가 모듈 위치 {position} %로 이동 중입니다…",
+        "timing": "이동 시간을 측정하는 중입니다. 셔터가 완전히 열린 다음 완전히 닫힙니다…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name}이(가) 위치에 도달하지 못했습니다",
+      "description": "{name}이(가) {target} %에 도달하지 못했습니다(현재 {position} %). 다시 시도해도 마찬가지였습니다. 셔터와 모듈을 확인하세요. 다음 이동이 성공하면 이 메시지는 사라집니다."
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "셔터"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "자동 제어"
+      },
+      "heat_protection": {
+        "name": "열 차단"
+      },
+      "glare_protection": {
+        "name": "눈부심 방지"
+      },
+      "sleep_in": {
+        "name": "늦잠"
+      },
+      "sleep_in_all": {
+        "name": "늦잠(모든 셔터)"
+      },
+      "automatic_all": {
+        "name": "자동 제어(모든 셔터)"
+      },
+      "holiday_mode": {
+        "name": "휴가"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "최대 위치"
+      },
+      "shading_position": {
+        "name": "열 차단 위치"
+      },
+      "glare_position": {
+        "name": "눈부심 방지 위치"
+      },
+      "glare_from": {
+        "name": "눈부심 기준"
+      },
+      "opening": {
+        "name": "열린 정도"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "이유",
+        "state": {
+          "idle": "대기",
+          "off": "자동 제어 꺼짐",
+          "paused": "자동 제어 일시 중지됨",
+          "manual": "수동",
+          "calibrating": "보정 중",
+          "sun": "햇빛",
+          "schedule": "일정",
+          "sleep_in": "늦잠",
+          "storm": "폭풍",
+          "frost": "서리",
+          "heat_limit": "열 한계",
+          "cold_limit": "추위 한계",
+          "winter": "겨울",
+          "glare": "눈부심",
+          "lockout": "잠김 방지",
+          "ventilation": "환기",
+          "locked": "잠금됨"
+        }
+      },
+      "next_action": {
+        "name": "다음 동작"
+      },
+      "calibration": {
+        "name": "보정",
+        "state": {
+          "calibrated": "보정됨",
+          "not_calibrated": "보정 안 됨"
+        }
+      },
+      "sun_factor": {
+        "name": "태양 계수"
+      },
+      "forecast_max": {
+        "name": "예보 최고 기온"
+      },
+      "stand": {
+        "name": "상태",
+        "state": {
+          "closed": "닫힘",
+          "slit": "틈새",
+          "partly_open": "일부 열림",
+          "open": "열림"
+        }
+      },
+      "phase": {
+        "name": "단계",
+        "state": {
+          "night": "밤",
+          "slit": "틈새",
+          "day": "낮",
+          "dusk": "해질녘"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "맑음"
+      },
+      "stuck": {
+        "name": "걸림"
+      },
+      "sun_on_window": {
+        "name": "창문에 햇빛"
+      },
+      "holiday": {
+        "name": "주말 또는 공휴일"
+      },
+      "manual_pause": {
+        "name": "수동 일시 중지"
+      },
+      "storm": {
+        "name": "폭풍"
+      },
+      "frost": {
+        "name": "서리"
+      },
+      "winter": {
+        "name": "겨울"
+      },
+      "hot_day": {
+        "name": "무더운 날"
+      },
+      "away": {
+        "name": "외출",
+        "state_attributes": {
+          "since": {
+            "name": "시작 시각"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "자동 제어 재개"
+      },
+      "sun_left": {
+        "name": "태양이 창문을 벗어남"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "겨울 모드",
+        "state": {
+          "auto": "자동",
+          "on": "켜짐",
+          "off": "꺼짐"
+        }
+      },
+      "lock": {
+        "name": "잠금",
+        "state": {
+          "none": "없음",
+          "hold": "유지",
+          "force_open": "강제 열기",
+          "force_closed": "강제 닫기"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "잠금 설정",
+      "description": "셔터를 고정하거나, 잠시 동안 또는 해제할 때까지 완전히 열거나 완전히 닫도록 강제합니다. 폭풍과 서리가 여전히 우선하며, 열린 문이나 기울어진 창문은 닫힌 셔터를 계속 올립니다.",
+      "fields": {
+        "device_id": {
+          "name": "셔터",
+          "description": "잠그거나 해제할 셔터 컨트롤러입니다."
+        },
+        "mode": {
+          "name": "모드",
+          "description": "없음은 잠금을 해제합니다. 유지: 컨트롤러가 셔터를 움직이지 않습니다. 강제 열기: 완전히 열림(100 %). 강제 닫기: 완전히 닫힘(0 %)."
+        },
+        "duration": {
+          "name": "지속 시간",
+          "description": "잠금이 유지되는 시간입니다. 비워 두면 해제할 때까지 유지됩니다."
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ 닫힘에서",
+        "down": "↓ 열림에서"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "상속",
+        "on": "켜짐",
+        "off": "꺼짐"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "다음 단계까지 일시 중지",
+        "for_duration": "잠시 동안 일시 중지",
+        "ignore": "무시",
+        "inherit": "상속"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "월요일",
+        "tue": "화요일",
+        "wed": "수요일",
+        "thu": "목요일",
+        "fri": "금요일",
+        "sat": "토요일",
+        "sun": "일요일"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "상속",
+        "nearest": "가까운 끝",
+        "open": "완전히 열림",
+        "closed": "완전히 닫힘"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "System language",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-Hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "PV 발전량",
+        "light": "조도 센서(lux)",
+        "none": "없음"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "없음",
+        "hold": "유지",
+        "force_open": "강제 열기",
+        "force_closed": "강제 닫기"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "기기 {device_id}은(는) Smart Shutter Control의 셔터가 아닙니다."
+    }
+  }
+}

@@ -73,7 +73,7 @@ device_id: <the base controller's device>
 
 | Option | Meaning |
 |---|---|
-| card `language: en` or `nl` | this card in that language |
+| card `language: en`, `nl`, `de`, `fr`, `es`, `pt`, `it`, `zh-Hans`, `ko`, `ja` or `th` | this card in that language |
 | none | the integration's *Configure → Language*; with *System language*, your profile language |
 
 ```yaml
@@ -81,6 +81,9 @@ type: custom:smart-shutter-card
 device_id: <the shutter's device>
 language: nl
 ```
+
+A region variant uses the nearest set (`pt-BR` → Portuguese, `zh-Hant` → Simplified Chinese, `de-CH` →
+German); any other language shows English.
 
 The integration's language setting also names its entities. Settings screens and state values in Home
 Assistant's own cards always follow your profile language.

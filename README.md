@@ -29,7 +29,8 @@ shutter by hand.
 - **Safety:** in a storm only fully open or fully closed; no moves during frost; optional temperature limits.
 - **Winter mode:** closed all day in severe cold, and a closed shutter stays closed in the evening.
 - **Lovelace card:** drag the grip to a position, up/stop/down, the reason and the next actions; or all
-  shutters at a glance. English and Dutch.
+  shutters at a glance.
+- **Eleven languages:** English, Nederlands, Deutsch, Français, Español, Português, Italiano, 简体中文 (Simplified Chinese), 한국어 (Korean), 日本語 (Japanese) and ไทย (Thai). Corrections by native speakers are welcome: open an issue or a pull request.
 
 | Dragging to a position | Dark theme |
 |---|---|

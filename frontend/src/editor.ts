@@ -1,7 +1,7 @@
 // Visual editor: the device (a shutter, or a base controller for all its shutters) and the language.
 
 import { LitElement, html } from "lit";
-import { LANGUAGES, localizer } from "./localize";
+import { LANGUAGE_NAMES, LANGUAGES, localizer } from "./localize";
 import { DOMAIN, type CardConfig, type HomeAssistant } from "./types";
 
 export function editorSchema(t: (k: string) => string) {
@@ -12,7 +12,7 @@ export function editorSchema(t: (k: string) => string) {
       selector: {
         select: {
           mode: "dropdown",
-          options: [{ value: "auto", label: t("language_auto") }, ...LANGUAGES.map((l) => ({ value: l, label: l === "nl" ? "Nederlands" : "English" }))],
+          options: [{ value: "auto", label: t("language_auto") }, ...LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] }))],
         },
       },
     },

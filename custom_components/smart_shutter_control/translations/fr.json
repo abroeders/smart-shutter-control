@@ -1,0 +1,774 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Shutter Control",
+        "description": "Le contrôleur de base contient les réglages de tous les volets roulants. Ajoutez ensuite les volets roulants sur la page de l'intégration.",
+        "data": {
+          "name": "Nom"
+        }
+      },
+      "sources": {
+        "title": "Sources",
+        "data": {
+          "outdoor_temperature": "Température extérieure",
+          "weather": "Météo",
+          "wind_speed": "Capteur de vitesse du vent",
+          "wind_gust": "Capteur de rafales de vent",
+          "sun_source": "Source d'ensoleillement"
+        },
+        "data_description": {
+          "wind_gust": "Facultatif ; la limite de tempête s'applique à la vitesse du vent et aux rafales.",
+          "sun_source": "Y a-t-il du soleil ? D'après la puissance PV ou des capteurs de lumière, jamais les deux. Aucune : l'entité météo, sinon uniquement la position du soleil."
+        }
+      },
+      "reconfigure": {
+        "title": "Sources",
+        "data": {
+          "outdoor_temperature": "Température extérieure",
+          "weather": "Météo",
+          "wind_speed": "Capteur de vitesse du vent",
+          "wind_gust": "Capteur de rafales de vent",
+          "sun_source": "Source d'ensoleillement"
+        },
+        "data_description": {
+          "wind_gust": "Facultatif ; la limite de tempête s'applique à la vitesse du vent et aux rafales.",
+          "sun_source": "Y a-t-il du soleil ? D'après la puissance PV ou des capteurs de lumière, jamais les deux. Aucune : l'entité météo, sinon uniquement la position du soleil."
+        }
+      },
+      "pv": {
+        "title": "Puissance PV",
+        "description": "La puissance PV indique l'intensité du soleil : l'intégration apprend la puissance par ciel dégagé pour chaque position du soleil.",
+        "data": {
+          "pv_power": "Capteurs de puissance PV",
+          "pv_peak": "Puissance crête PV",
+          "pv_tilt": "Inclinaison des panneaux",
+          "pv_azimuth": "Orientation des panneaux"
+        },
+        "data_description": {
+          "pv_power": "Un ou plusieurs capteurs ; ils sont additionnés. Sert de mesure de la nébulosité.",
+          "pv_peak": "Puissance crête totale des panneaux derrière les capteurs de puissance PV : la somme de leurs valeurs en Wp (20 × 400 Wp = 8 kWp), et non la puissance de l'onduleur. Sert à calculer la puissance attendue par ciel dégagé tant que l'intégration apprend encore.",
+          "pv_tilt": "Degrés par rapport à l'horizontale : 0 = à plat, 90 = vertical. Pour la puissance attendue par ciel dégagé tant que l'intégration apprend encore.",
+          "pv_azimuth": "Direction vers laquelle les panneaux sont orientés : 0 = nord, 90 = est, 180 = sud, 270 = ouest."
+        }
+      },
+      "light": {
+        "title": "Capteurs de lumière",
+        "description": "Le capteur de lumière le plus élevé compte. L'intégration apprend la valeur par ciel dégagé pour chaque position du soleil ; d'ici là, il y a du soleil à partir de la limite ci-dessous.\n\nValeur maximale des 30 derniers jours :\n{maxima}\n\nLe soleil direct donne 50 000–100 000 lx. Un capteur qui ne dépasse jamais environ 10 000 lx sature probablement et ne peut pas distinguer le soleil d'un nuage lumineux.",
+        "data": {
+          "light_sensors": "Capteurs de lumière",
+          "lux_limit": "Ensoleillé à partir de (avant apprentissage)"
+        },
+        "data_description": {
+          "light_sensors": "Capteurs de classe d'appareil éclairement ; la valeur la plus élevée compte.",
+          "lux_limit": "Utilisée pendant les premiers jours, jusqu'à ce que l'intégration ait appris la valeur par ciel dégagé."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Les réglages ont été enregistrés."
+    },
+    "error": {
+      "saturates": "Un capteur reste sous 10 000 lx pendant les 30 derniers jours et sature probablement. Choisissez un autre capteur, ou validez à nouveau pour l'utiliser quand même."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages",
+        "menu_options": {
+          "storm": "Tempête et gel",
+          "sun": "Soleil",
+          "schedule": "Programme",
+          "holidays": "Jours fériés",
+          "winter": "Hiver",
+          "language": "Langue",
+          "away": "Absence et vacances"
+        }
+      },
+      "storm": {
+        "title": "Tempête et gel",
+        "description": "En cas de tempête, les volets roulants en commande automatique sont soit complètement ouverts, soit complètement fermés ; en cas de gel, ils ne bougent pas.",
+        "data": {
+          "storm_wind_limit": "Tempête : vitesse du vent à partir de",
+          "storm_gust_limit": "Tempête : rafales à partir de",
+          "storm_release": "La tempête prend fin après",
+          "frost_limit": "Gel à ou en dessous de",
+          "frost_release": "Le gel prend fin après",
+          "close_above": "Fermer au-dessus de",
+          "close_below": "Fermer en dessous de"
+        },
+        "data_description": {
+          "storm_wind_limit": "Maximum des 30 derniers jours : {wind_max}. Vide : non utilisé.",
+          "storm_gust_limit": "Maximum des 30 derniers jours : {gust_max}. Vide : non utilisé.",
+          "storm_release": "Minutes après la dernière valeur au-dessus d'une limite.",
+          "frost_limit": "En cas de gel, les volets roulants ne bougent pas automatiquement (ils peuvent être pris par le gel).",
+          "close_above": "Température extérieure ; vide : désactivé.",
+          "close_below": "Température extérieure ; vide : désactivé."
+        }
+      },
+      "sun": {
+        "title": "Soleil",
+        "data": {
+          "sunny_threshold": "Ensoleillé à partir de",
+          "max_incidence": "Plus grand angle d'incidence",
+          "heat_outdoor": "Protection contre la chaleur à partir de (extérieur)",
+          "heat_room": "Protection contre la chaleur à partir de (pièce)",
+          "hot_day": "Jour chaud à partir de (prévision)",
+          "close_delay": "Fermer après",
+          "open_delay": "Ouvrir après"
+        },
+        "data_description": {
+          "sunny_threshold": "Puissance PV ou lumière (lux) en proportion de sa valeur par ciel dégagé à cette position du soleil. Avec des capteurs de lumière, la limite fixe en lux s'applique jusqu'à ce que la valeur par ciel dégagé soit apprise.",
+          "max_incidence": "Un soleil à un angle plus grand par rapport à la fenêtre est considéré comme ne l'éclairant pas.",
+          "heat_room": "Uniquement pour les volets roulants avec un capteur de température de la pièce.",
+          "hot_day": "Maximum prévu à partir duquel la protection contre la chaleur n'attend plus la température extérieure ou de la pièce. Vide : désactivé.",
+          "close_delay": "Minutes de soleil sur la fenêtre avant que le volet roulant ne descende.",
+          "open_delay": "Minutes sans soleil avant qu'il ne remonte."
+        }
+      },
+      "schedule": {
+        "title": "Programme de base",
+        "description": "Le programme que suit chaque volet roulant, sauf s'il remplace un réglage sur sa propre page de programme.",
+        "data": {
+          "weekday_slit": "Fente en semaine",
+          "weekday_open": "Ouverture en semaine",
+          "weekend_slit": "Fente le week-end et les jours fériés",
+          "weekend_open": "Ouverture le week-end et les jours fériés",
+          "slit_phase": "Phase de fente",
+          "not_before_sunrise": "Pas avant le lever du soleil",
+          "sunrise_offset": "Minutes après le lever du soleil",
+          "dusk_phase": "Phase du crépuscule",
+          "dusk_offset": "Crépuscule : minutes après le coucher du soleil",
+          "dusk_position": "Position du crépuscule",
+          "close_offset": "Fermeture : minutes après le coucher du soleil",
+          "close_earliest": "Fermer pas avant",
+          "close_latest": "Fermer pas après",
+          "open_position": "Position ouverte",
+          "slit_module": "Fente (position du module, non étalonné)",
+          "sleep_in_until": "Grasse matinée jusqu'à",
+          "manual_mode": "Après une action manuelle",
+          "manual_duration": "Pause après une action manuelle",
+          "storm_position": "Position de tempête",
+          "winter": "Mode hiver",
+          "winter_closed_below": "Hiver : fermé toute la journée à ou en dessous de"
+        },
+        "data_description": {
+          "slit_module": "Utilisé uniquement lorsque le volet roulant n'est pas étalonné ; avec un étalonnage, la fente correspond au point de décollage mesuré.",
+          "manual_duration": "Uniquement pour « Pendant un moment ».",
+          "sunrise_offset": "Uniquement avec « Pas avant le lever du soleil ».",
+          "winter_closed_below": "Vide : désactivé. Une action manuelle le remplace."
+        }
+      },
+      "holidays": {
+        "title": "Jours fériés",
+        "description": "Les week-ends et les jours fériés, les programmes utilisent leurs horaires de week-end. Choisissez le calendrier des jours fériés ; ses jours fériés s'affichent sur la page suivante.",
+        "data": {
+          "holiday_calendar": "Calendrier des jours fériés",
+          "weekend_days": "Jours de week-end"
+        },
+        "data_description": {
+          "holiday_calendar": "Un calendrier de l'intégration Jours fériés de Home Assistant (Paramètres → Appareils et services → Ajouter une intégration → Holiday)."
+        }
+      },
+      "holiday_days": {
+        "title": "Jours fériés du calendrier",
+        "description": "{count} jours lus depuis le calendrier. Cochez ceux qui doivent compter comme des jours normaux (chaque année).\n\nJours fériés de cette année :\n{list}",
+        "data": {
+          "holidays_disabled": "Jours fériés du calendrier à ignorer",
+          "holidays_extra": "Jours fériés supplémentaires",
+          "holidays_excluded": "Pas un jour férié"
+        },
+        "data_description": {
+          "holidays_disabled": "Les jours fériés cochés comptent comme des jours normaux, chaque année. La liste affiche les jours fériés du calendrier choisi (après l'avoir enregistré une fois).",
+          "holidays_extra": "Une date par ligne : 2026-12-24 (une fois) ou 12-31 (chaque année), éventuellement suivie d'un nom.",
+          "holidays_excluded": "Dates du calendrier qui comptent comme des jours normaux, même format."
+        }
+      },
+      "winter": {
+        "title": "Hiver",
+        "description": "Le mode hiver est actif tant que la température extérieure moyenne des dernières 24 heures est inférieure à la limite (avec la sélection Mode hiver sur auto).",
+        "data": {
+          "winter_limit": "Hiver en dessous de (moyenne sur 24 heures)"
+        }
+      },
+      "language": {
+        "title": "Langue",
+        "description": "Langue de la carte et des noms d'entités. Les écrans de réglages et les valeurs d'état dans les cartes propres à Home Assistant suivent la langue de votre profil.",
+        "data": {
+          "language": "Langue"
+        }
+      },
+      "away": {
+        "title": "Absence et vacances",
+        "description": "Lorsque personne n'est à la maison, la protection contre la chaleur démarre à des températures plus basses et la protection anti-éblouissement est ignorée. Pendant les vacances, la maison est aussi considérée comme absente, et les horaires du programme se décalent de façon aléatoire par jour et par volet roulant, pour que la maison paraisse habitée.",
+        "data": {
+          "presence": "Entité de présence",
+          "away_delay": "Absent après",
+          "away_heat_offset": "Absent : protection contre la chaleur plus basse de",
+          "holiday_shift": "Vacances : décalage horaire jusqu'à"
+        },
+        "data_description": {
+          "presence": "Une zone (nombre de personnes qui s'y trouvent), une personne ou un device tracker, un groupe, ou un capteur binaire actif lorsque quelqu'un est à la maison. Vide : jamais absent, sauf si l'interrupteur Vacances est activé.",
+          "away_delay": "Minutes pendant lesquelles personne ne doit être à la maison avant que la maison soit considérée comme absente. Le retour à la maison compte immédiatement.",
+          "away_heat_offset": "Les deux limites de la protection contre la chaleur (extérieur et pièce) sont abaissées d'autant pendant l'absence.",
+          "holiday_shift": "Les horaires du matin et du soir se décalent d'un nombre aléatoire de minutes jusqu'à cette valeur, plus tôt ou plus tard, par jour et par volet roulant."
+        }
+      }
+    },
+    "error": {
+      "bad_dates": "Les lignes {lines} n'ont pas pu être lues : utilisez 2026-12-24 ou 12-31."
+    }
+  },
+  "config_subentries": {
+    "shutter": {
+      "entry_type": "Volet roulant",
+      "initiate_flow": {
+        "user": "Ajouter un volet roulant",
+        "reconfigure": "Modifier le volet roulant"
+      },
+      "step": {
+        "user": {
+          "title": "Volet roulant",
+          "data": {
+            "cover": "Volet roulant",
+            "name": "Nom",
+            "azimuth": "Orientation de la fenêtre",
+            "tilt": "Inclinaison de la fenêtre",
+            "min_elevation": "Hauteur minimale du soleil",
+            "max_elevation": "Hauteur maximale du soleil",
+            "room_temperature": "Capteur de température de la pièce",
+            "max_position": "Position maximale",
+            "heat_protection": "Protection contre la chaleur",
+            "shading_position": "Position de protection contre la chaleur",
+            "window_sill": "Bas de la fenêtre au-dessus du sol",
+            "window_height": "Hauteur de la fenêtre",
+            "sun_depth": "Soleil dans la pièce",
+            "heat_outdoor": "Protection contre la chaleur à partir de (extérieur)",
+            "heat_room": "Protection contre la chaleur à partir de (pièce)",
+            "hot_day": "Jour chaud à partir de (prévision)",
+            "glare_protection": "Protection anti-éblouissement",
+            "glare_position": "Position anti-éblouissement",
+            "glare_from": "Éblouissement à partir de",
+            "motor_power": "Capteur de puissance du moteur",
+            "travel_time": "Temps de course",
+            "light_sensor": "Capteur de lumière de façade"
+          },
+          "data_description": {
+            "cover": "L'entité cover existante qui actionne le volet roulant. Elle doit prendre en charge une position.",
+            "name": "Laissez vide pour utiliser le nom du volet roulant.",
+            "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
+            "tilt": "90 = fenêtre verticale ; moins pour une fenêtre de toit.",
+            "min_elevation": "En dessous de cette hauteur, le soleil est bloqué, par ex. par des bâtiments.",
+            "max_elevation": "Au-dessus de cette hauteur, le soleil est bloqué, par ex. par un débord de toit.",
+            "max_position": "La commande automatique n'ouvre jamais le volet roulant davantage ; à la main, c'est possible.",
+            "shading_position": "Position pendant la protection contre la chaleur : soleil sur la fenêtre, ensoleillé et chaud.",
+            "window_sill": "Le bord inférieur du verre au-dessus du sol.",
+            "window_height": "La hauteur du verre. Par défaut, la hauteur de fenêtre de l'étalonnage.",
+            "sun_depth": "La protection contre la chaleur et l'éblouissement abaisse le volet roulant seulement autant que nécessaire pour maintenir le soleil direct dans cette profondeur, jamais plus bas que la position fixe de protection contre la chaleur ou d'éblouissement.",
+            "heat_outdoor": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "heat_room": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "hot_day": "Remplace la valeur de base. Vide : la valeur de base.",
+            "glare_protection": "Abaisser le volet roulant tant qu'un soleil vif brille sur cette fenêtre, quelle que soit la température (aussi en hiver).",
+            "glare_position": "Position tant que le soleil éblouit.",
+            "glare_from": "Facteur solaire (puissance PV ou lumière en proportion de sa valeur par ciel dégagé) à partir duquel le soleil est considéré comme vif.",
+            "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le volet roulant s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le volet roulant est utilisé.",
+            "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
+            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
+          }
+        },
+        "settings": {
+          "title": "Volet roulant",
+          "data": {
+            "cover": "Volet roulant",
+            "name": "Nom",
+            "azimuth": "Orientation de la fenêtre",
+            "tilt": "Inclinaison de la fenêtre",
+            "min_elevation": "Hauteur minimale du soleil",
+            "max_elevation": "Hauteur maximale du soleil",
+            "room_temperature": "Capteur de température de la pièce",
+            "max_position": "Position maximale",
+            "heat_protection": "Protection contre la chaleur",
+            "shading_position": "Position de protection contre la chaleur",
+            "window_sill": "Bas de la fenêtre au-dessus du sol",
+            "window_height": "Hauteur de la fenêtre",
+            "sun_depth": "Soleil dans la pièce",
+            "heat_outdoor": "Protection contre la chaleur à partir de (extérieur)",
+            "heat_room": "Protection contre la chaleur à partir de (pièce)",
+            "hot_day": "Jour chaud à partir de (prévision)",
+            "glare_protection": "Protection anti-éblouissement",
+            "glare_position": "Position anti-éblouissement",
+            "glare_from": "Éblouissement à partir de",
+            "motor_power": "Capteur de puissance du moteur",
+            "travel_time": "Temps de course",
+            "light_sensor": "Capteur de lumière de façade"
+          },
+          "data_description": {
+            "cover": "L'entité cover existante qui actionne le volet roulant. Elle doit prendre en charge une position.",
+            "name": "Laissez vide pour utiliser le nom du volet roulant.",
+            "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
+            "tilt": "90 = fenêtre verticale ; moins pour une fenêtre de toit.",
+            "min_elevation": "En dessous de cette hauteur, le soleil est bloqué, par ex. par des bâtiments.",
+            "max_elevation": "Au-dessus de cette hauteur, le soleil est bloqué, par ex. par un débord de toit.",
+            "max_position": "La commande automatique n'ouvre jamais le volet roulant davantage ; à la main, c'est possible.",
+            "shading_position": "Position pendant la protection contre la chaleur : soleil sur la fenêtre, ensoleillé et chaud.",
+            "window_sill": "Le bord inférieur du verre au-dessus du sol.",
+            "window_height": "La hauteur du verre. Par défaut, la hauteur de fenêtre de l'étalonnage.",
+            "sun_depth": "La protection contre la chaleur et l'éblouissement abaisse le volet roulant seulement autant que nécessaire pour maintenir le soleil direct dans cette profondeur, jamais plus bas que la position fixe de protection contre la chaleur ou d'éblouissement.",
+            "heat_outdoor": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "heat_room": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "hot_day": "Remplace la valeur de base. Vide : la valeur de base.",
+            "glare_protection": "Abaisser le volet roulant tant qu'un soleil vif brille sur cette fenêtre, quelle que soit la température (aussi en hiver).",
+            "glare_position": "Position tant que le soleil éblouit.",
+            "glare_from": "Facteur solaire (puissance PV ou lumière en proportion de sa valeur par ciel dégagé) à partir duquel le soleil est considéré comme vif.",
+            "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le volet roulant s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le volet roulant est utilisé.",
+            "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
+            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
+          }
+        },
+        "reconfigure": {
+          "title": "Volet roulant",
+          "menu_options": {
+            "settings": "Réglages",
+            "calibrate": "Étalonner",
+            "add_point": "Ajouter un point d'étalonnage",
+            "horizon": "Horizon",
+            "schedule": "Remplacements du programme",
+            "schedule_reset": "Rétablir le programme de base",
+            "contacts": "Contacts de fenêtre et de porte"
+          }
+        },
+        "horizon": {
+          "title": "Horizon",
+          "description": "Définissez la hauteur minimale du soleil pour chaque direction du soleil. Les valeurs sont interpolées entre les points. Appuyez sur « Le soleil a quitté la fenêtre » lorsque le soleil disparaît derrière un obstacle pour enregistrer un point.",
+          "data": {
+            "rows": "Points d'horizon"
+          },
+          "data_description": {
+            "rows": "Ajoutez, modifiez ou supprimez des lignes. Laissez le tableau vide pour ne pas avoir de profil d'horizon."
+          }
+        },
+        "add_point": {
+          "title": "Ajouter un point d'étalonnage",
+          "description": "Le volet roulant se déplace d'abord en position fermée (↑) ou ouverte (↓), puis à la position du module, et demande l'ouverture.",
+          "data": {
+            "module": "Position du module",
+            "direction": "Sens"
+          }
+        },
+        "cal_measure": {
+          "title": "Mesurer",
+          "description": "Le volet roulant est à la position du module {position} % ({direction}) {reached}. De combien la fenêtre est-elle ouverte sous la lame finale ({unit}) ? 0 si la lame est encore sur l'appui.",
+          "data": {
+            "opening": "Ouverture"
+          }
+        },
+        "cal_lift": {
+          "title": "Lame finale",
+          "description": "Position du module {position} % depuis la fermeture. La lame finale a-t-elle quitté l'appui ?",
+          "data": {
+            "lifted": "La lame finale s'est soulevée"
+          }
+        },
+        "cal_review": {
+          "title": "Résultat",
+          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %. Jusqu'à environ 2 %, le moteur est aussi rapide à la montée qu'à la descente ; plus de 5 % signifie généralement qu'il est plus lent dans un sens, et l'étalonnage le corrige.\n\nEnregistrer l'étalonnage ?"
+        },
+        "schedule": {
+          "title": "Remplacements du programme",
+          "description": "Laissez un champ vide (ou « Hériter ») pour suivre le programme de base ; la valeur de base est indiquée sous chaque champ.",
+          "data": {
+            "weekday_slit": "Fente en semaine",
+            "weekday_open": "Ouverture en semaine",
+            "weekend_slit": "Fente le week-end et les jours fériés",
+            "weekend_open": "Ouverture le week-end et les jours fériés",
+            "slit_phase": "Phase de fente",
+            "not_before_sunrise": "Pas avant le lever du soleil",
+            "sunrise_offset": "Minutes après le lever du soleil",
+            "dusk_phase": "Phase du crépuscule",
+            "dusk_offset": "Crépuscule : minutes après le coucher du soleil",
+            "dusk_position": "Position du crépuscule",
+            "close_offset": "Fermeture : minutes après le coucher du soleil",
+            "close_earliest": "Fermer pas avant",
+            "close_latest": "Fermer pas après",
+            "open_position": "Position ouverte",
+            "slit_module": "Fente (position du module, non étalonné)",
+            "sleep_in_until": "Grasse matinée jusqu'à",
+            "manual_mode": "Après une action manuelle",
+            "manual_duration": "Pause après une action manuelle",
+            "storm_position": "Position de tempête",
+            "winter": "Mode hiver",
+            "winter_closed_below": "Hiver : fermé toute la journée à ou en dessous de"
+          },
+          "data_description": {
+            "weekday_slit": "Programme de base : {base_weekday_slit}",
+            "weekday_open": "Programme de base : {base_weekday_open}",
+            "weekend_slit": "Programme de base : {base_weekend_slit}",
+            "weekend_open": "Programme de base : {base_weekend_open}",
+            "slit_phase": "Programme de base : {base_slit_phase}",
+            "not_before_sunrise": "Programme de base : {base_not_before_sunrise}",
+            "sunrise_offset": "Programme de base : {base_sunrise_offset}",
+            "dusk_phase": "Programme de base : {base_dusk_phase}",
+            "dusk_offset": "Programme de base : {base_dusk_offset}",
+            "dusk_position": "Programme de base : {base_dusk_position}",
+            "close_offset": "Programme de base : {base_close_offset}",
+            "close_earliest": "Programme de base : {base_close_earliest}",
+            "close_latest": "Programme de base : {base_close_latest}",
+            "open_position": "Programme de base : {base_open_position}",
+            "slit_module": "Programme de base : {base_slit_module}",
+            "sleep_in_until": "Programme de base : {base_sleep_in_until}",
+            "manual_mode": "Programme de base : {base_manual_mode}",
+            "manual_duration": "Programme de base : {base_manual_duration}",
+            "storm_position": "Programme de base : {base_storm_position}",
+            "winter": "Programme de base : {base_winter}",
+            "winter_closed_below": "Programme de base : {base_winter_closed_below}"
+          }
+        },
+        "calibrate": {
+          "title": "Étalonner",
+          "description": "Laissez l'assistant déplacer le volet roulant et demander des mesures, ou modifiez vous-même les points mesurés.",
+          "menu_options": {
+            "cal_assistant": "Assistant",
+            "cal_table": "Modifier le tableau"
+          }
+        },
+        "cal_assistant": {
+          "title": "Étalonner",
+          "description": "L'assistant cherche d'abord le point où la lame finale quitte l'appui : depuis la fermeture, il monte par petits pas et demande si la lame s'est soulevée. Il mesure ensuite quatre points répartis sur la course au-dessus de ce point, depuis la fermeture et depuis l'ouverture, et demande à chaque fois de combien la fenêtre est ouverte sous la lame finale. La commande automatique de ce volet roulant est suspendue pendant ce temps.\n\nSaisissez la hauteur de fenêtre à mesurer en cm ou en pouces, ou laissez vide pour estimer en % de la fenêtre.",
+          "data": {
+            "window_height_cm": "Hauteur de la fenêtre"
+          }
+        },
+        "cal_table": {
+          "title": "Tableau d'étalonnage",
+          "description": "Une ligne par position du module (la position indiquée par le module, en %), avec l'ouverture mesurée sous la lame finale en % de la fenêtre : à la montée (le volet roulant venait du bas) et à la descente (il venait du haut). Une cellule peut rester vide. Au moins deux points dans un sens sont nécessaires ; un sens qui en a moins utilise l'autre.",
+          "data": {
+            "rows": "Points mesurés",
+            "slit_up": "Fente à la montée",
+            "slit_down": "Fente à la descente"
+          },
+          "data_description": {
+            "rows": "Ajoutez, modifiez ou supprimez des lignes.",
+            "slit_up": "Position du module avec les espaces entre les lames ouverts et la lame finale encore sur l'appui. Facultatif.",
+            "slit_down": "Position du module avec les espaces entre les lames ouverts et la lame finale encore sur l'appui. Facultatif."
+          }
+        },
+        "cal_table_review": {
+          "title": "Résultat",
+          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %.\n\nEnregistrer cet étalonnage ?"
+        },
+        "contacts": {
+          "title": "Contacts de fenêtre et de porte",
+          "description": "Ne jamais fermer le volet roulant devant une porte ouverte, et laisser un passage pour une fenêtre en oscillo-battant. Lorsque le contact se ferme, le volet roulant suit de nouveau ses règles après 1 minute.",
+          "data": {
+            "opened_contact": "Contact ouvert",
+            "tilted_contact": "Contact basculé",
+            "lockout_position": "Position anti-enfermement",
+            "ventilation_position": "Position d'aération"
+          },
+          "data_description": {
+            "opened_contact": "Actif tant que la porte ou la fenêtre est ouverte. La commande automatique relève alors le volet roulant à la position anti-enfermement et l'y maintient, même en cas de tempête.",
+            "tilted_contact": "Actif tant que la fenêtre est basculée.",
+            "lockout_position": "Tant que le contact est ouvert, la commande automatique maintient le volet roulant au moins à cette hauteur.",
+            "ventilation_position": "Tant que la fenêtre est basculée, la commande automatique maintient le volet roulant au moins à cette hauteur. Laissez vide pour la fente."
+          }
+        }
+      },
+      "error": {
+        "no_position": "Ce volet roulant ne peut pas être réglé sur une position.",
+        "already_configured": "Ce volet roulant a déjà un contrôleur de volet roulant.",
+        "elevation_order": "La hauteur maximale du soleil doit être supérieure à la hauteur minimale.",
+        "module_range": "Une position du module doit être comprise entre 1 et 99 %.",
+        "module_twice": "Une position du module apparaît deux fois.",
+        "opening_range": "Une ouverture doit être comprise entre 0 et 100 %.",
+        "too_few_points": "Au moins deux points dans un sens sont nécessaires.",
+        "opening_falls": "Dans un sens, l'ouverture diminue alors que la position du module augmente ; vérifiez les valeurs.",
+        "azimuth_range": "Une direction du soleil doit être comprise entre 0 et 360°.",
+        "azimuth_twice": "Une direction du soleil apparaît deux fois.",
+        "elevation_range": "Une hauteur minimale doit être comprise entre 0 et 60°."
+      },
+      "abort": {
+        "reconfigure_successful": "Le volet roulant a été enregistré.",
+        "not_loaded": "L'intégration n'est pas chargée ; réessayez après son démarrage.",
+        "storm": "Pas pendant une tempête : l'étalonnage déplace le volet roulant vers des positions intermédiaires."
+      },
+      "progress": {
+        "moving": "Le volet roulant se déplace à la position du module {position} %…",
+        "timing": "Mesure du temps de course : le volet roulant s'ouvre complètement, puis se ferme complètement…"
+      }
+    }
+  },
+  "issues": {
+    "stuck": {
+      "title": "{name} n'a pas atteint sa position",
+      "description": "{name} n'a pas atteint {target} % (il est à {position} %), même après un second essai. Vérifiez le volet roulant et son module. Ce message disparaît au prochain déplacement qui aboutit."
+    }
+  },
+  "entity": {
+    "cover": {
+      "shutter": {
+        "name": "Volet roulant"
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Commande automatique"
+      },
+      "heat_protection": {
+        "name": "Protection contre la chaleur"
+      },
+      "glare_protection": {
+        "name": "Protection anti-éblouissement"
+      },
+      "sleep_in": {
+        "name": "Grasse matinée"
+      },
+      "sleep_in_all": {
+        "name": "Grasse matinée (tous les volets roulants)"
+      },
+      "automatic_all": {
+        "name": "Commande automatique (tous les volets roulants)"
+      },
+      "holiday_mode": {
+        "name": "Vacances"
+      }
+    },
+    "number": {
+      "max_position": {
+        "name": "Position maximale"
+      },
+      "shading_position": {
+        "name": "Position de protection contre la chaleur"
+      },
+      "glare_position": {
+        "name": "Position anti-éblouissement"
+      },
+      "glare_from": {
+        "name": "Éblouissement à partir de"
+      },
+      "opening": {
+        "name": "Ouverture"
+      }
+    },
+    "sensor": {
+      "reason": {
+        "name": "Raison",
+        "state": {
+          "idle": "Inactif",
+          "off": "Commande automatique désactivée",
+          "paused": "Commande automatique en pause",
+          "manual": "Manuel",
+          "calibrating": "Étalonnage en cours",
+          "sun": "Soleil",
+          "schedule": "Programme",
+          "sleep_in": "Grasse matinée",
+          "storm": "Tempête",
+          "frost": "Gel",
+          "heat_limit": "Limite de chaleur",
+          "cold_limit": "Limite de froid",
+          "winter": "Hiver",
+          "glare": "Éblouissement",
+          "lockout": "Protection anti-enfermement",
+          "ventilation": "Aération",
+          "locked": "Verrouillé"
+        }
+      },
+      "next_action": {
+        "name": "Prochaine action"
+      },
+      "calibration": {
+        "name": "Étalonnage",
+        "state": {
+          "calibrated": "Étalonné",
+          "not_calibrated": "Non étalonné"
+        }
+      },
+      "sun_factor": {
+        "name": "Facteur solaire"
+      },
+      "forecast_max": {
+        "name": "Maximum prévu"
+      },
+      "stand": {
+        "name": "État",
+        "state": {
+          "closed": "Fermé",
+          "slit": "Fente",
+          "partly_open": "Partiellement ouvert",
+          "open": "Ouvert"
+        }
+      },
+      "phase": {
+        "name": "Phase",
+        "state": {
+          "night": "Nuit",
+          "slit": "Fente",
+          "day": "Jour",
+          "dusk": "Crépuscule"
+        }
+      }
+    },
+    "binary_sensor": {
+      "sunny": {
+        "name": "Ensoleillé"
+      },
+      "stuck": {
+        "name": "Bloqué"
+      },
+      "sun_on_window": {
+        "name": "Soleil sur la fenêtre"
+      },
+      "holiday": {
+        "name": "Week-end ou jour férié"
+      },
+      "manual_pause": {
+        "name": "Pause manuelle"
+      },
+      "storm": {
+        "name": "Tempête"
+      },
+      "frost": {
+        "name": "Gel"
+      },
+      "winter": {
+        "name": "Hiver"
+      },
+      "hot_day": {
+        "name": "Jour chaud"
+      },
+      "away": {
+        "name": "Absent",
+        "state_attributes": {
+          "since": {
+            "name": "Depuis"
+          }
+        }
+      }
+    },
+    "button": {
+      "resume": {
+        "name": "Reprendre la commande automatique"
+      },
+      "sun_left": {
+        "name": "Le soleil a quitté la fenêtre"
+      }
+    },
+    "select": {
+      "winter_mode": {
+        "name": "Mode hiver",
+        "state": {
+          "auto": "Auto",
+          "on": "Activé",
+          "off": "Désactivé"
+        }
+      },
+      "lock": {
+        "name": "Verrouillage",
+        "state": {
+          "none": "Aucun",
+          "hold": "Maintenir",
+          "force_open": "Forcer l'ouverture",
+          "force_closed": "Forcer la fermeture"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_lock": {
+      "name": "Définir le verrouillage",
+      "description": "Maintient un volet roulant, ou le force complètement ouvert ou complètement fermé, pendant un moment ou jusqu'à ce que vous y mettiez fin. La tempête et le gel restent prioritaires ; une porte ouverte ou une fenêtre basculée relève toujours un volet roulant fermé.",
+      "fields": {
+        "device_id": {
+          "name": "Volets roulants",
+          "description": "Les contrôleurs de volet roulant à verrouiller ou à libérer."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Aucun met fin au verrouillage ; maintenir : le contrôleur ne déplace pas le volet roulant ; forcer l'ouverture : complètement ouvert (100 %) ; forcer la fermeture : complètement fermé (0 %)."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Durée du verrouillage. Laissez vide pour le conserver jusqu'à ce qu'on y mette fin."
+        }
+      }
+    }
+  },
+  "selector": {
+    "direction": {
+      "options": {
+        "up": "↑ depuis la fermeture",
+        "down": "↓ depuis l'ouverture"
+      }
+    },
+    "phase_switch": {
+      "options": {
+        "inherit": "Hériter",
+        "on": "Activé",
+        "off": "Désactivé"
+      }
+    },
+    "manual_mode": {
+      "options": {
+        "until_next_phase": "Pause jusqu'à la phase suivante",
+        "for_duration": "Pause pendant un moment",
+        "ignore": "Ignorer",
+        "inherit": "Hériter"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Lundi",
+        "tue": "Mardi",
+        "wed": "Mercredi",
+        "thu": "Jeudi",
+        "fri": "Vendredi",
+        "sat": "Samedi",
+        "sun": "Dimanche"
+      }
+    },
+    "storm_position": {
+      "options": {
+        "inherit": "Hériter",
+        "nearest": "Extrémité la plus proche",
+        "open": "Complètement ouvert",
+        "closed": "Complètement fermé"
+      }
+    },
+    "language": {
+      "options": {
+        "system": "Langue du système",
+        "en": "English",
+        "nl": "Nederlands",
+        "de": "Deutsch",
+        "fr": "Français",
+        "es": "Español",
+        "pt": "Português",
+        "it": "Italiano",
+        "zh-Hans": "简体中文",
+        "ko": "한국어",
+        "ja": "日本語",
+        "th": "ไทย"
+      }
+    },
+    "sun_source": {
+      "options": {
+        "pv": "Puissance PV",
+        "light": "Capteurs de lumière (lux)",
+        "none": "Aucune"
+      }
+    },
+    "lock_mode": {
+      "options": {
+        "none": "Aucun",
+        "hold": "Maintenir",
+        "force_open": "Forcer l'ouverture",
+        "force_closed": "Forcer la fermeture"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_shutter": {
+      "message": "L'appareil {device_id} n'est pas un volet roulant de Smart Shutter Control."
+    }
+  }
+}

@@ -857,15 +857,33 @@ classDiagram
     class SmartShutterCardEditor {
         <<LitElement, ha-form>>
     }
+    class localize {
+        <<module>>
+        +TEXTS: language → texts
+        +LANGUAGE_NAMES: language → own name
+        +languageKey(language) string
+        +localizer(language) Translate
+    }
+    class i18n {
+        <<modules en nl de fr es pt it zh-Hans ko ja th>>
+        +texts: key → text
+    }
     SmartShutterCard o-- ShutterDrawing
     SmartShutterCard ..> viewmodel
+    SmartShutterCard ..> localize
+    SmartShutterCardEditor ..> localize
+    localize ..> i18n
     ShutterDrawing ..> geometry
     viewmodel ..> entities
 ```
 
 The card finds entities by translation key on the device, so renamed entities keep working. The language is
 the card option, else the `language` attribute of the shutter's *Reason* sensor (the integration's setting),
-else the user's profile language.
+else the user's profile language. `languageKey` maps it to one of the eleven text sets (#119): `zh*` →
+`zh-Hans`, otherwise the first two letters (`pt-BR` → `pt`); unknown languages use English, and a missing key
+falls back to the English text. The integration does the same with `const.language_key` for the words it
+fills into settings screens (`flow_common.BASE_WORDS`, `calibration_flow.TABLE_LABELS`); Home Assistant
+itself picks `translations/<language>.json` for everything else.
 
 ## 11. Light sensors as the sun source (#26)
 

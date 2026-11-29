@@ -1,7 +1,7 @@
 # More languages
 
 - Issue: #119
-- Status: draft
+- Status: **approved** (2026-11-28)
 - Date: 2026-11-28
 
 ## 1. Purpose
@@ -50,7 +50,8 @@ to one of the new codes it works unchanged.
 - `LANGUAGE_NAMES` (code → own name) feeds the editor's select instead of the `nl ? "Nederlands" : "English"`
   expression.
 - `formatTime` already passes the language to `Intl.DateTimeFormat`; the mapped key is a valid BCP 47 tag.
-- The bundle grows by roughly 9 × 6 kB uncompressed; acceptable for a card resource.
+- The bundle grows from about 60 kB to about 100 kB minified (30 kB gzipped); the size budget in
+  `frontend/build.mjs` goes from 80 kB to 128 kB.
 
 ### Tests
 

@@ -35,6 +35,7 @@ from .const import (
     OPT_STORM_WIND_LIMIT,
     OPT_WINTER_LIMIT,
     SUN_SOURCES,
+    language_key,
 )
 from .units import DisplayUnit, length_unit, speed_unit, temperature_interval_unit, temperature_unit
 
@@ -212,6 +213,78 @@ BASE_WORDS = {
         "ignore": "negeren",
         None: "–",
     },
+    "de": {
+        True: "an",
+        False: "aus",
+        "until_next_phase": "pausiert bis zur nächsten Phase",
+        "for_duration": "eine Zeit lang pausiert",
+        "ignore": "ignorieren",
+        None: "–",
+    },
+    "fr": {
+        True: "activé",
+        False: "désactivé",
+        "until_next_phase": "pause jusqu'à la phase suivante",
+        "for_duration": "pause pendant un moment",
+        "ignore": "ignorer",
+        None: "–",
+    },
+    "es": {
+        True: "activado",
+        False: "desactivado",
+        "until_next_phase": "pausa hasta la siguiente fase",
+        "for_duration": "pausa durante un rato",
+        "ignore": "ignorar",
+        None: "–",
+    },
+    "pt": {
+        True: "ligado",
+        False: "desligado",
+        "until_next_phase": "pausa até à fase seguinte",
+        "for_duration": "pausa durante algum tempo",
+        "ignore": "ignorar",
+        None: "–",
+    },
+    "it": {
+        True: "attivo",
+        False: "disattivo",
+        "until_next_phase": "pausa fino alla fase successiva",
+        "for_duration": "pausa per un po'",
+        "ignore": "ignora",
+        None: "–",
+    },
+    "zh-Hans": {
+        True: "开",
+        False: "关",
+        "until_next_phase": "暂停至下一阶段",
+        "for_duration": "暂停一段时间",
+        "ignore": "忽略",
+        None: "–",
+    },
+    "ko": {
+        True: "켜짐",
+        False: "꺼짐",
+        "until_next_phase": "다음 단계까지 일시정지",
+        "for_duration": "잠시 동안 일시정지",
+        "ignore": "무시",
+        None: "–",
+    },
+    "ja": {
+        True: "オン",
+        False: "オフ",
+        "until_next_phase": "次のフェーズまで一時停止",
+        "for_duration": "しばらく一時停止",
+        "ignore": "無視",
+        None: "–",
+    },
+    "th": {
+        True: "เปิด",
+        False: "ปิด",
+        "until_next_phase": "หยุดชั่วคราวจนถึงช่วงถัดไป",
+        "for_duration": "หยุดชั่วคราวสักครู่",
+        "ignore": "ไม่สนใจ",
+        None: "–",
+    },
     "en": {
         True: "on",
         False: "off",
@@ -234,7 +307,7 @@ UNITS = {
 
 def base_placeholders(base: dict[str, Any], language: str | None) -> dict[str, str]:
     """`base_<setting>` = the base schedule's value, readable, for the help text under each field."""
-    words = BASE_WORDS.get((language or "en")[:2], BASE_WORDS["en"])
+    words = BASE_WORDS.get(language_key(language), BASE_WORDS["en"])
     out = {}
     for key, value in base.items():
         if isinstance(value, bool) or value is None or (isinstance(value, str) and value in words):
