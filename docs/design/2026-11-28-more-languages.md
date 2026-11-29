@@ -29,7 +29,7 @@ Thai (`th`).
 | Where | Change |
 |---|---|
 | `translations/<lang>.json` | one file per new language, the same keys and placeholders as `en.json` |
-| `const.py` `LANGUAGES` | `system`, `en`, `nl` and the nine new codes |
+| `const.py` `LANGUAGES` | `system`, `en`, `nl` and the nine new codes, lowercase (hassfest allows only `[a-z0-9-_]` in option keys: `zh-hans`); the coordinator maps the setting to its text set with `language_key` (`zh-hans` → `zh-Hans`) |
 | `strings.json`, `translations/*.json` | `selector.language.options` gets the new codes, each in its own name in every file |
 | `flow_common.py` `BASE_WORDS` | summary words per language |
 | `calibration_flow.py` `TABLE_LABELS` | table labels per language |

@@ -63,6 +63,7 @@ from .const import (
     OPT_WINTER_LIMIT,
     SUBENTRY_SHUTTER,
     TICK_SECONDS,
+    language_key,
 )
 from .controller import ShutterController
 from .core.heat import SunSettings
@@ -109,7 +110,9 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
         self._settle: CALLBACK_TYPE | None = None  # check arrival after a stop short of the target (#108)
         self.outdoor_mean = OutdoorMean()
         self.winter = WinterDetector(float(o[OPT_WINTER_LIMIT]))
-        self.language: str | None = None if o[OPT_LANGUAGE] == "system" else str(o[OPT_LANGUAGE])
+        self.language: str | None = (
+            None if o[OPT_LANGUAGE] == "system" else language_key(str(o[OPT_LANGUAGE]))
+        )
         self.entity_names: dict[str, str] = {}
         self.store = RuntimeStore(hass, entry.entry_id)
         self.shutters: dict[str, ShutterController] = {}

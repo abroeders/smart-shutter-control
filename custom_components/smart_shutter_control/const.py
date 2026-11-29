@@ -46,7 +46,7 @@ OPT_CLOSE_BELOW = "close_below"  # °C, optional
 OPT_WINTER_LIMIT = "winter_limit"  # °C, 24-hour mean below which it is winter (#7)
 OPT_LANGUAGE = "language"  # system or one of TEXT_LANGUAGES: card texts and entity names (#9)
 TEXT_LANGUAGES = ["en", "nl", "de", "fr", "es", "pt", "it", "zh-Hans", "ko", "ja", "th"]  # #119
-LANGUAGES = ["system", *TEXT_LANGUAGES]
+LANGUAGES = ["system", *(lang.lower() for lang in TEXT_LANGUAGES)]  # option keys must be lowercase
 
 
 def language_key(language: str | None) -> str:
