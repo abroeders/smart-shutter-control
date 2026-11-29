@@ -3,7 +3,7 @@
 export const PT: Record<string, string> = {
   open: "aberto",
   closed: "fechado",
-  slit: "frincha",
+  slit: "fresta",
   partly_open: "parcialmente aberto",
   automatic: "Automático",
   manual_pause: "Manual",
@@ -64,7 +64,7 @@ export const PT: Record<string, string> = {
   decision_final: "para {position} %, prevalece",
   decision_hold: "deixa-o onde está",
   decision_at_least: "no mínimo {position} %",
-  decision_at_least_slit: "no mínimo a frincha",
+  decision_at_least_slit: "no mínimo a fresta",
   decision_minutes: "{duration} min",
   decision_seconds: "{duration} s",
   why_off: "desligado",
@@ -99,7 +99,7 @@ export const PT: Record<string, string> = {
   why_locked: "bloqueado ({mode})",
   why_unlocked: "não bloqueado",
   phase_night: "noite",
-  phase_slit: "frincha",
+  phase_slit: "fresta",
   phase_day: "dia",
   phase_dusk: "anoitecer",
 };

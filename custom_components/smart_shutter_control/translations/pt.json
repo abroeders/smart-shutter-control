@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "O controlador base contém as definições de todas as persianas. Adicione as persianas depois na página da integração.",
+        "description": "O controlador base contém as definições de todos os estores. Adicione os estores depois na página da integração.",
         "data": {
           "name": "Nome"
         }
@@ -88,7 +88,7 @@
       },
       "storm": {
         "title": "Tempestade e geada",
-        "description": "Numa tempestade, as persianas com controlo automático ficam apenas totalmente abertas ou totalmente fechadas; com geada não se movem.",
+        "description": "Numa tempestade, os estores com controlo automático ficam apenas totalmente abertos ou totalmente fechados; com geada não se movem.",
         "data": {
           "storm_wind_limit": "Tempestade: velocidade do vento a partir de",
           "storm_gust_limit": "Tempestade: rajadas a partir de",
@@ -102,7 +102,7 @@
           "storm_wind_limit": "Máximo dos últimos 30 dias: {wind_max}. Vazio: não utilizado.",
           "storm_gust_limit": "Máximo dos últimos 30 dias: {gust_max}. Vazio: não utilizado.",
           "storm_release": "Minutos após o último valor acima de um limite.",
-          "frost_limit": "Com geada, as persianas não se movem automaticamente (podem estar congeladas).",
+          "frost_limit": "Com geada, os estores não se movem automaticamente (podem estar congelados).",
           "close_above": "Temperatura exterior; vazio: desligado.",
           "close_below": "Temperatura exterior; vazio: desligado."
         }
@@ -121,15 +121,15 @@
         "data_description": {
           "sunny_threshold": "Potência FV ou luz (lux) como proporção do seu valor com céu limpo nesta posição do sol. Com sensores de luz, aplica-se o limite fixo em lux até o valor com céu limpo ser aprendido.",
           "max_incidence": "O sol com um ângulo maior em relação à janela conta como não incidindo sobre ela.",
-          "heat_room": "Apenas para persianas com sensor de temperatura da divisão.",
+          "heat_room": "Apenas para estores com sensor de temperatura da divisão.",
           "hot_day": "Máximo previsto a partir do qual a proteção contra o calor deixa de esperar pela temperatura exterior ou da divisão. Vazio: desligado.",
-          "close_delay": "Minutos de sol na janela antes de a persiana descer.",
+          "close_delay": "Minutos de sol na janela antes de o estore descer.",
           "open_delay": "Minutos sem sol antes de voltar a subir."
         }
       },
       "schedule": {
         "title": "Horário base",
-        "description": "O horário que cada persiana segue, a menos que substitua uma definição na sua própria página de horário.",
+        "description": "O horário que cado estore segue, a menos que substitua uma definição na sua própria página de horário.",
         "data": {
           "weekday_slit": "Fresta nos dias úteis",
           "weekday_open": "Abrir nos dias úteis",
@@ -151,10 +151,10 @@
           "manual_duration": "Pausa após uma ação manual",
           "storm_position": "Posição de tempestade",
           "winter": "Modo de inverno",
-          "winter_closed_below": "Inverno: fechada todo o dia a ou abaixo de"
+          "winter_closed_below": "Inverno: fechado todo o dia a ou abaixo de"
         },
         "data_description": {
-          "slit_module": "Usada apenas quando a persiana não está calibrada; com uma calibração, a fresta é o ponto de elevação medido.",
+          "slit_module": "Usada apenas quando o estore não está calibrado; com uma calibração, a fresta é o ponto de elevação medido.",
           "manual_duration": "Apenas para «Durante algum tempo».",
           "sunrise_offset": "Apenas com «Não antes do nascer do sol».",
           "winter_closed_below": "Vazio: desligado. Uma ação manual substitui-o."
@@ -201,7 +201,7 @@
       },
       "away": {
         "title": "Ausente e férias",
-        "description": "Quando não está ninguém em casa, a proteção contra o calor começa a temperaturas mais baixas e a proteção contra o ofuscamento é ignorada. Em férias, a casa também conta como ausente, e as horas do horário deslocam-se aleatoriamente por dia e por persiana, para que a casa pareça habitada.",
+        "description": "Quando não está ninguém em casa, a proteção contra o calor começa a temperaturas mais baixas e a proteção contra o ofuscamento é ignorada. Em férias, a casa também conta como ausente, e as horas do horário deslocam-se aleatoriamente por dia e por estore, para que a casa pareça habitada.",
         "data": {
           "presence": "Entidade de presença",
           "away_delay": "Ausente após",
@@ -212,7 +212,7 @@
           "presence": "Uma zona (número de pessoas nela), uma pessoa ou device tracker, um grupo, ou um sensor binário que está ligado enquanto alguém está em casa. Vazio: nunca ausente, a menos que o interruptor Férias esteja ligado.",
           "away_delay": "Minutos em que não deve estar ninguém em casa antes de a casa contar como ausente. Chegar a casa conta de imediato.",
           "away_heat_offset": "Ambos os limites da proteção contra o calor (exterior e divisão) ficam tanto mais baixos enquanto está ausente.",
-          "holiday_shift": "As horas da manhã e da noite deslocam-se um número aleatório de minutos até este valor, mais cedo ou mais tarde, por dia e por persiana."
+          "holiday_shift": "As horas da manhã e da noite deslocam-se um número aleatório de minutos até este valor, mais cedo ou mais tarde, por dia e por estore."
         }
       }
     },
@@ -222,16 +222,16 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Persiana",
+      "entry_type": "Estore",
       "initiate_flow": {
-        "user": "Adicionar persiana",
-        "reconfigure": "Alterar persiana"
+        "user": "Adicionar estore",
+        "reconfigure": "Alterar estore"
       },
       "step": {
         "user": {
-          "title": "Persiana",
+          "title": "Estore",
           "data": {
-            "cover": "Persiana",
+            "cover": "Estore",
             "name": "Nome",
             "azimuth": "Orientação da janela",
             "tilt": "Inclinação da janela",
@@ -255,32 +255,32 @@
             "light_sensor": "Sensor de luz da fachada"
           },
           "data_description": {
-            "cover": "A entidade cover existente que move a persiana. Tem de suportar uma posição.",
-            "name": "Deixe vazio para usar o nome da persiana.",
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
             "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
             "tilt": "90 = janela vertical; menos para uma janela de telhado.",
             "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
             "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
-            "max_position": "O controlo automático nunca abre mais a persiana; à mão é possível.",
+            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
             "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
             "window_sill": "A margem inferior do vidro acima do chão.",
             "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
-            "sun_depth": "A proteção contra o calor e o ofuscamento baixa a persiana apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
+            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
             "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
             "heat_room": "Deixe vazio para usar o valor do controlador base.",
             "hot_day": "Substitui o valor base. Vazio: o valor base.",
-            "glare_protection": "Baixar a persiana enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
+            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
             "glare_position": "Posição enquanto o sol ofusca.",
             "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
-            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando a persiana parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que a persiana.",
-            "travel_time": "Segundos de totalmente aberta a totalmente fechada. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
-            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para esta persiana se está sol."
+            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
+            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
           }
         },
         "settings": {
-          "title": "Persiana",
+          "title": "Estore",
           "data": {
-            "cover": "Persiana",
+            "cover": "Estore",
             "name": "Nome",
             "azimuth": "Orientação da janela",
             "tilt": "Inclinação da janela",
@@ -304,30 +304,30 @@
             "light_sensor": "Sensor de luz da fachada"
           },
           "data_description": {
-            "cover": "A entidade cover existente que move a persiana. Tem de suportar uma posição.",
-            "name": "Deixe vazio para usar o nome da persiana.",
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
             "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
             "tilt": "90 = janela vertical; menos para uma janela de telhado.",
             "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
             "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
-            "max_position": "O controlo automático nunca abre mais a persiana; à mão é possível.",
+            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
             "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
             "window_sill": "A margem inferior do vidro acima do chão.",
             "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
-            "sun_depth": "A proteção contra o calor e o ofuscamento baixa a persiana apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
+            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
             "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
             "heat_room": "Deixe vazio para usar o valor do controlador base.",
             "hot_day": "Substitui o valor base. Vazio: o valor base.",
-            "glare_protection": "Baixar a persiana enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
+            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
             "glare_position": "Posição enquanto o sol ofusca.",
             "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
-            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando a persiana parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que a persiana.",
-            "travel_time": "Segundos de totalmente aberta a totalmente fechada. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
-            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para esta persiana se está sol."
+            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
+            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
           }
         },
         "reconfigure": {
-          "title": "Persiana",
+          "title": "Estore",
           "menu_options": {
             "settings": "Definições",
             "calibrate": "Calibrar",
@@ -350,7 +350,7 @@
         },
         "add_point": {
           "title": "Adicionar um ponto de calibração",
-          "description": "A persiana move-se primeiro para fechada (↑) ou aberta (↓), depois para a posição do módulo, e pergunta pela abertura.",
+          "description": "O estore move-se primeiro para fechado (↑) ou aberto (↓), depois para a posição do módulo, e pergunta pela abertura.",
           "data": {
             "module": "Posição do módulo",
             "direction": "Direção"
@@ -358,21 +358,21 @@
         },
         "cal_measure": {
           "title": "Medir",
-          "description": "A persiana está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.",
+          "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.",
           "data": {
             "opening": "Abertura"
           }
         },
         "cal_lift": {
           "title": "Barra inferior",
-          "description": "Posição do módulo {position} % desde fechada. A barra inferior saiu do peitoril?",
+          "description": "Posição do módulo {position} % desde fechado. A barra inferior saiu do peitoril?",
           "data": {
             "lifted": "A barra inferior levantou"
           }
         },
         "cal_review": {
           "title": "Resultado",
-          "description": "Posição do módulo para 50 % aberta: {summary}\n\nDiferença entre as direções: {difference} %. Até cerca de 2 % o motor é igualmente rápido a subir e a descer; mais de 5 % costuma significar que é mais lento numa direção, e a calibração corrige isso.\n\nGuardar a calibração?"
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %. Até cerca de 2 % o motor é igualmente rápido a subir e a descer; mais de 5 % costuma significar que é mais lento numa direção, e a calibração corrige isso.\n\nGuardar a calibração?"
         },
         "schedule": {
           "title": "Substituições do horário",
@@ -398,7 +398,7 @@
             "manual_duration": "Pausa após uma ação manual",
             "storm_position": "Posição de tempestade",
             "winter": "Modo de inverno",
-            "winter_closed_below": "Inverno: fechada todo o dia a ou abaixo de"
+            "winter_closed_below": "Inverno: fechado todo o dia a ou abaixo de"
           },
           "data_description": {
             "weekday_slit": "Horário base: {base_weekday_slit}",
@@ -426,7 +426,7 @@
         },
         "calibrate": {
           "title": "Calibrar",
-          "description": "Deixe o assistente mover a persiana e pedir medições, ou edite você mesmo os pontos medidos.",
+          "description": "Deixe o assistente mover o estore e pedir medições, ou edite você mesmo os pontos medidos.",
           "menu_options": {
             "cal_assistant": "Assistente",
             "cal_table": "Editar tabela"
@@ -434,14 +434,14 @@
         },
         "cal_assistant": {
           "title": "Calibrar",
-          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechada sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechada e de aberta, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático desta persiana fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.",
+          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.",
           "data": {
             "window_height_cm": "Altura da janela"
           }
         },
         "cal_table": {
           "title": "Tabela de calibração",
-          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (a persiana veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.",
+          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.",
           "data": {
             "rows": "Pontos medidos",
             "slit_up": "Fresta a subir",
@@ -455,11 +455,11 @@
         },
         "cal_table_review": {
           "title": "Resultado",
-          "description": "Posição do módulo para 50 % aberta: {summary}\n\nDiferença entre as direções: {difference} %.\n\nGuardar esta calibração?"
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %.\n\nGuardar esta calibração?"
         },
         "contacts": {
           "title": "Contactos de janela e porta",
-          "description": "Nunca fechar a persiana à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, a persiana volta a seguir as suas regras após 1 minuto.",
+          "description": "Nunca fechar o estore à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, o estore volta a seguir as suas regras após 1 minuto.",
           "data": {
             "opened_contact": "Contacto de aberto",
             "tilted_contact": "Contacto de basculante",
@@ -467,16 +467,16 @@
             "ventilation_position": "Posição de ventilação"
           },
           "data_description": {
-            "opened_contact": "Ligado enquanto a porta ou a janela está aberta. O controlo automático sobe então a persiana para a posição anti-bloqueio e mantém-na aí, também numa tempestade.",
+            "opened_contact": "Ligado enquanto a porta ou a janela está aberta. O controlo automático sobe então o estore para a posição anti-bloqueio e mantém-no aí, também numa tempestade.",
             "tilted_contact": "Ligado enquanto a janela está basculante.",
-            "lockout_position": "Enquanto aberto, o controlo automático mantém a persiana pelo menos a esta altura.",
-            "ventilation_position": "Enquanto basculante, o controlo automático mantém a persiana pelo menos a esta altura. Deixe vazio para a fresta."
+            "lockout_position": "Enquanto aberto, o controlo automático mantém o estore pelo menos a esta altura.",
+            "ventilation_position": "Enquanto basculante, o controlo automático mantém o estore pelo menos a esta altura. Deixe vazio para a fresta."
           }
         }
       },
       "error": {
         "no_position": "Esta cover não pode ser definida para uma posição.",
-        "already_configured": "Esta cover já tem um controlador de persiana.",
+        "already_configured": "Esta cover já tem um controlador de estore.",
         "elevation_order": "A elevação máxima do sol tem de estar acima da mínima.",
         "module_range": "Uma posição do módulo tem de estar entre 1 e 99 %.",
         "module_twice": "Uma posição do módulo aparece duas vezes.",
@@ -488,26 +488,26 @@
         "elevation_range": "Uma elevação mínima tem de estar entre 0 e 60°."
       },
       "abort": {
-        "reconfigure_successful": "A persiana foi guardada.",
+        "reconfigure_successful": "O estore foi guardado.",
         "not_loaded": "A integração não está carregada; tente novamente depois de ter iniciado.",
-        "storm": "Não durante uma tempestade: calibrar move a persiana para posições intermédias."
+        "storm": "Não durante uma tempestade: calibrar move o estore para posições intermédias."
       },
       "progress": {
-        "moving": "A persiana move-se para a posição do módulo {position} %…",
-        "timing": "A medir o tempo de curso: a persiana abre totalmente e depois fecha totalmente…"
+        "moving": "O estore move-se para a posição do módulo {position} %…",
+        "timing": "A medir o tempo de curso: o estore abre totalmente e depois fecha totalmente…"
       }
     }
   },
   "issues": {
     "stuck": {
       "title": "{name} não atingiu a sua posição",
-      "description": "{name} não atingiu {target} % (está em {position} %), nem após uma segunda tentativa. Verifique a persiana e o seu módulo. Este aviso desaparece no próximo movimento que chegar ao destino."
+      "description": "{name} não atingiu {target} % (está em {position} %), nem após uma segunda tentativa. Verifique o estore e o seu módulo. Este aviso desaparece no próximo movimento que chegar ao destino."
     }
   },
   "entity": {
     "cover": {
       "shutter": {
-        "name": "Persiana"
+        "name": "Estore"
       }
     },
     "switch": {
@@ -524,10 +524,10 @@
         "name": "Dormir até mais tarde"
       },
       "sleep_in_all": {
-        "name": "Dormir até mais tarde (todas as persianas)"
+        "name": "Dormir até mais tarde (todos os estores)"
       },
       "automatic_all": {
-        "name": "Controlo automático (todas as persianas)"
+        "name": "Controlo automático (todos os estores)"
       },
       "holiday_mode": {
         "name": "Férias"
@@ -570,7 +570,7 @@
           "glare": "Ofuscamento",
           "lockout": "Proteção anti-bloqueio",
           "ventilation": "Ventilação",
-          "locked": "Bloqueada"
+          "locked": "Bloqueado"
         }
       },
       "next_action": {
@@ -592,10 +592,10 @@
       "stand": {
         "name": "Estado",
         "state": {
-          "closed": "Fechada",
+          "closed": "Fechado",
           "slit": "Fresta",
-          "partly_open": "Parcialmente aberta",
-          "open": "Aberta"
+          "partly_open": "Parcialmente aberto",
+          "open": "Aberto"
         }
       },
       "phase": {
@@ -676,15 +676,15 @@
   "services": {
     "set_lock": {
       "name": "Definir bloqueio",
-      "description": "Mantém uma persiana, ou força-a totalmente aberta ou totalmente fechada, durante algum tempo ou até o terminar. A tempestade e a geada continuam a ter prioridade; uma porta aberta ou uma janela basculante continua a subir uma persiana fechada.",
+      "description": "Mantém um estore, ou força-o totalmente aberto ou totalmente fechado, durante algum tempo ou até o terminar. A tempestade e a geada continuam a ter prioridade; uma porta aberta ou uma janela basculante continua a subir um estore fechado.",
       "fields": {
         "device_id": {
-          "name": "Persianas",
-          "description": "Os controladores de persiana a bloquear ou libertar."
+          "name": "Estores",
+          "description": "Os controladores de estore a bloquear ou libertar."
         },
         "mode": {
           "name": "Modo",
-          "description": "Nenhum termina o bloqueio; manter: o controlador não move a persiana; forçar abertura: totalmente aberta (100 %); forçar fecho: totalmente fechada (0 %)."
+          "description": "Nenhum termina o bloqueio; manter: o controlador não move o estore; forçar abertura: totalmente aberto (100 %); forçar fecho: totalmente fechado (0 %)."
         },
         "duration": {
           "name": "Duração",
@@ -696,8 +696,8 @@
   "selector": {
     "direction": {
       "options": {
-        "up": "↑ desde fechada",
-        "down": "↓ desde aberta"
+        "up": "↑ desde fechado",
+        "down": "↓ desde aberto"
       }
     },
     "phase_switch": {
@@ -768,7 +768,7 @@
   },
   "exceptions": {
     "not_a_shutter": {
-      "message": "O dispositivo {device_id} não é uma persiana do Smart Shutter Control."
+      "message": "O dispositivo {device_id} não é um estore do Smart Shutter Control."
     }
   }
 }
