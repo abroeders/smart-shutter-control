@@ -101,6 +101,10 @@ Open in the morning and close in the evening on how light it is outside, not onl
 only **delays** a change of the [schedule](#schedule); it never makes it earlier. It needs an outdoor light
 sensor (lux). It has two pages:
 
+![Daylight sensor page](images/ha-config-daylight-sensor.png)
+
+![Daylight levels page](images/ha-config-daylight.png)
+
 1. **Light sensor**: one outdoor illuminance sensor. Empty: the light sensors of the sun source are used
    (the highest value counts). Without any light sensor the second page is not offered and the schedule
    works as before.
@@ -302,6 +306,8 @@ setting. *Reset to the base schedule* clears all overrides of the shutter.
 The sensor *Next action* has an attribute `overrides` listing what the shutter overrides.
 
 ### Daylight overrides
+
+![A shutter's daylight overrides](images/ha-config-shutter-daylight.png)
 
 The [daylight gate](#daylight-gate) per shutter, on two pages. **Light sensor**: a sensor of its own for this
 shutter (for example at its own window); empty means the base sensor. Without a light sensor anywhere the

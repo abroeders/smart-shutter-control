@@ -146,6 +146,13 @@ def set_up(token: str) -> str:
                 "sun_depth": 1.5,
             }
         flow("/api/config/config_entries/subentries/flow", {"handler": [entry, "shutter"]}, [data], token)
+    # the daylight pages (#121) need a light sensor: the first page suggests it
+    flow(
+        "/api/config/config_entries/options/flow",
+        {"handler": entry},
+        [{"next_step_id": "daylight"}, {"light_sensor": "sensor.outdoor_light"}, {"light_gate": False}],
+        token,
+    )
     return entry
 
 
@@ -179,6 +186,9 @@ NOTO = (
     "https://fonts.googleapis.com/css2?family=Noto+Sans+SC&family=Noto+Sans+KR&family=Noto+Sans+JP"
     "&family=Noto+Sans+Thai&display=block"
 )
+# the ⓘ of the documentation links (#121): the system has no font with it
+SYMBOLS = "https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=block"
+SYMBOL_FONTS = "Roboto, 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif"
 FONTS = "Roboto, 'Noto Sans SC', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans Thai', sans-serif"
 
 # only the dialog: the page behind it and the dimmed backdrop hidden, so the rounded corners are transparent
@@ -227,6 +237,12 @@ class Browser:
         self.wait()
         surface = self.page.locator(SURFACE).last  # the visible one: a closing dialog may still be there
         self.page.evaluate(ALONE)
+        self.page.add_style_tag(url=SYMBOLS)
+        self.page.add_style_tag(
+            content=f":root {{ --ha-font-family-body: {SYMBOL_FONTS}; --mdc-typography-font-family: {SYMBOL_FONTS}; }}"
+        )
+        self.page.evaluate("document.fonts.ready")
+        self.page.wait_for_timeout(500)
         try:
             if top:
                 box = surface.bounding_box()
@@ -318,6 +334,20 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         page.get_by_role("button", name="Configure").first.click()
         browser.choose(item)
         browser.dialog(name, tall=True)
+
+    def daylight() -> None:
+        """The daylight pages (#121): the light sensor, then the levels; the sensor is chosen in the first."""
+        browser.open(f"/config/integrations/integration/{DOMAIN}")
+        page.get_by_role("button", name="Configure").first.click()
+        browser.choose("Daylight")
+        browser.dialog("ha-config-daylight-sensor.png")
+        page.get_by_role("button", name="Submit").click()
+        browser.dialog("ha-config-daylight.png", tall=True)
+
+    def shutter_daylight() -> None:
+        living_room("Daylight overrides")
+        page.get_by_role("button", name="Submit").click()
+        browser.dialog("ha-config-shutter-daylight.png", tall=True)
 
     def language() -> None:
         """The Language options with the list of languages open (#119)."""
@@ -423,6 +453,8 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         "schedule": lambda: options("Schedule", "ha-config-schedule.png"),
         "holidays": lambda: options("Holidays", "ha-config-holidays.png"),
         "language": language,
+        "daylight": daylight,
+        "shutter_daylight": shutter_daylight,
         "away": lambda: options("Away and holiday", "ha-config-away.png"),
         "contacts": lambda: shutter_part("Window and door contacts", "ha-config-contacts.png"),
         "horizon": lambda: shutter_part("Horizon", "ha-config-horizon.png"),
