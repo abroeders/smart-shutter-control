@@ -35,10 +35,13 @@ jobs:
             minimum=$(python -c "import json; print(json.load(open('hacs.json'))['homeassistant'])")
             pip install pytest-homeassistant-custom-component pytest-cov "homeassistant~=${minimum%.*}.0"
           else
-            # habluetooth 10 dropped recover_adapter, which the test plugin patches (#130)
-            pip install pytest-homeassistant-custom-component pytest-cov "habluetooth<10"
+            pip install pytest-homeassistant-custom-component pytest-cov
           fi
           pip show homeassistant | grep ^Version
+      - name: Keep habluetooth below 10 (#130)
+        if: matrix.ha == 'latest'
+        # habluetooth 10 dropped recover_adapter, which the test plugin patches
+        run: pip install --only-binary :all: "habluetooth<10"
       # both test folders in one run; fails below the minimum coverage in pyproject.toml (#99)
       - run: pytest -p no:cacheprovider --cov
       - name: Type check (mypy) against the minimum version (#92)
