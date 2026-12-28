@@ -26,6 +26,7 @@ from .const import (
     CONF_HEAT_ROOM,
     CONF_HORIZON,
     CONF_HOT_DAY,
+    CONF_LIGHT,
     CONF_LOCKOUT_POSITION,
     CONF_MAX_ELEVATION,
     CONF_MAX_POSITION,
@@ -49,7 +50,9 @@ from .const import (
 from .core.horizon import Horizon, from_rows, rows_from
 from .core.horizon import check as check_horizon
 from .core.schedule import merged
+from .docs_links import DocsLinks
 from .flow_common import (
+    GATE_KEYS,
     INHERIT_CHOICES,
     _is_number,
     _number,
@@ -58,6 +61,8 @@ from .flow_common import (
     _stored_input,
     _with_defaults,
     base_placeholders,
+    daylight_fields,
+    daylight_sensor_field,
     schedule_fields,
 )
 from .units import temperature_unit
@@ -106,8 +111,11 @@ def _without_fields(data: dict[str, Any], schema: dict) -> dict[str, Any]:
     return {k: v for k, v in data.items() if k not in keys}
 
 
-class ShutterSubentryFlow(CalibrationSteps, ConfigSubentryFlow):
+class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
     """Add or change one shutter."""
+
+    docs_flow = "shutter"
+    _sensor_choice: dict[str, Any] | None = None  # the daylight sensor picked on the first page
 
     def _errors(self, user_input: dict[str, Any], subentry_id: str | None = None) -> dict[str, str]:
         errors: dict[str, str] = {}
@@ -156,6 +164,7 @@ class ShutterSubentryFlow(CalibrationSteps, ConfigSubentryFlow):
                 "settings",
                 "schedule",
                 "schedule_reset",
+                "daylight",
                 "calibrate",
                 "add_point",
                 "horizon",
@@ -203,6 +212,9 @@ class ShutterSubentryFlow(CalibrationSteps, ConfigSubentryFlow):
             previous = dict(subentry.data.get(CONF_SCHEDULE) or {})
             user_input = _stored_input(self.hass, fields, user_input, previous)
             overrides = {k: v for k, v in user_input.items() if v not in (None, "", "inherit")}
+            overrides |= {
+                k: previous[k] for k in GATE_KEYS if k in previous
+            }  # the daylight page's settings stay
             return self.async_update_and_abort(
                 self._get_entry(), subentry, data_updates={CONF_SCHEDULE: overrides}
             )
@@ -211,6 +223,46 @@ class ShutterSubentryFlow(CalibrationSteps, ConfigSubentryFlow):
         return self.async_show_form(
             step_id="schedule",
             data_schema=_shown_form(self.hass, fields, shown),
+            description_placeholders=base_placeholders(self._shown_base(), self.hass.config.language),
+        )
+
+    # --- daylight gate (#121): a sensor page, then the levels page when there is a sensor -----------------
+    def _base_has_light(self) -> bool:
+        entry = self._get_entry()
+        return bool(self._base_schedule().get("light_sensor") or entry.data.get(CONF_LIGHT))
+
+    def _save_daylight(self, values: dict[str, Any]) -> SubentryFlowResult:
+        subentry = self._get_reconfigure_subentry()
+        overrides = {k: v for k, v in (subentry.data.get(CONF_SCHEDULE) or {}).items() if k not in GATE_KEYS}
+        overrides |= {k: v for k, v in values.items() if v not in (None, "", "inherit")}
+        return self.async_update_and_abort(
+            self._get_entry(), subentry, data_updates={CONF_SCHEDULE: overrides}
+        )
+
+    async def async_step_daylight(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        overrides = dict(self._get_reconfigure_subentry().data.get(CONF_SCHEDULE) or {})
+        if user_input is not None:
+            self._sensor_choice = {"light_sensor": user_input.get("light_sensor") or None}
+            if user_input.get("light_sensor") or self._base_has_light():
+                return await self.async_step_daylight_levels()
+            return self._save_daylight(self._sensor_choice)  # no sensor anywhere: no gate
+        return self.async_show_form(
+            step_id="daylight", data_schema=_with_defaults(daylight_sensor_field(), overrides)
+        )
+
+    async def async_step_daylight_levels(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        fields = daylight_fields(base=False)
+        if user_input is not None:
+            return self._save_daylight(
+                {**(self._sensor_choice or {}), **{k: user_input.get(k) for k in fields}}
+            )
+        overrides = dict(self._get_reconfigure_subentry().data.get(CONF_SCHEDULE) or {})
+        shown = {"light_gate": "inherit", **overrides}
+        return self.async_show_form(
+            step_id="daylight_levels",
+            data_schema=_with_defaults(fields, shown),
             description_placeholders=base_placeholders(self._shown_base(), self.hass.config.language),
         )
 

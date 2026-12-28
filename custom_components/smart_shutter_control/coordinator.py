@@ -175,6 +175,12 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
             return max(known) if known else None
         return None
 
+    def light_level(self) -> tuple[float | None, bool]:
+        """The base light sensors for the daylight gate (#121): the highest reading, and whether any exist."""
+        sensors = self.sources.get(CONF_LIGHT) or []
+        known = [v for v in (self._number(e) for e in sensors) if v is not None]
+        return (max(known) if known else None), bool(sensors)
+
     def sun_settings(self) -> SunSettings:
         o = self.options
         return SunSettings(
@@ -227,6 +233,7 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
                     calendar=self.calendar,
                     safety=self.safety,
                     shift=self.schedule_shift,
+                    base_lux=self.light_level,
                 )
                 controller.on_manual = self._on_manual
                 if self.sun_source == "light":

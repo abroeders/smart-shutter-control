@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "De basiscontroller bevat de instellingen voor alle rolluiken. Voeg daarna de rolluiken toe op de pagina van de integratie.",
+        "description": "De basiscontroller bevat de instellingen voor alle rolluiken. Voeg daarna de rolluiken toe op de pagina van de integratie.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "name": "Naam"
         }
@@ -20,7 +20,8 @@
         "data_description": {
           "wind_gust": "Optioneel; de stormgrens geldt voor de windsnelheid en de windstoten.",
           "sun_source": "Is het zonnig? Op PV-vermogen of op lichtsensoren, nooit allebei. Geen: de weerentiteit, anders alleen de stand van de zon."
-        }
+        },
+        "description": "[ⓘ Documentatie]({docs_url})"
       },
       "reconfigure": {
         "title": "Bronnen",
@@ -34,11 +35,12 @@
         "data_description": {
           "wind_gust": "Optioneel; de stormgrens geldt voor de windsnelheid en de windstoten.",
           "sun_source": "Is het zonnig? Op PV-vermogen of op lichtsensoren, nooit allebei. Geen: de weerentiteit, anders alleen de stand van de zon."
-        }
+        },
+        "description": "[ⓘ Documentatie]({docs_url})"
       },
       "pv": {
         "title": "PV-vermogen",
-        "description": "Het PV-vermogen zegt hoeveel de zon schijnt: de integratie leert per zonnestand het vermogen bij heldere hemel.",
+        "description": "Het PV-vermogen zegt hoeveel de zon schijnt: de integratie leert per zonnestand het vermogen bij heldere hemel.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "pv_power": "Pv-vermogensensoren",
           "pv_peak": "Piekvermogen pv",
@@ -54,7 +56,7 @@
       },
       "light": {
         "title": "Lichtsensoren",
-        "description": "De hoogste lichtsensor telt. De integratie leert per zonnestand de waarde bij heldere hemel; tot die tijd is het zonnig vanaf de grens hieronder.\n\nHoogste waarde in de afgelopen 30 dagen:\n{maxima}\n\nDirecte zon geeft 50.000–100.000 lx. Een sensor die nooit boven ongeveer 10.000 lx komt, loopt waarschijnlijk vol en kan zon niet van heldere bewolking onderscheiden.",
+        "description": "De hoogste lichtsensor telt. De integratie leert per zonnestand de waarde bij heldere hemel; tot die tijd is het zonnig vanaf de grens hieronder.\n\nHoogste waarde in de afgelopen 30 dagen:\n{maxima}\n\nDirecte zon geeft 50.000–100.000 lx. Een sensor die nooit boven ongeveer 10.000 lx komt, loopt waarschijnlijk vol en kan zon niet van heldere bewolking onderscheiden.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "light_sensors": "Lichtsensoren",
           "lux_limit": "Zonnig vanaf (tot geleerd)"
@@ -83,12 +85,14 @@
           "holidays": "Feestdagen",
           "winter": "Winter",
           "language": "Taal",
-          "away": "Afwezig en vakantie"
-        }
+          "away": "Afwezig en vakantie",
+          "daylight": "Daglicht"
+        },
+        "description": "[ⓘ Documentatie]({docs_url})"
       },
       "storm": {
         "title": "Storm en vorst",
-        "description": "Bij storm staan rolluiken met de automaat aan alleen helemaal open of helemaal dicht; bij vorst bewegen ze niet.",
+        "description": "Bij storm staan rolluiken met de automaat aan alleen helemaal open of helemaal dicht; bij vorst bewegen ze niet.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "storm_wind_limit": "Storm: windsnelheid vanaf",
           "storm_gust_limit": "Storm: windstoten vanaf",
@@ -125,11 +129,12 @@
           "hot_day": "Verwachte maximumtemperatuur vanaf welke de hittewering niet meer wacht op de buiten- of kamertemperatuur. Leeg: uit.",
           "close_delay": "Minuten zon op het raam voordat het rolluik zakt.",
           "open_delay": "Minuten zonder zon voordat het weer omhoog gaat."
-        }
+        },
+        "description": "[ⓘ Documentatie]({docs_url})"
       },
       "schedule": {
         "title": "Standaardschema",
-        "description": "Het schema dat elk rolluik volgt, tenzij het een instelling overrulet op zijn eigen schemapagina.",
+        "description": "Het schema dat elk rolluik volgt, tenzij het een instelling overrulet op zijn eigen schemapagina.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "weekday_slit": "Spleetstand doordeweeks",
           "weekday_open": "Open doordeweeks",
@@ -162,7 +167,7 @@
       },
       "holidays": {
         "title": "Feestdagen",
-        "description": "Op weekenddagen en feestdagen gebruiken de schema's hun weekendtijden. Kies de agenda met feestdagen; de feestdagen daaruit staan op de volgende pagina.",
+        "description": "Op weekenddagen en feestdagen gebruiken de schema's hun weekendtijden. Kies de agenda met feestdagen; de feestdagen daaruit staan op de volgende pagina.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "holiday_calendar": "Agenda met officiële feestdagen",
           "weekend_days": "Weekenddagen"
@@ -173,7 +178,7 @@
       },
       "holiday_days": {
         "title": "Feestdagen uit de agenda",
-        "description": "{count} dagen uit de agenda gelezen. Vink aan welke als gewone dag moeten tellen (elk jaar).\n\nFeestdagen dit jaar:\n{list}",
+        "description": "{count} dagen uit de agenda gelezen. Vink aan welke als gewone dag moeten tellen (elk jaar).\n\nFeestdagen dit jaar:\n{list}\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "holidays_disabled": "Feestdagen uit de agenda negeren",
           "holidays_extra": "Extra feestdagen",
@@ -187,21 +192,21 @@
       },
       "winter": {
         "title": "Winter",
-        "description": "De winterstand is aan zolang de gemiddelde buitentemperatuur van de afgelopen 24 uur onder de grens ligt (met de keuzelijst Winterstand op auto).",
+        "description": "De winterstand is aan zolang de gemiddelde buitentemperatuur van de afgelopen 24 uur onder de grens ligt (met de keuzelijst Winterstand op auto).\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "winter_limit": "Winter onder (gemiddelde 24 uur)"
         }
       },
       "language": {
         "title": "Taal",
-        "description": "Taal van de kaart en de namen van de entiteiten. Instelschermen en waarden in de standaardkaarten van Home Assistant volgen de taal van je profiel.",
+        "description": "Taal van de kaart en de namen van de entiteiten. Instelschermen en waarden in de standaardkaarten van Home Assistant volgen de taal van je profiel.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "language": "Taal"
         }
       },
       "away": {
         "title": "Afwezig en vakantie",
-        "description": "Als er niemand thuis is, begint de warmtebescherming bij lagere temperaturen en vervalt de verblindingsbescherming. Met vakantie telt het huis ook als afwezig en verschuiven de tijden van het schema willekeurig per dag en per rolluik, zodat het huis bewoond lijkt.",
+        "description": "Als er niemand thuis is, begint de warmtebescherming bij lagere temperaturen en vervalt de verblindingsbescherming. Met vakantie telt het huis ook als afwezig en verschuiven de tijden van het schema willekeurig per dag en per rolluik, zodat het huis bewoond lijkt.\n\n[ⓘ Documentatie]({docs_url})",
         "data": {
           "presence": "Aanwezigheidsentiteit",
           "away_delay": "Afwezig na",
@@ -213,6 +218,36 @@
           "away_delay": "Minuten dat er niemand thuis moet zijn voordat het huis als afwezig telt. Thuiskomen telt meteen.",
           "away_heat_offset": "Beide grenzen van de warmtebescherming (buiten en kamer) zijn zoveel lager als je afwezig bent.",
           "holiday_shift": "De tijden van de ochtend en de avond verschuiven willekeurig tot zoveel minuten, eerder of later, per dag en per rolluik."
+        }
+      },
+      "daylight": {
+        "title": "Lichtsensor",
+        "description": "Kies de lichtsensor buiten (lux) die aangeeft hoe licht het is. Leeg: de lichtsensoren van de zonbron. Zonder lichtsensor zijn de daglichtinstellingen niet beschikbaar.\n\n[ⓘ Documentatie]({docs_url})",
+        "data": {
+          "light_sensor": "Lichtsensor"
+        },
+        "data_description": {
+          "light_sensor": "Eén lichtsensor buiten. Leeg: de lichtsensoren van de zonbron (de hoogste waarde telt)."
+        }
+      },
+      "daylight_levels": {
+        "title": "Daglicht",
+        "description": "Open 's ochtends en sluit 's avonds op het lichtniveau. De schematijden blijven het vroegste moment; *Open niet na* en *Dicht niet na* zijn het laatste. Is het niveau dan niet bereikt, dan beweegt het rolluik toch.\n\n[ⓘ Documentatie]({docs_url})",
+        "data": {
+          "light_gate": "Daglicht gebruiken",
+          "morning_lux": "Open vanaf",
+          "dusk_lux": "Schemerstand bij of onder",
+          "evening_lux": "Dicht bij of onder",
+          "light_hold": "Niveau moet aanhouden",
+          "open_latest": "Open niet na"
+        },
+        "data_description": {
+          "light_gate": "Uit: het schema gebruikt alleen de klok en de zon.",
+          "morning_lux": "Ochtend: het rolluik opent als het licht minstens zo hoog is, niet vóór de open-tijd.",
+          "dusk_lux": "Leeg: de schemerstand begint bij zonsondergang, zoals voorheen.",
+          "evening_lux": "Avond: het rolluik sluit als het licht tot dit niveau zakt, niet vóór *Dicht niet vóór*.",
+          "light_hold": "Minuten dat het niveau aan moet houden, zodat een wolk het rolluik niet beweegt.",
+          "open_latest": "Leeg: drie uur na de open-tijd."
         }
       }
     },
@@ -275,7 +310,8 @@
             "motor_power": "Optioneel. Geeft aan wanneer de motor draait, zodat de kalibratie weet wanneer het rolluik stilstaat. Leeg gelaten wordt een vermogenssensor van hetzelfde apparaat als het rolluik gebruikt.",
             "travel_time": "Seconden van helemaal open tot helemaal dicht. De kalibratie-assistent meet hem als er geen motorvermogensensor is; je kunt hem ook zelf invullen.",
             "light_sensor": "Optioneel. Een lichtsensor bij dit raam: die bepaalt dan voor dit rolluik of het zonnig is."
-          }
+          },
+          "description": "[ⓘ Documentatie]({docs_url})"
         },
         "settings": {
           "title": "Rolluik",
@@ -324,7 +360,8 @@
             "motor_power": "Optioneel. Geeft aan wanneer de motor draait, zodat de kalibratie weet wanneer het rolluik stilstaat. Leeg gelaten wordt een vermogenssensor van hetzelfde apparaat als het rolluik gebruikt.",
             "travel_time": "Seconden van helemaal open tot helemaal dicht. De kalibratie-assistent meet hem als er geen motorvermogensensor is; je kunt hem ook zelf invullen.",
             "light_sensor": "Optioneel. Een lichtsensor bij dit raam: die bepaalt dan voor dit rolluik of het zonnig is."
-          }
+          },
+          "description": "[ⓘ Documentatie]({docs_url})"
         },
         "reconfigure": {
           "title": "Rolluik",
@@ -335,12 +372,14 @@
             "horizon": "Horizon",
             "schedule": "Schema-overrides",
             "schedule_reset": "Terug naar het standaardschema",
-            "contacts": "Raam- en deurcontacten"
-          }
+            "contacts": "Raam- en deurcontacten",
+            "daylight": "Daglicht-overrides"
+          },
+          "description": "[ⓘ Documentatie]({docs_url})"
         },
         "horizon": {
           "title": "Horizon",
-          "description": "Stel voor elke zonrichting de laagste zonshoogte in. Waarden tussen punten worden geïnterpoleerd. Druk op ‘Zon is weg van het raam’ als de zon achter een obstakel verdwijnt om een punt vast te leggen.",
+          "description": "Stel voor elke zonrichting de laagste zonshoogte in. Waarden tussen punten worden geïnterpoleerd. Druk op ‘Zon is weg van het raam’ als de zon achter een obstakel verdwijnt om een punt vast te leggen.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "rows": "Horizonpunten"
           },
@@ -350,7 +389,7 @@
         },
         "add_point": {
           "title": "Kalibratiepunt toevoegen",
-          "description": "Het rolluik gaat eerst naar dicht (↑) of open (↓), daarna naar de module-stand, en vraagt dan de opening.",
+          "description": "Het rolluik gaat eerst naar dicht (↑) of open (↓), daarna naar de module-stand, en vraagt dan de opening.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "module": "Module-stand",
             "direction": "Richting"
@@ -358,25 +397,25 @@
         },
         "cal_measure": {
           "title": "Meten",
-          "description": "Het rolluik staat op module-stand {position} % ({direction}) {reached}. Hoe ver is het raam onder de onderlat open ({unit})? 0 als de onderlat nog op de vensterbank staat.",
+          "description": "Het rolluik staat op module-stand {position} % ({direction}) {reached}. Hoe ver is het raam onder de onderlat open ({unit})? 0 als de onderlat nog op de vensterbank staat.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "opening": "Opening"
           }
         },
         "cal_lift": {
           "title": "Onderlat",
-          "description": "Module-stand {position} % vanuit dicht. Is de onderlat los van de vensterbank?",
+          "description": "Module-stand {position} % vanuit dicht. Is de onderlat los van de vensterbank?\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "lifted": "De onderlat is los"
           }
         },
         "cal_review": {
           "title": "Resultaat",
-          "description": "Module-stand voor 50 % open: {summary}\n\nVerschil tussen de richtingen: {difference} %. Tot ongeveer 2 % is de motor op en neer even snel; meer dan 5 % betekent meestal dat hij in één richting langzamer is, en de kalibratie corrigeert dat.\n\nKalibratie opslaan?"
+          "description": "Module-stand voor 50 % open: {summary}\n\nVerschil tussen de richtingen: {difference} %. Tot ongeveer 2 % is de motor op en neer even snel; meer dan 5 % betekent meestal dat hij in één richting langzamer is, en de kalibratie corrigeert dat.\n\nKalibratie opslaan?\n\n[ⓘ Documentatie]({docs_url})"
         },
         "schedule": {
           "title": "Schema-overrides",
-          "description": "Laat een veld leeg (of 'Overnemen') om het standaardschema te volgen; de standaardwaarde staat onder elk veld.",
+          "description": "Laat een veld leeg (of 'Overnemen') om het standaardschema te volgen; de standaardwaarde staat onder elk veld.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "weekday_slit": "Spleetstand doordeweeks",
             "weekday_open": "Open doordeweeks",
@@ -426,7 +465,7 @@
         },
         "calibrate": {
           "title": "Kalibreren",
-          "description": "Laat de assistent het rolluik bewegen en om metingen vragen, of bewerk de gemeten punten zelf.",
+          "description": "Laat de assistent het rolluik bewegen en om metingen vragen, of bewerk de gemeten punten zelf.\n\n[ⓘ Documentatie]({docs_url})",
           "menu_options": {
             "cal_assistant": "Assistent",
             "cal_table": "Tabel bewerken"
@@ -434,14 +473,14 @@
         },
         "cal_assistant": {
           "title": "Kalibreren",
-          "description": "Eerst zoekt de assistent het punt waarop de onderlat loskomt van de dorpel: vanuit dicht gaat hij in kleine stappen omhoog en vraagt of de onderlat los is. Daarna meet hij vier punten, verdeeld over het stuk boven dat punt, vanuit dicht en vanuit open, en vraagt telkens hoe ver het raam onder de onderlat open is. De automaat voor dit rolluik staat zolang op pauze.\n\nVul de raamhoogte in om in cm of inch te meten, of laat leeg om te schatten in % van het raam.",
+          "description": "Eerst zoekt de assistent het punt waarop de onderlat loskomt van de dorpel: vanuit dicht gaat hij in kleine stappen omhoog en vraagt of de onderlat los is. Daarna meet hij vier punten, verdeeld over het stuk boven dat punt, vanuit dicht en vanuit open, en vraagt telkens hoe ver het raam onder de onderlat open is. De automaat voor dit rolluik staat zolang op pauze.\n\nVul de raamhoogte in om in cm of inch te meten, of laat leeg om te schatten in % van het raam.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "window_height_cm": "Raamhoogte"
           }
         },
         "cal_table": {
           "title": "Kalibratietabel",
-          "description": "Een rij per modulestand (de stand die de module meldt, %), met de gemeten opening onder de onderlat in % van het raam: omhoog (het rolluik kwam van onder) en omlaag (het kwam van boven). Een cel mag leeg blijven. In één richting zijn minstens twee punten nodig; een richting met minder gebruikt de andere.",
+          "description": "Een rij per modulestand (de stand die de module meldt, %), met de gemeten opening onder de onderlat in % van het raam: omhoog (het rolluik kwam van onder) en omlaag (het kwam van boven). Een cel mag leeg blijven. In één richting zijn minstens twee punten nodig; een richting met minder gebruikt de andere.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "rows": "Gemeten punten",
             "slit_up": "Spleet omhoog",
@@ -455,11 +494,11 @@
         },
         "cal_table_review": {
           "title": "Resultaat",
-          "description": "Modulestand voor 50 % open: {summary}\n\nVerschil tussen de richtingen: {difference} %.\n\nDeze kalibratie opslaan?"
+          "description": "Modulestand voor 50 % open: {summary}\n\nVerschil tussen de richtingen: {difference} %.\n\nDeze kalibratie opslaan?\n\n[ⓘ Documentatie]({docs_url})"
         },
         "contacts": {
           "title": "Raam- en deurcontacten",
-          "description": "Sluit het rolluik nooit voor een open deur, en laat een kier voor een gekanteld raam. Gaat het contact dicht, dan volgt het rolluik na 1 minuut weer zijn regels.",
+          "description": "Sluit het rolluik nooit voor een open deur, en laat een kier voor een gekanteld raam. Gaat het contact dicht, dan volgt het rolluik na 1 minuut weer zijn regels.\n\n[ⓘ Documentatie]({docs_url})",
           "data": {
             "opened_contact": "Contact geopend",
             "tilted_contact": "Contact gekanteld",
@@ -471,6 +510,36 @@
             "tilted_contact": "Aan zolang het raam gekanteld staat.",
             "lockout_position": "Zolang geopend houdt de automaat het rolluik minstens zo hoog.",
             "ventilation_position": "Zolang gekanteld houdt de automaat het rolluik minstens zo hoog. Leeg = de spleetstand."
+          }
+        },
+        "daylight": {
+          "title": "Lichtsensor",
+          "description": "Een lichtsensor voor dit rolluik, bijvoorbeeld bij zijn eigen raam. Leeg: de sensor van de basiscontroller.\n\n[ⓘ Documentatie]({docs_url})",
+          "data": {
+            "light_sensor": "Lichtsensor"
+          },
+          "data_description": {
+            "light_sensor": "Leeg: de sensor van de basiscontroller."
+          }
+        },
+        "daylight_levels": {
+          "title": "Daglicht-overrides",
+          "description": "Leeg (of 'Overnemen') volgt de basisinstellingen. De basiswaarde staat onder elk veld.\n\n[ⓘ Documentatie]({docs_url})",
+          "data": {
+            "light_gate": "Daglicht gebruiken",
+            "morning_lux": "Open vanaf",
+            "dusk_lux": "Schemerstand bij of onder",
+            "evening_lux": "Dicht bij of onder",
+            "light_hold": "Niveau moet aanhouden",
+            "open_latest": "Open niet na"
+          },
+          "data_description": {
+            "light_gate": "Basis: {base_light_gate}.",
+            "morning_lux": "Basis: {base_morning_lux}.",
+            "dusk_lux": "Basis: {base_dusk_lux}.",
+            "evening_lux": "Basis: {base_evening_lux}.",
+            "light_hold": "Basis: {base_light_hold}.",
+            "open_latest": "Basis: {base_open_latest}."
           }
         }
       },
