@@ -50,6 +50,14 @@ input_number:
     unit_of_measurement: W
     mode: box
     initial: 2400
+  outdoor_light:
+    name: Outdoor light
+    min: 0
+    max: 100000
+    step: 10
+    unit_of_measurement: lx
+    mode: box
+    initial: 12000
   outdoor_temperature:
     name: Outdoor temperature
     min: -40
@@ -176,6 +184,12 @@ template:
         state_class: measurement
         unit_of_measurement: W
         state: "{{ states('input_number.pv_power') | float(0) }}"
+      - name: Outdoor light
+        unique_id: demo_outdoor_light
+        device_class: illuminance
+        state_class: measurement
+        unit_of_measurement: lx
+        state: "{{ states('input_number.outdoor_light') | float(0) }}"
       - name: Outdoor temperature
         unique_id: demo_outdoor_temperature
         device_class: temperature

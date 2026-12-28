@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "O controlador base contém as definições de todos os estores. Adicione os estores depois na página da integração.",
+        "description": "O controlador base contém as definições de todos os estores. Adicione os estores depois na página da integração.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "name": "Nome"
         }
@@ -20,7 +20,8 @@
         "data_description": {
           "wind_gust": "Opcional; o limite de tempestade aplica-se à velocidade do vento e às rajadas.",
           "sun_source": "Está sol? A partir da potência FV ou de sensores de luz, nunca ambos. Nenhuma: a entidade de meteorologia; caso contrário, apenas a posição do sol."
-        }
+        },
+        "description": "[ⓘ Documentação]({docs_url})"
       },
       "reconfigure": {
         "title": "Fontes",
@@ -34,11 +35,12 @@
         "data_description": {
           "wind_gust": "Opcional; o limite de tempestade aplica-se à velocidade do vento e às rajadas.",
           "sun_source": "Está sol? A partir da potência FV ou de sensores de luz, nunca ambos. Nenhuma: a entidade de meteorologia; caso contrário, apenas a posição do sol."
-        }
+        },
+        "description": "[ⓘ Documentação]({docs_url})"
       },
       "pv": {
         "title": "Potência FV",
-        "description": "A potência FV indica a intensidade do sol: a integração aprende a potência com céu limpo para cada posição do sol.",
+        "description": "A potência FV indica a intensidade do sol: a integração aprende a potência com céu limpo para cada posição do sol.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "pv_power": "Sensores de potência FV",
           "pv_peak": "Potência de pico FV",
@@ -54,7 +56,7 @@
       },
       "light": {
         "title": "Sensores de luz",
-        "description": "Conta o sensor de luz mais alto. A integração aprende o valor com céu limpo para cada posição do sol; até lá, está sol a partir do limite abaixo.\n\nMáximo dos últimos 30 dias:\n{maxima}\n\nO sol direto dá 50 000–100 000 lx. Um sensor que nunca passa de cerca de 10 000 lx provavelmente satura e não consegue distinguir o sol de uma nuvem brilhante.",
+        "description": "Conta o sensor de luz mais alto. A integração aprende o valor com céu limpo para cada posição do sol; até lá, está sol a partir do limite abaixo.\n\nMáximo dos últimos 30 dias:\n{maxima}\n\nO sol direto dá 50 000–100 000 lx. Um sensor que nunca passa de cerca de 10 000 lx provavelmente satura e não consegue distinguir o sol de uma nuvem brilhante.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "light_sensors": "Sensores de luz",
           "lux_limit": "Sol a partir de (até aprender)"
@@ -83,12 +85,14 @@
           "holidays": "Feriados",
           "winter": "Inverno",
           "language": "Idioma",
-          "away": "Ausente e férias"
-        }
+          "away": "Ausente e férias",
+          "daylight": "Luz do dia"
+        },
+        "description": "[ⓘ Documentação]({docs_url})"
       },
       "storm": {
         "title": "Tempestade e geada",
-        "description": "Numa tempestade, os estores com controlo automático ficam apenas totalmente abertos ou totalmente fechados; com geada não se movem.",
+        "description": "Numa tempestade, os estores com controlo automático ficam apenas totalmente abertos ou totalmente fechados; com geada não se movem.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "storm_wind_limit": "Tempestade: velocidade do vento a partir de",
           "storm_gust_limit": "Tempestade: rajadas a partir de",
@@ -125,11 +129,12 @@
           "hot_day": "Máximo previsto a partir do qual a proteção contra o calor deixa de esperar pela temperatura exterior ou da divisão. Vazio: desligado.",
           "close_delay": "Minutos de sol na janela antes de o estore descer.",
           "open_delay": "Minutos sem sol antes de voltar a subir."
-        }
+        },
+        "description": "[ⓘ Documentação]({docs_url})"
       },
       "schedule": {
         "title": "Horário base",
-        "description": "O horário que cado estore segue, a menos que substitua uma definição na sua própria página de horário.",
+        "description": "O horário que cado estore segue, a menos que substitua uma definição na sua própria página de horário.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "weekday_slit": "Fresta nos dias úteis",
           "weekday_open": "Abrir nos dias úteis",
@@ -162,7 +167,7 @@
       },
       "holidays": {
         "title": "Feriados",
-        "description": "Aos fins de semana e feriados, os horários usam as suas horas de fim de semana. Escolha o calendário com os feriados; os seus feriados são mostrados na página seguinte.",
+        "description": "Aos fins de semana e feriados, os horários usam as suas horas de fim de semana. Escolha o calendário com os feriados; os seus feriados são mostrados na página seguinte.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "holiday_calendar": "Calendário de feriados",
           "weekend_days": "Dias de fim de semana"
@@ -173,7 +178,7 @@
       },
       "holiday_days": {
         "title": "Feriados do calendário",
-        "description": "{count} dias lidos do calendário. Marque os que devem contar como dias normais (todos os anos).\n\nFeriados deste ano:\n{list}",
+        "description": "{count} dias lidos do calendário. Marque os que devem contar como dias normais (todos os anos).\n\nFeriados deste ano:\n{list}\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "holidays_disabled": "Feriados do calendário a ignorar",
           "holidays_extra": "Feriados adicionais",
@@ -187,21 +192,21 @@
       },
       "winter": {
         "title": "Inverno",
-        "description": "O modo de inverno está ativo enquanto a temperatura exterior média das últimas 24 horas estiver abaixo do limite (com o seletor Modo de inverno em auto).",
+        "description": "O modo de inverno está ativo enquanto a temperatura exterior média das últimas 24 horas estiver abaixo do limite (com o seletor Modo de inverno em auto).\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "winter_limit": "Inverno abaixo de (média de 24 horas)"
         }
       },
       "language": {
         "title": "Idioma",
-        "description": "Idioma do cartão e dos nomes das entidades. Os ecrãs de definições e os valores de estado nos cartões do próprio Home Assistant seguem o idioma do seu perfil.",
+        "description": "Idioma do cartão e dos nomes das entidades. Os ecrãs de definições e os valores de estado nos cartões do próprio Home Assistant seguem o idioma do seu perfil.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "language": "Idioma"
         }
       },
       "away": {
         "title": "Ausente e férias",
-        "description": "Quando não está ninguém em casa, a proteção contra o calor começa a temperaturas mais baixas e a proteção contra o ofuscamento é ignorada. Em férias, a casa também conta como ausente, e as horas do horário deslocam-se aleatoriamente por dia e por estore, para que a casa pareça habitada.",
+        "description": "Quando não está ninguém em casa, a proteção contra o calor começa a temperaturas mais baixas e a proteção contra o ofuscamento é ignorada. Em férias, a casa também conta como ausente, e as horas do horário deslocam-se aleatoriamente por dia e por estore, para que a casa pareça habitada.\n\n[ⓘ Documentação]({docs_url})",
         "data": {
           "presence": "Entidade de presença",
           "away_delay": "Ausente após",
@@ -213,6 +218,36 @@
           "away_delay": "Minutos em que não deve estar ninguém em casa antes de a casa contar como ausente. Chegar a casa conta de imediato.",
           "away_heat_offset": "Ambos os limites da proteção contra o calor (exterior e divisão) ficam tanto mais baixos enquanto está ausente.",
           "holiday_shift": "As horas da manhã e da noite deslocam-se um número aleatório de minutos até este valor, mais cedo ou mais tarde, por dia e por estore."
+        }
+      },
+      "daylight": {
+        "title": "Sensor de luz",
+        "description": "Escolhe o sensor de luz (lux) exterior. Vazio: os sensores de luz da fonte solar. Sem sensor de luz, as definições de luz do dia não estão disponíveis.\n\n[ⓘ Documentação]({docs_url})",
+        "data": {
+          "light_sensor": "Sensor de luz"
+        },
+        "data_description": {
+          "light_sensor": "Um sensor de luminosidade exterior. Vazio: os sensores da fonte solar (conta o valor mais alto)."
+        }
+      },
+      "daylight_levels": {
+        "title": "Luz do dia",
+        "description": "Abrir de manhã e fechar à noite conforme a luz. As horas do horário continuam a ser o momento mais cedo; *Abrir não depois de* e *Fechar não depois de* são o mais tarde. Se o nível não for atingido, o estore move-se na mesma.\n\n[ⓘ Documentação]({docs_url})",
+        "data": {
+          "light_gate": "Usar luz do dia",
+          "morning_lux": "Abrir a partir de",
+          "dusk_lux": "Posição de crepúsculo em ou abaixo de",
+          "evening_lux": "Fechar em ou abaixo de",
+          "light_hold": "O nível tem de durar",
+          "open_latest": "Abrir não depois de"
+        },
+        "data_description": {
+          "light_gate": "Desligado: o horário usa só o relógio e o sol.",
+          "morning_lux": "Manhã: o estore abre quando a luz atinge este nível, não antes da hora de abertura.",
+          "dusk_lux": "Vazio: a posição de crepúsculo começa ao pôr do sol, como antes.",
+          "evening_lux": "Noite: o estore fecha quando a luz desce a este nível, não antes de *Fechar não antes de*.",
+          "light_hold": "Minutos que o nível tem de durar, para uma nuvem não mover o estore.",
+          "open_latest": "Vazio: três horas depois da hora de abertura."
         }
       }
     },
@@ -275,7 +310,8 @@
             "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
             "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
             "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
-          }
+          },
+          "description": "[ⓘ Documentação]({docs_url})"
         },
         "settings": {
           "title": "Estore",
@@ -324,7 +360,8 @@
             "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
             "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
             "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
-          }
+          },
+          "description": "[ⓘ Documentação]({docs_url})"
         },
         "reconfigure": {
           "title": "Estore",
@@ -335,12 +372,14 @@
             "horizon": "Horizonte",
             "schedule": "Substituições do horário",
             "schedule_reset": "Repor o horário base",
-            "contacts": "Contactos de janela e porta"
-          }
+            "contacts": "Contactos de janela e porta",
+            "daylight": "Luz do dia (substituições)"
+          },
+          "description": "[ⓘ Documentação]({docs_url})"
         },
         "horizon": {
           "title": "Horizonte",
-          "description": "Defina a elevação mínima do sol para cada direção do sol. Os valores são interpolados entre pontos. Prima «O sol deixou a janela» quando o sol desaparecer atrás de um obstáculo para registar um ponto.",
+          "description": "Defina a elevação mínima do sol para cada direção do sol. Os valores são interpolados entre pontos. Prima «O sol deixou a janela» quando o sol desaparecer atrás de um obstáculo para registar um ponto.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "rows": "Pontos do horizonte"
           },
@@ -350,7 +389,7 @@
         },
         "add_point": {
           "title": "Adicionar um ponto de calibração",
-          "description": "O estore move-se primeiro para fechado (↑) ou aberto (↓), depois para a posição do módulo, e pergunta pela abertura.",
+          "description": "O estore move-se primeiro para fechado (↑) ou aberto (↓), depois para a posição do módulo, e pergunta pela abertura.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "module": "Posição do módulo",
             "direction": "Direção"
@@ -358,25 +397,25 @@
         },
         "cal_measure": {
           "title": "Medir",
-          "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.",
+          "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "opening": "Abertura"
           }
         },
         "cal_lift": {
           "title": "Barra inferior",
-          "description": "Posição do módulo {position} % desde fechado. A barra inferior saiu do peitoril?",
+          "description": "Posição do módulo {position} % desde fechado. A barra inferior saiu do peitoril?\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "lifted": "A barra inferior levantou"
           }
         },
         "cal_review": {
           "title": "Resultado",
-          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %. Até cerca de 2 % o motor é igualmente rápido a subir e a descer; mais de 5 % costuma significar que é mais lento numa direção, e a calibração corrige isso.\n\nGuardar a calibração?"
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %. Até cerca de 2 % o motor é igualmente rápido a subir e a descer; mais de 5 % costuma significar que é mais lento numa direção, e a calibração corrige isso.\n\nGuardar a calibração?\n\n[ⓘ Documentação]({docs_url})"
         },
         "schedule": {
           "title": "Substituições do horário",
-          "description": "Deixe um campo vazio (ou «Herdar») para seguir o horário base; o valor base é mostrado sob cada campo.",
+          "description": "Deixe um campo vazio (ou «Herdar») para seguir o horário base; o valor base é mostrado sob cada campo.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "weekday_slit": "Fresta nos dias úteis",
             "weekday_open": "Abrir nos dias úteis",
@@ -426,7 +465,7 @@
         },
         "calibrate": {
           "title": "Calibrar",
-          "description": "Deixe o assistente mover o estore e pedir medições, ou edite você mesmo os pontos medidos.",
+          "description": "Deixe o assistente mover o estore e pedir medições, ou edite você mesmo os pontos medidos.\n\n[ⓘ Documentação]({docs_url})",
           "menu_options": {
             "cal_assistant": "Assistente",
             "cal_table": "Editar tabela"
@@ -434,14 +473,14 @@
         },
         "cal_assistant": {
           "title": "Calibrar",
-          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.",
+          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "window_height_cm": "Altura da janela"
           }
         },
         "cal_table": {
           "title": "Tabela de calibração",
-          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.",
+          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "rows": "Pontos medidos",
             "slit_up": "Fresta a subir",
@@ -455,11 +494,11 @@
         },
         "cal_table_review": {
           "title": "Resultado",
-          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %.\n\nGuardar esta calibração?"
+          "description": "Posição do módulo para 50 % aberto: {summary}\n\nDiferença entre as direções: {difference} %.\n\nGuardar esta calibração?\n\n[ⓘ Documentação]({docs_url})"
         },
         "contacts": {
           "title": "Contactos de janela e porta",
-          "description": "Nunca fechar o estore à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, o estore volta a seguir as suas regras após 1 minuto.",
+          "description": "Nunca fechar o estore à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, o estore volta a seguir as suas regras após 1 minuto.\n\n[ⓘ Documentação]({docs_url})",
           "data": {
             "opened_contact": "Contacto de aberto",
             "tilted_contact": "Contacto de basculante",
@@ -471,6 +510,36 @@
             "tilted_contact": "Ligado enquanto a janela está basculante.",
             "lockout_position": "Enquanto aberto, o controlo automático mantém o estore pelo menos a esta altura.",
             "ventilation_position": "Enquanto basculante, o controlo automático mantém o estore pelo menos a esta altura. Deixe vazio para a fresta."
+          }
+        },
+        "daylight": {
+          "title": "Sensor de luz",
+          "description": "Um sensor próprio para este estore, por exemplo na sua janela. Vazio: o sensor da base.\n\n[ⓘ Documentação]({docs_url})",
+          "data": {
+            "light_sensor": "Sensor de luz"
+          },
+          "data_description": {
+            "light_sensor": "Vazio: o sensor da base."
+          }
+        },
+        "daylight_levels": {
+          "title": "Luz do dia (substituições)",
+          "description": "Vazio (ou «Herdar») segue as definições base. O valor base aparece sob cada campo.\n\n[ⓘ Documentação]({docs_url})",
+          "data": {
+            "light_gate": "Usar luz do dia",
+            "morning_lux": "Abrir a partir de",
+            "dusk_lux": "Posição de crepúsculo em ou abaixo de",
+            "evening_lux": "Fechar em ou abaixo de",
+            "light_hold": "O nível tem de durar",
+            "open_latest": "Abrir não depois de"
+          },
+          "data_description": {
+            "light_gate": "Base: {base_light_gate}.",
+            "morning_lux": "Base: {base_morning_lux}.",
+            "dusk_lux": "Base: {base_dusk_lux}.",
+            "evening_lux": "Base: {base_evening_lux}.",
+            "light_hold": "Base: {base_light_hold}.",
+            "open_latest": "Base: {base_open_latest}."
           }
         }
       },

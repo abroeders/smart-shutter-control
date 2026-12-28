@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, tzinfo
 from enum import StrEnum
 from functools import lru_cache
-from typing import Any
+from typing import Any, Protocol
 
 from .presence import NoShift, ScheduleShift
 from .sun import SunPosition
@@ -44,6 +44,13 @@ DEFAULT_SCHEDULE: dict[str, Any] = {
     "close_latest": None,
     "open_position": 100,  # %
     "slit_module": 20,  # % module position for the slit when the shutter is not calibrated
+    "light_gate": False,  # daylight gate (#121): morning, dusk and closing wait for the light level
+    "morning_lux": 400,  # lux: open from this level
+    "dusk_lux": None,  # lux: dusk position at or below this level; None: sunset-based
+    "evening_lux": 200,  # lux: close at or below this level
+    "light_hold": 10,  # min the level must last
+    "open_latest": None,  # open at this time at the latest, light or not
+    "light_sensor": None,  # this shutter's own light sensor; None: the base sensors
     "sleep_in_until": "12:00",
     "manual_mode": "until_next_phase",  # until_next_phase, for_duration, ignore
     "manual_duration": 120,  # min
@@ -197,6 +204,18 @@ class HolidayCalendar:
 class Transition:
     at: datetime
     phase: Phase
+
+
+class Schedule(Protocol):
+    """What the rules need of a schedule: the plain `DaySchedule` and the light-gated one both fit."""
+
+    @property
+    def tz(self) -> tzinfo: ...
+
+    def phase_at(self, now: datetime) -> Phase: ...
+    def shifts(self, day: date) -> tuple[int, int]: ...
+    def target(self, phase: Phase) -> int: ...
+    def sleep_in_until(self, now: datetime) -> datetime: ...
 
 
 class DaySchedule:

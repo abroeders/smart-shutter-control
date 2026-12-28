@@ -6,6 +6,13 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-28
+
+### Added
+- Daylight gate: the morning, dusk and closing wait for the level of an outdoor light sensor (base settings
+  and per shutter), with *Open not after* as the latest opening (#121).
+- Every configuration page links to its place on the documentation site (#121).
+
 ## [2026.11.32] - 2026-11-29
 
 ### Added
@@ -544,7 +551,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.32...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.0...HEAD
+[2026.12.0]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.32...2026.12.0
 [2026.11.32]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.31...2026.11.32
 [2026.11.31]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.30...2026.11.31
 [2026.11.30]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.29...2026.11.30

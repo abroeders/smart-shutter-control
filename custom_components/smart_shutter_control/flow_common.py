@@ -166,6 +166,36 @@ INHERIT_CHOICES = (
 )
 
 
+# the daylight gate's settings (#121): kept apart from the schedule page, which must not wipe them
+GATE_KEYS = (
+    "light_gate",
+    "morning_lux",
+    "dusk_lux",
+    "evening_lux",
+    "light_hold",
+    "open_latest",
+    "light_sensor",
+)
+
+
+def daylight_sensor_field() -> dict:
+    """First page of the daylight settings: the light sensor (the sun source's sensors when left empty)."""
+    return {vol.Optional("light_sensor"): _sensor("illuminance")}
+
+
+def daylight_fields(base: bool) -> dict:
+    """Second page, only with a light sensor: the gate switch and its levels; for a shutter all optional."""
+    key = vol.Required if base else vol.Optional
+    return {
+        key("light_gate"): _phase_switch(base),
+        key("morning_lux"): _number(0, 100000, 10, "lx"),
+        vol.Optional("dusk_lux"): _number(0, 100000, 10, "lx"),
+        key("evening_lux"): _number(0, 100000, 10, "lx"),
+        key("light_hold"): _number(0, 120, 1, "min"),
+        vol.Optional("open_latest"): _time(),
+    }
+
+
 def schedule_fields(base: bool) -> dict:
     """The schedule settings; for a shutter every field is optional (empty = the base value)."""
     key = vol.Required if base else vol.Optional
@@ -302,6 +332,10 @@ UNITS = {
     "dusk_position": " %",
     "open_position": " %",
     "slit_module": " %",
+    "morning_lux": " lx",
+    "dusk_lux": " lx",
+    "evening_lux": " lx",
+    "light_hold": " min",
 }
 
 

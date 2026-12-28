@@ -52,6 +52,8 @@ The chain is built in `ShutterController.__init__`; `PositionLimiter` applies th
 | **State** | `ProtectionState` phases open → pending → shading → leaving, shared by heat and glare protection (#3, #95); `DaySchedule` phases night → slit → day → dusk (#4); `ManualDetector` idle → commanded → manual (#5) |
 | **Template / inheritance of settings** | `merged(base, overrides)`: every shutter takes the base schedule unless it overrides a setting (#4) |
 | **Strategy** | `Calibration` (`IdentityCalibration`, `RollerCalibration`), `Curve` (`QuadraticCurve`, `MonotoneCurve`) and `ScheduleShift` (`NoShift`, `RandomShift` on holiday, #51) |
+| **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` (rules depend on the `Schedule` protocol, not on either class) and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
+| **Adapter (documentation links)** | `DocsLinks` adds the documentation URL of a step to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
 | **Decorator (floor)** | `raise_to` puts the window and door contacts' floor over the chain's decision without the rules knowing about it (#49) |
 | **Factory method** | `fit_curve` picks the roller model or the monotone fallback; `RollerCalibration.from_data`; `build_rules` builds a shutter's rule chain (#96); `ShutterSettings.from_data` |
 | **Adapter** | `CoverAdapter` is the only code that moves a physical cover; the ends (100, 0) go by `open_cover`/`close_cover` when the cover supports them, so the module runs to its limit switch |
@@ -1868,3 +1870,112 @@ stateDiagram-v2
     Away --> Waiting: Holiday off, nobody home for less than Away after
     Away --> Home: Holiday off, somebody home
 ```
+
+## 16. Daylight gate and documentation links (#121)
+
+### 16.1 Classes
+
+```mermaid
+classDiagram
+    class Schedule {
+        <<protocol>>
+        +tz
+        +phase_at(now) Phase
+        +shifts(day)
+        +target(phase) int
+        +sleep_in_until(now)
+    }
+    class DaySchedule {
+        +transitions(day) list~Transition~
+        +phase_at(now) Phase
+        +next_change(now)
+    }
+    class GatedSchedule {
+        +settings GateSettings
+        +released dict
+        +phase_at(now) Phase
+        +state(now) GateState
+        +to_dict() dict
+    }
+    class GateSettings {
+        +morning_lux
+        +dusk_lux
+        +evening_lux
+        +hold
+        +open_latest
+        +from_values(values)
+    }
+    class GateState {
+        <<enumeration>>
+        off
+        waiting
+        passed
+        fallback
+    }
+    class ScheduleRule
+    class SleepInRule
+    class ShutterController {
+        +light() tuple
+        +light_gate() dict
+    }
+    class BaseCoordinator {
+        +light_level() tuple
+    }
+    DaySchedule ..|> Schedule
+    GatedSchedule ..|> Schedule
+    GatedSchedule o-- DaySchedule : wraps
+    GatedSchedule --> GateSettings
+    GatedSchedule --> GateState
+    ScheduleRule --> Schedule
+    SleepInRule --> Schedule
+    ShutterController *-- GatedSchedule
+    ShutterController ..> BaseCoordinator : base light level
+    class DocsLinks {
+        +docs_flow
+        +async_show_form()
+        +async_show_menu()
+        +async_show_progress()
+    }
+    DocsLinks <|-- SmartShutterControlConfigFlow
+    DocsLinks <|-- SmartShutterControlOptionsFlow
+    DocsLinks <|-- ShutterSubentryFlow
+```
+
+### 16.2 The evening close
+
+```mermaid
+sequenceDiagram
+    participant C as BaseCoordinator
+    participant SC as ShutterController
+    participant R as ScheduleRule
+    participant G as GatedSchedule
+    participant S as RuntimeStore
+    C->>SC: async_evaluate (tick or sensor change)
+    SC->>R: propose(ctx)
+    R->>G: phase_at(now)
+    G->>SC: light() (own sensor, else the base's)
+    SC-->>G: lux, has sensor
+    G->>G: scheduled time reached, level held for the hold time
+    G->>S: save the release (once a day)
+    G-->>R: night
+    R-->>SC: Decision(0, schedule)
+```
+
+### 16.3 A gated change
+
+```mermaid
+stateDiagram-v2
+    [*] --> Scheduled
+    Scheduled --> Waiting: scheduled time reached
+    Waiting --> Released: level held for the hold time
+    Waiting --> Fallback: Open not after / Close not after reached
+    Released --> Scheduled: next day
+    Fallback --> Scheduled: next day
+```
+
+### 16.4 Opening a documentation page
+
+`DocsLinks` fills `description_placeholders["docs_url"]` from `docs_url(flow, step_id)`. The translations end
+every step description with `[ⓘ Documentation]({docs_url})`; Home Assistant renders it as a Markdown link
+that opens in a new tab. `tests/test_docs_links.py` checks that every step of the flows has an entry and that
+every page and anchor exists in `docs/`.

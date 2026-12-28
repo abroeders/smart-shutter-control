@@ -96,6 +96,24 @@ stateDiagram-v2
 Weekend days and holidays use the weekend times. With *Not before sunrise* the morning waits for the sun.
 Sunrise and sunset are computed from your Home Assistant location.
 
+### Daylight gate
+
+With the [daylight gate](configuration.md#daylight-gate) the morning, dusk and night changes wait for the
+light level of an outdoor sensor. The scheduled time is the earliest moment; the change happens when the level
+has held for the hold time, and at the latest at *Open not after* or *Close not after*.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Waiting: scheduled time reached
+    Waiting --> Released: level held for the hold time
+    Waiting --> Fallback: latest time reached
+    Released --> [*]: next day
+    Fallback --> [*]: next day
+```
+
+Once released, a change stays released for that day: the light level is no longer looked at. Without a light
+sensor, with an unreadable sensor at the latest time, or with the gate off, the schedule runs as it always did.
+
 ## Sun on the window
 
 The integration computes the sun's position (NOAA algorithm, about 0.1°) and the angle of incidence `i`

@@ -38,6 +38,11 @@ jobs:
             pip install pytest-homeassistant-custom-component pytest-cov
           fi
           pip show homeassistant | grep ^Version
+      - name: Keep habluetooth below 10 (#130)
+        if: matrix.ha == 'latest'
+        # habluetooth 10 dropped recover_adapter, which the test plugin patches
+        run: |
+          pip install --only-binary :all: --no-deps --require-hashes -r requirements-ci-latest.txt
       # both test folders in one run; fails below the minimum coverage in pyproject.toml (#99)
       - run: pytest -p no:cacheprovider --cov
       - name: Type check (mypy) against the minimum version (#92)
