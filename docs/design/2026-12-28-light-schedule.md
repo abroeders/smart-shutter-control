@@ -97,15 +97,21 @@ noon do not re-close the shutter, and a restart does not repeat the wait. The re
 ### Intuitive setup and help links
 
 - Every new field gets a short `data_description` (what it does, unit, example value) and sensible defaults
-  (morning 400 lx, dusk and evening 200 lx, hold 10 min); the gate is off until switched on, and the lux fields
-  are only shown when it is on.
+  (morning 400 lx, dusk and evening 200 lx, hold 10 min). The gate is off until switched on.
+- **No light sensor, no lux settings.** Home Assistant forms cannot grey out a field, so the fields are left
+  out instead: the lux fields (base and per shutter) only appear when a light sensor is available (base sensor,
+  or the shutter's own) *and* the gate is on. Without a sensor the step shows a note instead (*Add a light
+  sensor in the base settings to use daylight*) with a link to the documentation. At runtime the gate is
+  forced off for a shutter without a usable sensor, whatever is stored: defaults are never applied, and the
+  schedule behaves as today. Removing the last sensor therefore switches the gate off without losing the
+  stored values.
 - Help links: Home Assistant forms cannot place an icon next to a single field, so each step gets an
   **ⓘ Documentation** link in its description (and in the `data_description` of the tricky fields), pointing at
   the matching heading on the documentation site. The links are Markdown, so Home Assistant opens them in a
   new browser tab. The URL is built from `site_url` and a per-step anchor map in one place
   (`docs_links.py`, Adapter); anchors are checked by a test against the headings in `docs/*.md`, so a renamed
-  heading breaks CI instead of the link. Applying this to all existing steps is a follow-up issue; this
-  feature adds the links for the schedule and daylight-gate steps and the helper for the rest.
+  heading breaks CI instead of the link. **All existing steps get their link in this feature** (base setup, sources, options pages,
+  shutter subentry steps, calibration), not only the new ones.
 - Documentation site: new section *Daylight gate* in `configuration.md` and `how-it-works.md`, entity
   attributes in `entities.md`, an FAQ entry, and screenshots of the new fields.
 
@@ -114,9 +120,9 @@ noon do not re-close the shutter, and a restart does not repeat the wait. The re
 - Morning waits for lux, releases after the hold time, caps at *Open not after*, never before the open time.
 - Evening closes at the lux drop, never before *Close not before*, caps at *Close not after*.
 - Latch: no re-close after the release; restore after restart; reset next day.
-- Sensor unavailable → fallback times; gate off → identical to today (existing schedule tests unchanged).
+- No sensor configured → gate forced off, lux fields hidden, stored values kept; sensor unavailable → fallback times; gate off → identical to today (existing schedule tests unchanged).
 - Holiday shift after the cap; slit phase on and off; polar day.
-- HA: options flow, sensor attributes, translations en/nl.
+- HA: options flow, sensor attributes, translations en/nl; every flow step has a documentation link and every anchor exists (`tests/test_docs_links.py`).
 
 ## 6. Decisions
 
