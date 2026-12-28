@@ -187,7 +187,9 @@ NOTO = (
     "&family=Noto+Sans+Thai&display=block"
 )
 # the ⓘ of the documentation links (#121): the system has no font with it
-SYMBOLS = "https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=block"
+SYMBOLS = (
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=block"
+)
 SYMBOL_FONTS = "Roboto, 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif"
 FONTS = "Roboto, 'Noto Sans SC', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans Thai', sans-serif"
 
@@ -239,7 +241,10 @@ class Browser:
         self.page.evaluate(ALONE)
         self.page.add_style_tag(url=SYMBOLS)
         self.page.add_style_tag(
-            content=f":root {{ --ha-font-family-body: {SYMBOL_FONTS}; --mdc-typography-font-family: {SYMBOL_FONTS}; }}"
+            content=(
+                f":root {{ --ha-font-family-body: {SYMBOL_FONTS};"
+                f" --mdc-typography-font-family: {SYMBOL_FONTS}; }}"
+            )
         )
         self.page.evaluate("document.fonts.ready")
         self.page.wait_for_timeout(500)

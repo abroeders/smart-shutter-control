@@ -52,7 +52,7 @@ The chain is built in `ShutterController.__init__`; `PositionLimiter` applies th
 | **State** | `ProtectionState` phases open → pending → shading → leaving, shared by heat and glare protection (#3, #95); `DaySchedule` phases night → slit → day → dusk (#4); `ManualDetector` idle → commanded → manual (#5) |
 | **Template / inheritance of settings** | `merged(base, overrides)`: every shutter takes the base schedule unless it overrides a setting (#4) |
 | **Strategy** | `Calibration` (`IdentityCalibration`, `RollerCalibration`), `Curve` (`QuadraticCurve`, `MonotoneCurve`) and `ScheduleShift` (`NoShift`, `RandomShift` on holiday, #51) |
-| **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
+| **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` (rules depend on the `Schedule` protocol, not on either class) and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
 | **Adapter (documentation links)** | `DocsLinks` adds the documentation URL of a step to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
 | **Decorator (floor)** | `raise_to` puts the window and door contacts' floor over the chain's decision without the rules knowing about it (#49) |
 | **Factory method** | `fit_curve` picks the roller model or the monotone fallback; `RollerCalibration.from_data`; `build_rules` builds a shutter's rule chain (#96); `ShutterSettings.from_data` |
@@ -1877,6 +1877,14 @@ stateDiagram-v2
 
 ```mermaid
 classDiagram
+    class Schedule {
+        <<protocol>>
+        +tz
+        +phase_at(now) Phase
+        +shifts(day)
+        +target(phase) int
+        +sleep_in_until(now)
+    }
     class DaySchedule {
         +transitions(day) list~Transition~
         +phase_at(now) Phase
@@ -1913,11 +1921,13 @@ classDiagram
     class BaseCoordinator {
         +light_level() tuple
     }
+    DaySchedule ..|> Schedule
+    GatedSchedule ..|> Schedule
     GatedSchedule o-- DaySchedule : wraps
     GatedSchedule --> GateSettings
     GatedSchedule --> GateState
-    ScheduleRule --> GatedSchedule
-    SleepInRule --> GatedSchedule
+    ScheduleRule --> Schedule
+    SleepInRule --> Schedule
     ShutterController *-- GatedSchedule
     ShutterController ..> BaseCoordinator : base light level
     class DocsLinks {

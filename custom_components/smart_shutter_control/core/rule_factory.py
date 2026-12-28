@@ -13,7 +13,7 @@ from .lock import Lock, LockRule
 from .manual import ManualPause, ManualPauseRule
 from .model import ShutterContext
 from .rules import RuleChain
-from .schedule import DaySchedule
+from .schedule import Schedule
 from .weather import FrostRule, StormRule, TemperatureLimitRule
 from .winter import WinterRule
 
@@ -32,7 +32,7 @@ class ShutterRules:
 
 
 def build_rules(
-    schedule: DaySchedule,
+    schedule: Schedule,
     values: Mapping[str, Any],
     sun: SunSettings,
     sleep_in: SleepIn,

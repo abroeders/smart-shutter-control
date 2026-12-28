@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, tzinfo
 from enum import StrEnum
 from functools import lru_cache
-from typing import Any
+from typing import Any, Protocol
 
 from .presence import NoShift, ScheduleShift
 from .sun import SunPosition
@@ -204,6 +204,18 @@ class HolidayCalendar:
 class Transition:
     at: datetime
     phase: Phase
+
+
+class Schedule(Protocol):
+    """What the rules need of a schedule: the plain `DaySchedule` and the light-gated one both fit."""
+
+    @property
+    def tz(self) -> tzinfo: ...
+
+    def phase_at(self, now: datetime) -> Phase: ...
+    def shifts(self, day: date) -> tuple[int, int]: ...
+    def target(self, phase: Phase) -> int: ...
+    def sleep_in_until(self, now: datetime) -> datetime: ...
 
 
 class DaySchedule:

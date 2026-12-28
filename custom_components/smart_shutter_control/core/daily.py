@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from .model import Decision, Reason, ShutterContext
-from .schedule import DaySchedule, Phase
+from .schedule import Phase, Schedule
 
 
 def moment(epoch: float) -> datetime:
@@ -20,7 +20,7 @@ class ScheduleRule:
     priority = 60
     name = "schedule"
 
-    def __init__(self, schedule: DaySchedule, slit_module: Callable[[], int]) -> None:
+    def __init__(self, schedule: Schedule, slit_module: Callable[[], int]) -> None:
         self.schedule = schedule
         self.slit_module = slit_module
         self.why: tuple[str, dict] | None = None  # (#56)
@@ -58,7 +58,7 @@ class SleepInRule:
     priority = 30
     name = "sleep_in"
 
-    def __init__(self, sleep_in: SleepIn, schedule: DaySchedule) -> None:
+    def __init__(self, sleep_in: SleepIn, schedule: Schedule) -> None:
         self.sleep_in = sleep_in
         self.schedule = schedule
         self.why: tuple[str, dict] | None = None  # (#56)

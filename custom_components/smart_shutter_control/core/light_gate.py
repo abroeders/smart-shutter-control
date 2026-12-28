@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, tzinfo
 from enum import StrEnum
 from typing import Any
 
@@ -96,8 +96,21 @@ class GatedSchedule:
         self._since: dict[str, datetime] = {}
         self.last_lux: float | None = None
 
-    def __getattr__(self, name: str) -> Any:  # transitions, shifts, tz, target, sleep_in_until, values …
+    def __getattr__(self, name: str) -> Any:  # transitions, values …
         return getattr(self.schedule, name)
+
+    @property
+    def tz(self) -> tzinfo:
+        return self.schedule.tz
+
+    def shifts(self, day: date) -> tuple[int, int]:
+        return self.schedule.shifts(day)
+
+    def target(self, phase: Phase) -> int:
+        return self.schedule.target(phase)
+
+    def sleep_in_until(self, now: datetime) -> datetime:
+        return self.schedule.sleep_in_until(now)
 
     # --- persistence -----------------------------------------------------------------------------
     def to_dict(self) -> dict[str, Any]:
