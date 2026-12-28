@@ -12,6 +12,7 @@ from homeassistant.config_entries import (
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_LIGHT,
     CONF_WIND_GUST,
     CONF_WIND_SPEED,
     DEFAULT_OPTIONS,
@@ -46,11 +47,15 @@ from .const import (
     PRESENCE_DOMAINS,
 )
 from .core.schedule import DEFAULT_SCHEDULE, HolidayCalendar, merged, parse_holidays, weekend_set
+from .docs_links import DocsLinks
 from .flow_common import (
+    GATE_KEYS,
     _number,
     _shown_form,
     _stored_input,
     _with_defaults,
+    daylight_fields,
+    daylight_sensor_field,
     schedule_fields,
 )
 from .providers import read_calendar
@@ -95,13 +100,16 @@ def _disable_field(calendar: HolidayCalendar, current: dict[str, Any]) -> dict:
     }
 
 
-class SmartShutterControlOptionsFlow(OptionsFlow):
+class SmartShutterControlOptionsFlow(DocsLinks, OptionsFlow):
     """One page per subject; later issues add their pages to the menu."""
+
+    docs_flow = "options"
+    _sensor_choice: dict[str, Any] | None = None  # the daylight sensor picked on the first page
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         return self.async_show_menu(
             step_id="init",
-            menu_options=["schedule", "holidays", "sun", "storm", "winter", "away", "language"],
+            menu_options=["schedule", "daylight", "holidays", "sun", "storm", "winter", "away", "language"],
         )
 
     async def async_step_language(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -130,9 +138,35 @@ class SmartShutterControlOptionsFlow(OptionsFlow):
         fields = schedule_fields(base=True)
         if user_input is not None:
             user_input = _stored_input(self.hass, fields, user_input, base)
-            schedule = {k: user_input.get(k) for k in DEFAULT_SCHEDULE}
+            schedule = {k: user_input.get(k) for k in DEFAULT_SCHEDULE if k not in GATE_KEYS}
+            schedule |= {k: base.get(k) for k in GATE_KEYS}  # the daylight page's settings stay
             return self.async_create_entry(data={**current, OPT_SCHEDULE: schedule})
         return self.async_show_form(step_id="schedule", data_schema=_shown_form(self.hass, fields, base))
+
+    # --- daylight gate (#121): a sensor page, then the levels page when there is a sensor --------------
+    def _save_daylight(self, values: dict[str, Any]) -> ConfigFlowResult:
+        current = {**DEFAULT_OPTIONS, **self.config_entry.options}
+        schedule = {**merged(current.get(OPT_SCHEDULE), None), **values}
+        return self.async_create_entry(data={**current, OPT_SCHEDULE: schedule})
+
+    async def async_step_daylight(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        current = {**DEFAULT_OPTIONS, **self.config_entry.options}
+        base = merged(current.get(OPT_SCHEDULE), None)
+        fields = daylight_sensor_field()
+        if user_input is not None:
+            self._sensor_choice = {"light_sensor": user_input.get("light_sensor") or None}
+            if user_input.get("light_sensor") or self.config_entry.data.get(CONF_LIGHT):
+                return await self.async_step_daylight_levels()
+            return self._save_daylight({**self._sensor_choice, "light_gate": False})
+        return self.async_show_form(step_id="daylight", data_schema=_with_defaults(fields, base))
+
+    async def async_step_daylight_levels(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        base = merged({**DEFAULT_OPTIONS, **self.config_entry.options}.get(OPT_SCHEDULE), None)
+        fields = daylight_fields(base=True)
+        if user_input is not None:
+            values = {k: user_input.get(k) for k in fields}
+            return self._save_daylight({**(self._sensor_choice or {}), **values})
+        return self.async_show_form(step_id="daylight_levels", data_schema=_with_defaults(fields, base))
 
     async def async_step_holidays(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Step 1: the calendar and the weekend days. The holidays of that calendar follow on step 2."""

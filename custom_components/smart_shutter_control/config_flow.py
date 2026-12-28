@@ -26,6 +26,7 @@ from .const import (
     DOMAIN,
     SUBENTRY_SHUTTER,
 )
+from .docs_links import DocsLinks
 from .flow_common import (
     SOURCES,
     SUN_FIELDS,
@@ -36,8 +37,9 @@ from .recorder_stats import lux_maxima
 from .subentry_flow import ShutterSubentryFlow
 
 
-class SmartShutterControlConfigFlow(ConfigFlow, domain=DOMAIN):
+class SmartShutterControlConfigFlow(DocsLinks, ConfigFlow, domain=DOMAIN):
     VERSION = 1
+    docs_flow = "config"
 
     def __init__(self) -> None:
         self._name = DEFAULT_NAME

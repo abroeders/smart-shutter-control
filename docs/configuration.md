@@ -95,6 +95,48 @@ The base schedule: every shutter follows it unless it overrides a setting (see
 | Same, sunrise 08:40 | the slit would start at 08:40, together with the day: the slit is skipped, night goes straight to day at 08:40 |
 | Sunday | the weekend times: slit 10:00, day 10:30 |
 
+### Daylight gate
+
+Open in the morning and close in the evening on how light it is outside, not only on the clock. The gate
+only **delays** a change of the [schedule](#schedule); it never makes it earlier. It needs an outdoor light
+sensor (lux). It has two pages:
+
+![Daylight sensor page](images/ha-config-daylight-sensor.png)
+
+![Daylight levels page](images/ha-config-daylight.png)
+
+1. **Light sensor**: one outdoor illuminance sensor. Empty: the light sensors of the sun source are used
+   (the highest value counts). Without any light sensor the second page is not offered and the schedule
+   works as before.
+2. **Daylight** (only with a light sensor):
+
+| Setting | Default | Effect |
+|---|---|---|
+| Use daylight | off | off: the schedule uses the clock and the sun only |
+| Open from | 400 lx | morning: the shutter opens when the light is at least this high, **not before** the open time of the schedule |
+| Dusk position at or below | – | the dusk position starts when the light drops to this level instead of at sunset; empty: sunset as before |
+| Close at or below | 200 lx | evening: the shutter closes when the light drops to this level, **not before** *Close not before* |
+| Level must last | 10 min | the level must hold this long, so a passing cloud does not move the shutter |
+| Open not after | – | the shutter opens at this time even if it is still dark; empty: three hours after the open time |
+
+*Close not after* is the latest closing time; empty: two hours after the scheduled closing time. When the
+level is not reached by then, the shutter moves anyway.
+
+Each change is released **once per day**: after the shutter opened, a dark cloud at noon does not close it
+again, and a restart does not repeat the wait. Heat and glare protection still work on top of the schedule.
+
+**Example** (*Open from* 400 lx, hold 10 min, open time 07:00, *Open not after* 09:30):
+
+| Situation | Result |
+|---|---|
+| 07:00, 150 lx | the shutter stays closed |
+| 07:38 the level reached 400 lx | 07:48: the level held 10 minutes, the shutter opens |
+| A very dark winter day, never above 400 lx | the shutter opens at 09:30 |
+| Evening, *Close at or below* 200 lx, *Close not before* 17:30, dark at 16:50 | the shutter closes at 17:30 |
+
+The sensor *Next action* shows the gate in the attribute `light_gate` (`off`, `waiting`, `passed` or
+`fallback`), the light level in `light_level` and the release times in `light_released`.
+
 ### Holidays
 
 On weekend days and holidays the schedules use their weekend times. The page has two steps.
@@ -191,7 +233,7 @@ language shows English.
 
 *Reconfigure* opens a menu: **Settings**, **Schedule overrides**, **Reset to the base schedule**,
 **Calibrate** (the assistant, or a table of the measured points; see [Calibration](calibration.md)),
-**Add a calibration point**, **Horizon** and **Window and door contacts**.
+**Daylight overrides**, **Add a calibration point**, **Horizon** and **Window and door contacts**.
 
 ### Settings
 
@@ -262,6 +304,15 @@ then follows the base schedule, whose value is shown under the field. Fill in a 
 setting. *Reset to the base schedule* clears all overrides of the shutter.
 
 The sensor *Next action* has an attribute `overrides` listing what the shutter overrides.
+
+### Daylight overrides
+
+![A shutter's daylight overrides](images/ha-config-shutter-daylight.png)
+
+The [daylight gate](#daylight-gate) per shutter, on two pages. **Light sensor**: a sensor of its own for this
+shutter (for example at its own window); empty means the base sensor. Without a light sensor anywhere the
+second page is not offered. **Daylight overrides**: *Use daylight* (inherit, on or off) and every level of
+the base page. Empty or *Inherit* follows the base settings, whose value is shown under the field.
 
 ## Examples
 

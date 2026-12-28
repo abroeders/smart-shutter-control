@@ -23,6 +23,7 @@ from .core.contacts import Floor, OpeningGuard, Target, raise_to
 from .core.daily import SleepIn
 from .core.heat import SunSettings
 from .core.horizon import Horizon
+from .core.light_gate import GatedSchedule, GateSettings, GateState
 from .core.limits import PositionLimiter
 from .core.lock import Lock, LockMode
 from .core.manual import ManualDetector, ManualPause, matches
@@ -47,6 +48,7 @@ KEY_GLARE_PROTECTION = "glare_protection"
 KEY_GLARE_POSITION = "glare_position"
 KEY_GLARE_FROM = "glare_from"
 KEY_SLEEP_IN = "sleep_in"
+KEY_LIGHT_GATE = "light_gate"
 KEY_PAUSE = "pause"
 KEY_LOCK = "lock"  # set by an automation (#52)
 KEY_POSITION = "position"  # the last command and direction (#75)
@@ -74,6 +76,7 @@ class ShutterController:
         calendar: HolidayCalendar | None = None,
         safety: dict | None = None,
         shift: Callable[[str], ScheduleShift] | None = None,
+        base_lux: Callable[[], tuple[float | None, bool]] | None = None,
     ) -> None:
         self.hass = hass
         self.id = subentry.subentry_id
@@ -95,13 +98,23 @@ class ShutterController:
 
         # schedule (#4): the base schedule with this shutter's overrides
         self.schedule_values = merged(base_schedule, settings.schedule_overrides)
-        self.schedule = DaySchedule(
+        self.base_lux = base_lux or (lambda: (None, False))
+        plain = DaySchedule(
             self.schedule_values,
             SunTimes(hass.config.latitude, hass.config.longitude),
             calendar or HolidayCalendar(),
             dt_util.get_default_time_zone(),  # not ZoneInfo(...): that can read from disk (#87)
             (lambda: shift(self.id)) if shift else None,  # random shifts on holiday (#51)
         )
+        # daylight gate (#121): the morning, dusk and closing wait for the light level
+        self.schedule = GatedSchedule(
+            plain,
+            GateSettings.from_values(self.schedule_values),
+            lambda: self._light()[0],
+            lambda: self._light()[1],
+            store.get(self.id, KEY_LIGHT_GATE),
+        )
+        self.schedule.on_change = self._save_light_gate
         stored_sleep = store.get(self.id, KEY_SLEEP_IN) or {}
         self.sleep_in = SleepIn(bool(stored_sleep.get("armed")), float(stored_sleep.get("armed_at", 0.0)))
         self.sleep_in.on_change = self._save_sleep_in
@@ -142,6 +155,30 @@ class ShutterController:
 
     def set_sleep_in(self, on: bool) -> None:
         self.sleep_in.arm(on, time.time())
+
+    def _light(self) -> tuple[float | None, bool]:
+        """The light level for the gate and whether there is a sensor: this shutter's own, else the base's."""
+        own = self.schedule_values.get("light_sensor")
+        if not own:
+            return self.base_lux()
+        state = self.hass.states.get(own)
+        try:
+            return (float(state.state) if state else None), True
+        except ValueError:
+            return None, True
+
+    def _save_light_gate(self) -> None:
+        self.store.set(self.id, KEY_LIGHT_GATE, self.schedule.to_dict())
+
+    def light_gate(self) -> dict[str, Any]:
+        """For the schedule sensor: the state of the daylight gate."""
+        now = datetime.now(UTC)
+        state = self.schedule.state(now)
+        out: dict[str, Any] = {"light_gate": state.value}
+        if state is not GateState.OFF:
+            out["light_level"] = self.schedule.last_lux
+            out["light_released"] = {k: v.isoformat() for k, v in self.schedule.released.items()}
+        return out
 
     def _save_sleep_in(self) -> None:
         self.store.set(
@@ -534,6 +571,7 @@ class ShutterController:
                 for t in self.next_changes(3)[1:]
             ],
             "overrides": self.overrides(),
+            **self.light_gate(),
         }
 
     def diagnostics(self) -> dict[str, Any]:

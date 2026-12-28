@@ -110,6 +110,15 @@ below 10 000 lx. Use an outdoor sensor that reaches 50 000 lx or more, or choose
 A sheltered wind meter reads low. The storm page shows the highest values of the last 30 days; set the
 limits from those. A gust value from a weather service is often more representative.
 
+**The shutters open or close later than the schedule says. Why?**
+With the [daylight gate](configuration.md#daylight-gate) on, a change waits for the light level. The sensor
+*Next action* shows `light_gate`: `waiting` means the level is not reached yet. It moves anyway at *Open not
+after* or *Close not after*.
+
+**Can I use the gate without a light sensor?**
+No. The daylight pages only offer their settings with a light sensor, either the base one or one of the
+shutter. Without one the schedule works on the clock and the sun.
+
 ## Troubleshooting
 
 | Problem | Check |

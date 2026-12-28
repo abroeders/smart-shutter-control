@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "Il controller base contiene le impostazioni di tutte le tapparelle. Aggiungi le tapparelle in seguito dalla pagina dell'integrazione.",
+        "description": "Il controller base contiene le impostazioni di tutte le tapparelle. Aggiungi le tapparelle in seguito dalla pagina dell'integrazione.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "name": "Nome"
         }
@@ -20,7 +20,8 @@
         "data_description": {
           "wind_gust": "Facoltativo; il limite di tempesta si applica alla velocità del vento e alle raffiche.",
           "sun_source": "C'è il sole? Dalla potenza FV o da sensori di luce, mai entrambi. Nessuna: l'entità meteo, altrimenti solo la posizione del sole."
-        }
+        },
+        "description": "[ⓘ Documentazione]({docs_url})"
       },
       "reconfigure": {
         "title": "Sorgenti",
@@ -34,11 +35,12 @@
         "data_description": {
           "wind_gust": "Facoltativo; il limite di tempesta si applica alla velocità del vento e alle raffiche.",
           "sun_source": "C'è il sole? Dalla potenza FV o da sensori di luce, mai entrambi. Nessuna: l'entità meteo, altrimenti solo la posizione del sole."
-        }
+        },
+        "description": "[ⓘ Documentazione]({docs_url})"
       },
       "pv": {
         "title": "Potenza FV",
-        "description": "La potenza FV indica quanto splende il sole: l'integrazione impara la potenza a cielo sereno per ogni posizione del sole.",
+        "description": "La potenza FV indica quanto splende il sole: l'integrazione impara la potenza a cielo sereno per ogni posizione del sole.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "pv_power": "Sensori di potenza FV",
           "pv_peak": "Potenza di picco FV",
@@ -54,7 +56,7 @@
       },
       "light": {
         "title": "Sensori di luce",
-        "description": "Conta il sensore di luce più alto. L'integrazione impara il valore a cielo sereno per ogni posizione del sole; fino ad allora c'è il sole a partire dal limite qui sotto.\n\nMassimo degli ultimi 30 giorni:\n{maxima}\n\nIl sole diretto dà 50 000–100 000 lx. Un sensore che non supera mai circa 10 000 lx probabilmente si satura e non distingue il sole da una nuvola luminosa.",
+        "description": "Conta il sensore di luce più alto. L'integrazione impara il valore a cielo sereno per ogni posizione del sole; fino ad allora c'è il sole a partire dal limite qui sotto.\n\nMassimo degli ultimi 30 giorni:\n{maxima}\n\nIl sole diretto dà 50 000–100 000 lx. Un sensore che non supera mai circa 10 000 lx probabilmente si satura e non distingue il sole da una nuvola luminosa.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "light_sensors": "Sensori di luce",
           "lux_limit": "Soleggiato da (finché non impara)"
@@ -83,12 +85,14 @@
           "holidays": "Festività",
           "winter": "Inverno",
           "language": "Lingua",
-          "away": "Assenza e vacanza"
-        }
+          "away": "Assenza e vacanza",
+          "daylight": "Luce del giorno"
+        },
+        "description": "[ⓘ Documentazione]({docs_url})"
       },
       "storm": {
         "title": "Tempesta e gelo",
-        "description": "In caso di tempesta le tapparelle con controllo automatico sono solo completamente aperte o completamente chiuse; con il gelo non si muovono.",
+        "description": "In caso di tempesta le tapparelle con controllo automatico sono solo completamente aperte o completamente chiuse; con il gelo non si muovono.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "storm_wind_limit": "Tempesta: velocità del vento da",
           "storm_gust_limit": "Tempesta: raffiche da",
@@ -125,11 +129,12 @@
           "hot_day": "Massimo previsto da cui la protezione dal caldo non aspetta più la temperatura esterna o della stanza. Vuoto: disattivato.",
           "close_delay": "Minuti di sole sulla finestra prima che la tapparella scenda.",
           "open_delay": "Minuti senza sole prima che risalga."
-        }
+        },
+        "description": "[ⓘ Documentazione]({docs_url})"
       },
       "schedule": {
         "title": "Programma base",
-        "description": "Il programma che ogni tapparella segue, a meno che non sostituisca un'impostazione nella propria pagina del programma.",
+        "description": "Il programma che ogni tapparella segue, a meno che non sostituisca un'impostazione nella propria pagina del programma.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "weekday_slit": "Fessura nei giorni feriali",
           "weekday_open": "Apertura nei giorni feriali",
@@ -162,7 +167,7 @@
       },
       "holidays": {
         "title": "Festività",
-        "description": "Nei giorni del fine settimana e nelle festività i programmi usano gli orari del fine settimana. Scegli il calendario con le festività; le sue festività sono mostrate nella pagina successiva.",
+        "description": "Nei giorni del fine settimana e nelle festività i programmi usano gli orari del fine settimana. Scegli il calendario con le festività; le sue festività sono mostrate nella pagina successiva.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "holiday_calendar": "Calendario delle festività",
           "weekend_days": "Giorni del fine settimana"
@@ -173,7 +178,7 @@
       },
       "holiday_days": {
         "title": "Festività del calendario",
-        "description": "{count} giorni letti dal calendario. Seleziona quelli che devono contare come giorni normali (ogni anno).\n\nFestività di quest'anno:\n{list}",
+        "description": "{count} giorni letti dal calendario. Seleziona quelli che devono contare come giorni normali (ogni anno).\n\nFestività di quest'anno:\n{list}\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "holidays_disabled": "Festività del calendario da ignorare",
           "holidays_extra": "Festività aggiuntive",
@@ -187,21 +192,21 @@
       },
       "winter": {
         "title": "Inverno",
-        "description": "La modalità inverno è attiva finché la temperatura esterna media delle ultime 24 ore è sotto il limite (con il selettore Modalità inverno su auto).",
+        "description": "La modalità inverno è attiva finché la temperatura esterna media delle ultime 24 ore è sotto il limite (con il selettore Modalità inverno su auto).\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "winter_limit": "Inverno sotto (media su 24 ore)"
         }
       },
       "language": {
         "title": "Lingua",
-        "description": "Lingua della scheda e dei nomi delle entità. Le schermate delle impostazioni e i valori di stato nelle schede di Home Assistant seguono la lingua del tuo profilo.",
+        "description": "Lingua della scheda e dei nomi delle entità. Le schermate delle impostazioni e i valori di stato nelle schede di Home Assistant seguono la lingua del tuo profilo.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "language": "Lingua"
         }
       },
       "away": {
         "title": "Assenza e vacanza",
-        "description": "Quando non c'è nessuno in casa, la protezione dal caldo parte a temperature più basse e la protezione antiabbagliamento viene saltata. In vacanza anche la casa conta come assente, e gli orari del programma si spostano a caso per giorno e per tapparella, così la casa sembra abitata.",
+        "description": "Quando non c'è nessuno in casa, la protezione dal caldo parte a temperature più basse e la protezione antiabbagliamento viene saltata. In vacanza anche la casa conta come assente, e gli orari del programma si spostano a caso per giorno e per tapparella, così la casa sembra abitata.\n\n[ⓘ Documentazione]({docs_url})",
         "data": {
           "presence": "Entità di presenza",
           "away_delay": "Assente dopo",
@@ -213,6 +218,36 @@
           "away_delay": "Minuti in cui non deve esserci nessuno in casa prima che la casa conti come assente. Il rientro conta subito.",
           "away_heat_offset": "Entrambi i limiti della protezione dal caldo (esterno e stanza) sono più bassi di tanto mentre sei assente.",
           "holiday_shift": "Gli orari del mattino e della sera si spostano di un numero casuale di minuti fino a questo valore, prima o dopo, per giorno e per tapparella."
+        }
+      },
+      "daylight": {
+        "title": "Sensore di luce",
+        "description": "Scegli il sensore di luce (lux) esterno. Vuoto: i sensori di luce della fonte solare. Senza sensore di luce le impostazioni della luce del giorno non sono disponibili.\n\n[ⓘ Documentazione]({docs_url})",
+        "data": {
+          "light_sensor": "Sensore di luce"
+        },
+        "data_description": {
+          "light_sensor": "Un sensore di illuminamento esterno. Vuoto: i sensori della fonte solare (conta il valore più alto)."
+        }
+      },
+      "daylight_levels": {
+        "title": "Luce del giorno",
+        "description": "Apri al mattino e chiudi alla sera in base alla luce. Gli orari del programma restano il momento più presto; *Apri non dopo* e *Chiudi non dopo* sono il più tardi. Se il livello non è raggiunto, la tapparella si muove comunque.\n\n[ⓘ Documentazione]({docs_url})",
+        "data": {
+          "light_gate": "Usa la luce del giorno",
+          "morning_lux": "Apri da",
+          "dusk_lux": "Posizione crepuscolo a o sotto",
+          "evening_lux": "Chiudi a o sotto",
+          "light_hold": "Il livello deve durare",
+          "open_latest": "Apri non dopo"
+        },
+        "data_description": {
+          "light_gate": "Spento: il programma usa solo orologio e sole.",
+          "morning_lux": "Mattina: la tapparella si apre quando la luce raggiunge questo livello, non prima dell'ora di apertura.",
+          "dusk_lux": "Vuoto: la posizione crepuscolo inizia al tramonto come prima.",
+          "evening_lux": "Sera: la tapparella si chiude quando la luce scende a questo livello, non prima di *Chiudi non prima di*.",
+          "light_hold": "Minuti in cui il livello deve reggere, così una nuvola non muove la tapparella.",
+          "open_latest": "Vuoto: tre ore dopo l'ora di apertura."
         }
       }
     },
@@ -275,7 +310,8 @@
             "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
             "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
             "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
-          }
+          },
+          "description": "[ⓘ Documentazione]({docs_url})"
         },
         "settings": {
           "title": "Tapparella",
@@ -324,7 +360,8 @@
             "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
             "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
             "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
-          }
+          },
+          "description": "[ⓘ Documentazione]({docs_url})"
         },
         "reconfigure": {
           "title": "Tapparella",
@@ -335,12 +372,14 @@
             "horizon": "Orizzonte",
             "schedule": "Sostituzioni del programma",
             "schedule_reset": "Ripristina il programma base",
-            "contacts": "Contatti di finestre e porte"
-          }
+            "contacts": "Contatti di finestre e porte",
+            "daylight": "Luce del giorno (sostituzioni)"
+          },
+          "description": "[ⓘ Documentazione]({docs_url})"
         },
         "horizon": {
           "title": "Orizzonte",
-          "description": "Imposta l'elevazione minima del sole per ogni direzione del sole. I valori sono interpolati tra i punti. Premi «Il sole ha lasciato la finestra» quando il sole scompare dietro un ostacolo per registrare un punto.",
+          "description": "Imposta l'elevazione minima del sole per ogni direzione del sole. I valori sono interpolati tra i punti. Premi «Il sole ha lasciato la finestra» quando il sole scompare dietro un ostacolo per registrare un punto.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "rows": "Punti dell'orizzonte"
           },
@@ -350,7 +389,7 @@
         },
         "add_point": {
           "title": "Aggiungi un punto di calibrazione",
-          "description": "La tapparella si muove prima in posizione chiusa (↑) o aperta (↓), poi alla posizione del modulo, e chiede l'apertura.",
+          "description": "La tapparella si muove prima in posizione chiusa (↑) o aperta (↓), poi alla posizione del modulo, e chiede l'apertura.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "module": "Posizione del modulo",
             "direction": "Direzione"
@@ -358,25 +397,25 @@
         },
         "cal_measure": {
           "title": "Misura",
-          "description": "La tapparella è alla posizione del modulo {position} % ({direction}) {reached}. Di quanto è aperta la finestra sotto la barra inferiore ({unit})? 0 se la barra è ancora sul davanzale.",
+          "description": "La tapparella è alla posizione del modulo {position} % ({direction}) {reached}. Di quanto è aperta la finestra sotto la barra inferiore ({unit})? 0 se la barra è ancora sul davanzale.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "opening": "Apertura"
           }
         },
         "cal_lift": {
           "title": "Barra inferiore",
-          "description": "Posizione del modulo {position} % da chiusa. La barra inferiore ha lasciato il davanzale?",
+          "description": "Posizione del modulo {position} % da chiusa. La barra inferiore ha lasciato il davanzale?\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "lifted": "La barra inferiore si è sollevata"
           }
         },
         "cal_review": {
           "title": "Risultato",
-          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %. Fino a circa il 2 % il motore è ugualmente veloce in salita e in discesa; oltre il 5 % di solito significa che è più lento in una direzione, e la calibrazione lo corregge.\n\nSalvare la calibrazione?"
+          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %. Fino a circa il 2 % il motore è ugualmente veloce in salita e in discesa; oltre il 5 % di solito significa che è più lento in una direzione, e la calibrazione lo corregge.\n\nSalvare la calibrazione?\n\n[ⓘ Documentazione]({docs_url})"
         },
         "schedule": {
           "title": "Sostituzioni del programma",
-          "description": "Lascia un campo vuoto (o «Eredita») per seguire il programma base; il valore base è mostrato sotto ogni campo.",
+          "description": "Lascia un campo vuoto (o «Eredita») per seguire il programma base; il valore base è mostrato sotto ogni campo.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "weekday_slit": "Fessura nei giorni feriali",
             "weekday_open": "Apertura nei giorni feriali",
@@ -426,7 +465,7 @@
         },
         "calibrate": {
           "title": "Calibra",
-          "description": "Lascia che l'assistente muova la tapparella e chieda le misure, oppure modifica tu stesso i punti misurati.",
+          "description": "Lascia che l'assistente muova la tapparella e chieda le misure, oppure modifica tu stesso i punti misurati.\n\n[ⓘ Documentazione]({docs_url})",
           "menu_options": {
             "cal_assistant": "Assistente",
             "cal_table": "Modifica tabella"
@@ -434,14 +473,14 @@
         },
         "cal_assistant": {
           "title": "Calibra",
-          "description": "Prima l'assistente cerca il punto in cui la barra inferiore lascia il davanzale: da chiusa sale a piccoli passi e chiede se la barra si è sollevata. Poi misura quattro punti distribuiti lungo la corsa sopra quel punto, da chiusa e da aperta, e chiede ogni volta di quanto è aperta la finestra sotto la barra inferiore. Nel frattempo il controllo automatico di questa tapparella è in pausa.\n\nInserisci l'altezza della finestra da misurare in cm o pollici, oppure lascia vuoto per stimare in % della finestra.",
+          "description": "Prima l'assistente cerca il punto in cui la barra inferiore lascia il davanzale: da chiusa sale a piccoli passi e chiede se la barra si è sollevata. Poi misura quattro punti distribuiti lungo la corsa sopra quel punto, da chiusa e da aperta, e chiede ogni volta di quanto è aperta la finestra sotto la barra inferiore. Nel frattempo il controllo automatico di questa tapparella è in pausa.\n\nInserisci l'altezza della finestra da misurare in cm o pollici, oppure lascia vuoto per stimare in % della finestra.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "window_height_cm": "Altezza della finestra"
           }
         },
         "cal_table": {
           "title": "Tabella di calibrazione",
-          "description": "Una riga per posizione del modulo (la posizione indicata dal modulo, %), con l'apertura misurata sotto la barra inferiore in % della finestra: in salita (la tapparella veniva dal basso) e in discesa (veniva dall'alto). Una cella può restare vuota. Servono almeno due punti in una direzione; una direzione con meno punti usa l'altra.",
+          "description": "Una riga per posizione del modulo (la posizione indicata dal modulo, %), con l'apertura misurata sotto la barra inferiore in % della finestra: in salita (la tapparella veniva dal basso) e in discesa (veniva dall'alto). Una cella può restare vuota. Servono almeno due punti in una direzione; una direzione con meno punti usa l'altra.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "rows": "Punti misurati",
             "slit_up": "Fessura in salita",
@@ -455,11 +494,11 @@
         },
         "cal_table_review": {
           "title": "Risultato",
-          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %.\n\nSalvare questa calibrazione?"
+          "description": "Posizione del modulo per 50 % aperta: {summary}\n\nDifferenza tra le direzioni: {difference} %.\n\nSalvare questa calibrazione?\n\n[ⓘ Documentazione]({docs_url})"
         },
         "contacts": {
           "title": "Contatti di finestre e porte",
-          "description": "Non chiudere mai la tapparella davanti a una porta aperta, e lasciare una fessura per una finestra a vasistas. Quando il contatto si chiude, la tapparella segue di nuovo le sue regole dopo 1 minuto.",
+          "description": "Non chiudere mai la tapparella davanti a una porta aperta, e lasciare una fessura per una finestra a vasistas. Quando il contatto si chiude, la tapparella segue di nuovo le sue regole dopo 1 minuto.\n\n[ⓘ Documentazione]({docs_url})",
           "data": {
             "opened_contact": "Contatto aperto",
             "tilted_contact": "Contatto a vasistas",
@@ -471,6 +510,36 @@
             "tilted_contact": "Attivo finché la finestra è a vasistas.",
             "lockout_position": "Finché è aperto, il controllo automatico mantiene la tapparella almeno a questa altezza.",
             "ventilation_position": "Finché è a vasistas, il controllo automatico mantiene la tapparella almeno a questa altezza. Lascia vuoto per la fessura."
+          }
+        },
+        "daylight": {
+          "title": "Sensore di luce",
+          "description": "Un sensore proprio per questa tapparella, per esempio alla sua finestra. Vuoto: il sensore della base.\n\n[ⓘ Documentazione]({docs_url})",
+          "data": {
+            "light_sensor": "Sensore di luce"
+          },
+          "data_description": {
+            "light_sensor": "Vuoto: il sensore della base."
+          }
+        },
+        "daylight_levels": {
+          "title": "Luce del giorno (sostituzioni)",
+          "description": "Vuoto (o «Eredita») segue le impostazioni di base. Il valore di base è sotto ogni campo.\n\n[ⓘ Documentazione]({docs_url})",
+          "data": {
+            "light_gate": "Usa la luce del giorno",
+            "morning_lux": "Apri da",
+            "dusk_lux": "Posizione crepuscolo a o sotto",
+            "evening_lux": "Chiudi a o sotto",
+            "light_hold": "Il livello deve durare",
+            "open_latest": "Apri non dopo"
+          },
+          "data_description": {
+            "light_gate": "Base: {base_light_gate}.",
+            "morning_lux": "Base: {base_morning_lux}.",
+            "dusk_lux": "Base: {base_dusk_lux}.",
+            "evening_lux": "Base: {base_evening_lux}.",
+            "light_hold": "Base: {base_light_hold}.",
+            "open_latest": "Base: {base_open_latest}."
           }
         }
       },
