@@ -62,6 +62,8 @@ jobs:
       - run: mkdocs build --strict
         env:
           NO_MKDOCS_2_WARNING: "1"
+      - run: node --test scripts/test_docs_language.js  # the site's choice of language (#128)
+      - run: python scripts/docs_translations.py  # warns about translations that are behind (#128)
 
   diagrams:
     runs-on: ubuntu-latest

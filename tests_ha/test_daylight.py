@@ -39,7 +39,9 @@ async def test_without_a_light_sensor_there_are_no_levels(hass: HomeAssistant, c
     entry = await setup_base(hass)
     result = await open_page(hass, entry, "daylight")
     assert result["step_id"] == "daylight"
-    assert result["description_placeholders"]["docs_url"] == f"{DOCS_SITE}configuration/#daylight-gate"
+    placeholders = result["description_placeholders"]
+    assert placeholders["docs_site"] == DOCS_SITE
+    assert (placeholders["docs_page"], placeholders["docs_anchor"]) == ("configuration/", "daylight-gate")
     result = await hass.config_entries.options.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY  # no second page, the gate stays off
     assert result["data"][OPT_SCHEDULE]["light_gate"] is False

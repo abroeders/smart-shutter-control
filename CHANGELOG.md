@@ -7,6 +7,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 ## [Unreleased]
 
 ### Added
+- Documentation site in Dutch as well as English, with a language switcher; the site follows the browser's
+  language, and the links of the configuration pages open your language (#128).
 - Daylight gate: the morning, dusk and closing wait for the level of an outdoor light sensor (base settings
   and per shutter), with *Open not after* as the latest opening (#121).
 - Every configuration page links to its place on the documentation site (#121).

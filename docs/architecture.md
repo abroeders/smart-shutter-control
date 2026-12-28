@@ -53,7 +53,7 @@ The chain is built in `ShutterController.__init__`; `PositionLimiter` applies th
 | **Template / inheritance of settings** | `merged(base, overrides)`: every shutter takes the base schedule unless it overrides a setting (#4) |
 | **Strategy** | `Calibration` (`IdentityCalibration`, `RollerCalibration`), `Curve` (`QuadraticCurve`, `MonotoneCurve`) and `ScheduleShift` (`NoShift`, `RandomShift` on holiday, #51) |
 | **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` (rules depend on the `Schedule` protocol, not on either class) and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
-| **Adapter (documentation links)** | `DocsLinks` adds the documentation URL of a step to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
+| **Adapter (documentation links)** | `DocsLinks` adds the parts of a step's documentation URL to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
 | **Decorator (floor)** | `raise_to` puts the window and door contacts' floor over the chain's decision without the rules knowing about it (#49) |
 | **Factory method** | `fit_curve` picks the roller model or the monotone fallback; `RollerCalibration.from_data`; `build_rules` builds a shutter's rule chain (#96); `ShutterSettings.from_data` |
 | **Adapter** | `CoverAdapter` is the only code that moves a physical cover; the ends (100, 0) go by `open_cover`/`close_cover` when the cover supports them, so the module runs to its limit switch |
@@ -1523,6 +1523,26 @@ flowchart LR
     pr[push / PR] --> tests["tests.yml: docs job"] --> mk
 ```
 
+### Languages (#128)
+
+`mkdocs-static-i18n` builds `docs/page.md` as English and `docs/page.<locale>.md` under `/<locale>/`; a page
+without a translation shows the English text. Headings of a translation carry the English anchor
+(`{#daylight-gate}`), so links work in every language. `architecture.md`, the designs and the screenshots stay
+English. Each translation starts with the hash of its English source; `scripts/docs_translations.py` warns about
+pages that are behind. Design: [`design/2026-12-28-docs-languages.md`](design/2026-12-28-docs-languages.md).
+
+`docs/javascripts/language.js` picks the language on English pages; its candidates are the switcher's links.
+
+```mermaid
+flowchart TD
+    open[page opens] --> prefix{language in the URL path?}
+    prefix -- yes --> stay[stay]
+    prefix -- no --> pick["?lang= of this tab, else switcher choice, else navigator.languages"]
+    pick --> en{published and not English?}
+    en -- yes --> go[location.replace to the same page and anchor]
+    en -- no --> stay
+```
+
 ## 25. Flow modules (#97)
 
 The flows are split by responsibility; the step ids, forms and translations did not change.
@@ -1975,7 +1995,15 @@ stateDiagram-v2
 
 ### 16.4 Opening a documentation page
 
-`DocsLinks` fills `description_placeholders["docs_url"]` from `docs_url(flow, step_id)`. The translations end
-every step description with `[ⓘ Documentation]({docs_url})`; Home Assistant renders it as a Markdown link
-that opens in a new tab. `tests/test_docs_links.py` checks that every step of the flows has an entry and that
-every page and anchor exists in `docs/`.
+`DocsLinks` fills the placeholders `docs_site`, `docs_page` and `docs_anchor` from
+`docs_placeholders(flow, step_id)`. A flow only knows the server's language, while Home Assistant picks the
+translation file by the user's profile, so each translation file builds the link itself (#128):
+
+| Translation | Link |
+|---|---|
+| `en` | `{docs_site}{docs_page}?lang=en#{docs_anchor}` |
+| a published site language (`nl`) | `{docs_site}nl/{docs_page}#{docs_anchor}` |
+| any other | `{docs_site}{docs_page}#{docs_anchor}`, the browser decides |
+
+`tests/test_docs_links.py` checks every translation file, and every page and anchor in every published language.
+

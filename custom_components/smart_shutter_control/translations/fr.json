@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "Le contrôleur de base contient les réglages de tous les volets roulants. Ajoutez ensuite les volets roulants sur la page de l'intégration.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Le contrôleur de base contient les réglages de tous les volets roulants. Ajoutez ensuite les volets roulants sur la page de l'intégration.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "name": "Nom"
         }
@@ -21,7 +21,7 @@
           "wind_gust": "Facultatif ; la limite de tempête s'applique à la vitesse du vent et aux rafales.",
           "sun_source": "Y a-t-il du soleil ? D'après la puissance PV ou des capteurs de lumière, jamais les deux. Aucune : l'entité météo, sinon uniquement la position du soleil."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
       },
       "reconfigure": {
         "title": "Sources",
@@ -36,11 +36,11 @@
           "wind_gust": "Facultatif ; la limite de tempête s'applique à la vitesse du vent et aux rafales.",
           "sun_source": "Y a-t-il du soleil ? D'après la puissance PV ou des capteurs de lumière, jamais les deux. Aucune : l'entité météo, sinon uniquement la position du soleil."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
       },
       "pv": {
         "title": "Puissance PV",
-        "description": "La puissance PV indique l'intensité du soleil : l'intégration apprend la puissance par ciel dégagé pour chaque position du soleil.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "La puissance PV indique l'intensité du soleil : l'intégration apprend la puissance par ciel dégagé pour chaque position du soleil.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "pv_power": "Capteurs de puissance PV",
           "pv_peak": "Puissance crête PV",
@@ -56,7 +56,7 @@
       },
       "light": {
         "title": "Capteurs de lumière",
-        "description": "Le capteur de lumière le plus élevé compte. L'intégration apprend la valeur par ciel dégagé pour chaque position du soleil ; d'ici là, il y a du soleil à partir de la limite ci-dessous.\n\nValeur maximale des 30 derniers jours :\n{maxima}\n\nLe soleil direct donne 50 000–100 000 lx. Un capteur qui ne dépasse jamais environ 10 000 lx sature probablement et ne peut pas distinguer le soleil d'un nuage lumineux.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Le capteur de lumière le plus élevé compte. L'intégration apprend la valeur par ciel dégagé pour chaque position du soleil ; d'ici là, il y a du soleil à partir de la limite ci-dessous.\n\nValeur maximale des 30 derniers jours :\n{maxima}\n\nLe soleil direct donne 50 000–100 000 lx. Un capteur qui ne dépasse jamais environ 10 000 lx sature probablement et ne peut pas distinguer le soleil d'un nuage lumineux.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_sensors": "Capteurs de lumière",
           "lux_limit": "Ensoleillé à partir de (avant apprentissage)"
@@ -88,11 +88,11 @@
           "away": "Absence et vacances",
           "daylight": "Lumière du jour"
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
       },
       "storm": {
         "title": "Tempête et gel",
-        "description": "En cas de tempête, les volets roulants en commande automatique sont soit complètement ouverts, soit complètement fermés ; en cas de gel, ils ne bougent pas.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "En cas de tempête, les volets roulants en commande automatique sont soit complètement ouverts, soit complètement fermés ; en cas de gel, ils ne bougent pas.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Tempête : vitesse du vent à partir de",
           "storm_gust_limit": "Tempête : rafales à partir de",
@@ -130,11 +130,11 @@
           "close_delay": "Minutes de soleil sur la fenêtre avant que le volet roulant ne descende.",
           "open_delay": "Minutes sans soleil avant qu'il ne remonte."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
       },
       "schedule": {
         "title": "Programme de base",
-        "description": "Le programme que suit chaque volet roulant, sauf s'il remplace un réglage sur sa propre page de programme.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Le programme que suit chaque volet roulant, sauf s'il remplace un réglage sur sa propre page de programme.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "weekday_slit": "Fente en semaine",
           "weekday_open": "Ouverture en semaine",
@@ -167,7 +167,7 @@
       },
       "holidays": {
         "title": "Jours fériés",
-        "description": "Les week-ends et les jours fériés, les programmes utilisent leurs horaires de week-end. Choisissez le calendrier des jours fériés ; ses jours fériés s'affichent sur la page suivante.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Les week-ends et les jours fériés, les programmes utilisent leurs horaires de week-end. Choisissez le calendrier des jours fériés ; ses jours fériés s'affichent sur la page suivante.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "holiday_calendar": "Calendrier des jours fériés",
           "weekend_days": "Jours de week-end"
@@ -178,7 +178,7 @@
       },
       "holiday_days": {
         "title": "Jours fériés du calendrier",
-        "description": "{count} jours lus depuis le calendrier. Cochez ceux qui doivent compter comme des jours normaux (chaque année).\n\nJours fériés de cette année :\n{list}\n\n[ⓘ Documentation]({docs_url})",
+        "description": "{count} jours lus depuis le calendrier. Cochez ceux qui doivent compter comme des jours normaux (chaque année).\n\nJours fériés de cette année :\n{list}\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "holidays_disabled": "Jours fériés du calendrier à ignorer",
           "holidays_extra": "Jours fériés supplémentaires",
@@ -192,21 +192,21 @@
       },
       "winter": {
         "title": "Hiver",
-        "description": "Le mode hiver est actif tant que la température extérieure moyenne des dernières 24 heures est inférieure à la limite (avec la sélection Mode hiver sur auto).\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Le mode hiver est actif tant que la température extérieure moyenne des dernières 24 heures est inférieure à la limite (avec la sélection Mode hiver sur auto).\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "winter_limit": "Hiver en dessous de (moyenne sur 24 heures)"
         }
       },
       "language": {
         "title": "Langue",
-        "description": "Langue de la carte et des noms d'entités. Les écrans de réglages et les valeurs d'état dans les cartes propres à Home Assistant suivent la langue de votre profil.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Langue de la carte et des noms d'entités. Les écrans de réglages et les valeurs d'état dans les cartes propres à Home Assistant suivent la langue de votre profil.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "language": "Langue"
         }
       },
       "away": {
         "title": "Absence et vacances",
-        "description": "Lorsque personne n'est à la maison, la protection contre la chaleur démarre à des températures plus basses et la protection anti-éblouissement est ignorée. Pendant les vacances, la maison est aussi considérée comme absente, et les horaires du programme se décalent de façon aléatoire par jour et par volet roulant, pour que la maison paraisse habitée.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Lorsque personne n'est à la maison, la protection contre la chaleur démarre à des températures plus basses et la protection anti-éblouissement est ignorée. Pendant les vacances, la maison est aussi considérée comme absente, et les horaires du programme se décalent de façon aléatoire par jour et par volet roulant, pour que la maison paraisse habitée.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "presence": "Entité de présence",
           "away_delay": "Absent après",
@@ -222,7 +222,7 @@
       },
       "daylight": {
         "title": "Capteur de lumière",
-        "description": "Choisis le capteur de lumière (lux) extérieur. Vide : les capteurs de lumière de la source solaire. Sans capteur, les réglages de lumière du jour ne sont pas disponibles.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Choisis le capteur de lumière (lux) extérieur. Vide : les capteurs de lumière de la source solaire. Sans capteur, les réglages de lumière du jour ne sont pas disponibles.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_sensor": "Capteur de lumière"
         },
@@ -232,7 +232,7 @@
       },
       "daylight_levels": {
         "title": "Lumière du jour",
-        "description": "Ouvrir le matin et fermer le soir selon la luminosité. Les heures du programme restent le moment le plus tôt ; *Ouvrir au plus tard* et *Fermer au plus tard* sont le plus tard. Si le niveau n'est pas atteint, le volet bouge quand même.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Ouvrir le matin et fermer le soir selon la luminosité. Les heures du programme restent le moment le plus tôt ; *Ouvrir au plus tard* et *Fermer au plus tard* sont le plus tard. Si le niveau n'est pas atteint, le volet bouge quand même.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_gate": "Utiliser la lumière du jour",
           "morning_lux": "Ouvrir à partir de",
@@ -311,7 +311,7 @@
             "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
             "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
           "title": "Volet roulant",
@@ -361,7 +361,7 @@
             "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
             "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Volet roulant",
@@ -375,11 +375,11 @@
             "contacts": "Contacts de fenêtre et de porte",
             "daylight": "Lumière du jour (surcharges)"
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
         },
         "horizon": {
           "title": "Horizon",
-          "description": "Définissez la hauteur minimale du soleil pour chaque direction du soleil. Les valeurs sont interpolées entre les points. Appuyez sur « Le soleil a quitté la fenêtre » lorsque le soleil disparaît derrière un obstacle pour enregistrer un point.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Définissez la hauteur minimale du soleil pour chaque direction du soleil. Les valeurs sont interpolées entre les points. Appuyez sur « Le soleil a quitté la fenêtre » lorsque le soleil disparaît derrière un obstacle pour enregistrer un point.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Points d'horizon"
           },
@@ -389,7 +389,7 @@
         },
         "add_point": {
           "title": "Ajouter un point d'étalonnage",
-          "description": "Le volet roulant se déplace d'abord en position fermée (↑) ou ouverte (↓), puis à la position du module, et demande l'ouverture.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Le volet roulant se déplace d'abord en position fermée (↑) ou ouverte (↓), puis à la position du module, et demande l'ouverture.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "module": "Position du module",
             "direction": "Sens"
@@ -397,25 +397,25 @@
         },
         "cal_measure": {
           "title": "Mesurer",
-          "description": "Le volet roulant est à la position du module {position} % ({direction}) {reached}. De combien la fenêtre est-elle ouverte sous la lame finale ({unit}) ? 0 si la lame est encore sur l'appui.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Le volet roulant est à la position du module {position} % ({direction}) {reached}. De combien la fenêtre est-elle ouverte sous la lame finale ({unit}) ? 0 si la lame est encore sur l'appui.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Ouverture"
           }
         },
         "cal_lift": {
           "title": "Lame finale",
-          "description": "Position du module {position} % depuis la fermeture. La lame finale a-t-elle quitté l'appui ?\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Position du module {position} % depuis la fermeture. La lame finale a-t-elle quitté l'appui ?\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "lifted": "La lame finale s'est soulevée"
           }
         },
         "cal_review": {
           "title": "Résultat",
-          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %. Jusqu'à environ 2 %, le moteur est aussi rapide à la montée qu'à la descente ; plus de 5 % signifie généralement qu'il est plus lent dans un sens, et l'étalonnage le corrige.\n\nEnregistrer l'étalonnage ?\n\n[ⓘ Documentation]({docs_url})"
+          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %. Jusqu'à environ 2 %, le moteur est aussi rapide à la montée qu'à la descente ; plus de 5 % signifie généralement qu'il est plus lent dans un sens, et l'étalonnage le corrige.\n\nEnregistrer l'étalonnage ?\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
         },
         "schedule": {
           "title": "Remplacements du programme",
-          "description": "Laissez un champ vide (ou « Hériter ») pour suivre le programme de base ; la valeur de base est indiquée sous chaque champ.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Laissez un champ vide (ou « Hériter ») pour suivre le programme de base ; la valeur de base est indiquée sous chaque champ.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "weekday_slit": "Fente en semaine",
             "weekday_open": "Ouverture en semaine",
@@ -465,7 +465,7 @@
         },
         "calibrate": {
           "title": "Étalonner",
-          "description": "Laissez l'assistant déplacer le volet roulant et demander des mesures, ou modifiez vous-même les points mesurés.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Laissez l'assistant déplacer le volet roulant et demander des mesures, ou modifiez vous-même les points mesurés.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "Assistant",
             "cal_table": "Modifier le tableau"
@@ -473,14 +473,14 @@
         },
         "cal_assistant": {
           "title": "Étalonner",
-          "description": "L'assistant cherche d'abord le point où la lame finale quitte l'appui : depuis la fermeture, il monte par petits pas et demande si la lame s'est soulevée. Il mesure ensuite quatre points répartis sur la course au-dessus de ce point, depuis la fermeture et depuis l'ouverture, et demande à chaque fois de combien la fenêtre est ouverte sous la lame finale. La commande automatique de ce volet roulant est suspendue pendant ce temps.\n\nSaisissez la hauteur de fenêtre à mesurer en cm ou en pouces, ou laissez vide pour estimer en % de la fenêtre.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "L'assistant cherche d'abord le point où la lame finale quitte l'appui : depuis la fermeture, il monte par petits pas et demande si la lame s'est soulevée. Il mesure ensuite quatre points répartis sur la course au-dessus de ce point, depuis la fermeture et depuis l'ouverture, et demande à chaque fois de combien la fenêtre est ouverte sous la lame finale. La commande automatique de ce volet roulant est suspendue pendant ce temps.\n\nSaisissez la hauteur de fenêtre à mesurer en cm ou en pouces, ou laissez vide pour estimer en % de la fenêtre.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "window_height_cm": "Hauteur de la fenêtre"
           }
         },
         "cal_table": {
           "title": "Tableau d'étalonnage",
-          "description": "Une ligne par position du module (la position indiquée par le module, en %), avec l'ouverture mesurée sous la lame finale en % de la fenêtre : à la montée (le volet roulant venait du bas) et à la descente (il venait du haut). Une cellule peut rester vide. Au moins deux points dans un sens sont nécessaires ; un sens qui en a moins utilise l'autre.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Une ligne par position du module (la position indiquée par le module, en %), avec l'ouverture mesurée sous la lame finale en % de la fenêtre : à la montée (le volet roulant venait du bas) et à la descente (il venait du haut). Une cellule peut rester vide. Au moins deux points dans un sens sont nécessaires ; un sens qui en a moins utilise l'autre.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Points mesurés",
             "slit_up": "Fente à la montée",
@@ -494,11 +494,11 @@
         },
         "cal_table_review": {
           "title": "Résultat",
-          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %.\n\nEnregistrer cet étalonnage ?\n\n[ⓘ Documentation]({docs_url})"
+          "description": "Position du module pour 50 % d'ouverture : {summary}\n\nDifférence entre les sens : {difference} %.\n\nEnregistrer cet étalonnage ?\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})"
         },
         "contacts": {
           "title": "Contacts de fenêtre et de porte",
-          "description": "Ne jamais fermer le volet roulant devant une porte ouverte, et laisser un passage pour une fenêtre en oscillo-battant. Lorsque le contact se ferme, le volet roulant suit de nouveau ses règles après 1 minute.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Ne jamais fermer le volet roulant devant une porte ouverte, et laisser un passage pour une fenêtre en oscillo-battant. Lorsque le contact se ferme, le volet roulant suit de nouveau ses règles après 1 minute.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opened_contact": "Contact ouvert",
             "tilted_contact": "Contact basculé",
@@ -514,7 +514,7 @@
         },
         "daylight": {
           "title": "Capteur de lumière",
-          "description": "Un capteur propre à ce volet, par exemple à sa fenêtre. Vide : le capteur de la base.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Un capteur propre à ce volet, par exemple à sa fenêtre. Vide : le capteur de la base.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Capteur de lumière"
           },
@@ -524,7 +524,7 @@
         },
         "daylight_levels": {
           "title": "Lumière du jour (surcharges)",
-          "description": "Vide (ou « Hériter ») suit les réglages de base. La valeur de base est indiquée sous chaque champ.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Vide (ou « Hériter ») suit les réglages de base. La valeur de base est indiquée sous chaque champ.\n\n[ⓘ Documentation]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_gate": "Utiliser la lumière du jour",
             "morning_lux": "Ouvrir à partir de",
