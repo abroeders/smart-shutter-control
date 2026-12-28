@@ -30,6 +30,8 @@ shutter by hand.
 - **Winter mode:** closed all day in severe cold, and a closed shutter stays closed in the evening.
 - **Lovelace card:** drag the grip to a position, up/stop/down, the reason and the next actions; or all
   shutters at a glance.
+- **Documentation in English and Dutch:** on the [documentation site](https://abroeders.github.io/smart-shutter-control/),
+  in your browser's language; more languages follow.
 - **Eleven languages:** English, Nederlands, Deutsch, Français, Español, Português, Italiano, 简体中文 (Simplified Chinese), 한국어 (Korean), 日本語 (Japanese) and ไทย (Thai). Corrections by native speakers are welcome: open an issue or a pull request.
 
 | Dragging to a position | Dark theme |
@@ -51,6 +53,9 @@ shutter. Details: [Installation](docs/installation.md).
 
 Read it on the documentation site: **<https://abroeders.github.io/smart-shutter-control/>**, or in
 [`docs/`](docs/).
+
+The documentation is available in [English](https://abroeders.github.io/smart-shutter-control/?lang=en) and
+[Nederlands](https://abroeders.github.io/smart-shutter-control/nl/); the site follows your browser's language.
 
 | | |
 |---|---|

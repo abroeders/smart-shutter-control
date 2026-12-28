@@ -74,7 +74,7 @@ async def test_us_storm_options_show_and_store_mph(hass: HomeAssistant, covers) 
         )
 
     assert result["step_id"] == "storm"
-    placeholders = {k: v for k, v in result["description_placeholders"].items() if k != "docs_url"}
+    placeholders = {k: v for k, v in result["description_placeholders"].items() if not k.startswith("docs_")}
     assert placeholders == {"wind_max": "40 mph", "gust_max": "40 mph"}
     gust = next(k for k in result["data_schema"].schema if str(k) == "storm_gust_limit")
     frost = next(k for k in result["data_schema"].schema if str(k) == "frost_limit")
