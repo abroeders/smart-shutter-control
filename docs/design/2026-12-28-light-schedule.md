@@ -108,8 +108,12 @@ noon do not re-close the shutter, and a restart does not repeat the wait. The re
 - Help links: Home Assistant forms cannot place an icon next to a single field, so each step gets an
   **ⓘ Documentation** link in its description (and in the `data_description` of the tricky fields), pointing at
   the matching heading on the documentation site. The links are Markdown, so Home Assistant opens them in a
-  new browser tab. The URL is built from `site_url` and a per-step anchor map in one place
-  (`docs_links.py`, Adapter); anchors are checked by a test against the headings in `docs/*.md`, so a renamed
+  new browser tab. The link goes to the **published GitHub Pages site**, at the exact heading:
+  `https://abroeders.github.io/smart-shutter-control/<page>/#<anchor>` (mkdocs directory URLs, so
+  `configuration.md` becomes `configuration/`; anchors are the toc slugs of the headings, e.g.
+  `#daylight-gate`). The URL is built from `site_url` (read from `mkdocs.yml`, not hard-coded twice) and a
+  per-step map `step -> (page, anchor)` in one place
+  (`docs_links.py`, Adapter); the page and anchor are checked by a test against the pages and (slugified) the headings in `docs/*.md`, so a renamed
   heading breaks CI instead of the link. **All existing steps get their link in this feature** (base setup, sources, options pages,
   shutter subentry steps, calibration), not only the new ones.
 - Documentation site: new section *Daylight gate* in `configuration.md` and `how-it-works.md`, entity
