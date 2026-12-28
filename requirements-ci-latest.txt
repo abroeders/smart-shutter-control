@@ -1,5 +1,4 @@
 # habluetooth 10 dropped recover_adapter, which the test plugin patches; used by the latest Home Assistant job (#130)
-2
 habluetooth==7.1.2 \
     --hash=sha256:60adef8cb6f518a7fce8fb3545879b94f9edcec6fd001755e3d2f3164da7fc7e \
     --hash=sha256:b780a089209a74fbea666cf315098c28d2624fc61b0abe025f960fdde2f9463c
