@@ -1,6 +1,6 @@
 """Did a move arrive? (#48)"""
 
-from core.arrival import DEFAULT_TRAVEL, EARLIEST, ArrivalCheck, State, Verdict, deadline_for
+from core.arrival import DEFAULT_TRAVEL, EARLIEST, ArrivalCheck, State, Verdict, deadline_for, motor_running
 
 
 def test_with_a_power_sensor_due_when_the_motor_stops():
@@ -48,3 +48,15 @@ def test_a_manual_move_cancels():
     check.judge(10)
     check.sent(60, 1)  # another target during the retry: a new check
     assert check.state is State.WAITING
+
+
+def test_motor_runs_above_the_threshold_on_a_fresh_reading():
+    assert motor_running(80, 0, 90, False) is True
+    assert motor_running(80, 90, 90, False) is True
+    assert motor_running(0, 0, 90, False) is False
+    assert motor_running(None, 0, 90, False) is None
+
+
+def test_a_stale_reading_only_counts_while_the_cover_moves():
+    assert motor_running(80, 91, 90, False) is False
+    assert motor_running(80, 91, 90, True) is True

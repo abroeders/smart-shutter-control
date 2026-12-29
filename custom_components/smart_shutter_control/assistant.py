@@ -15,9 +15,8 @@ from .core.model import Direction
 
 POLL = 0.5  # s between checks
 REFRESH = 5.0  # s between asking the module for its position while waiting: not every module reports
-RUNNING_W = 5.0  # motor power above this: the motor runs
 START_WAIT = 6.0  # s for the motor to start after a command
-IDLE = 2.0  # s of motor power below RUNNING_W: the motor has stopped
+IDLE = 2.0  # s without a running motor (power): the motor has stopped
 REPORT_WAIT = 30.0  # s after the motor stopped for a fresh position report (modules report up to ~20 s late)
 STABLE = 12.0  # without a power sensor and travel time: s without a position change
 END_SETTLE = 5.0  # s extra after an end position: the module runs on to its limit switch
@@ -223,8 +222,7 @@ class CalibrationSession:
         )
 
     def _motor_running(self) -> bool:
-        power = self.controller.adapter.motor_power()
-        return power is not None and power > RUNNING_W
+        return bool(self.controller.adapter.motor_running(self.controller.arrival.deadline))
 
     async def _fresh_report(self) -> None:
         """Ask the module for its position and wait for a report that came after the motor stopped."""

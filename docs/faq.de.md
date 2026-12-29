@@ -100,6 +100,7 @@ Nein. Die Tageslichtseiten bieten ihre Einstellungen nur mit einem Lichtsensor a
 | Der Hitzeschutz wird nie aktiv | Binärsensor *Sonne am Fenster* (Fensterrichtung, Sonnenstände); Sensor *Sonnenfaktor*; die Hitzegrenzen |
 | Feiertage fehlen | *Konfigurieren → Feiertage*: Kalender auswählen, danach listet der zweite Schritt seine Tage auf. Ein Kalender, der spät lädt, wird erneut eingelesen, sobald er verfügbar ist |
 | Kalibrierung bricht vorzeitig ab oder wartet lange | *Motorleistungssensor* einstellen oder prüfen (muss in Ruhe etwa 0 W anzeigen) oder *Laufzeit* messen |
+| Der Rollladen bleibt auf *öffnet* oder *schließt* | der *Motorleistungssensor* hängt über 5 W fest (die Meldung 0 W ging verloren). Er zählt nicht mehr, wenn er Laufzeit × 1,5 + 30 s nichts gemeldet hat (180 s ohne Laufzeit), spätestens eine Minute danach. Beispiel: Laufzeit 40 s, also 90 s nach der letzten Meldung |
 | Die Karte ist nicht in der Kartenauswahl | Browser neu laden (nach einem Update kann die alte Karte im Zwischenspeicher liegen) |
 | Das Einstellungsformular verweigert einen Wert | Die Meldung gibt an, welcher: Eine Richtung muss 0–360° sein, der niedrigste Sonnenstand unter dem höchsten, eine Kalibrierungsposition 1–99 ohne Duplikate, eine Feiertagszeile wie `2026-12-24 Name` oder `12-31 Name` |
 | Entitätsnamen in der falschen Sprache | *Konfigurieren → Sprache*; selbst geänderte Namen bleiben erhalten |

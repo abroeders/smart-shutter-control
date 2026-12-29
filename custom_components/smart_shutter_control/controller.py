@@ -59,7 +59,6 @@ KEY_PAUSE = "pause"
 KEY_LOCK = "lock"  # set by an automation (#52)
 KEY_POSITION = "position"  # the last command and direction (#75)
 KEY_SLATS = "slats"  # where the slat step left a venetian blind (#131)
-RUNNING = 5.0  # W: the motor runs above this
 SLAT_REPORT = 10.0  # s: a late report of where a slat step left the blind (#131)
 
 
@@ -283,8 +282,7 @@ class ShutterController:
 
     # --- position ---------------------------------------------------------------------------------
     def _motor_running(self) -> bool | None:
-        power = self.adapter.motor_power()
-        return None if power is None else power > RUNNING
+        return self.adapter.motor_running(self.arrival.deadline)
 
     def observe(self) -> None:
         """The physical cover or its power sensor reported."""
@@ -296,6 +294,12 @@ class ShutterController:
         self.slats.observe(module, now)
         if self.detector.observe(module, self._motor_running(), now):
             self._manual(now, "switch")
+
+    async def async_expire_motor(self) -> None:
+        """The power reading went stale without a new event: take it as a report that the motor stopped."""
+        if self.detector.motor and self._motor_running() is False:
+            self.observe()
+            await self.async_continue()
 
     def _on_send(self, module: int, before: int | None, automatic: bool) -> None:
         self._slat_superseded.set()  # a command takes over from a short move up

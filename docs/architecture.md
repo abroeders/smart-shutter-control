@@ -173,6 +173,7 @@ classDiagram
         +module_position() int|None
         +power_entity str|None
         +motor_power() float|None
+        +motor_running(limit) bool|None
         +async_move(position, automatic)
         +async_stop()
         +diagnostics() dict
@@ -686,6 +687,11 @@ sensor a motor that stops short of the target and stays there for 5 s is a stop:
 [`design/2026-11-25-manual-during-move.md`](design/2026-11-25-manual-during-move.md)). A command the motor
 never started stays with the arrival check (#48).
 
+The motor runs when the power reading is above 5 W (`motor_running` in `core/arrival.py`). A reading that has
+not been reported for longer than the longest move (`deadline_for`: travel time × 1.5 + 30 s, else 180 s) no
+longer counts, unless the cover itself is `opening` or `closing`: the report of 0 W got lost (#134). The tick
+notices this without a new event ([`design/2026-12-29-stale-motor-power.md`](design/2026-12-29-stale-motor-power.md)).
+
 ```mermaid
 sequenceDiagram
     participant C as BaseCoordinator
@@ -693,6 +699,10 @@ sequenceDiagram
     participant MD as ManualDetector
     participant AC as ArrivalCheck
     participant A as CoverAdapter
+    opt every tick, the power reading went stale with the motor still on (#134)
+        C->>SC: async_expire_motor()
+        SC->>MD: observe(position, motor off)
+    end
     C->>SC: observe() (cover or power sensor reported)
     SC->>MD: observe(position, motor)
     alt reversal: further from the target than before

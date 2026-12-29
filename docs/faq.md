@@ -147,6 +147,7 @@ you want them to stay closed, or choose a shorter *Short move*. See
 | Heat protection never acts | binary sensor *Sun on the window* (window direction, elevations); sensor *Sun factor*; the heat limits |
 | Holidays are missing | *Configure → Holidays*: choose the calendar, then the second step lists its days. A calendar that loads late is read again when it becomes available |
 | Calibration stops early or waits long | set or check the *Motor power sensor* (it must read about 0 W at rest), or measure the *Travel time* |
+| The shutter stays *opening* or *closing* | the *Motor power sensor* is stuck above 5 W (the report of 0 W got lost). It stops counting when it has not reported for travel time × 1.5 + 30 s (180 s without a travel time), at the latest a minute later. Example: travel time 40 s, so 90 s after the last report |
 | The card is not in the card picker | reload the browser (after an update the old card may be cached) |
 | The settings form refuses a value | the message says which: a direction must be 0–360°, the lowest sun elevation below the highest, a calibration position 1–99 with no duplicates, a holiday line as `2026-12-24 name` or `12-31 name` |
 | Entity names in the wrong language | *Configure → Language*; names you changed yourself stay |

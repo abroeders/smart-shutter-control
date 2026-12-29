@@ -369,6 +369,7 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
     async def async_tick(self) -> None:
         self.inputs = self.read_inputs()
         for controller in self.shutters.values():
+            await controller.async_expire_motor()
             await controller.async_evaluate(
                 self.inputs, weather=self.weather_state, paused=not self.automatic_all
             )
