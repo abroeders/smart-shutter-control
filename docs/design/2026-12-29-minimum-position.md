@@ -25,11 +25,11 @@ Per shutter, under *Reconfigure → Settings*:
 |---|---|---|
 | Minimum position | 0 % | automatic control never closes the shutter further; by hand it can. At most the maximum position |
 | Heat: closed means | Closed | *Closed* or *Slit*: where *Close above* and a *Heat protection position* of 0 % send the shutter |
-| Reference run after | 7 days | when the shutter has not been at an end for this many days, a scheduled move first goes to that end; 0 = never |
+| Reference run after | 4 moves | after this many moves without reaching an end, the next move first goes to an end; 0 = never |
 
 - *Minimum position* is also a number entity next to *Maximum position*, with the same *Settings and entities*
   behaviour. The card shows it as a mark at the bottom of the window, like the orange mark of the maximum.
-- The shutter's sensor shows when each end was last reached and whether a reference run is due. The card's
+- The shutter's sensor shows the number of moves since an end and whether a reference run is due. The card's
   reason list shows *Reference run* while one is going on.
 - Defaults change nothing for existing installations.
 
@@ -78,60 +78,59 @@ Without a visit to an end the errors add up and nothing in the integration notic
 shutter). It has not been measured here, so the design does not promise a number of days.
 
 **What changes.** Today the night phase closes every shutter to 0 %, which is the closed end, and the day phase
-opens to *Open position* (100 % by default). The new settings can remove those visits:
-
-| Minimum | Maximum / open position | Ends visited by automatic control | Needs a reference run |
-|---|---|---|---|
-| 0 | 100 | both, daily | no |
-| above 0 | 100 | open | closed end |
-| 0 | below 100 | closed | open end |
-| above 0 | below 100 | none | both ends |
-
-A *Maximum position* of 80 % (a plant on the sill) together with a minimum of 25 % is a realistic combination
-and falls in the last row.
+opens to *Open position* (100 % by default). The new settings can remove those visits. One visit to either end
+is enough: the module corrects its estimate at whichever limit switch it reaches. So it only matters when
+**neither** end is visited, for example *Minimum position* 25 % together with a *Maximum position* of 80 %
+(a plant on the sill).
 
 **Alternatives.**
 
-- *Forbid the last row:* too restrictive, it is exactly the case of a plant on the sill and a gap.
-- *A reference run at a fixed time:* a shutter that moves to an end and back at night or in the morning
-  disturbs for no reason.
+- *Forbid that combination:* too restrictive, it is exactly the case of a plant on the sill and a gap.
+- *A reference run at a fixed time or after a number of days:* it disturbs for no reason, and what makes the
+  estimate drift is the number of moves, not the time.
 - *Only document it:* leaves the calibration to drift without a sign.
-- *Detour on scheduled moves (chosen):* the shutter is already moving towards that end, so the extra travel is
-  the distance from its target to the end and back.
+- *Count the moves (chosen):* after a number of moves without an end, the next move takes a detour.
 
 **Reference run.**
 
-1. The controller remembers per shutter when each end was last reached: the cover reported 0 % (closed end)
-   or 100 % (open end) after an open or close command, whoever sent it (our automation, the module's own
-   switch, a storm, `force_open`, the calibration assistant). At first start both ends count as reached.
-2. An end is *due* when it was not reached for *Reference run after* days.
-3. When an end is due and a **scheduled** automatic move (phase change, sleep-in end, winter) goes towards
-   it, the controller first sends the open or close command, waits until the cover has arrived (the existing
-   arrival check and motor-power logic), records the end and then moves to the target. If the end stays due
-   for twice the interval, any automatic move towards it will do, except the ones listed next.
+1. The controller counts, per shutter, the position commands it sends (automatic, and by hand through our
+   cover entity) that are not an end command. The count restarts at 0 when the cover reports 0 % or 100 %
+   after an open or close command, whoever sent it (our automation, the module's own switch, a storm,
+   `force_open`, the calibration assistant). At first start the count is 0.
+2. When the count has reached *Reference run after* (default 4), the next automatic move goes **first to an
+   end and then to its target**. The controller waits until the cover has arrived (the existing arrival check
+   and motor-power logic), records the end (count 0) and moves on.
+3. **Which end:** the one with the shortest route current position → end → target. Moving from 25 % to 60 %
+   goes via 0 % (85 % of travel) rather than via 100 % (115 %); night from 100 % to a minimum of 25 % goes via
+   0 %. An end is left out when it is not allowed:
+    - the **open end** when *Maximum position* is below 100 %: that setting may be there because something
+      blocks the shutter (a plant on the sill), and the reference run does not push against it;
+    - the **closed end** while a door or tilted-window contact holds a floor (lockout: closing fully would
+      lock a person out), and in the first step of a heat-slit or ventilation hold.
+   Without an allowed end there is no detour; the count stays and the next move tries again.
 4. **Never** as a detour: during frost, with a manual pause or a lock `hold`, with the automatic switch off,
-   during calibration, and, for the closed end, while a door or tilted-window contact holds a floor
-   (lockout: closing fully would lock a person out). A storm goes to an end anyway.
-5. If someone interrupts the detour, the end is not recorded and the next scheduled move tries again. A cover
-   that does not arrive is reported as stuck by the arrival check, as today.
+   during calibration. A storm goes to an end anyway.
+5. If someone interrupts the detour, the end is not recorded and the next move tries again. A cover that does
+   not arrive is reported as stuck by the arrival check, as today.
 
-Examples:
+Examples (*Reference run after* 4):
 
-| Settings | Evening phase | Morning phase |
-|---|---|---|
-| minimum 25 %, interval 7 days, day 7 | night: 100 → 0 → 25 % (once, closed end due) | none: the open end is visited daily |
-| maximum 80 %, minimum 25 %, interval 7 days | the closed end is due on day 7: 80 → 0 → 25 % | the open end is due on day 7: 25 → 100 → 80 % |
-| minimum 0 %, maximum 100 % | nothing: night closes fully every day | nothing |
+| Settings | What happens |
+|---|---|
+| minimum 0 %, maximum 100 % | nothing: night closes fully every day, the count restarts daily |
+| minimum 25 %, maximum 100 % | the morning opens fully every day (count 0); on a day with many heat protection moves the fifth move first goes via 0 % |
+| minimum 25 %, maximum 80 % | after four moves: night 80 → 0 → 25 %; the open end is never used |
+| minimum 25 %, maximum 80 %, door contact open | the closed end is not allowed and the open end is excluded: no detour until the door is closed |
 
 A cover without open and close support gets the same detour with `set_cover_position` 0 or 100; that cannot
 prove the limit switch was reached. The documentation says so.
 
 ## 4. Structure
 
-- `core/ends.py` (pure): `EndTracker` (`reached(position, now)`, `due(now, interval_days)` → closed, open or
-  none) and the reference-run state machine.
+- `core/ends.py` (pure): `EndCounter` (`moved()`, `reached_end()`, `due(limit)`) and `choose_end(current, target,
+  allowed)` for the shortest route.
 - `PositionLimiter.limit(target, maximum, storm, minimum=0)`.
-- `ShutterController`: owns the tracker (stored with the runtime state), applies the minimum to module
+- `ShutterController`: owns the counter (stored with the runtime state), applies the minimum to module
   targets, performs the detour before an automatic move.
 - `TemperatureLimitRule` and the heat rule get the choice and `slit_module`, like the daily rule.
 - Settings: `CONF_MIN_POSITION` (number entity too), `CONF_HEAT_CLOSED` (select `closed`/`slit`),
@@ -140,25 +139,26 @@ prove the limit switch was reached. The documentation says so.
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Due: an end not reached for N days
-    Due --> Running: scheduled move towards that end, no safety exception
-    Running --> Idle: cover reports the end, then moves to the target
+    Idle --> Due: N moves without an end
+    Due --> Running: next automatic move, an allowed end exists
+    Running --> Idle: cover reports the end, count 0, then moves to the target
     Running --> Due: interrupted or stuck, end not recorded
-    Due --> Idle: the end is reached some other way
+    Due --> Idle: an end is reached some other way
 ```
 
 ```mermaid
 sequenceDiagram
     participant S as Schedule (night)
     participant C as ShutterController
-    participant E as EndTracker
+    participant E as EndCounter
     participant A as CoverAdapter
     S->>C: target 0 %, minimum 25 % → 25 %
-    C->>E: due(now, 7 days)?
-    E-->>C: closed end
+    C->>E: due(4 moves)?
+    E-->>C: yes
+    C->>C: choose_end(80 %, 25 %, allowed) → closed
     C->>A: close_cover
     A-->>C: reports 0 %
-    C->>E: reached(0, now)
+    C->>E: reached_end()
     C->>A: set_cover_position(module of 25 %)
 ```
 
@@ -166,9 +166,11 @@ sequenceDiagram
 
 - Limiter: minimum with maximum, storm, the effective minimum; a module target (slit) under a minimum.
 - Heat slit: `HEAT_LIMIT` and heat protection with 0 %, with and without the choice; positions above 0 unchanged.
-- `EndTracker`: both ends, interval, first start, an end reached by hand, 0 days = never.
-- Reference run: detour before a scheduled move, not during frost, pause, lock, contacts floor (lockout),
-  interrupted detour, twice the interval fallback, a storm.
+- `EndCounter`: counting, restart at an end (also by hand), first start, 0 = never.
+- `choose_end`: shortest route, the open end excluded below a maximum of 100 %, the closed end excluded under a
+  contact floor, no allowed end.
+- Reference run: detour on the fifth move, also for heat protection moves, not during frost, pause, lock,
+  lockout, interrupted detour, a storm.
 - Controller with a fake cover: the sequence from section 4, and no detour with minimum 0 and maximum 100.
 - Translations: every new key in all eleven languages (existing test).
 
@@ -188,7 +190,7 @@ this design in line with what is built.
 
 ## 8. Decisions for approval
 
-1. Interval 7 days, 0 = off, per shutter. (Recommended: it only triggers when an end was really not visited.)
+1. *Reference run after* 4 moves, 0 = off, per shutter (decided by Arno, 2026-12-29: days were far too long).
 2. `force_closed` ignores the minimum. (Recommended: like `force_open` and the maximum.)
 3. The slit choice applies to both heat rules, per shutter. (Alternative: only *Close above*.)
 4. The card gets a minimum mark. (Alternative: leave the card for later.)
