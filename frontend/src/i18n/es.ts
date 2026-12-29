@@ -25,6 +25,7 @@ export const ES: Record<string, string> = {
   no_device: "Elige una persiana o un controlador base de Smart Shutter Control.",
   not_found: "Dispositivo no encontrado",
   max: "máx",
+  min: "mín",
   position: "Posición",
   device_id: "Dispositivo",
   language: "Idioma",

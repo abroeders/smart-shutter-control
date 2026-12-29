@@ -137,6 +137,7 @@ export class SmartShutterCard extends LitElement {
           ?dark=${dark}
           .position=${m.position}
           .max=${m.max}
+          .min=${m.min}
           .moving=${m.moving}
           .gaps=${!m.closed}
           .scene=${sceneFor(m.outside)}
@@ -145,6 +146,7 @@ export class SmartShutterCard extends LitElement {
           .interactive=${!!m.entities.shutter}
           .label=${`${m.name}: ${t("position")}`}
           .maxLabel=${t("max")}
+          .minLabel=${t("min")}
           @set-position=${(e: CustomEvent) => this.call("cover", "set_cover_position", m.entities.shutter, { position: e.detail.position })}
         ></ssc-drawing>
         <div class="buttons">${this.buttons(m, t)}</div>
@@ -200,7 +202,7 @@ export class SmartShutterCard extends LitElement {
             .filter(Boolean)
             .join(" · ");
           return html`<div class="tile" @click=${() => this.moreInfo(m.entities.shutter)}>
-            <ssc-drawing compact ?dark=${dark} .position=${m.position} .max=${m.max} .moving=${m.moving} .gaps=${!m.closed} .scene=${sceneFor(m.outside)}></ssc-drawing>
+            <ssc-drawing compact ?dark=${dark} .position=${m.position} .max=${m.max} .min=${m.min} .moving=${m.moving} .gaps=${!m.closed} .scene=${sceneFor(m.outside)}></ssc-drawing>
             <div class="tile-text">
               <div class="tile-name">${m.name}</div>
               <div class="sub ${s.chip === "manual_pause" ? "manual" : ""}">${line}${s.chip === "manual_pause" ? ` · ${s.detail}` : ""}</div>

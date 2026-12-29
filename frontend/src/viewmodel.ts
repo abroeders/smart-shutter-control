@@ -40,6 +40,7 @@ export interface ShutterModel {
   decision: Decision[];
   target: number | null;
   max: number;
+  min: number;
   phase: string | null;
   automatic: boolean;
   sleepIn: boolean;
@@ -92,6 +93,7 @@ export function shutterModel(hass: HomeAssistant, deviceId: string): ShutterMode
     decision: Array.isArray(reason?.attributes.decision) ? reason.attributes.decision.filter(isDecision) : [],
     target: num(reason?.attributes.target_position),
     max: num(reason?.attributes.max_position) ?? 100,
+    min: num(reason?.attributes.min_position) ?? 0,
     phase: st("phase")?.state ?? null,
     automatic: st("automatic")?.state !== "off",
     sleepIn: on(e.sleep_in),

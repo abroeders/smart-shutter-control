@@ -20,6 +20,7 @@ export class ShutterDrawing extends LitElement {
   static properties = {
     position: { type: Number },
     max: { type: Number },
+    min: { type: Number },
     moving: { type: String },
     gaps: { type: Boolean },
     scene: { attribute: false },
@@ -34,6 +35,7 @@ export class ShutterDrawing extends LitElement {
 
   position: number | null = null;
   max = 100;
+  min = 0;
   moving: string | null = null;
   /** light between the slats: whenever the shutter is not fully closed (only then are they pressed together) */
   gaps = false;
@@ -45,6 +47,7 @@ export class ShutterDrawing extends LitElement {
   interactive = false;
   label = "";
   maxLabel = "max";
+  minLabel = "min";
   _drag: number | null = null;
   private startY: number | null = null;
   private moved = false;
@@ -160,6 +163,7 @@ export class ShutterDrawing extends LitElement {
     const shift = barY - BAR.bottom;
     const handle = this.interactive && !this.compact;
     const maxY = yForPosition(this.max, BAR);
+    const minY = yForPosition(this.min, BAR);
     const viewBox = this.compact ? `46 0 192 ${VIEW_H}` : `-16 0 256 ${VIEW_H}`;
     return html`<svg
       class=${this.interactive ? "interactive" : ""}
@@ -225,6 +229,10 @@ export class ShutterDrawing extends LitElement {
       ${this.max < 100
         ? svg`<line class="max" x1=${this.compact ? 46 : 28} x2=${this.compact ? 58 : 46} y1=${maxY} y2=${maxY} stroke="var(--ssc-max)" stroke-width="3"></line>
              ${this.compact ? "" : svg`<text x="46" y=${maxY + 15} font-size="11" text-anchor="end" fill="var(--ssc-max)">${this.maxLabel} ${this.max} %</text>`}`
+        : ""}
+      ${this.min > 0
+        ? svg`<line class="min" x1=${this.compact ? 46 : 28} x2=${this.compact ? 58 : 46} y1=${minY} y2=${minY} stroke="var(--ssc-max)" stroke-width="3"></line>
+             ${this.compact ? "" : svg`<text x="46" y=${minY - 5} font-size="11" text-anchor="end" fill="var(--ssc-max)">${this.minLabel} ${this.min} %</text>`}`
         : ""}
       ${this._drag !== null
         ? svg`<g class="target">

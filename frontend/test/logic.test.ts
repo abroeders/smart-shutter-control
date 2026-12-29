@@ -55,7 +55,7 @@ describe("view model", () => {
 
   it("describes a shutter in the sun", () => {
     const m = shutterModel(fakeHass(), LIVING);
-    expect(m).toMatchObject({ position: 62, max: 80, reason: "sun", target: 30, automatic: true, paused: false, storm: false });
+    expect(m).toMatchObject({ position: 62, max: 80, min: 0, reason: "sun", target: 30, automatic: true, paused: false, storm: false });
     const s = nbsp(statusLines(m, localizer("en"), time));
     expect(s).toEqual({
       stand: "partly open",

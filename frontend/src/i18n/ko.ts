@@ -25,6 +25,7 @@ export const KO: Record<string, string> = {
   no_device: "롤러 셔터 또는 Smart Shutter Control의 기본 컨트롤러를 선택하세요.",
   not_found: "기기를 찾을 수 없음",
   max: "최대",
+  min: "최소",
   position: "위치",
   device_id: "기기",
   language: "언어",
