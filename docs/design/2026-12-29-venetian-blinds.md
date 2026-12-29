@@ -32,6 +32,20 @@ Per shutter, under *Reconfigure → Settings*:
 | Slat opening | 50 % | only with *Tilt position*: the tilt position that opens the slats |
 | Short move | 2.5 s | only with *Short move up*: how long the blind moves up, 1–10 s |
 
+**The type is chosen per shutter (slave device), when adding it and when reconfiguring it** (request by Arno,
+2026-12-29). *Type* is a field on the first page of the add flow, next to the cover; the next page then shows the
+settings that fit. Reconfiguring shows the same, so a roller shutter can be changed into a blind and back
+(settings of the other type are kept, not deleted). What follows the type:
+
+| Setting | Roller shutter | Venetian blind |
+|---|---|---|
+| Slats after sun protection, Slat control, Slat opening, Short move | hidden | shown |
+| *Storm position* (schedule page, override) | shown | hidden: always fully up |
+| Slit: *Slit phase*, *Slit (module position)*, *Night slit*, *Heat: closed means* | shown | hidden and not used: a blind has no slit (the schedule goes from night straight to day) |
+| *Maximum position*, *Minimum position*, *Night position*, *Reference run after* | shown | shown |
+| Calibration (lift point, window height) | shown | shown, see point 5 of section 8 |
+| Window, sun, heat, glare, contacts, lockout and ventilation settings | shown | shown |
+
 - A blind ignores *Storm position*: in a storm it goes fully up (100 %), also above a *Maximum position*, and the
   slats are left alone. The form hides *Storm position* on the shutter's schedule page for a blind.
 - The sensor *Reason* gets the attribute `slat_step` (`pending`, `done` or `none`); the cover entity shows the
@@ -97,7 +111,8 @@ real position shown is a few per cent higher than the target. The documentation 
 - `core/weather.py`: `storm_target` and `StormRule` with the type; `core/limits.py`: the storm case for a blind.
 - `adapter.py`: `async_open_for(seconds)` (open, sleep, stop; cancellable) and `async_set_tilt(position)`;
   `supports_tilt()`.
-- `shutter_settings.py` / `const.py`: `CONF_SHUTTER_TYPE`, `CONF_SLATS`, `CONF_SLAT_MODE`, `CONF_SLAT_OPENING`,
+- `subentry_flow.py`: *Type* on the first page, the second page built from the type (a schema per type, like the
+  daylight pages); `shutter_settings.py` / `const.py`: `CONF_SHUTTER_TYPE`, `CONF_SLATS`, `CONF_SLAT_MODE`, `CONF_SLAT_OPENING`,
   `CONF_SLAT_SECONDS`; the subentry form and translations in all eleven languages.
 - `controller.py`: pending step, carried out in the same place as the reference run's follow-up
   (`async_continue_detour` becomes `async_continue`); `_there` with the rise.
@@ -158,7 +173,12 @@ built.
 ## 8. Open points for approval
 
 1. **Short move default 2.5 s** and **Slat opening default 50 %**: guesses until tried on a real blind.
-2. **Type is a setting of the shutter**, not of the base controller (a house can have both).
+2. **Decided (Arno, 2026-12-29): the type is a setting of each shutter**, on the add page and when reconfiguring, not of the base controller (a house can have both). The other settings follow it (section 2).
 3. **The step is skipped for a target of 0 %?** Proposed: no, a fully lowered blind still gets its slats opened.
 4. **Cover with a tilt position and no `stop`:** the tilt mode is used; the short move needs `open_cover` and
    `stop_cover`, and the form says so when the cover lacks them.
+5. **Calibration for a blind:** the assistant measures a roller's lift point and gap zone. Proposed: keep it
+   available (the travel time and the position curve are useful for a blind too) but leave out the slit and
+   lift-point steps. To be checked against `calibration_flow.py` when building.
+6. **Hidden schedule fields for a blind:** the slit fields stay in the stored overrides so switching back
+   restores them; the schedule treats a blind as without slit phase and *Night slit* off.
