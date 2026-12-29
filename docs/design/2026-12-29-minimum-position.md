@@ -9,7 +9,9 @@
 Two wishes for shutters that must not close completely:
 
 1. **Minimum position** (from #127): a shutter whose automatic control never goes below, for example, 25 %, so
-   a gap stays open.
+   a gap stays open. The reporter's case: bedroom shutters at night, so a little light comes in for a trip to
+   the bathroom without waking anyone, and a cat that sits on the sill. Today they lower the shutter by hand,
+   and automatic control closes it again after the manual pause.
 2. **Slit instead of closed in the heat:** *Close above* (high outdoor temperature) and a heat protection
    position of 0 % may send the shutter to the slit (bottom bar on the sill, slats apart) instead of fully
    closed.
@@ -46,7 +48,7 @@ The limit is applied last, like the maximum, to every automatic target.
 | ventilation and lockout floors | unchanged: they are minimum heights themselves |
 | manual operation (card, cover entity, the module's own buttons) | may go lower |
 | lock `hold` | unchanged; `force_open` unchanged; `force_closed` ignores the minimum, like `force_open` ignores the maximum: an explicit order |
-| storm | the minimum does not apply: only fully open or fully closed is safe |
+| storm | the minimum does not apply: only fully open or fully closed is safe. *Storm position* is already a per-shutter setting: venetian blinds on *open*, roller shutters (for which up or down does not matter) on *nearest* |
 | frost | unchanged: nothing moves |
 | the calibration assistant | not limited |
 
@@ -187,6 +189,8 @@ this design in line with what is built.
 - A different minimum per phase (for instance a gap only at night); one minimum for all automatic control.
 - Measuring the drift or correcting it from the motor power; an automatic recalibration.
 - Slit for the cold limit, winter mode or glare.
+- Tilting venetian blinds after sun protection (a short move up so the slats open): it changes what "position"
+  means for a blind and needs its own design; a separate issue.
 
 ## 8. Decisions for approval
 
