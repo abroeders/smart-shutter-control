@@ -42,6 +42,57 @@ plugins:
             FAQ and troubleshooting: Veelgestelde vragen en problemen
             Developers: Ontwikkelaars
             Architecture: Architectuur
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Home: Home
+            Getting started: Erste Schritte
+            Installation: Installation
+            Configuration: Konfiguration
+            Calibration: Kalibrierung
+            Using it: Verwendung
+            Entities: Entitäten
+            The card: Die Karte
+            How it works: So funktioniert es
+            Actions: Aktionen
+            FAQ and troubleshooting: FAQ und Fehlerbehebung
+            Developers: Entwickler
+            Architecture: Architektur
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Home: Accueil
+            Getting started: Premiers pas
+            Installation: Installation
+            Configuration: Configuration
+            Calibration: Calibrage
+            Using it: Utilisation
+            Entities: Entités
+            The card: La carte
+            How it works: Fonctionnement
+            Actions: Actions
+            FAQ and troubleshooting: FAQ et dépannage
+            Developers: Développeurs
+            Architecture: Architecture
+        - locale: es
+          name: Español
+          build: true
+          nav_translations:
+            Home: Inicio
+            Getting started: Primeros pasos
+            Installation: Instalación
+            Configuration: Configuración
+            Calibration: Calibración
+            Using it: Uso
+            Entities: Entidades
+            The card: La tarjeta
+            How it works: Cómo funciona
+            Actions: Acciones
+            FAQ and troubleshooting: Preguntas frecuentes y solución de problemas
+            Developers: Desarrolladores
+            Architecture: Arquitectura
 
 nav:
   - Home: README.md

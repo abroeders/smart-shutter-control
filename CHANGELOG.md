@@ -7,7 +7,7 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 ## [Unreleased]
 
 ### Added
-- Documentation site in Dutch as well as English, with a language switcher; the site follows the browser's
+- Documentation site in Dutch, German, French and Spanish as well as English, with a language switcher; the site follows the browser's
   language, and the links of the configuration pages open your language (#128).
 
 ## [2026.12.0] - 2026-12-28
