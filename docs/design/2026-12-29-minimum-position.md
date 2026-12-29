@@ -204,7 +204,7 @@ sequenceDiagram
 
 ## 6. Documentation
 
-`docs/configuration.md` (the settings, *Night position* in the schedule table with a worked example, a worked example per row of the table in 3.3), `docs/entities.md`,
+`docs/configuration.md` (the settings, *Night position* in the schedule table with a worked example, a worked example per row of the examples in 3.4), `docs/entities.md`,
 `docs/calibration.md` (a section *Shutters that never reach an end*), `docs/how-it-works.md` (which rule wins:
 minimum, slit), `docs/faq.md` (*closed* never reached), `docs/architecture.md` (diagrams, patterns), the Dutch
 pages, the changelog, screenshots (shutter settings form, the card with the minimum mark; demo data), and
