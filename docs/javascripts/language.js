@@ -57,5 +57,10 @@
   var code = chooseLanguage(published, linked || read("sessionStorage", LINKED), read("localStorage", CHOSEN),
     navigator.languages || [navigator.language]);
   var target = links.filter(function (link) { return link.hreflang === code; })[0];
-  if (code !== "en" && target) window.location.replace(target.href + window.location.search + window.location.hash);
+  if (code === "en" || !target) return;
+  var url = new URL(target.href, window.location.href);
+  if (url.origin !== window.location.origin) return; // only ever a page of this site
+  url.search = window.location.search;
+  url.hash = window.location.hash;
+  window.location.replace(url.href);
 })();
