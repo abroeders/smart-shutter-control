@@ -1528,7 +1528,9 @@ flowchart LR
 `mkdocs-static-i18n` builds `docs/page.md` as English and `docs/page.<locale>.md` under `/<locale>/`; a page
 without a translation shows the English text. Headings of a translation carry the English anchor
 (`{#daylight-gate}`), so links work in every language. `architecture.md`, the designs and the screenshots stay
-English. Each translation starts with the hash of its English source; `scripts/docs_translations.py` warns about
+English. Published so far: `nl`, `de`, `fr` and `es`; a language is added when all its pages are translated, and
+the link prefix in its translation file (`{docs_site}de/…`) is switched at the same time. Each translation starts
+with the hash of its English source; `scripts/docs_translations.py` warns about
 pages that are behind. Design: [`design/2026-12-28-docs-languages.md`](design/2026-12-28-docs-languages.md).
 
 `docs/javascripts/language.js` picks the language on English pages; its candidates are the switcher's links.
