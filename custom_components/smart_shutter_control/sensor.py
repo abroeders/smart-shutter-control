@@ -49,7 +49,9 @@ class ReasonSensor(ShutterEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
+        slats = {"slat_step": str(self.controller.slats.status)} if self.controller.settings.blind else {}
         return {
+            **slats,
             "target_position": self.controller.decision.position,
             "max_position": self.controller.max_position,
             "min_position": self.controller.min_position,

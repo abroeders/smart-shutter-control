@@ -66,7 +66,11 @@ class CalibrationSession:
         """
         session = cls(controller, height_cm, travel_time=travel_time)
         timing = [Action("time")] if not session.has_power and not travel_time else [Action("goto", 0)]
-        session.queue = [*timing, Action("lift")]
+        if controller.settings.blind:  # no bottom bar on the sill, no slit: measure the whole travel (#131)
+            session.queue = timing
+            session.plan_measuring(0)
+        else:
+            session.queue = [*timing, Action("lift")]
         return session
 
     async def measure_travel(self) -> None:

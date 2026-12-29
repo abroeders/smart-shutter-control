@@ -13,6 +13,7 @@ LATE = 30.0  # s after arrival: late reports of the target still belong to the c
 NO_POWER_TRAVEL = 120.0  # s: without a power sensor a command is active at most this long (#18: measured)
 MATCH = 2  # %: a manual position this close to the wanted one resumes automatic control
 SETTLE = 5.0  # s after the motor stopped short of the target: the module may still report its position (#108)
+SLAT_SETTLE = 10.0  # s after a slat step: reports that still belong to it (#131)
 
 
 @dataclass
@@ -46,9 +47,17 @@ class ManualDetector:
         self.last_position: int | None = None
         self.last_change = 0.0
         self.motor = False
+        self.slat_until = 0.0  # a slat step is under way (#131)
+        self.slat_from: int | None = None
+
+    def expect_slat(self, now: float, seconds: float) -> None:
+        """The controller opens the slats: the reports that follow are not manual (#131)."""
+        self.command = None
+        self.slat_until, self.slat_from = now + seconds + SLAT_SETTLE, self.last_position
 
     def sent(self, target: int, start: int | None, now: float) -> None:
         self.command = ActiveCommand(target, start, now)
+        self.slat_until = 0.0
 
     def active(self, now: float) -> bool:
         c = self.command
@@ -73,8 +82,9 @@ class ManualDetector:
         """A new report (position and/or motor); True when it shows a manual action."""
         manual = False
         active = self.active(now)
+        slat = now <= self.slat_until  # the blind only goes up in a slat step, never down
         if motor_running is not None:
-            if motor_running and not self.motor and not active:
+            if motor_running and not self.motor and not active and not slat:
                 manual = True  # the motor started without a command
             c = self.command if active else None
             if motor_running and c is not None:
@@ -85,7 +95,8 @@ class ManualDetector:
         if position is not None and position != self.last_position:
             c = self.command if active else None
             if self.last_position is not None:
-                if c is None or not self._on_the_way(c, position) or c.away(position):
+                expected = slat and self.slat_from is not None and position >= self.slat_from - MARGIN
+                if not expected and (c is None or not self._on_the_way(c, position) or c.away(position)):
                     manual = True
                 self.last_change = now
             if c is not None:

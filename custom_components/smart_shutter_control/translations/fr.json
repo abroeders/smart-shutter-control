@@ -270,54 +270,12 @@
           "data": {
             "cover": "Volet roulant",
             "name": "Nom",
-            "azimuth": "Orientation de la fenêtre",
-            "tilt": "Inclinaison de la fenêtre",
-            "min_elevation": "Hauteur minimale du soleil",
-            "max_elevation": "Hauteur maximale du soleil",
-            "room_temperature": "Capteur de température de la pièce",
-            "max_position": "Position maximale",
-            "min_position": "Position minimale",
-            "reference_moves": "Course de référence après",
-            "heat_protection": "Protection contre la chaleur",
-            "shading_position": "Position de protection contre la chaleur",
-            "heat_closed": "Chaleur : fermé signifie",
-            "window_sill": "Bas de la fenêtre au-dessus du sol",
-            "window_height": "Hauteur de la fenêtre",
-            "sun_depth": "Soleil dans la pièce",
-            "heat_outdoor": "Protection contre la chaleur à partir de (extérieur)",
-            "heat_room": "Protection contre la chaleur à partir de (pièce)",
-            "hot_day": "Jour chaud à partir de (prévision)",
-            "glare_protection": "Protection anti-éblouissement",
-            "glare_position": "Position anti-éblouissement",
-            "glare_from": "Éblouissement à partir de",
-            "motor_power": "Capteur de puissance du moteur",
-            "travel_time": "Temps de course",
-            "light_sensor": "Capteur de lumière de façade"
+            "shutter_type": "Type"
           },
           "data_description": {
             "cover": "L'entité cover existante qui actionne le volet roulant. Elle doit prendre en charge une position.",
             "name": "Laissez vide pour utiliser le nom du volet roulant.",
-            "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
-            "tilt": "90 = fenêtre verticale ; moins pour une fenêtre de toit.",
-            "min_elevation": "En dessous de cette hauteur, le soleil est bloqué, par ex. par des bâtiments.",
-            "max_elevation": "Au-dessus de cette hauteur, le soleil est bloqué, par ex. par un débord de toit.",
-            "max_position": "La commande automatique n'ouvre jamais le volet roulant davantage ; à la main, c'est possible.",
-            "min_position": "La commande automatique ne ferme jamais le volet roulant davantage ; à la main, c'est possible.",
-            "reference_moves": "Après ce nombre de mouvements sans atteindre une fin de course, le mouvement suivant va d'abord à une fin de course, pour que l'estimation de position ne dérive pas. 0 = jamais.",
-            "shading_position": "Position pendant la protection contre la chaleur : soleil sur la fenêtre, ensoleillé et chaud.",
-            "heat_closed": "Où « Fermer au-dessus de » et une position de protection contre la chaleur de 0 % envoient le volet.",
-            "window_sill": "Le bord inférieur du verre au-dessus du sol.",
-            "window_height": "La hauteur du verre. Par défaut, la hauteur de fenêtre de l'étalonnage.",
-            "sun_depth": "La protection contre la chaleur et l'éblouissement abaisse le volet roulant seulement autant que nécessaire pour maintenir le soleil direct dans cette profondeur, jamais plus bas que la position fixe de protection contre la chaleur ou d'éblouissement.",
-            "heat_outdoor": "Laissez vide pour utiliser la valeur du contrôleur de base.",
-            "heat_room": "Laissez vide pour utiliser la valeur du contrôleur de base.",
-            "hot_day": "Remplace la valeur de base. Vide : la valeur de base.",
-            "glare_protection": "Abaisser le volet roulant tant qu'un soleil vif brille sur cette fenêtre, quelle que soit la température (aussi en hiver).",
-            "glare_position": "Position tant que le soleil éblouit.",
-            "glare_from": "Facteur solaire (puissance PV ou lumière en proportion de sa valeur par ciel dégagé) à partir duquel le soleil est considéré comme vif.",
-            "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le volet roulant s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le volet roulant est utilisé.",
-            "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
-            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
+            "shutter_type": "Un store vénitien a aussi des lamelles. La page suivante affiche les réglages correspondants. Les stores vénitiens sont expérimentaux."
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Volet roulant",
             "name": "Nom",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "L'entité cover existante qui actionne le volet roulant. Elle doit prendre en charge une position.",
+            "name": "Laissez vide pour utiliser le nom du volet roulant.",
+            "shutter_type": "Un store vénitien a aussi des lamelles. La page suivante affiche les réglages correspondants. Les stores vénitiens sont expérimentaux."
+          },
+          "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Volet roulant",
+          "data": {
             "azimuth": "Orientation de la fenêtre",
             "tilt": "Inclinaison de la fenêtre",
             "min_elevation": "Hauteur minimale du soleil",
@@ -348,11 +318,13 @@
             "glare_from": "Éblouissement à partir de",
             "motor_power": "Capteur de puissance du moteur",
             "travel_time": "Temps de course",
-            "light_sensor": "Capteur de lumière de façade"
+            "light_sensor": "Capteur de lumière de façade",
+            "slats": "Lamelles après la protection solaire",
+            "slat_mode": "Commande des lamelles",
+            "slat_opening": "Ouverture des lamelles",
+            "slat_seconds": "Durée de la montée"
           },
           "data_description": {
-            "cover": "L'entité cover existante qui actionne le volet roulant. Elle doit prendre en charge une position.",
-            "name": "Laissez vide pour utiliser le nom du volet roulant.",
             "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
             "tilt": "90 = fenêtre verticale ; moins pour une fenêtre de toit.",
             "min_elevation": "En dessous de cette hauteur, le soleil est bloqué, par ex. par des bâtiments.",
@@ -373,7 +345,11 @@
             "glare_from": "Facteur solaire (puissance PV ou lumière en proportion de sa valeur par ciel dégagé) à partir duquel le soleil est considéré comme vif.",
             "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le volet roulant s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le volet roulant est utilisé.",
             "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
-            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil."
+            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil.",
+            "slats": "Après que la protection contre la chaleur ou l'éblouissement a baissé le store, ouvrir les lamelles.",
+            "slat_mode": "Position d'inclinaison : le volet règle lui-même ses lamelles. Brève montée : le store monte un instant, ce qui ouvre les lamelles.",
+            "slat_opening": "Position d'inclinaison qui ouvre les lamelles.",
+            "slat_seconds": "Durée de la montée du store pour ouvrir les lamelles."
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Maintenir",
         "force_open": "Forcer l'ouverture",
         "force_closed": "Forcer la fermeture"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Volet roulant",
+        "venetian": "Store vénitien (expérimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Position d'inclinaison",
+        "short": "Brève montée"
       }
     }
   },

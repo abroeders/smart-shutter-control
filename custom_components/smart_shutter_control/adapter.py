@@ -2,19 +2,27 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
-from homeassistant.components.cover import ATTR_CURRENT_POSITION, ATTR_POSITION, CoverEntityFeature
+from homeassistant.components.cover import (
+    ATTR_CURRENT_POSITION,
+    ATTR_CURRENT_TILT_POSITION,
+    ATTR_POSITION,
+    ATTR_TILT_POSITION,
+    CoverEntityFeature,
+)
 from homeassistant.components.cover import DOMAIN as COVER_DOMAIN
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     SERVICE_CLOSE_COVER,
     SERVICE_OPEN_COVER,
     SERVICE_SET_COVER_POSITION,
+    SERVICE_SET_COVER_TILT_POSITION,
     SERVICE_STOP_COVER,
     STATE_UNAVAILABLE,
 )
@@ -126,6 +134,35 @@ class CoverAdapter:
             return False
         self.last_command = Command(position, time.time(), automatic)
         return True
+
+    def tilt_position(self) -> int | None:
+        state = self.hass.states.get(self.entity_id)
+        value = None if state is None else state.attributes.get(ATTR_CURRENT_TILT_POSITION)
+        return None if value is None else int(value)
+
+    async def async_set_tilt(self, position: int) -> None:
+        """Open the slats of a venetian blind (#131). Not a move: no `on_send`, no arrival check."""
+        await self.hass.services.async_call(
+            COVER_DOMAIN,
+            SERVICE_SET_COVER_TILT_POSITION,
+            {ATTR_ENTITY_ID: self.entity_id, ATTR_TILT_POSITION: position},
+            blocking=True,
+        )
+
+    async def async_open_for(self, seconds: float, superseded: asyncio.Event) -> None:
+        """A short move up (#131). No stop when another command took over in the meantime; a cancelled task
+        (unload, shutdown) does stop, or the blind would run to the top."""
+        await self.hass.services.async_call(
+            COVER_DOMAIN, SERVICE_OPEN_COVER, {ATTR_ENTITY_ID: self.entity_id}, blocking=True
+        )
+        try:
+            async with asyncio.timeout(seconds):
+                await superseded.wait()
+        except TimeoutError:
+            pass
+        finally:
+            if not superseded.is_set():
+                await self.async_stop()
 
     async def async_stop(self) -> None:
         await self.hass.services.async_call(

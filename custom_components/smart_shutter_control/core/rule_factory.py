@@ -43,6 +43,7 @@ def build_rules(
     close_below: float | None = None,
     lock: Lock | None = None,
     heat_slit: Callable[[], int | None] = lambda: None,
+    blind: bool = False,
 ) -> ShutterRules:
     """`values` are the shutter's schedule settings (the base schedule with its overrides), read when a rule
     decides; `wanted_without_storm` gives the position the other rules want, for the end of a storm."""
@@ -50,7 +51,7 @@ def build_rules(
     pause_rule = ManualPauseRule(pause, lambda now: str(schedule_rule.phase(now)))
     heat = HeatProtectionRule(sun, heat_slit)
     glare = GlareProtectionRule(sun, schedule_rule.phase)
-    storm = StormRule(lambda: str(values["storm_position"]), wanted_without_storm)
+    storm = StormRule(lambda: str(values["storm_position"]), wanted_without_storm, blind)
     lock_rule = LockRule(lock if lock is not None else Lock())
     chain = RuleChain(
         [

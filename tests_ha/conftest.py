@@ -33,6 +33,19 @@ def covers(hass: HomeAssistant) -> None:
     hass.states.async_set(GARAGE, "closed", {"supported_features": 3, "friendly_name": "Garage door"})
 
 
+async def configure_shutter(hass: HomeAssistant, flow_id: str, data: dict):
+    """Both pages of the add or settings flow: what the shutter is, then its settings (#131)."""
+    identity = {
+        "shutter_type": "roller",
+        **{k: data[k] for k in ("cover", "name", "shutter_type") if k in data},
+    }
+    result = await hass.config_entries.subentries.async_configure(flow_id, identity)
+    if result.get("step_id") != "details":
+        return result
+    details = {k: v for k, v in data.items() if k not in ("cover", "name", "shutter_type")}
+    return await hass.config_entries.subentries.async_configure(result["flow_id"], details)
+
+
 async def add_shutter(hass: HomeAssistant, entry, cover: str, **extra):
     result = await hass.config_entries.subentries.async_init(
         (entry.entry_id, "shutter"), context={"source": "user"}
@@ -46,7 +59,7 @@ async def add_shutter(hass: HomeAssistant, entry, cover: str, **extra):
         "max_position": 100,
         **extra,
     }
-    result = await hass.config_entries.subentries.async_configure(result["flow_id"], data)
+    result = await configure_shutter(hass, result["flow_id"], data)
     await hass.async_block_till_done()
     return result
 

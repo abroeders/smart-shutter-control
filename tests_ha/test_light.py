@@ -126,9 +126,15 @@ async def test_facade_field_only_with_light_sensors(hass: HomeAssistant, covers)
     result = await hass.config_entries.subentries.async_init(
         (entry.entry_id, "shutter"), context={"source": "user"}
     )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"cover": LIVING, "shutter_type": "roller"}
+    )
     assert "light_sensor" not in {str(k) for k in result["data_schema"].schema}
     light = await setup_light(hass)
     result = await hass.config_entries.subentries.async_init(
         (light.entry_id, "shutter"), context={"source": "user"}
+    )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"cover": LIVING, "shutter_type": "roller"}
     )
     assert "light_sensor" in {str(k) for k in result["data_schema"].schema}

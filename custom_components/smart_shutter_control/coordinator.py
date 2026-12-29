@@ -525,8 +525,8 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
         for controller in self.shutters.values():
             if entity_id in (controller.config.cover, controller.adapter.power_entity):
                 controller.observe()
-                if controller.detour is not None:  # a reference run: on to the target (#127)
-                    self.hass.async_create_task(controller.async_continue_detour())
+                # the next part of a reference run (#127) or the slat step of a blind (#131)
+                self.hass.async_create_task(controller.async_continue())
                 if controller.arrival.active:  # the motor stopped or the module reported (#48)
                     self.hass.async_create_task(controller.async_check_arrival())
                     if wait := controller.detector.settling(time.time()):

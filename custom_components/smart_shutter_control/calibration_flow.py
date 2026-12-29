@@ -26,6 +26,7 @@ from .flow_common import (
     _shown_form,
     _with_defaults,
 )
+from .shutter_settings import is_blind
 from .units import length_unit
 
 # labels of the calibration table's columns (the object selector's fields have no translation keys)
@@ -139,6 +140,8 @@ class CalibrationSteps(_FlowBase):
                 },
             )
         )
+        if is_blind(self._get_reconfigure_subentry().data):  # a venetian blind has no slit (#131)
+            return {vol.Required("rows"): rows}
         return {
             vol.Required("rows"): rows,
             vol.Optional("slit_up"): _number(0, 99, 1, "%"),
@@ -154,7 +157,10 @@ class CalibrationSteps(_FlowBase):
             if problems:
                 errors["base"] = problems[0]
             else:
-                slits = {"up": user_input.get("slit_up"), "down": user_input.get("slit_down")}
+                saved = calibration_table.slits_from(stored)  # kept when the fields are hidden
+                slits: dict[str, Any] = {d: user_input.get(f"slit_{d}") for d in ("up", "down")}
+                if is_blind(self._get_reconfigure_subentry().data):
+                    slits = dict(saved)
                 self._table = calibration_table.data_from(rows, slits, stored.get("window_height_cm"))
                 return await self.async_step_cal_table_review()
         saved_slits = calibration_table.slits_from(stored)

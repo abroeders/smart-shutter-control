@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from collections.abc import Callable
@@ -11,6 +12,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigSubentry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
 
@@ -27,12 +29,13 @@ from .core.horizon import Horizon
 from .core.light_gate import GatedSchedule, GateSettings, GateState
 from .core.limits import PositionLimiter
 from .core.lock import Lock, LockMode
-from .core.manual import ManualDetector, ManualPause, matches
+from .core.manual import SETTLE, ManualDetector, ManualPause, matches
 from .core.model import Decision, Direction, Inputs, Reason, ShutterContext
 from .core.presence import ScheduleShift
 from .core.rule_factory import build_rules
 from .core.rules import RuleChain
 from .core.schedule import DaySchedule, HolidayCalendar, Phase, SunTimes, Transition, merged, overridden
+from .core.slats import SlatMode, SlatState, SlatStatus, step_wanted
 from .core.sun import SunPosition, WindowGeometry
 from .core.sunny import ClearSkyReference, LuxBaseline, SunnyDetector
 from .shutter_settings import ShutterSettings
@@ -55,7 +58,9 @@ KEY_LIGHT_GATE = "light_gate"
 KEY_PAUSE = "pause"
 KEY_LOCK = "lock"  # set by an automation (#52)
 KEY_POSITION = "position"  # the last command and direction (#75)
+KEY_SLATS = "slats"  # where the slat step left a venetian blind (#131)
 RUNNING = 5.0  # W: the motor runs above this
+SLAT_REPORT = 10.0  # s: a late report of where a slat step left the blind (#131)
 
 
 class ShutterController:
@@ -102,6 +107,8 @@ class ShutterController:
 
         # schedule (#4): the base schedule with this shutter's overrides
         self.schedule_values = merged(base_schedule, settings.schedule_overrides)
+        if settings.blind:  # a venetian blind has no slit (#131)
+            self.schedule_values.update(slit_phase=False, night_slit=False)
         self.base_lux = base_lux or (lambda: (None, False))
         plain = DaySchedule(
             self.schedule_values,
@@ -143,6 +150,7 @@ class ShutterController:
             safety.get("close_below"),
             self.lock,
             self._heat_slit,
+            settings.blind,
         )
         self.chain: RuleChain = self.rules.chain
         # window and door contacts (#49)
@@ -157,6 +165,11 @@ class ShutterController:
         self.detour: Target | None = None  # the target to go to once the end of a reference run is reached
         self.detour_end: int | None = None
         self.last_target: tuple[str, int] | None = None  # what was last sent: ("real" | "module", value)
+        # slat step of a venetian blind (#131)
+        self.slats = SlatState.from_dict(store.get(self.id, KEY_SLATS))
+        self.slats.on_change = self._save_slats
+        self._slat_task: asyncio.Task | None = None
+        self._slat_superseded = asyncio.Event()
 
     def set_automatic(self, on: bool) -> None:
         self.automatic = on
@@ -203,7 +216,11 @@ class ShutterController:
 
     def _heat_slit(self) -> int | None:
         """The slit as a module position when *closed* means the slit in the heat (#127)."""
-        return self.slit_module() if self.settings.heat_closed == "slit" else None
+        slit = self.settings.heat_closed == "slit" and not self.settings.blind
+        return self.slit_module() if slit else None
+
+    def _save_slats(self) -> None:
+        self.store.set(self.id, KEY_SLATS, self.slats.to_dict())
 
     def _save_pause(self) -> None:
         self.store.set(self.id, KEY_PAUSE, self.pause.to_dict())
@@ -276,10 +293,13 @@ class ShutterController:
         if module in (0, 100):
             self.ends.reached_end()  # whoever sent it: the module corrected its estimate at the limit
         now = time.time()
+        self.slats.observe(module, now)
         if self.detector.observe(module, self._motor_running(), now):
             self._manual(now, "switch")
 
     def _on_send(self, module: int, before: int | None, automatic: bool) -> None:
+        self._slat_superseded.set()  # a command takes over from a short move up
+        self.slats.moved()
         self.detector.sent(module, before, time.time())
         if not self.paused:  # the calibration assistant checks its own moves
             self.arrival.sent(module, time.time())
@@ -306,6 +326,8 @@ class ShutterController:
         self.pause.start(now, mode, duration, str(self.rules.schedule.phase(now)), source)
         self.last_target = None  # whatever ends the pause sends the wanted position again
         self.detour = None  # an interrupted reference run does not count (#127)
+        self._slat_superseded.set()
+        self.slats.drop()
         self._save_pause()
         if self.on_manual is not None:
             self.on_manual()
@@ -399,14 +421,15 @@ class ShutterController:
         if decision.position is None:
             return None
         highest = 100 if forced else self.max_position  # force_open: fully (#52)
-        return ("real", self.limiter.limit(decision.position, highest, storm, lowest))
+        blind = self.settings.blind
+        return ("real", self.limiter.limit(decision.position, highest, storm, lowest, blind))
 
     def _there(self, target: tuple[str, int]) -> bool:
         kind, value = target
         if kind == "module":
             module = self.adapter.module_position()
             return module is not None and abs(module - value) <= 1
-        return matches(self.position(), value)
+        return matches(self.position(), value) or self.slats.holds(target, self.adapter.module_position())
 
     def window(self) -> WindowGeometry:
         c = self.config
@@ -446,6 +469,7 @@ class ShutterController:
             verdict = self.arrival.judge(position)
             if verdict is Verdict.ARRIVED:
                 ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+                self._start_slat_step()
             elif verdict is Verdict.RETRY:
                 command = self.adapter.last_command
                 assert self.arrival.target is not None  # a command is only awaited after `sent`
@@ -459,6 +483,7 @@ class ShutterController:
                     self.arrival.target, automatic=command.automatic if command else True
                 )
             else:
+                self.slats.drop()
                 _LOGGER.warning(
                     "%s did not reach %s %% (at %s %%)", self.title, self.arrival.target, position
                 )
@@ -494,7 +519,7 @@ class ShutterController:
     ) -> Decision:
         """`paused`: automatic control of the whole integration is off (#53), storm included."""
         self.observe()  # a report not handled yet must not count as manual after this decision
-        await self.async_continue_detour()
+        await self.async_continue()
         if self._read_contacts(inputs.now) and self.pause.on:
             self.resume()  # a door that opens ends a manual pause: the shutter goes up (#49)
         self.storm = inputs.storm
@@ -504,6 +529,7 @@ class ShutterController:
             self.arrival.cancel()
         if not self.automatic or self.paused or paused:
             reason = Reason.CALIBRATING if self.paused else Reason.PAUSED if paused else Reason.OFF
+            self.slats.drop()
             self.decision = Decision(None, reason)
             return self.decision
         inputs = self._with_facade(inputs, weather)
@@ -519,6 +545,8 @@ class ShutterController:
         target = self._limited(decision, storm)
         decision, target = self._with_floor(decision, target, storm, inputs.now)
         if target is None:
+            if self.slats.status is SlatStatus.PENDING:
+                self.slats.drop()  # frost, a lock or a pause: no step later either
             self.decision = decision
             return decision
         slit = decision.module if target[0] == "module" else None
@@ -526,6 +554,8 @@ class ShutterController:
         if target != self.last_target:
             self.last_target = target
             self.detour = None  # a new target replaces a reference run that was under way
+            if not self._there(target):
+                self._order_slat_step(target, decision.reason)
             if not self._there(target) and not await self._start_reference_run(target, decision, inputs.now):
                 await self._send(target)
         self.decision = decision
@@ -565,15 +595,73 @@ class ShutterController:
         await self._move(end, automatic=True)
         return True
 
-    async def async_continue_detour(self) -> None:
+    async def async_continue(self) -> None:
+        """The cover reported: the follow-up of a move, if one is waiting."""
+        if self.detour is not None:
+            await self._continue_detour()
+        else:
+            self._start_slat_step()
+
+    async def _continue_detour(self) -> None:
         """The cover reported: at the end of a reference run, move on to the target; a stuck cover goes
         straight to the target (the arrival check has reported it)."""
         target = self.detour
-        if target is None:
-            return
+        assert target is not None
         if self.adapter.module_position() == self.detour_end or self.stuck:
             self.detour = None
             await self._send(target)
+
+    # --- slat step of a venetian blind (#131) --------------------------------------------------------
+    def _order_slat_step(self, target: Target, reason: str) -> None:
+        kind, value = target
+        if (
+            self.settings.slats.mode is not None
+            and kind == "real"
+            and not self.storm
+            and step_wanted(reason, self.position(), value)
+        ):
+            self.slats.order(target)
+        else:
+            self.slats.drop()
+
+    def _start_slat_step(self) -> None:
+        """Open the slats once the blind stands at the target; in a task, as a short move takes seconds."""
+        module, sent = self.adapter.module_position(), self.arrival.target
+        if (
+            self.slats.status is not SlatStatus.PENDING
+            or self.detour is not None
+            or module is None
+            or sent is None
+            or abs(module - sent) > 2
+            or self._motor_running()
+            or self.moving() is not None
+            or (self._slat_task is not None and not self._slat_task.done())
+        ):
+            return
+        settings, now = self.settings.slats, time.time()
+        seconds = settings.seconds if settings.mode is SlatMode.SHORT else 0.0
+        self.arrival.cancel()  # arrived: the step must not look like a command that missed its target
+        self.detector.expect_slat(now, seconds + SETTLE)
+        self.slats.done(module, now + seconds + SETTLE + SLAT_REPORT)
+        self._slat_superseded = asyncio.Event()
+        self._slat_task = self.hass.async_create_task(self._async_slat_step(self._slat_superseded))
+
+    async def _async_slat_step(self, superseded: asyncio.Event) -> None:
+        settings = self.settings.slats
+        try:
+            if settings.mode is SlatMode.TILT:
+                await self.adapter.async_set_tilt(settings.opening)
+                return
+            await self.adapter.async_open_for(settings.seconds, superseded)
+        except HomeAssistantError as err:
+            _LOGGER.warning("Could not open the slats of %s: %s", self.title, err)
+            return
+        try:  # not every module reports by itself: ask where the blind ended up
+            async with asyncio.timeout(SETTLE):
+                await superseded.wait()
+        except TimeoutError:
+            await self.adapter.async_refresh()
+            self.observe()
 
     # --- contacts (#49) -------------------------------------------------------------------------------
     def _read_contacts(self, now: float) -> bool:
@@ -615,9 +703,12 @@ class ShutterController:
     async def async_manual(self, position: int) -> None:
         """A user moves the shutter through our entities: no limits, calibrated; counts as manual.
 
-        In a storm only the ends exist: a position in between goes to the nearest end."""
+        In a storm only the ends exist: a position in between goes to the nearest end, and a venetian blind
+        goes up (#131)."""
         position = max(0, min(100, int(position)))
-        if self.storm and 0 < position < 100:
+        if self.storm and self.settings.blind:
+            position = 100
+        elif self.storm and 0 < position < 100:
             position = 100 if position >= 50 and self.max_position >= 100 else 0
         await self._move(position, automatic=False)
 

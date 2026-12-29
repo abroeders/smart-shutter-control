@@ -74,10 +74,14 @@ class FrostDetector:
         return self.active
 
 
-def storm_target(position: int | None, mode: str, max_position: int, wanted: int | None = None) -> int:
+def storm_target(
+    position: int | None, mode: str, max_position: int, wanted: int | None = None, blind: bool = False
+) -> int:
     """Fully open or fully closed: the end nearest to what the other rules want now (e.g. closed when the
     evening starts), else nearest to the current position; or always open / always closed. A shutter whose
-    maximum position is below 100 % closes."""
+    maximum position is below 100 % closes. A venetian blind always goes fully up (#131)."""
+    if blind:
+        return 100
     if max_position < 100 or mode == "closed":
         return 0
     if mode == "open":
@@ -91,7 +95,8 @@ class StormRule:
     name = "storm"
     why: tuple[str, dict] | None = None
 
-    def __init__(self, mode_of, wanted_of=None) -> None:
+    def __init__(self, mode_of, wanted_of=None, blind: bool = False) -> None:
+        self.blind = blind
         self.mode_of = mode_of  # callable() -> nearest | open | closed
         self.wanted_of = wanted_of  # callable(ctx) -> the position the other rules want, or None
 
@@ -100,7 +105,7 @@ class StormRule:
             self.why = ("calm", {})
             return None
         wanted = self.wanted_of(ctx) if self.wanted_of else None
-        target = storm_target(ctx.position, self.mode_of(), ctx.max_position, wanted)
+        target = storm_target(ctx.position, self.mode_of(), ctx.max_position, wanted, self.blind)
         return Decision(target, Reason.STORM, final=True)
 
 

@@ -270,54 +270,12 @@
           "data": {
             "cover": "卷帘",
             "name": "名称",
-            "azimuth": "窗户朝向",
-            "tilt": "窗户倾角",
-            "min_elevation": "最低太阳高度角",
-            "max_elevation": "最高太阳高度角",
-            "room_temperature": "室温传感器",
-            "max_position": "最大位置",
-            "min_position": "最小位置",
-            "reference_moves": "参考行程间隔",
-            "heat_protection": "防热保护",
-            "shading_position": "防热保护位置",
-            "heat_closed": "高温：关闭是指",
-            "window_sill": "窗台距地面高度",
-            "window_height": "窗户高度",
-            "sun_depth": "阳光入射室内深度",
-            "heat_outdoor": "防热保护起点（室外）",
-            "heat_room": "防热保护起点（室内）",
-            "hot_day": "高温日起点（预报）",
-            "glare_protection": "防眩光保护",
-            "glare_position": "防眩光位置",
-            "glare_from": "防眩光起点",
-            "motor_power": "电机功率传感器",
-            "travel_time": "行程时间",
-            "light_sensor": "外墙光照传感器"
+            "shutter_type": "类型"
           },
           "data_description": {
             "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
             "name": "留空则使用卷帘的名称。",
-            "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
-            "tilt": "90 = 垂直窗；天窗则更小。",
-            "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
-            "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
-            "max_position": "自动控制绝不会把卷帘开得更高；手动则可以。",
-            "min_position": "自动控制绝不会把卷帘关得更低；手动则可以。",
-            "reference_moves": "在没有到达端点的情况下移动这么多次后，下一次移动会先到端点，以免位置估计漂移。0 = 从不。",
-            "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
-            "heat_closed": "“高于时关闭”和 0 % 的遮热位置会把卷帘送到哪里。",
-            "window_sill": "玻璃下边缘距地面的高度。",
-            "window_height": "玻璃高度。默认使用校准时的窗户高度。",
-            "sun_depth": "防热和防眩光保护只会把卷帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
-            "heat_outdoor": "留空则使用基础控制器的值。",
-            "heat_room": "留空则使用基础控制器的值。",
-            "hot_day": "覆盖基础值。留空：使用基础值。",
-            "glare_protection": "无论温度如何（冬季也一样），只要强烈阳光照射此窗户就降下卷帘。",
-            "glare_position": "阳光刺眼时的位置。",
-            "glare_from": "太阳系数（光伏功率或光照占其晴空值的比例），达到后视为阳光强烈。",
-            "motor_power": "可选。告知电机何时运转，使校准知道卷帘何时停止。留空时，使用与卷帘位于同一设备上的功率传感器。",
-            "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
-            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。"
+            "shutter_type": "百叶帘还带有叶片。下一页显示对应的设置。百叶帘支持目前为实验性功能。"
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "卷帘",
             "name": "名称",
+            "shutter_type": "类型"
+          },
+          "data_description": {
+            "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
+            "name": "留空则使用卷帘的名称。",
+            "shutter_type": "百叶帘还带有叶片。下一页显示对应的设置。百叶帘支持目前为实验性功能。"
+          },
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "卷帘",
+          "data": {
             "azimuth": "窗户朝向",
             "tilt": "窗户倾角",
             "min_elevation": "最低太阳高度角",
@@ -348,11 +318,13 @@
             "glare_from": "防眩光起点",
             "motor_power": "电机功率传感器",
             "travel_time": "行程时间",
-            "light_sensor": "外墙光照传感器"
+            "light_sensor": "外墙光照传感器",
+            "slats": "遮阳后调整叶片",
+            "slat_mode": "叶片控制",
+            "slat_opening": "叶片开度",
+            "slat_seconds": "上升时长"
           },
           "data_description": {
-            "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
-            "name": "留空则使用卷帘的名称。",
             "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
             "tilt": "90 = 垂直窗；天窗则更小。",
             "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
@@ -373,7 +345,11 @@
             "glare_from": "太阳系数（光伏功率或光照占其晴空值的比例），达到后视为阳光强烈。",
             "motor_power": "可选。告知电机何时运转，使校准知道卷帘何时停止。留空时，使用与卷帘位于同一设备上的功率传感器。",
             "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
-            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。"
+            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。",
+            "slats": "在防热或防眩光功能放下百叶帘后，打开叶片。",
+            "slat_mode": "倾斜位置：设备自行调整叶片。短暂上升：百叶帘短暂上升，从而打开叶片。",
+            "slat_opening": "使叶片打开的倾斜位置。",
+            "slat_seconds": "百叶帘为打开叶片而上升的时间。"
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "保持",
         "force_open": "强制打开",
         "force_closed": "强制关闭"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "卷帘",
+        "venetian": "百叶帘（实验性）"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "倾斜位置",
+        "short": "短暂上升"
       }
     }
   },
