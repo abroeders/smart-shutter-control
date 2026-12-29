@@ -272,6 +272,27 @@ Außerdem lehnt es eine *Minimale Position* über der *Maximalen Position* ab.
 die Entität änderst (über ein Dashboard oder eine Automation), bleibt deren Wert erhalten und das Formular ändert ihn nicht
 mehr: Passe ihn ab diesem Zeitpunkt über die Entität an.
 
+### Jalousien {#venetian-blinds}
+
+**Experimentell.** Die Unterstützung für Jalousien ist neu und noch kaum erprobt. Sie wird weiter ausgebaut;
+[Rückmeldungen](https://github.com/abroeders/smart-shutter-control/issues) sind willkommen.
+
+Wählen Sie je Gerät den **Typ** (*Rollladen* oder *Jalousie*) auf der ersten Seite; die zweite folgt dem Typ.
+
+![Jalousien](images/ha-config-blind.png)
+
+| Einstellung | Standard | Wirkung |
+|---|---|---|
+| Lamellen nach dem Sonnenschutz | ein | nach Hitze- oder Blendschutz die Lamellen öffnen |
+| Lamellensteuerung | was die Abdeckung kann | *Lamellenposition* oder *Kurz hochfahren* (braucht Öffnen und Stopp) |
+| Lamellenöffnung | 50 % | bei *Lamellenposition*: die Position mit offenen Lamellen |
+| Kurze Fahrt | 2,5 s | bei *Kurz hochfahren*: Dauer der Fahrt nach oben, 1–10 s |
+
+*Beispiel:* Die Jalousie fährt wegen der Sonne auf 30 %, dann 2,5 s hoch und steht bei etwa 33 % mit offenen
+Lamellen. Das zählt nicht als manuelle Bedienung, und sie wird nicht zurückgefahren. Bei Sturm fährt eine
+Jalousie immer ganz hoch; Spalt, *Hitze: geschlossen bedeutet* und *Sturmposition* gelten nicht. Die Karte
+zeichnet die Jalousie mit offenen oder geschlossenen Lamellen.
+
 ### Fenster- und Türkontakte {#window-and-door-contacts}
 
 Alle Felder sind optional. Die Kontakte halten den Rollladen von einer offenen Tür fern oder lassen bei einem gekippten Fenster einen Spalt.

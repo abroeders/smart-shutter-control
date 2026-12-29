@@ -269,6 +269,27 @@ een *Laagste zonshoogte* die niet onder de *Hoogste zonshoogte* ligt, en een *Mi
 de entiteit wijzigt (een dashboard, een automatisering), wordt de waarde van de entiteit behouden en wijzigt het formulier
 deze niet meer: pas deze vanaf dat moment via de entiteit aan.
 
+### Jaloezieën {#venetian-blinds}
+
+**Experimenteel.** De ondersteuning voor jaloezieën is nieuw en nog niet op veel jaloezieën geprobeerd. Ze
+wordt verder geïntegreerd; [reacties](https://github.com/abroeders/smart-shutter-control/issues) zijn welkom.
+
+Kies per apparaat het **type** (*Rolluik* of *Jaloezie*) op de eerste pagina; de tweede pagina volgt het type.
+
+![Jaloezieën](images/ha-config-blind.png)
+
+| Instelling | Standaard | Werking |
+|---|---|---|
+| Lamellen na zonwering | aan | na hitte- of verblindingsbeveiliging de lamellen openen |
+| Lamellenbediening | wat de cover kan | *Kantelstand* of *Kort omhoog* (vraagt openen en stoppen) |
+| Lamellenopening | 50 % | bij *Kantelstand*: de stand waarbij de lamellen open zijn |
+| Korte beweging | 2,5 s | bij *Kort omhoog*: hoe lang de jaloezie omhoog gaat, 1–10 s |
+
+*Voorbeeld:* de jaloezie zakt voor de zon naar 30 %, gaat 2,5 s omhoog en staat dan op ongeveer 33 % met open
+lamellen. Dat telt niet als handbediening en de jaloezie wordt niet teruggestuurd. Bij storm gaat een jaloezie
+altijd helemaal omhoog; spleetstand, *Hitte: dicht betekent* en *Stormstand* gelden niet. De card tekent de
+jaloezie met open of dichte lamellen.
+
 ### Raam- en deurcontacten {#window-and-door-contacts}
 
 Alle velden zijn optioneel. De contacten houden het rolluik vrij van een open deur of laten een kier voor een gekanteld raam.

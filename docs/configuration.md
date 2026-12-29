@@ -239,10 +239,14 @@ language shows English.
 
 ### Settings
 
+Adding a shutter and *Settings* have two pages. The first asks which cover it is and its **type**; the second
+shows the settings that fit that type.
+
 ![A shutter's Settings](images/ha-config-shutter.png)
 
 | Setting | Default | Effect |
 |---|---|---|
+| Type | Roller shutter | *Roller shutter* or *Venetian blind* (experimental, see [Venetian blinds](#venetian-blinds)) |
 | Shutter | required | the cover entity that moves the shutter; it must support a position |
 | Name | the cover's name | the name of the shutter's device |
 | Window direction | required | degrees, 0 = north, 90 = east, 180 = south, 270 = west: the direction the glass faces (see [examples](#window-direction-tilt-and-sun-elevations)) |
@@ -279,6 +283,30 @@ protection position*, *Glare protection*, *Glare position* and *Glare from* are 
 the entity (a dashboard, an automation), the entity's value is kept and the form no longer changes it: change
 it through the entity from then on.
 
+### Venetian blinds
+
+**Experimental.** Support for venetian blinds is new and has not been tried on many blinds. It will be
+integrated further; [feedback](https://github.com/abroeders/smart-shutter-control/issues) is welcome.
+
+![The second page for a venetian blind](images/ha-config-blind.png)
+
+| Setting | Default | Effect |
+|---|---|---|
+| Slats after sun protection | on | after heat or glare protection has lowered the blind, open the slats |
+| Slat control | what the cover can do | *Tilt position* (the cover sets its slats itself; the default when it can) or *Short move up* (needs open and stop) |
+| Slat opening | 50 % | with *Tilt position*: the tilt position that opens the slats |
+| Short move | 2.5 s | with *Short move up*: how long the blind moves up, 1–10 s |
+
+A blind has no *Heat: closed means*, slit or *Storm position*: in a storm it always goes fully up.
+
+*Example with a short move:* heat protection position 30 %, *Short move* 2.5 s. The sun comes onto the window:
+the blind goes down to 30 %, moves up for 2.5 s and stops, at about 33 %. The slats are open. This does not
+count as manual operation, and the blind is not sent back to 30 %. If the slats do not open far enough, make
+*Short move* longer; if the blind climbs too far, make it shorter.
+
+The default values are a starting point: try them on your blind. A calibration measures the whole travel
+(there is no lift point or slit to find).
+
 ### Window and door contacts
 
 All fields are optional. The contacts keep the shutter clear of an open door or give a tilted window a gap.
@@ -291,6 +319,9 @@ All fields are optional. The contacts keep the shutter clear of an open door or 
 | Tilted contact | – | binary sensor; on means the window is tilted |
 | Lockout position | 100 % | while opened, automatic control keeps the shutter at least this high |
 | Ventilation position | the slit | while tilted, automatic control keeps the shutter at least this high (%) |
+
+For a venetian blind, set *Ventilation position* yourself: left empty it uses the slit position, which a blind
+does not have.
 
 How the floors behave, with a timeline, is under [Lockout and ventilation](how-it-works.md#lockout-and-ventilation).
 

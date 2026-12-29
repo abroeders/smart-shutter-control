@@ -33,8 +33,8 @@ Per shutter, under *Reconfigure → Settings*:
 | Short move | 2.5 s | only with *Short move up*: how long the blind moves up, 1–10 s |
 
 **The type is chosen per shutter (slave device), when adding it and when reconfiguring it** (request by Arno,
-2026-12-29). *Type* is a field on the first page of the add flow, next to the cover; the next page then shows the
-settings that fit. Reconfiguring shows the same, so a roller shutter can be changed into a blind and back
+2026-12-29). *Type* is a field on the first page of the add flow, next to the cover; the second page (step `details`)
+then shows the settings that fit. Reconfiguring shows the same, so a roller shutter can be changed into a blind and back
 (settings of the other type are kept, not deleted). What follows the type:
 
 | Setting | Roller shutter | Venetian blind |
@@ -105,8 +105,8 @@ real position shown is a few per cent higher than the target. The documentation 
 
 ## 4. Structure
 
-- `core/slats.py` (pure): `SlatSettings` (type-independent: mode, opening, seconds, enabled), `SlatState` (pending
-  step, `rise`, the expectation window) and `step_wanted(decision, previous_position, target)`.
+- `core/slats.py` (pure): `SlatSettings` (mode, `None` when the step is off; opening, seconds), `SlatState` (status,
+  target, `base`, `rise`, the expectation window) and `step_wanted(reason, position, target)`.
 - `core/manual.py`: `ManualDetector.expect_slat` and the baseline update.
 - `core/weather.py`: `storm_target` and `StormRule` with the type; `core/limits.py`: the storm case for a blind.
 - `adapter.py`: `async_open_for(seconds)` (open, sleep, stop; cancellable) and `async_set_tilt(position)`;
@@ -138,11 +138,14 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> None
     None --> Pending: a sun protection move down is ordered
-    Pending --> Running: the cover reports the target
-    Pending --> None: new target, manual, lock, storm or frost
-    Running --> Done: tilt set, or the blind stopped after the short move
+    Pending --> Done: the cover reports the target, the step starts
+    Pending --> None: manual, off, paused, stuck or no target
     Done --> None: next move starts
 ```
+
+**The card** (added while building): the cover entity of a blind has the device class `blind` and shows the
+tilt position; the card draws a blind with separate slats, open (tilt position, else `slat_step` `done`) or
+closed. It shows the slats and does not operate them.
 
 ## 5. Tests
 
@@ -160,7 +163,7 @@ stateDiagram-v2
 `docs/configuration.md` (the settings with a worked example), `docs/how-it-works.md` (the slat step, the storm
 table), `docs/entities.md`, `docs/faq.md` (*the blind goes up a little after sun protection*),
 `docs/architecture.md` (diagrams, patterns), the translated pages (Dutch now, German, French and Spanish after),
-the changelog, a screenshot of the shutter form with the blind settings, and this design in line with what is
+the changelog, the README (experimental), screenshots of the shutter forms and of the card with a blind, and this design in line with what is
 built.
 
 ## 7. Out of scope

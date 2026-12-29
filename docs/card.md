@@ -60,6 +60,16 @@ Below 360 px wide the status moves under the drawing.
 
 ![Dragging](images/card-drag.png) ![Narrow, in Dutch](images/card-narrow.png)
 
+## Venetian blinds
+
+A venetian blind (experimental) is drawn with separate slats, open or closed: from the tilt position when the
+cover has one, else open after the short move that opens them. The card shows the slats; it does not operate
+them.
+
+| Slats open | Slats closed |
+|---|---|
+| ![Open slats](images/card-blind-open.png) | ![Closed slats](images/card-blind-closed.png) |
+
 ## All shutters
 
 Choose the **base controller** as the device: a tile per shutter with a small drawing, its position and
