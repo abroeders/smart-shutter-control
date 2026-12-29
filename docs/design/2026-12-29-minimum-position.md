@@ -48,7 +48,7 @@ The limit is applied last, like the maximum, to every automatic target.
 | ventilation and lockout floors | unchanged: they are minimum heights themselves |
 | manual operation (card, cover entity, the module's own buttons) | may go lower |
 | lock `hold` | unchanged; `force_open` unchanged; `force_closed` ignores the minimum, like `force_open` ignores the maximum: an explicit order |
-| storm | the minimum does not apply: only fully open or fully closed is safe. *Storm position* is already a per-shutter setting: venetian blinds on *open*, roller shutters (for which up or down does not matter) on *nearest* |
+| storm | the minimum does not apply: only fully open or fully closed is safe. |
 | frost | unchanged: nothing moves |
 | the calibration assistant | not limited |
 
@@ -189,8 +189,8 @@ this design in line with what is built.
 - A different minimum per phase (for instance a gap only at night); one minimum for all automatic control.
 - Measuring the drift or correcting it from the motor power; an automatic recalibration.
 - Slit for the cold limit, winter mode or glare.
-- Tilting venetian blinds after sun protection (a short move up so the slats open): it changes what "position"
-  means for a blind and needs its own design; a separate issue.
+- Venetian blinds (tilt after sun protection, their behaviour in a storm): they work differently from roller
+  shutters and need their own design; a separate issue.
 
 ## 8. Decisions for approval
 
