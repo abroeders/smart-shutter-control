@@ -21,6 +21,7 @@ from .core.arrival import ArrivalCheck, State, Verdict
 from .core.calibration import Calibration, PositionMemory, RollerCalibration
 from .core.contacts import Floor, OpeningGuard, Target, raise_to
 from .core.daily import SleepIn
+from .core.ends import EndCounter, allowed_ends, choose_end
 from .core.heat import SunSettings
 from .core.horizon import Horizon
 from .core.light_gate import GatedSchedule, GateSettings, GateState
@@ -42,6 +43,8 @@ _LOGGER = logging.getLogger(__name__)
 KEY_AUTOMATIC = "automatic"
 KEY_CLEAR_SKY_LUX = "clear_sky_lux"
 KEY_MAX_POSITION = "max_position"
+KEY_MIN_POSITION = "min_position"
+KEY_ENDS = "ends"  # moves since the shutter last reached an end (#127)
 KEY_HEAT_PROTECTION = "heat_protection"
 KEY_SHADING_POSITION = "shading_position"
 KEY_GLARE_PROTECTION = "glare_protection"
@@ -59,6 +62,7 @@ class ShutterController:
     # settings that are entities: stored per shutter, the subentry's value until a user changes it
     automatic = StoredSetting(KEY_AUTOMATIC, bool, lambda c: True)
     max_position = StoredSetting(KEY_MAX_POSITION, int, lambda c: c.settings.max_position)
+    min_position = StoredSetting(KEY_MIN_POSITION, int, lambda c: c.settings.min_position)
     heat_protection = StoredSetting(KEY_HEAT_PROTECTION, bool, lambda c: c.settings.heat_protection)
     shading_position = StoredSetting(KEY_SHADING_POSITION, int, lambda c: c.settings.shading_position)
     glare_protection = StoredSetting(KEY_GLARE_PROTECTION, bool, lambda c: c.settings.glare_protection)
@@ -138,6 +142,7 @@ class ShutterController:
             safety.get("close_above"),
             safety.get("close_below"),
             self.lock,
+            self._heat_slit,
         )
         self.chain: RuleChain = self.rules.chain
         # window and door contacts (#49)
@@ -146,6 +151,11 @@ class ShutterController:
         self.floor_entry: dict | None = None  # the contacts' line in the decision trace
         self.on_manual: Callable[[], None] | None = None
         self.storm = False  # the last evaluation was in a storm
+        # reference run (#127): count the moves, visit an end now and then
+        self.ends = EndCounter.from_dict(store.get(self.id, KEY_ENDS))
+        self.ends.on_change = self._save_ends
+        self.detour: Target | None = None  # the target to go to once the end of a reference run is reached
+        self.detour_end: int | None = None
         self.last_target: tuple[str, int] | None = None  # what was last sent: ("real" | "module", value)
 
     def set_automatic(self, on: bool) -> None:
@@ -187,6 +197,13 @@ class ShutterController:
 
     def _save_position(self) -> None:
         self.store.set(self.id, KEY_POSITION, self.memory.to_dict())
+
+    def _save_ends(self) -> None:
+        self.store.set(self.id, KEY_ENDS, self.ends.to_dict())
+
+    def _heat_slit(self) -> int | None:
+        """The slit as a module position when *closed* means the slit in the heat (#127)."""
+        return self.slit_module() if self.settings.heat_closed == "slit" else None
 
     def _save_pause(self) -> None:
         self.store.set(self.id, KEY_PAUSE, self.pause.to_dict())
@@ -256,6 +273,8 @@ class ShutterController:
         """The physical cover or its power sensor reported."""
         module = self.adapter.module_position()
         self.memory.observe(module)
+        if module in (0, 100):
+            self.ends.reached_end()  # whoever sent it: the module corrected its estimate at the limit
         now = time.time()
         if self.detector.observe(module, self._motor_running(), now):
             self._manual(now, "switch")
@@ -286,6 +305,7 @@ class ShutterController:
         duration = float(self.schedule_values["manual_duration"])
         self.pause.start(now, mode, duration, str(self.rules.schedule.phase(now)), source)
         self.last_target = None  # whatever ends the pause sends the wanted position again
+        self.detour = None  # an interrupted reference run does not count (#127)
         self._save_pause()
         if self.on_manual is not None:
             self.on_manual()
@@ -343,12 +363,15 @@ class ShutterController:
     async def _move(self, position: int, automatic: bool) -> None:
         module, direction = self._module_target(position)
         self.memory.command(module, position, direction, self.adapter.module_position())
+        if position not in (0, 100):
+            self.ends.moved()
         await self.adapter.async_move(module, automatic=automatic)
 
     async def _move_module(self, module: int) -> None:
         current = self.adapter.module_position()
         if current is not None and module != current:
             self.memory.command(module, None, Direction.UP if module > current else Direction.DOWN, current)
+            self.ends.moved()
         await self.adapter.async_move(module, automatic=True)
 
     # --- control ----------------------------------------------------------------------------------
@@ -367,12 +390,16 @@ class ShutterController:
         )
 
     def _limited(self, decision: Decision, storm: bool) -> tuple[str, int] | None:
+        forced = decision.reason == Reason.LOCKED  # force_open/closed: explicit orders (#52)
+        lowest = 0 if forced else self.min_position
         if decision.module is not None:
+            if lowest > 0 and not storm:  # the slit is real 0 %: with a minimum, that is the minimum
+                return ("real", self.limiter.limit(0, self.max_position, False, lowest))
             return ("module", decision.module)
         if decision.position is None:
             return None
-        highest = 100 if decision.reason == Reason.LOCKED else self.max_position  # force_open: fully (#52)
-        return ("real", self.limiter.limit(decision.position, highest, storm))
+        highest = 100 if forced else self.max_position  # force_open: fully (#52)
+        return ("real", self.limiter.limit(decision.position, highest, storm, lowest))
 
     def _there(self, target: tuple[str, int]) -> bool:
         kind, value = target
@@ -467,6 +494,7 @@ class ShutterController:
     ) -> Decision:
         """`paused`: automatic control of the whole integration is off (#53), storm included."""
         self.observe()  # a report not handled yet must not count as manual after this decision
+        await self.async_continue_detour()
         if self._read_contacts(inputs.now) and self.pause.on:
             self.resume()  # a door that opens ends a manual pause: the shutter goes up (#49)
         self.storm = inputs.storm
@@ -493,16 +521,59 @@ class ShutterController:
         if target is None:
             self.decision = decision
             return decision
-        decision = Decision(target[1] if target[0] == "real" else 0, decision.reason, module=decision.module)
+        slit = decision.module if target[0] == "module" else None
+        decision = Decision(target[1] if target[0] == "real" else 0, decision.reason, module=slit)
         if target != self.last_target:
             self.last_target = target
-            if not self._there(target):
-                if target[0] == "module":
-                    await self._move_module(target[1])
-                else:
-                    await self._move(target[1], automatic=True)
+            self.detour = None  # a new target replaces a reference run that was under way
+            if not self._there(target) and not await self._start_reference_run(target, decision, inputs.now):
+                await self._send(target)
         self.decision = decision
         return decision
+
+    # --- reference run (#127) -----------------------------------------------------------------------
+    async def _send(self, target: Target) -> None:
+        if target[0] == "module":
+            await self._move_module(target[1])
+        else:
+            await self._move(target[1], automatic=True)
+
+    def _reference_end(self, target: Target, decision: Decision, now: float) -> int | None:
+        """The end to visit before moving to the target: always the closed end when the night phase moves
+        the shutter above 0 %, else the shortest route after enough moves without an end."""
+        if self.storm or decision.reason in (Reason.LOCKED, Reason.STORM, Reason.FROST):
+            return None
+        kind, value = target
+        if kind == "real" and value in (0, 100):
+            return None  # the move itself reaches an end
+        floor = self.guard.floor(now, self.slit_module(), self.max_position)
+        allowed = allowed_ends(self.max_position, closed_allowed=floor is None)
+        if decision.reason == Reason.SCHEDULE and self.rules.schedule.phase(now) is Phase.NIGHT:
+            end = 0 if 0 in allowed else None
+        elif self.ends.due(self.settings.reference_moves):
+            end = choose_end(self.position(), 0 if kind == "module" else value, allowed)
+        else:
+            return None
+        return None if end is None or self.adapter.module_position() == end else end
+
+    async def _start_reference_run(self, target: Target, decision: Decision, now: float) -> bool:
+        """Go to an end first; the move to the target follows on arrival. True when started."""
+        end = self._reference_end(target, decision, now)
+        if end is None:
+            return False
+        self.detour, self.detour_end = target, end
+        await self._move(end, automatic=True)
+        return True
+
+    async def async_continue_detour(self) -> None:
+        """The cover reported: at the end of a reference run, move on to the target; a stuck cover goes
+        straight to the target (the arrival check has reported it)."""
+        target = self.detour
+        if target is None:
+            return
+        if self.adapter.module_position() == self.detour_end or self.stuck:
+            self.detour = None
+            await self._send(target)
 
     # --- contacts (#49) -------------------------------------------------------------------------------
     def _read_contacts(self, now: float) -> bool:

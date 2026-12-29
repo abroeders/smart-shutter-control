@@ -150,6 +150,8 @@
           "close_earliest": "닫기 가장 이른 시각",
           "close_latest": "닫기 가장 늦은 시각",
           "open_position": "열림 위치",
+          "night_position": "야간 위치",
+          "night_slit": "야간 틈새",
           "slit_module": "틈새(모듈 위치, 보정 안 됨)",
           "sleep_in_until": "늦잠 해제 시각",
           "manual_mode": "수동 조작 후",
@@ -274,8 +276,11 @@
             "max_elevation": "최고 태양 고도",
             "room_temperature": "실내 온도 센서",
             "max_position": "최대 위치",
+            "min_position": "최소 위치",
+            "reference_moves": "기준 이동 간격",
             "heat_protection": "열 차단",
             "shading_position": "열 차단 위치",
+            "heat_closed": "더위: 닫힘의 의미",
             "window_sill": "바닥에서 창문 하단까지 높이",
             "window_height": "창문 높이",
             "sun_depth": "실내로 들어오는 햇빛 깊이",
@@ -297,7 +302,10 @@
             "min_elevation": "이 고도 아래에서는 건물 등에 의해 햇빛이 가려집니다.",
             "max_elevation": "이 고도 위에서는 처마 등에 의해 햇빛이 가려집니다.",
             "max_position": "자동 제어는 셔터를 이보다 더 열지 않지만, 수동으로는 더 열 수 있습니다.",
+            "min_position": "자동 제어는 셔터를 이보다 더 닫지 않지만, 수동으로는 더 닫을 수 있습니다.",
+            "reference_moves": "끝에 닿지 않은 이동이 이 횟수만큼 이어지면 다음 이동은 먼저 끝까지 가서 위치 추정이 어긋나지 않게 합니다. 0 = 사용 안 함.",
             "shading_position": "열 차단 중의 위치: 창문에 햇빛이 비치고 맑고 따뜻할 때.",
+            "heat_closed": "'초과 시 닫기'와 차열 위치 0 %가 셔터를 보내는 곳입니다.",
             "window_sill": "유리 아래쪽 모서리의 바닥으로부터의 높이입니다.",
             "window_height": "유리 높이입니다. 기본값은 보정에 사용된 창문 높이입니다.",
             "sun_depth": "열 차단과 눈부심 방지는 직사광선이 이 깊이 안에 머물도록 필요한 만큼만 셔터를 내리며, 고정된 열 차단 위치나 눈부심 위치보다 더 낮추지 않습니다.",
@@ -324,8 +332,11 @@
             "max_elevation": "최고 태양 고도",
             "room_temperature": "실내 온도 센서",
             "max_position": "최대 위치",
+            "min_position": "최소 위치",
+            "reference_moves": "기준 이동 간격",
             "heat_protection": "열 차단",
             "shading_position": "열 차단 위치",
+            "heat_closed": "더위: 닫힘의 의미",
             "window_sill": "바닥에서 창문 하단까지 높이",
             "window_height": "창문 높이",
             "sun_depth": "실내로 들어오는 햇빛 깊이",
@@ -347,7 +358,10 @@
             "min_elevation": "이 고도 아래에서는 건물 등에 의해 햇빛이 가려집니다.",
             "max_elevation": "이 고도 위에서는 처마 등에 의해 햇빛이 가려집니다.",
             "max_position": "자동 제어는 셔터를 이보다 더 열지 않지만, 수동으로는 더 열 수 있습니다.",
+            "min_position": "자동 제어는 셔터를 이보다 더 닫지 않지만, 수동으로는 더 닫을 수 있습니다.",
+            "reference_moves": "끝에 닿지 않은 이동이 이 횟수만큼 이어지면 다음 이동은 먼저 끝까지 가서 위치 추정이 어긋나지 않게 합니다. 0 = 사용 안 함.",
             "shading_position": "열 차단 중의 위치: 창문에 햇빛이 비치고 맑고 따뜻할 때.",
+            "heat_closed": "'초과 시 닫기'와 차열 위치 0 %가 셔터를 보내는 곳입니다.",
             "window_sill": "유리 아래쪽 모서리의 바닥으로부터의 높이입니다.",
             "window_height": "유리 높이입니다. 기본값은 보정에 사용된 창문 높이입니다.",
             "sun_depth": "열 차단과 눈부심 방지는 직사광선이 이 깊이 안에 머물도록 필요한 만큼만 셔터를 내리며, 고정된 열 차단 위치나 눈부심 위치보다 더 낮추지 않습니다.",
@@ -431,6 +445,8 @@
             "close_earliest": "닫기 가장 이른 시각",
             "close_latest": "닫기 가장 늦은 시각",
             "open_position": "열림 위치",
+            "night_position": "야간 위치",
+            "night_slit": "야간 틈새",
             "slit_module": "틈새(모듈 위치, 보정 안 됨)",
             "sleep_in_until": "늦잠 해제 시각",
             "manual_mode": "수동 조작 후",
@@ -454,6 +470,8 @@
             "close_earliest": "기본 일정: {base_close_earliest}",
             "close_latest": "기본 일정: {base_close_latest}",
             "open_position": "기본 일정: {base_open_position}",
+            "night_position": "기본 일정: {base_night_position}",
+            "night_slit": "기본 일정: {base_night_slit}",
             "slit_module": "기본 일정: {base_slit_module}",
             "sleep_in_until": "기본 일정: {base_sleep_in_until}",
             "manual_mode": "기본 일정: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "이 커버는 위치를 설정할 수 없습니다.",
         "already_configured": "이 커버에는 이미 셔터 컨트롤러가 있습니다.",
         "elevation_order": "최고 태양 고도는 최저 고도보다 높아야 합니다.",
+        "minimum_order": "최소 위치는 최대 위치보다 클 수 없습니다.",
         "module_range": "모듈 위치는 1에서 99 % 사이여야 합니다.",
         "module_twice": "모듈 위치가 중복되었습니다.",
         "opening_range": "열린 정도는 0에서 100 % 사이여야 합니다.",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "최대 위치"
+      },
+      "min_position": {
+        "name": "최소 위치"
       },
       "shading_position": {
         "name": "열 차단 위치"
@@ -774,6 +796,12 @@
         "inherit": "상속",
         "on": "켜짐",
         "off": "꺼짐"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "닫힘",
+        "slit": "틈새"
       }
     },
     "manual_mode": {

@@ -20,6 +20,7 @@ async def async_setup_entry(
         lambda c, s: [
             OpeningNumber(c, s, "opening"),
             MaxPositionNumber(c, s, "max_position"),
+            MinPositionNumber(c, s, "min_position"),
             ShadingPositionNumber(c, s, "shading_position"),
             GlarePositionNumber(c, s, "glare_position"),
             GlareFromNumber(c, s, "glare_from"),
@@ -41,6 +42,18 @@ class MaxPositionNumber(ShutterEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         self.controller.max_position = int(value)
+        await self.coordinator.async_tick()
+
+
+class MinPositionNumber(MaxPositionNumber):
+    """Minimum position: automatic control never closes the shutter further (#127)."""
+
+    @property
+    def native_value(self) -> float:
+        return self.controller.min_position
+
+    async def async_set_native_value(self, value: float) -> None:
+        self.controller.min_position = int(value)
         await self.coordinator.async_tick()
 
 

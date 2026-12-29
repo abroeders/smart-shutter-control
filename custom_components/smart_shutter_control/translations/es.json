@@ -150,6 +150,8 @@
           "close_earliest": "Cerrar no antes de",
           "close_latest": "Cerrar no después de",
           "open_position": "Posición abierta",
+          "night_position": "Posición nocturna",
+          "night_slit": "Rendija nocturna",
           "slit_module": "Rendija (posición del módulo, sin calibrar)",
           "sleep_in_until": "Dormir hasta tarde hasta",
           "manual_mode": "Tras una acción manual",
@@ -274,8 +276,11 @@
             "max_elevation": "Elevación máxima del sol",
             "room_temperature": "Sensor de temperatura de la habitación",
             "max_position": "Posición máxima",
+            "min_position": "Posición mínima",
+            "reference_moves": "Recorrido de referencia tras",
             "heat_protection": "Protección contra el calor",
             "shading_position": "Posición de protección contra el calor",
+            "heat_closed": "Calor: cerrado significa",
             "window_sill": "Parte inferior de la ventana sobre el suelo",
             "window_height": "Altura de la ventana",
             "sun_depth": "Sol dentro de la habitación",
@@ -297,7 +302,10 @@
             "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
             "max_elevation": "Por encima de esta elevación el sol queda bloqueado, p. ej. por un alero.",
             "max_position": "El control automático nunca abre más la persiana; a mano sí se puede.",
+            "min_position": "El control automático nunca cierra más la persiana; a mano sí se puede.",
+            "reference_moves": "Tras este número de movimientos sin llegar a un extremo, el siguiente movimiento va primero a un extremo, para que la estimación de posición no se desvíe. 0 = nunca.",
             "shading_position": "Posición durante la protección contra el calor: sol en la ventana, soleado y caluroso.",
+            "heat_closed": "Adónde envían la persiana «Cerrar por encima de» y una posición de protección contra el calor de 0 %.",
             "window_sill": "El borde inferior del cristal sobre el suelo.",
             "window_height": "La altura del cristal. Por defecto, la altura de ventana de la calibración.",
             "sun_depth": "La protección contra el calor y el deslumbramiento baja la persiana solo lo necesario para mantener el sol directo dentro de esta profundidad, nunca más abajo que la posición fija de protección contra el calor o antideslumbramiento.",
@@ -324,8 +332,11 @@
             "max_elevation": "Elevación máxima del sol",
             "room_temperature": "Sensor de temperatura de la habitación",
             "max_position": "Posición máxima",
+            "min_position": "Posición mínima",
+            "reference_moves": "Recorrido de referencia tras",
             "heat_protection": "Protección contra el calor",
             "shading_position": "Posición de protección contra el calor",
+            "heat_closed": "Calor: cerrado significa",
             "window_sill": "Parte inferior de la ventana sobre el suelo",
             "window_height": "Altura de la ventana",
             "sun_depth": "Sol dentro de la habitación",
@@ -347,7 +358,10 @@
             "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
             "max_elevation": "Por encima de esta elevación el sol queda bloqueado, p. ej. por un alero.",
             "max_position": "El control automático nunca abre más la persiana; a mano sí se puede.",
+            "min_position": "El control automático nunca cierra más la persiana; a mano sí se puede.",
+            "reference_moves": "Tras este número de movimientos sin llegar a un extremo, el siguiente movimiento va primero a un extremo, para que la estimación de posición no se desvíe. 0 = nunca.",
             "shading_position": "Posición durante la protección contra el calor: sol en la ventana, soleado y caluroso.",
+            "heat_closed": "Adónde envían la persiana «Cerrar por encima de» y una posición de protección contra el calor de 0 %.",
             "window_sill": "El borde inferior del cristal sobre el suelo.",
             "window_height": "La altura del cristal. Por defecto, la altura de ventana de la calibración.",
             "sun_depth": "La protección contra el calor y el deslumbramiento baja la persiana solo lo necesario para mantener el sol directo dentro de esta profundidad, nunca más abajo que la posición fija de protección contra el calor o antideslumbramiento.",
@@ -431,6 +445,8 @@
             "close_earliest": "Cerrar no antes de",
             "close_latest": "Cerrar no después de",
             "open_position": "Posición abierta",
+            "night_position": "Posición nocturna",
+            "night_slit": "Rendija nocturna",
             "slit_module": "Rendija (posición del módulo, sin calibrar)",
             "sleep_in_until": "Dormir hasta tarde hasta",
             "manual_mode": "Tras una acción manual",
@@ -454,6 +470,8 @@
             "close_earliest": "Horario base: {base_close_earliest}",
             "close_latest": "Horario base: {base_close_latest}",
             "open_position": "Horario base: {base_open_position}",
+            "night_position": "Horario base: {base_night_position}",
+            "night_slit": "Horario base: {base_night_slit}",
             "slit_module": "Horario base: {base_slit_module}",
             "sleep_in_until": "Horario base: {base_sleep_in_until}",
             "manual_mode": "Horario base: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "Este cover no se puede ajustar a una posición.",
         "already_configured": "Este cover ya tiene un controlador de persiana.",
         "elevation_order": "La elevación máxima del sol debe estar por encima de la mínima.",
+        "minimum_order": "La posición mínima no puede estar por encima de la posición máxima.",
         "module_range": "Una posición del módulo debe estar entre 1 y 99 %.",
         "module_twice": "Una posición del módulo aparece dos veces.",
         "opening_range": "Una abertura debe estar entre 0 y 100 %.",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "Posición máxima"
+      },
+      "min_position": {
+        "name": "Posición mínima"
       },
       "shading_position": {
         "name": "Posición de protección contra el calor"
@@ -774,6 +796,12 @@
         "inherit": "Heredar",
         "on": "Activado",
         "off": "Desactivado"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "Cerrada",
+        "slit": "Rendija"
       }
     },
     "manual_mode": {

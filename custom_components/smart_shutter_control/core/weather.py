@@ -136,7 +136,7 @@ class TemperatureLimitRule:
     ) -> None:
         self.close_above = close_above
         self.close_below = close_below
-        self.heat_slit = heat_slit  # the slit as a module position when "closed" means the slit in the heat (#127)
+        self.heat_slit = heat_slit  # the slit as a module position (#127)
         self.state: str | None = None  # heat_limit, cold_limit or None
 
     def propose(self, ctx: ShutterContext) -> Decision | None:
