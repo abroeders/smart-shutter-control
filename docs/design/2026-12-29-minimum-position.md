@@ -106,7 +106,7 @@ is enough: the module corrects its estimate at whichever limit switch it reaches
     - the **open end** when *Maximum position* is below 100 %: that setting may be there because something
       blocks the shutter (a plant on the sill), and the reference run does not push against it;
     - the **closed end** while a door or tilted-window contact holds a floor (lockout: closing fully would
-      lock a person out), and in the first step of a heat-slit or ventilation hold.
+      lock a person out).
    Without an allowed end there is no detour; the count stays and the next move tries again.
 4. **Never** as a detour: during frost, with a manual pause or a lock `hold`, with the automatic switch off,
    during calibration. A storm goes to an end anyway.
