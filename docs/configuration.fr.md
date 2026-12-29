@@ -265,6 +265,27 @@ protection contre la chaleur*, *Protection anti-éblouissement*, *Position anti-
 l'entité (tableau de bord, automatisation), la valeur de l'entité est conservée et le formulaire ne la modifie plus : modifiez-la
 désormais par l'intermédiaire de l'entité.
 
+### Stores vénitiens {#venetian-blinds}
+
+**Expérimental.** La prise en charge des stores vénitiens est nouvelle et peu éprouvée. Elle sera développée ;
+les [retours](https://github.com/abroeders/smart-shutter-control/issues) sont bienvenus.
+
+Choisissez par appareil le **type** (*Volet roulant* ou *Store vénitien*) à la première page ; la seconde suit le type.
+
+![Stores vénitiens](images/ha-config-blind.png)
+
+| Réglage | Par défaut | Effet |
+|---|---|---|
+| Lamelles après la protection solaire | activé | ouvrir les lamelles après la protection contre la chaleur ou l’éblouissement |
+| Commande des lamelles | selon le volet | *Position d’inclinaison* ou *Brève montée* (ouverture et arrêt requis) |
+| Ouverture des lamelles | 50 % | avec *Position d’inclinaison* : la position lamelles ouvertes |
+| Durée de la montée | 2,5 s | avec *Brève montée* : durée de la montée, 1–10 s |
+
+*Exemple :* le store descend à 30 % à cause du soleil, remonte 2,5 s et s’arrête vers 33 %, lamelles ouvertes.
+Ce n’est pas une commande manuelle et le store n’est pas renvoyé à 30 %. En cas de tempête, un store vénitien
+remonte toujours complètement ; la fente, la signification de « fermé » par forte chaleur et la position de
+tempête ne s’appliquent pas. La carte dessine le store lamelles ouvertes ou fermées.
+
 ### Contacts de fenêtre et de porte {#window-and-door-contacts}
 
 Tous les champs sont facultatifs. Les contacts évitent de fermer le volet roulant devant une porte ouverte ou laissent une ouverture pour une fenêtre basculée.

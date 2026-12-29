@@ -29,6 +29,9 @@ limit even when its own travel-time estimate has drifted.
 
 ## The assistant
 
+For a [venetian blind](configuration.md#venetian-blinds) the assistant skips step 3: there is no lift point or
+slit, and the table has no slit fields.
+
 *Reconfigure → Calibrate → Assistant* on the shutter. Have a tape measure ready. Automatic control of that shutter pauses
 while the assistant runs. It does not run during a storm.
 

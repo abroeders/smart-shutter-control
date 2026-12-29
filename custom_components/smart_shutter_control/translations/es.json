@@ -270,54 +270,12 @@
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
-            "azimuth": "Orientación de la ventana",
-            "tilt": "Inclinación de la ventana",
-            "min_elevation": "Elevación mínima del sol",
-            "max_elevation": "Elevación máxima del sol",
-            "room_temperature": "Sensor de temperatura de la habitación",
-            "max_position": "Posición máxima",
-            "min_position": "Posición mínima",
-            "reference_moves": "Recorrido de referencia tras",
-            "heat_protection": "Protección contra el calor",
-            "shading_position": "Posición de protección contra el calor",
-            "heat_closed": "Calor: cerrado significa",
-            "window_sill": "Parte inferior de la ventana sobre el suelo",
-            "window_height": "Altura de la ventana",
-            "sun_depth": "Sol dentro de la habitación",
-            "heat_outdoor": "Protección contra el calor desde (exterior)",
-            "heat_room": "Protección contra el calor desde (habitación)",
-            "hot_day": "Día caluroso desde (previsión)",
-            "glare_protection": "Protección antideslumbramiento",
-            "glare_position": "Posición antideslumbramiento",
-            "glare_from": "Deslumbramiento desde",
-            "motor_power": "Sensor de potencia del motor",
-            "travel_time": "Tiempo de recorrido",
-            "light_sensor": "Sensor de luz de fachada"
+            "shutter_type": "Tipo"
           },
           "data_description": {
             "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
             "name": "Déjalo vacío para usar el nombre de la persiana.",
-            "azimuth": "Grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste.",
-            "tilt": "90 = ventana vertical; menos para una ventana de tejado.",
-            "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
-            "max_elevation": "Por encima de esta elevación el sol queda bloqueado, p. ej. por un alero.",
-            "max_position": "El control automático nunca abre más la persiana; a mano sí se puede.",
-            "min_position": "El control automático nunca cierra más la persiana; a mano sí se puede.",
-            "reference_moves": "Tras este número de movimientos sin llegar a un extremo, el siguiente movimiento va primero a un extremo, para que la estimación de posición no se desvíe. 0 = nunca.",
-            "shading_position": "Posición durante la protección contra el calor: sol en la ventana, soleado y caluroso.",
-            "heat_closed": "Adónde envían la persiana «Cerrar por encima de» y una posición de protección contra el calor de 0 %.",
-            "window_sill": "El borde inferior del cristal sobre el suelo.",
-            "window_height": "La altura del cristal. Por defecto, la altura de ventana de la calibración.",
-            "sun_depth": "La protección contra el calor y el deslumbramiento baja la persiana solo lo necesario para mantener el sol directo dentro de esta profundidad, nunca más abajo que la posición fija de protección contra el calor o antideslumbramiento.",
-            "heat_outdoor": "Déjalo vacío para usar el valor del controlador base.",
-            "heat_room": "Déjalo vacío para usar el valor del controlador base.",
-            "hot_day": "Sustituye el valor base. Vacío: el valor base.",
-            "glare_protection": "Bajar la persiana mientras el sol brillante incide en esta ventana, sea cual sea la temperatura (también en invierno).",
-            "glare_position": "Posición mientras el sol deslumbra.",
-            "glare_from": "Factor solar (potencia FV o luz como proporción de su valor con cielo despejado) desde el cual el sol se considera brillante.",
-            "motor_power": "Opcional. Indica cuándo funciona el motor, para que la calibración sepa cuándo se ha detenido la persiana. Si se deja vacío, se usa un sensor de potencia del mismo dispositivo que la persiana.",
-            "travel_time": "Segundos de totalmente abierta a totalmente cerrada. Lo mide el asistente de calibración cuando no hay sensor de potencia del motor; se puede introducir a mano.",
-            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol."
+            "shutter_type": "Una persiana veneciana tiene además lamas. La página siguiente muestra los ajustes correspondientes. Las venecianas son experimentales."
           },
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
+            "name": "Déjalo vacío para usar el nombre de la persiana.",
+            "shutter_type": "Una persiana veneciana tiene además lamas. La página siguiente muestra los ajustes correspondientes. Las venecianas son experimentales."
+          },
+          "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Persiana",
+          "data": {
             "azimuth": "Orientación de la ventana",
             "tilt": "Inclinación de la ventana",
             "min_elevation": "Elevación mínima del sol",
@@ -348,11 +318,13 @@
             "glare_from": "Deslumbramiento desde",
             "motor_power": "Sensor de potencia del motor",
             "travel_time": "Tiempo de recorrido",
-            "light_sensor": "Sensor de luz de fachada"
+            "light_sensor": "Sensor de luz de fachada",
+            "slats": "Lamas tras la protección solar",
+            "slat_mode": "Control de las lamas",
+            "slat_opening": "Apertura de las lamas",
+            "slat_seconds": "Duración de la subida"
           },
           "data_description": {
-            "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
-            "name": "Déjalo vacío para usar el nombre de la persiana.",
             "azimuth": "Grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste.",
             "tilt": "90 = ventana vertical; menos para una ventana de tejado.",
             "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
@@ -373,7 +345,11 @@
             "glare_from": "Factor solar (potencia FV o luz como proporción de su valor con cielo despejado) desde el cual el sol se considera brillante.",
             "motor_power": "Opcional. Indica cuándo funciona el motor, para que la calibración sepa cuándo se ha detenido la persiana. Si se deja vacío, se usa un sensor de potencia del mismo dispositivo que la persiana.",
             "travel_time": "Segundos de totalmente abierta a totalmente cerrada. Lo mide el asistente de calibración cuando no hay sensor de potencia del motor; se puede introducir a mano.",
-            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol."
+            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol.",
+            "slats": "Después de que la protección contra el calor o el deslumbramiento haya bajado la persiana, abrir las lamas.",
+            "slat_mode": "Posición de inclinación: la persiana ajusta sus lamas. Subida corta: la persiana sube un momento y las lamas se abren.",
+            "slat_opening": "Posición de inclinación que abre las lamas.",
+            "slat_seconds": "Cuánto tiempo sube la persiana para abrir las lamas."
           },
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Mantener",
         "force_open": "Forzar abierta",
         "force_closed": "Forzar cerrada"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Persiana enrollable",
+        "venetian": "Persiana veneciana (experimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Posición de inclinación",
+        "short": "Subida corta"
       }
     }
   },

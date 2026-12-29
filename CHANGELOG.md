@@ -7,6 +7,9 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 ## [Unreleased]
 
 ### Added
+- Venetian blinds (**experimental**, to be integrated further): a type per shutter; after heat or glare
+  protection the slats open (tilt position or a short move up), in a storm a blind always goes fully up, and
+  the card draws it with slats that are open or closed (#131).
 - *Minimum position* per shutter (also a number entity and a mark on the card): automatic control never closes
   the shutter further; *Night position* and *Night slit* in the schedule; *Heat: closed means* (*Closed* or
   *Slit*) for *Close above* and heat protection with 0 %; a *reference run* after a number of moves without

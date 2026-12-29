@@ -275,6 +275,27 @@ protección contra el calor*, *Protección antideslumbramiento*, *Posición anti
 la entidad (en un panel de control, una automatización), se conserva el valor de la entidad y el formulario ya no lo modifica: cámbialo
 a través de la entidad a partir de ese momento.
 
+### Persianas venecianas {#venetian-blinds}
+
+**Experimental.** La compatibilidad con venecianas es nueva y apenas se ha probado. Se irá ampliando; los
+[comentarios](https://github.com/abroeders/smart-shutter-control/issues) son bienvenidos.
+
+Elija por dispositivo el **tipo** (*Persiana enrollable* o *Persiana veneciana*) en la primera página; la segunda sigue el tipo.
+
+![Persianas venecianas](images/ha-config-blind.png)
+
+| Ajuste | Por defecto | Efecto |
+|---|---|---|
+| Lamas tras la protección solar | activado | abrir las lamas tras la protección contra el calor o el deslumbramiento |
+| Control de las lamas | según la persiana | *Posición de inclinación* o *Subida corta* (requiere abrir y parar) |
+| Apertura de las lamas | 50 % | con *Posición de inclinación*: la posición con las lamas abiertas |
+| Duración de la subida | 2,5 s | con *Subida corta*: cuánto sube, 1–10 s |
+
+*Ejemplo:* la persiana baja al 30 % por el sol, sube 2,5 s y queda en un 33 % con las lamas abiertas. No cuenta
+como uso manual y no se vuelve a bajar. Con temporal una veneciana siempre sube del todo; la rendija, el
+significado de «cerrado» con calor y la posición de temporal no se aplican. La tarjeta dibuja las lamas
+abiertas o cerradas.
+
 ### Contactos de ventana y puerta {#window-and-door-contacts}
 
 Todos los campos son opcionales. Los contactos evitan que la persiana se cierre ante una puerta abierta o dejan una rendija para una ventana oscilante.

@@ -130,6 +130,12 @@ after* or *Close not after*.
 No. The daylight pages only offer their settings with a light sensor, either the base one or one of the
 shutter. Without one the schedule works on the clock and the sun.
 
+### The blind goes up a little after sun protection
+
+That is the *Short move up* that opens the slats of a venetian blind. Turn off *Slats after sun protection* if
+you want them to stay closed, or choose a shorter *Short move*. See
+[Venetian blinds](configuration.md#venetian-blinds).
+
 ## Troubleshooting
 
 | Problem | Check |

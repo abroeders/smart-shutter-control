@@ -431,6 +431,22 @@ between (half-open slats catch the wind):
 A manual move to a position in between is put back to an end within seconds; dragging in the card snaps to
 an end.
 
+A venetian blind ignores *Storm position* and the maximum position: it always goes fully up.
+
+| Situation | Roller shutter | Venetian blind |
+|---|---|---|
+| storm, *nearest*, maximum 100 % | nearest end | 100 % |
+| storm, maximum 80 % | 0 % | 100 % |
+| storm, *closed* | 0 % | 100 % |
+
+## Venetian blinds: the slats
+
+(Experimental.) When heat or glare protection moves a blind **down** and it has arrived, the controller opens
+the slats, once per move: with the tilt position, or with a short move up. The schedule, a storm, frost, a lock
+and a manual pause give no slat step. After a short move the blind stands a few per cent higher than its
+target; the controller remembers that and does not send it down again, which would close the slats. Reports
+during the move are not taken for manual operation; a move down during the step is.
+
 ## Frost
 
 At or below the frost limit the shutters do not move automatically: they may be frozen to the frame. Frost

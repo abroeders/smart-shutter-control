@@ -140,6 +140,8 @@ export class SmartShutterCard extends LitElement {
           .min=${m.min}
           .moving=${m.moving}
           .gaps=${!m.closed}
+          .venetian=${m.venetian}
+          .slats=${m.slats}
           .scene=${sceneFor(m.outside)}
           .animated=${true}
           .storm=${m.storm}
@@ -202,7 +204,7 @@ export class SmartShutterCard extends LitElement {
             .filter(Boolean)
             .join(" · ");
           return html`<div class="tile" @click=${() => this.moreInfo(m.entities.shutter)}>
-            <ssc-drawing compact ?dark=${dark} .position=${m.position} .max=${m.max} .min=${m.min} .moving=${m.moving} .gaps=${!m.closed} .scene=${sceneFor(m.outside)}></ssc-drawing>
+            <ssc-drawing compact ?dark=${dark} .position=${m.position} .max=${m.max} .min=${m.min} .moving=${m.moving} .gaps=${!m.closed} .venetian=${m.venetian} .slats=${m.slats} .scene=${sceneFor(m.outside)}></ssc-drawing>
             <div class="tile-text">
               <div class="tile-name">${m.name}</div>
               <div class="sub ${s.chip === "manual_pause" ? "manual" : ""}">${line}${s.chip === "manual_pause" ? ` · ${s.detail}` : ""}</div>

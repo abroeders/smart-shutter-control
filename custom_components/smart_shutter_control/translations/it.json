@@ -270,54 +270,12 @@
           "data": {
             "cover": "Tapparella",
             "name": "Nome",
-            "azimuth": "Orientamento della finestra",
-            "tilt": "Inclinazione della finestra",
-            "min_elevation": "Elevazione minima del sole",
-            "max_elevation": "Elevazione massima del sole",
-            "room_temperature": "Sensore di temperatura della stanza",
-            "max_position": "Posizione massima",
-            "min_position": "Posizione minima",
-            "reference_moves": "Corsa di riferimento dopo",
-            "heat_protection": "Protezione dal caldo",
-            "shading_position": "Posizione di protezione dal caldo",
-            "heat_closed": "Caldo: chiuso significa",
-            "window_sill": "Parte inferiore della finestra sopra il pavimento",
-            "window_height": "Altezza della finestra",
-            "sun_depth": "Sole nella stanza",
-            "heat_outdoor": "Protezione dal caldo da (esterno)",
-            "heat_room": "Protezione dal caldo da (stanza)",
-            "hot_day": "Giornata calda da (previsione)",
-            "glare_protection": "Protezione antiabbagliamento",
-            "glare_position": "Posizione antiabbagliamento",
-            "glare_from": "Abbagliamento da",
-            "motor_power": "Sensore di potenza del motore",
-            "travel_time": "Tempo di corsa",
-            "light_sensor": "Sensore di luce della facciata"
+            "shutter_type": "Tipo"
           },
           "data_description": {
             "cover": "L'entità cover esistente che muove la tapparella. Deve supportare una posizione.",
             "name": "Lascia vuoto per usare il nome della tapparella.",
-            "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
-            "tilt": "90 = finestra verticale; meno per una finestra da tetto.",
-            "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
-            "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
-            "max_position": "Il controllo automatico non apre mai di più la tapparella; a mano si può.",
-            "min_position": "Il controllo automatico non chiude mai di più la tapparella; a mano si può.",
-            "reference_moves": "Dopo questo numero di movimenti senza raggiungere un fine corsa, il movimento successivo va prima a un fine corsa, così la stima della posizione non deriva. 0 = mai.",
-            "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
-            "heat_closed": "Dove «Chiudi sopra» e una posizione di protezione dal caldo dello 0 % mandano la tapparella.",
-            "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
-            "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
-            "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la tapparella solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
-            "heat_outdoor": "Lascia vuoto per usare il valore del controller base.",
-            "heat_room": "Lascia vuoto per usare il valore del controller base.",
-            "hot_day": "Sostituisce il valore base. Vuoto: il valore base.",
-            "glare_protection": "Abbassa la tapparella mentre il sole intenso batte su questa finestra, qualunque sia la temperatura (anche in inverno).",
-            "glare_position": "Posizione mentre il sole abbaglia.",
-            "glare_from": "Fattore sole (potenza FV o luce come quota del suo valore a cielo sereno) da cui il sole conta come intenso.",
-            "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
-            "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
-            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
+            "shutter_type": "Una veneziana ha anche le lamelle. La pagina successiva mostra le impostazioni adatte. Le veneziane sono sperimentali."
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Tapparella",
             "name": "Nome",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "L'entità cover esistente che muove la tapparella. Deve supportare una posizione.",
+            "name": "Lascia vuoto per usare il nome della tapparella.",
+            "shutter_type": "Una veneziana ha anche le lamelle. La pagina successiva mostra le impostazioni adatte. Le veneziane sono sperimentali."
+          },
+          "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Tapparella",
+          "data": {
             "azimuth": "Orientamento della finestra",
             "tilt": "Inclinazione della finestra",
             "min_elevation": "Elevazione minima del sole",
@@ -348,11 +318,13 @@
             "glare_from": "Abbagliamento da",
             "motor_power": "Sensore di potenza del motore",
             "travel_time": "Tempo di corsa",
-            "light_sensor": "Sensore di luce della facciata"
+            "light_sensor": "Sensore di luce della facciata",
+            "slats": "Lamelle dopo la protezione solare",
+            "slat_mode": "Controllo delle lamelle",
+            "slat_opening": "Apertura delle lamelle",
+            "slat_seconds": "Durata della salita"
           },
           "data_description": {
-            "cover": "L'entità cover esistente che muove la tapparella. Deve supportare una posizione.",
-            "name": "Lascia vuoto per usare il nome della tapparella.",
             "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
             "tilt": "90 = finestra verticale; meno per una finestra da tetto.",
             "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
@@ -373,7 +345,11 @@
             "glare_from": "Fattore sole (potenza FV o luce come quota del suo valore a cielo sereno) da cui il sole conta come intenso.",
             "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
             "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
-            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole."
+            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole.",
+            "slats": "Dopo che la protezione dal caldo o dall'abbagliamento ha abbassato la veneziana, aprire le lamelle.",
+            "slat_mode": "Posizione di inclinazione: la copertura regola le lamelle da sé. Breve salita: la veneziana sale un attimo e le lamelle si aprono.",
+            "slat_opening": "Posizione di inclinazione che apre le lamelle.",
+            "slat_seconds": "Per quanto tempo la veneziana sale per aprire le lamelle."
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Mantieni",
         "force_open": "Forza apertura",
         "force_closed": "Forza chiusura"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Tapparella",
+        "venetian": "Veneziana (sperimentale)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Posizione di inclinazione",
+        "short": "Breve salita"
       }
     }
   },

@@ -270,54 +270,12 @@
           "data": {
             "cover": "Shutter",
             "name": "Name",
-            "azimuth": "Window direction",
-            "tilt": "Window tilt",
-            "min_elevation": "Lowest sun elevation",
-            "max_elevation": "Highest sun elevation",
-            "room_temperature": "Room temperature sensor",
-            "max_position": "Maximum position",
-            "min_position": "Minimum position",
-            "reference_moves": "Reference run after",
-            "heat_protection": "Heat protection",
-            "shading_position": "Heat protection position",
-            "heat_closed": "Heat: closed means",
-            "window_sill": "Window bottom above the floor",
-            "window_height": "Window height",
-            "sun_depth": "Sun into the room",
-            "heat_outdoor": "Heat protection from (outdoor)",
-            "heat_room": "Heat protection from (room)",
-            "hot_day": "Hot day from (forecast)",
-            "glare_protection": "Glare protection",
-            "glare_position": "Glare position",
-            "glare_from": "Glare from",
-            "motor_power": "Motor power sensor",
-            "travel_time": "Travel time",
-            "light_sensor": "Facade light sensor"
+            "shutter_type": "Type"
           },
           "data_description": {
             "cover": "The existing cover entity that moves the shutter. It must support a position.",
             "name": "Leave empty to use the shutter's name.",
-            "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
-            "tilt": "90 = vertical window; less for a roof window.",
-            "min_elevation": "Below this elevation the sun is blocked, e.g. by buildings.",
-            "max_elevation": "Above this elevation the sun is blocked, e.g. by an overhang.",
-            "max_position": "Automatic control never opens the shutter further; by hand it can.",
-            "min_position": "Automatic control never closes the shutter further; by hand it can.",
-            "reference_moves": "After this many moves without reaching an end, the next move first goes to an end, so the position estimate does not drift. 0 = never.",
-            "shading_position": "Position during heat protection: sun on the window, sunny and warm.",
-            "heat_closed": "Where 'Close above' and a heat protection position of 0 % send the shutter.",
-            "window_sill": "The glass's lower edge above the floor.",
-            "window_height": "The glass height. Defaults to the calibration's window height.",
-            "sun_depth": "Heat and glare protection lower the shutter only as far as needed to keep direct sun within this depth, never lower than the fixed heat protection or glare position.",
-            "heat_outdoor": "Leave empty to use the base controller's value.",
-            "heat_room": "Leave empty to use the base controller's value.",
-            "hot_day": "Override of the base value. Empty: the base value.",
-            "glare_protection": "Lower the shutter while bright sun shines on this window, whatever the temperature (also in winter).",
-            "glare_position": "Position while the sun dazzles.",
-            "glare_from": "Sun factor (PV power or light as a share of its clear-sky value) from which the sun counts as bright.",
-            "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the shutter has stopped. Left empty, a power sensor on the same device as the shutter is used.",
-            "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
-            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny."
+            "shutter_type": "A venetian blind also has slats. The next page shows the settings that fit. Venetian blinds are experimental."
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Shutter",
             "name": "Name",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "The existing cover entity that moves the shutter. It must support a position.",
+            "name": "Leave empty to use the shutter's name.",
+            "shutter_type": "A venetian blind also has slats. The next page shows the settings that fit. Venetian blinds are experimental."
+          },
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
+        "details": {
+          "title": "Shutter",
+          "data": {
             "azimuth": "Window direction",
             "tilt": "Window tilt",
             "min_elevation": "Lowest sun elevation",
@@ -348,11 +318,13 @@
             "glare_from": "Glare from",
             "motor_power": "Motor power sensor",
             "travel_time": "Travel time",
-            "light_sensor": "Facade light sensor"
+            "light_sensor": "Facade light sensor",
+            "slats": "Slats after sun protection",
+            "slat_mode": "Slat control",
+            "slat_opening": "Slat opening",
+            "slat_seconds": "Short move"
           },
           "data_description": {
-            "cover": "The existing cover entity that moves the shutter. It must support a position.",
-            "name": "Leave empty to use the shutter's name.",
             "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
             "tilt": "90 = vertical window; less for a roof window.",
             "min_elevation": "Below this elevation the sun is blocked, e.g. by buildings.",
@@ -373,7 +345,11 @@
             "glare_from": "Sun factor (PV power or light as a share of its clear-sky value) from which the sun counts as bright.",
             "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the shutter has stopped. Left empty, a power sensor on the same device as the shutter is used.",
             "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
-            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny."
+            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny.",
+            "slats": "After heat or glare protection has lowered the blind, open the slats.",
+            "slat_mode": "Tilt position: the cover sets its slats itself. Short move up: the blind moves up briefly, which opens the slats.",
+            "slat_opening": "Tilt position that opens the slats.",
+            "slat_seconds": "How long the blind moves up to open the slats."
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Hold",
         "force_open": "Force open",
         "force_closed": "Force closed"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Roller shutter",
+        "venetian": "Venetian blind (experimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Tilt position",
+        "short": "Short move up"
       }
     }
   },

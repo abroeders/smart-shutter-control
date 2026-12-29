@@ -270,54 +270,12 @@
           "data": {
             "cover": "Estore",
             "name": "Nome",
-            "azimuth": "Orientação da janela",
-            "tilt": "Inclinação da janela",
-            "min_elevation": "Elevação mínima do sol",
-            "max_elevation": "Elevação máxima do sol",
-            "room_temperature": "Sensor de temperatura da divisão",
-            "max_position": "Posição máxima",
-            "min_position": "Posição mínima",
-            "reference_moves": "Percurso de referência após",
-            "heat_protection": "Proteção contra o calor",
-            "shading_position": "Posição de proteção contra o calor",
-            "heat_closed": "Calor: fechado significa",
-            "window_sill": "Parte inferior da janela acima do chão",
-            "window_height": "Altura da janela",
-            "sun_depth": "Sol dentro da divisão",
-            "heat_outdoor": "Proteção contra o calor a partir de (exterior)",
-            "heat_room": "Proteção contra o calor a partir de (divisão)",
-            "hot_day": "Dia quente a partir de (previsão)",
-            "glare_protection": "Proteção contra o ofuscamento",
-            "glare_position": "Posição contra o ofuscamento",
-            "glare_from": "Ofuscamento a partir de",
-            "motor_power": "Sensor de potência do motor",
-            "travel_time": "Tempo de curso",
-            "light_sensor": "Sensor de luz da fachada"
+            "shutter_type": "Tipo"
           },
           "data_description": {
             "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
             "name": "Deixe vazio para usar o nome do estore.",
-            "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
-            "tilt": "90 = janela vertical; menos para uma janela de telhado.",
-            "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
-            "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
-            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
-            "min_position": "O controlo automático nunca fecha mais o estore; à mão é possível.",
-            "reference_moves": "Após este número de movimentos sem chegar a um extremo, o movimento seguinte vai primeiro a um extremo, para que a estimativa de posição não derive. 0 = nunca.",
-            "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
-            "heat_closed": "Para onde «Fechar acima de» e uma posição de proteção contra o calor de 0 % enviam o estore.",
-            "window_sill": "A margem inferior do vidro acima do chão.",
-            "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
-            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
-            "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
-            "heat_room": "Deixe vazio para usar o valor do controlador base.",
-            "hot_day": "Substitui o valor base. Vazio: o valor base.",
-            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
-            "glare_position": "Posição enquanto o sol ofusca.",
-            "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
-            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
-            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
-            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
+            "shutter_type": "Um estore veneziano também tem lâminas. A página seguinte mostra as definições correspondentes. Os estores venezianos são experimentais."
           },
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Estore",
             "name": "Nome",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
+            "shutter_type": "Um estore veneziano também tem lâminas. A página seguinte mostra as definições correspondentes. Os estores venezianos são experimentais."
+          },
+          "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Estore",
+          "data": {
             "azimuth": "Orientação da janela",
             "tilt": "Inclinação da janela",
             "min_elevation": "Elevação mínima do sol",
@@ -348,11 +318,13 @@
             "glare_from": "Ofuscamento a partir de",
             "motor_power": "Sensor de potência do motor",
             "travel_time": "Tempo de curso",
-            "light_sensor": "Sensor de luz da fachada"
+            "light_sensor": "Sensor de luz da fachada",
+            "slats": "Lâminas após a proteção solar",
+            "slat_mode": "Controlo das lâminas",
+            "slat_opening": "Abertura das lâminas",
+            "slat_seconds": "Duração da subida"
           },
           "data_description": {
-            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
-            "name": "Deixe vazio para usar o nome do estore.",
             "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
             "tilt": "90 = janela vertical; menos para uma janela de telhado.",
             "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
@@ -373,7 +345,11 @@
             "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
             "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
             "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
-            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol."
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol.",
+            "slats": "Depois de a proteção contra o calor ou o encandeamento baixar o estore, abrir as lâminas.",
+            "slat_mode": "Posição de inclinação: o estore ajusta as suas lâminas. Subida curta: o estore sobe um instante e as lâminas abrem.",
+            "slat_opening": "Posição de inclinação que abre as lâminas.",
+            "slat_seconds": "Quanto tempo o estore sobe para abrir as lâminas."
           },
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Manter",
         "force_open": "Forçar abertura",
         "force_closed": "Forçar fecho"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Estore de enrolar",
+        "venetian": "Estore veneziano (experimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Posição de inclinação",
+        "short": "Subida curta"
       }
     }
   },

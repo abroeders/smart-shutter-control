@@ -12,6 +12,10 @@ shutter by hand.
 
 ## Features
 
+- **Venetian blinds (experimental):** choose the type per shutter; the slats open again after heat or glare
+  protection, in a storm a blind goes fully up, and the card shows its slats open or closed. Support is new and not
+  yet tried on many blinds; it will be integrated further, and
+  [feedback](https://github.com/abroeders/smart-shutter-control/issues) is welcome.
 - **Base controller with one device per shutter:** shared settings (sun source: PV power or light sensors, wind, holidays,
   the base schedule) and per shutter its window direction, maximum position and any overrides.
 - **Schedules:** slit, open, dusk and night per shutter, with weekend and holiday times (from a calendar,

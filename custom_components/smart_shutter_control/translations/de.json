@@ -270,54 +270,12 @@
           "data": {
             "cover": "Rollladen",
             "name": "Name",
-            "azimuth": "Fensterrichtung",
-            "tilt": "Fensterneigung",
-            "min_elevation": "Niedrigster Sonnenstand",
-            "max_elevation": "Höchster Sonnenstand",
-            "room_temperature": "Raumtemperatursensor",
-            "max_position": "Maximale Position",
-            "min_position": "Minimale Position",
-            "reference_moves": "Referenzfahrt nach",
-            "heat_protection": "Hitzeschutz",
-            "shading_position": "Hitzeschutzposition",
-            "heat_closed": "Hitze: geschlossen bedeutet",
-            "window_sill": "Fensterunterkante über dem Boden",
-            "window_height": "Fensterhöhe",
-            "sun_depth": "Sonne in den Raum",
-            "heat_outdoor": "Hitzeschutz ab (außen)",
-            "heat_room": "Hitzeschutz ab (Raum)",
-            "hot_day": "Heißer Tag ab (Vorhersage)",
-            "glare_protection": "Blendschutz",
-            "glare_position": "Blendschutzposition",
-            "glare_from": "Blendschutz ab",
-            "motor_power": "Motorleistungssensor",
-            "travel_time": "Laufzeit",
-            "light_sensor": "Fassaden-Lichtsensor"
+            "shutter_type": "Typ"
           },
           "data_description": {
             "cover": "Die vorhandene Cover-Entität, die den Rollladen bewegt. Sie muss eine Position unterstützen.",
             "name": "Leer lassen, um den Namen des Rollladens zu verwenden.",
-            "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
-            "tilt": "90 = senkrechtes Fenster; weniger für ein Dachfenster.",
-            "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
-            "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
-            "max_position": "Die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es.",
-            "min_position": "Die automatische Steuerung schließt den Rollladen nie weiter; von Hand geht es.",
-            "reference_moves": "Nach so vielen Fahrten ohne Endlage fährt die nächste Fahrt zuerst in eine Endlage, damit die Positionsschätzung nicht abdriftet. 0 = nie.",
-            "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
-            "heat_closed": "Wohin „Schließen über“ und eine Hitzeschutzposition von 0 % den Rollladen fahren.",
-            "window_sill": "Die Unterkante des Glases über dem Boden.",
-            "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
-            "sun_depth": "Hitze- und Blendschutz senken den Rollladen nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
-            "heat_outdoor": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
-            "heat_room": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
-            "hot_day": "Überschreibt den Basiswert. Leer: der Basiswert.",
-            "glare_protection": "Den Rollladen senken, solange helle Sonne auf dieses Fenster scheint, unabhängig von der Temperatur (auch im Winter).",
-            "glare_position": "Position, solange die Sonne blendet.",
-            "glare_from": "Sonnenfaktor (PV-Leistung oder Licht als Anteil des Werts bei klarem Himmel), ab dem die Sonne als hell gilt.",
-            "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann der Rollladen angehalten hat. Leer: ein Leistungssensor am selben Gerät wie der Rollladen wird verwendet.",
-            "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
-            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint."
+            "shutter_type": "Eine Jalousie hat zusätzlich Lamellen. Die nächste Seite zeigt die passenden Einstellungen. Jalousien sind experimentell."
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
@@ -326,6 +284,18 @@
           "data": {
             "cover": "Rollladen",
             "name": "Name",
+            "shutter_type": "Typ"
+          },
+          "data_description": {
+            "cover": "Die vorhandene Cover-Entität, die den Rollladen bewegt. Sie muss eine Position unterstützen.",
+            "name": "Leer lassen, um den Namen des Rollladens zu verwenden.",
+            "shutter_type": "Eine Jalousie hat zusätzlich Lamellen. Die nächste Seite zeigt die passenden Einstellungen. Jalousien sind experimentell."
+          },
+          "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Rollladen",
+          "data": {
             "azimuth": "Fensterrichtung",
             "tilt": "Fensterneigung",
             "min_elevation": "Niedrigster Sonnenstand",
@@ -348,11 +318,13 @@
             "glare_from": "Blendschutz ab",
             "motor_power": "Motorleistungssensor",
             "travel_time": "Laufzeit",
-            "light_sensor": "Fassaden-Lichtsensor"
+            "light_sensor": "Fassaden-Lichtsensor",
+            "slats": "Lamellen nach dem Sonnenschutz",
+            "slat_mode": "Lamellensteuerung",
+            "slat_opening": "Lamellenöffnung",
+            "slat_seconds": "Kurze Fahrt"
           },
           "data_description": {
-            "cover": "Die vorhandene Cover-Entität, die den Rollladen bewegt. Sie muss eine Position unterstützen.",
-            "name": "Leer lassen, um den Namen des Rollladens zu verwenden.",
             "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
             "tilt": "90 = senkrechtes Fenster; weniger für ein Dachfenster.",
             "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
@@ -373,7 +345,11 @@
             "glare_from": "Sonnenfaktor (PV-Leistung oder Licht als Anteil des Werts bei klarem Himmel), ab dem die Sonne als hell gilt.",
             "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann der Rollladen angehalten hat. Leer: ein Leistungssensor am selben Gerät wie der Rollladen wird verwendet.",
             "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
-            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint."
+            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint.",
+            "slats": "Nachdem der Hitze- oder Blendschutz die Jalousie heruntergefahren hat, die Lamellen öffnen.",
+            "slat_mode": "Lamellenposition: Die Abdeckung stellt ihre Lamellen selbst. Kurz hochfahren: Die Jalousie fährt kurz hoch, wodurch sich die Lamellen öffnen.",
+            "slat_opening": "Lamellenposition, bei der die Lamellen offen sind.",
+            "slat_seconds": "Wie lange die Jalousie hochfährt, um die Lamellen zu öffnen."
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
@@ -860,6 +836,18 @@
         "hold": "Halten",
         "force_open": "Öffnen erzwingen",
         "force_closed": "Schließen erzwingen"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Rollladen",
+        "venetian": "Jalousie (experimentell)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Lamellenposition",
+        "short": "Kurz hochfahren"
       }
     }
   },
