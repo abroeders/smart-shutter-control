@@ -68,7 +68,7 @@ Der Basis-Zeitplan: Jeder Rollladen folgt ihm, sofern er keine Einstellung über
 | Schließen nicht nach | – | die Nacht beginnt nie später als zu dieser Zeit. Wird auch anstelle des Sonnenuntergangs verwendet, wo die Sonne nicht untergeht (Polartag oder Polarnacht); ohne diese Angabe 21:00 |
 | Offen-Position | 100 % | Position während des Tages (nie über der maximalen Position des Rollladens) |
 | Nachtposition | 0 % | Position während der Nachtphase; 0 = geschlossen. Liegt sie (oder die *Minimale Position*) über 0 %, schließt der Rollladen zuerst ganz und fährt dann dorthin (siehe [Beispiele](#minimum-position-night-position-and-the-slit-in-the-heat)) |
-| Nachtspalt | aus | an: Die Nacht fährt in die Spaltstellung statt auf die *Nachtposition* |
+| Nacht-Spalt | aus | an: Die Nacht fährt in die Spaltstellung statt auf die *Nachtposition* |
 | Spalt (Modulposition, unkalibriert) | 20 % | der Spalt für Rollläden, die nicht kalibriert sind; ein kalibrierter Rollladen verwendet seinen gemessenen Anhebepunkt (siehe [Kalibrieren](calibration.md#the-assistant)) |
 | Ausschlafen bis | 12:00 | Ausschlafen endet spätestens zu dieser Zeit. Ein heute nach dieser Zeit eingeschaltetes Ausschlafen gilt für morgen früh |
 | Nach einer manuellen Aktion | Pause bis zur nächsten Phase | *Pause bis zur nächsten Phase*, *Für eine Weile pausieren* oder *Ignorieren* (siehe [manuelle Bedienung](how-it-works.md#manual-operation)) |
@@ -394,7 +394,7 @@ Formular lehnt diese Kombination ab; das Maximum über seine Entität unter das 
 und ergibt dasselbe.
 
 **Nachtposition.** Der Zeitplan fährt nachts auf eine Position, statt zu schließen: *Nachtposition* 25 % (oder
-*Nachtspalt* an, dann zählt der Prozentwert nicht). Der Hitzeschutz darf tagsüber weiterhin ganz schließen. Der
+*Nacht-Spalt* an, dann zählt der Prozentwert nicht). Der Hitzeschutz darf tagsüber weiterhin ganz schließen. Der
 Wintermodus (*den ganzen Tag zu*) und *Schließen unter* bleiben geschlossen. Mit einer *Minimalen Position* fährt
 die Nacht auf den höheren der beiden Werte.
 
@@ -402,7 +402,7 @@ die Nacht auf den höheren der beiden Werte.
 |---|---|---|
 | Standard | geschlossen | wie eingestellt |
 | *Nachtposition* 25 % | zuerst ganz zu, dann 25 % | wie eingestellt, darf ganz schließen |
-| *Nachtspalt* an | zuerst ganz zu, dann Spalt | wie eingestellt |
+| *Nacht-Spalt* an | zuerst ganz zu, dann Spalt | wie eingestellt |
 | *Minimale Position* 25 % | zuerst ganz zu, dann 25 % | ebenfalls nicht unter 25 % |
 
 *Zuerst ganz zu:* Fährt die Nachtphase auf eine Position über 0 %, schließt der Rollladen zuerst ganz, wartet, bis

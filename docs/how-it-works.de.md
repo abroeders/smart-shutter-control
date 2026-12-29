@@ -119,7 +119,7 @@ bei einem unlesbaren Sensor zum spätesten Zeitpunkt oder bei deaktivierter Hell
 
 ### Nachtposition und Referenzfahrt {#night-position-and-reference-run}
 
-Die Nachtphase fährt auf die *Nachtposition* (0 % = geschlossen), mit *Nachtspalt* in die Spaltstellung oder auf
+Die Nachtphase fährt auf die *Nachtposition* (0 % = geschlossen), mit *Nacht-Spalt* in die Spaltstellung oder auf
 die *Minimale Position*, wenn diese höher ist. Über 0 % schließt der Rollladen zuerst ganz (*zuerst ganz zu*),
 damit das Modul seine Positionsschätzung jede Nacht korrigiert.
 
