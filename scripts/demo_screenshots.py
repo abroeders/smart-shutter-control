@@ -145,7 +145,9 @@ def set_up(token: str) -> str:
                 "window_height": 150,
                 "sun_depth": 1.5,
             }
-        flow("/api/config/config_entries/subentries/flow", {"handler": [entry, "shutter"]}, [data], token)
+        first = {"cover": data.pop("cover")}  # which cover it is, then its settings
+        path = "/api/config/config_entries/subentries/flow"
+        flow(path, {"handler": [entry, "shutter"]}, [first, data], token)
     # the daylight pages (#121) need a light sensor: the first page suggests it
     flow(
         "/api/config/config_entries/options/flow",
@@ -386,7 +388,20 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
 
     def shutter_settings() -> None:
         living_room("Settings")
+        page.get_by_role("button", name="Submit").click()  # the first page: cover, name and type
+        browser.wait()
         browser.dialog("ha-config-shutter.png", tall=True)
+
+    def blind_settings() -> None:
+        """The second page for a venetian blind (#131); nothing is saved."""
+        living_room("Settings")
+        page.locator(DIALOG).last.get_by_text("Roller shutter").filter(visible=True).first.click()
+        browser.wait()
+        page.get_by_text("Venetian blind (experimental)").filter(visible=True).last.click()
+        browser.wait()
+        page.get_by_role("button", name="Submit").click()
+        browser.wait()
+        browser.dialog("ha-config-blind.png", tall=True)
 
     def assistant() -> None:
         living_room("Calibrate")
@@ -452,6 +467,7 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         "storm": lambda: options("Storm and frost", "ha-config-storm.png"),
         "winter": lambda: options("Winter", "ha-config-winter.png"),
         "shutter": shutter_settings,
+        "blind": blind_settings,
         "table": table,
         "device": device_page,
         # (#114)

@@ -14,7 +14,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.smart_shutter_control.const import DOMAIN
 
-from .conftest import BEDROOM, GARAGE, LIVING, OUTDOOR, add_shutter, setup_base
+from .conftest import BEDROOM, GARAGE, LIVING, OUTDOOR, add_shutter, configure_shutter, setup_base
 
 
 def device(hass: HomeAssistant, identifier: str):
@@ -74,7 +74,7 @@ async def test_us_storm_options_show_and_store_mph(hass: HomeAssistant, covers) 
         )
 
     assert result["step_id"] == "storm"
-    placeholders = {k: v for k, v in result["description_placeholders"].items() if k != "docs_url"}
+    placeholders = {k: v for k, v in result["description_placeholders"].items() if not k.startswith("docs_")}
     assert placeholders == {"wind_max": "40 mph", "gust_max": "40 mph"}
     gust = next(k for k in result["data_schema"].schema if str(k) == "storm_gust_limit")
     frost = next(k for k in result["data_schema"].schema if str(k) == "frost_limit")
@@ -148,6 +148,9 @@ async def test_us_shutter_lengths_show_and_store_unchanged_or_changed(hass: Home
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"next_step_id": "settings"}
     )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"cover": LIVING, "shutter_type": "roller"}
+    )
     suggested = {str(k): (k.description or {}).get("suggested_value") for k in result["data_schema"].schema}
     validators = {str(k): v for k, v in result["data_schema"].schema.items()}
     assert suggested["window_sill"] == 59
@@ -160,7 +163,6 @@ async def test_us_shutter_lengths_show_and_store_unchanged_or_changed(hass: Home
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"],
         {
-            "cover": LIVING,
             "azimuth": 180,
             "tilt": 90,
             "min_elevation": 0,
@@ -185,7 +187,8 @@ async def test_us_shutter_lengths_show_and_store_unchanged_or_changed(hass: Home
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"next_step_id": "settings"}
     )
-    result = await hass.config_entries.subentries.async_configure(
+    result = await configure_shutter(
+        hass,
         result["flow_id"],
         {
             "cover": LIVING,
@@ -221,6 +224,9 @@ async def test_us_shutter_heat_limits_and_schedule_override_use_fahrenheit(
     )
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"next_step_id": "settings"}
+    )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"cover": LIVING, "shutter_type": "roller"}
     )
     suggested = {str(k): (k.description or {}).get("suggested_value") for k in result["data_schema"].schema}
     validators = {str(k): v for k, v in result["data_schema"].schema.items()}
@@ -273,6 +279,7 @@ async def test_add_shutters_as_devices_under_the_base(hass: HomeAssistant, cover
         "lock",
         "manual_pause",
         "max_position",
+        "min_position",
         "next_action",
         "opening",
         "phase",
@@ -331,7 +338,8 @@ async def test_reconfigure_and_remove_a_shutter(hass: HomeAssistant, covers) -> 
         result["flow_id"], {"next_step_id": "settings"}
     )
     assert result["step_id"] == "settings"
-    result = await hass.config_entries.subentries.async_configure(
+    result = await configure_shutter(
+        hass,
         result["flow_id"],
         {
             "cover": LIVING,
@@ -359,7 +367,8 @@ async def test_reconfigure_and_remove_a_shutter(hass: HomeAssistant, covers) -> 
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"next_step_id": "settings"}
     )
-    result = await hass.config_entries.subentries.async_configure(
+    result = await configure_shutter(
+        hass,
         result["flow_id"],
         {
             "cover": LIVING,

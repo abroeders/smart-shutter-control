@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "基础控制器保存所有卷帘的设置。之后请在集成页面添加卷帘。\n\n[ⓘ 文档]({docs_url})",
+        "description": "基础控制器保存所有卷帘的设置。之后请在集成页面添加卷帘。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "name": "名称"
         }
@@ -21,7 +21,7 @@
           "wind_gust": "可选；风暴限值同时适用于风速和阵风。",
           "sun_source": "是否有阳光？根据光伏功率或光照传感器判断，不能同时使用。无：使用天气实体，否则仅根据太阳位置。"
         },
-        "description": "[ⓘ 文档]({docs_url})"
+        "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
       },
       "reconfigure": {
         "title": "数据源",
@@ -36,11 +36,11 @@
           "wind_gust": "可选；风暴限值同时适用于风速和阵风。",
           "sun_source": "是否有阳光？根据光伏功率或光照传感器判断，不能同时使用。无：使用天气实体，否则仅根据太阳位置。"
         },
-        "description": "[ⓘ 文档]({docs_url})"
+        "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
       },
       "pv": {
         "title": "光伏功率",
-        "description": "光伏功率反映日照强度：集成会学习太阳在各个位置时的晴空功率。\n\n[ⓘ 文档]({docs_url})",
+        "description": "光伏功率反映日照强度：集成会学习太阳在各个位置时的晴空功率。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "pv_power": "光伏功率传感器",
           "pv_peak": "光伏峰值功率",
@@ -56,7 +56,7 @@
       },
       "light": {
         "title": "光照传感器",
-        "description": "以最高的光照传感器读数为准。集成会学习太阳在各个位置时的晴空值；在此之前，超过下方限值即视为有阳光。\n\n最近 30 天的最高值：\n{maxima}\n\n阳光直射可达 50 000–100 000 lx。如果传感器从未超过约 10 000 lx，则很可能已饱和，无法区分阳光和明亮的云。\n\n[ⓘ 文档]({docs_url})",
+        "description": "以最高的光照传感器读数为准。集成会学习太阳在各个位置时的晴空值；在此之前，超过下方限值即视为有阳光。\n\n最近 30 天的最高值：\n{maxima}\n\n阳光直射可达 50 000–100 000 lx。如果传感器从未超过约 10 000 lx，则很可能已饱和，无法区分阳光和明亮的云。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_sensors": "光照传感器",
           "lux_limit": "有阳光起点（学习完成前）"
@@ -88,11 +88,11 @@
           "away": "离家和假期",
           "daylight": "日光"
         },
-        "description": "[ⓘ 文档]({docs_url})"
+        "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
       },
       "storm": {
         "title": "风暴和霜冻",
-        "description": "风暴期间，自动控制的卷帘只会完全打开或完全关闭；霜冻期间卷帘不会移动。\n\n[ⓘ 文档]({docs_url})",
+        "description": "风暴期间，自动控制的卷帘只会完全打开或完全关闭；霜冻期间卷帘不会移动。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "风暴：风速起点",
           "storm_gust_limit": "风暴：阵风起点",
@@ -130,11 +130,11 @@
           "close_delay": "窗户受阳光照射多少分钟后卷帘才会降下。",
           "open_delay": "没有阳光多少分钟后卷帘才会再次升起。"
         },
-        "description": "[ⓘ 文档]({docs_url})"
+        "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
       },
       "schedule": {
         "title": "基础时间表",
-        "description": "所有卷帘遵循的时间表，除非卷帘在自己的时间表页面中覆盖了某项设置。\n\n[ⓘ 文档]({docs_url})",
+        "description": "所有卷帘遵循的时间表，除非卷帘在自己的时间表页面中覆盖了某项设置。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "weekday_slit": "工作日缝隙",
           "weekday_open": "工作日打开",
@@ -150,6 +150,8 @@
           "close_earliest": "关闭不早于",
           "close_latest": "关闭不晚于",
           "open_position": "打开位置",
+          "night_position": "夜间位置",
+          "night_slit": "夜间缝隙",
           "slit_module": "缝隙（模块位置，未校准）",
           "sleep_in_until": "赖床至",
           "manual_mode": "手动操作后",
@@ -167,7 +169,7 @@
       },
       "holidays": {
         "title": "节假日",
-        "description": "在周末和节假日，时间表使用其周末时间。请选择包含节假日的日历；其节假日将在下一页显示。\n\n[ⓘ 文档]({docs_url})",
+        "description": "在周末和节假日，时间表使用其周末时间。请选择包含节假日的日历；其节假日将在下一页显示。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "holiday_calendar": "公共假日日历",
           "weekend_days": "周末日"
@@ -178,7 +180,7 @@
       },
       "holiday_days": {
         "title": "日历中的节假日",
-        "description": "已从日历读取 {count} 天。请勾选应视为普通日的日期（每年）。\n\n今年的节假日：\n{list}\n\n[ⓘ 文档]({docs_url})",
+        "description": "已从日历读取 {count} 天。请勾选应视为普通日的日期（每年）。\n\n今年的节假日：\n{list}\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "holidays_disabled": "要忽略的日历节假日",
           "holidays_extra": "额外节假日",
@@ -192,21 +194,21 @@
       },
       "winter": {
         "title": "冬季",
-        "description": "当最近 24 小时的室外平均温度低于限值时，冬季模式开启（选择器“冬季模式”设为自动时）。\n\n[ⓘ 文档]({docs_url})",
+        "description": "当最近 24 小时的室外平均温度低于限值时，冬季模式开启（选择器“冬季模式”设为自动时）。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "winter_limit": "低于此值为冬季（24 小时平均）"
         }
       },
       "language": {
         "title": "语言",
-        "description": "卡片和实体名称的语言。设置界面以及 Home Assistant 自带卡片中的状态值遵循您的个人资料语言。\n\n[ⓘ 文档]({docs_url})",
+        "description": "卡片和实体名称的语言。设置界面以及 Home Assistant 自带卡片中的状态值遵循您的个人资料语言。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "language": "语言"
         }
       },
       "away": {
         "title": "离家和假期",
-        "description": "家中无人时，防热保护会在较低温度下启动，并跳过防眩光保护。假期期间房屋同样视为离家，且时间表的时间会按天、按卷帘随机偏移，让房屋看起来有人居住。\n\n[ⓘ 文档]({docs_url})",
+        "description": "家中无人时，防热保护会在较低温度下启动，并跳过防眩光保护。假期期间房屋同样视为离家，且时间表的时间会按天、按卷帘随机偏移，让房屋看起来有人居住。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "presence": "在家状态实体",
           "away_delay": "离家延迟",
@@ -222,7 +224,7 @@
       },
       "daylight": {
         "title": "光照传感器",
-        "description": "选择室外光照传感器(lux)。留空:使用太阳来源的光照传感器。没有光照传感器时,日光设置不可用。\n\n[ⓘ 文档]({docs_url})",
+        "description": "选择室外光照传感器(lux)。留空:使用太阳来源的光照传感器。没有光照传感器时,日光设置不可用。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_sensor": "光照传感器"
         },
@@ -232,7 +234,7 @@
       },
       "daylight_levels": {
         "title": "日光",
-        "description": "按亮度在早晨开启、傍晚关闭。日程时间仍是最早时刻;“最迟开启时间”和“最迟关闭时间”是最晚时刻。到那时仍未达到亮度,卷帘也会动作。\n\n[ⓘ 文档]({docs_url})",
+        "description": "按亮度在早晨开启、傍晚关闭。日程时间仍是最早时刻;“最迟开启时间”和“最迟关闭时间”是最晚时刻。到那时仍未达到亮度,卷帘也会动作。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "light_gate": "使用日光",
           "morning_lux": "亮度达到后开启",
@@ -268,64 +270,43 @@
           "data": {
             "cover": "卷帘",
             "name": "名称",
-            "azimuth": "窗户朝向",
-            "tilt": "窗户倾角",
-            "min_elevation": "最低太阳高度角",
-            "max_elevation": "最高太阳高度角",
-            "room_temperature": "室温传感器",
-            "max_position": "最大位置",
-            "heat_protection": "防热保护",
-            "shading_position": "防热保护位置",
-            "window_sill": "窗台距地面高度",
-            "window_height": "窗户高度",
-            "sun_depth": "阳光入射室内深度",
-            "heat_outdoor": "防热保护起点（室外）",
-            "heat_room": "防热保护起点（室内）",
-            "hot_day": "高温日起点（预报）",
-            "glare_protection": "防眩光保护",
-            "glare_position": "防眩光位置",
-            "glare_from": "防眩光起点",
-            "motor_power": "电机功率传感器",
-            "travel_time": "行程时间",
-            "light_sensor": "外墙光照传感器"
+            "shutter_type": "类型"
           },
           "data_description": {
             "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
             "name": "留空则使用卷帘的名称。",
-            "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
-            "tilt": "90 = 垂直窗；天窗则更小。",
-            "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
-            "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
-            "max_position": "自动控制绝不会把卷帘开得更高；手动则可以。",
-            "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
-            "window_sill": "玻璃下边缘距地面的高度。",
-            "window_height": "玻璃高度。默认使用校准时的窗户高度。",
-            "sun_depth": "防热和防眩光保护只会把卷帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
-            "heat_outdoor": "留空则使用基础控制器的值。",
-            "heat_room": "留空则使用基础控制器的值。",
-            "hot_day": "覆盖基础值。留空：使用基础值。",
-            "glare_protection": "无论温度如何（冬季也一样），只要强烈阳光照射此窗户就降下卷帘。",
-            "glare_position": "阳光刺眼时的位置。",
-            "glare_from": "太阳系数（光伏功率或光照占其晴空值的比例），达到后视为阳光强烈。",
-            "motor_power": "可选。告知电机何时运转，使校准知道卷帘何时停止。留空时，使用与卷帘位于同一设备上的功率传感器。",
-            "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
-            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。"
+            "shutter_type": "百叶帘还带有叶片。下一页显示对应的设置。百叶帘支持目前为实验性功能。"
           },
-          "description": "[ⓘ 文档]({docs_url})"
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
           "title": "卷帘",
           "data": {
             "cover": "卷帘",
             "name": "名称",
+            "shutter_type": "类型"
+          },
+          "data_description": {
+            "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
+            "name": "留空则使用卷帘的名称。",
+            "shutter_type": "百叶帘还带有叶片。下一页显示对应的设置。百叶帘支持目前为实验性功能。"
+          },
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "卷帘",
+          "data": {
             "azimuth": "窗户朝向",
             "tilt": "窗户倾角",
             "min_elevation": "最低太阳高度角",
             "max_elevation": "最高太阳高度角",
             "room_temperature": "室温传感器",
             "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "参考行程间隔",
             "heat_protection": "防热保护",
             "shading_position": "防热保护位置",
+            "heat_closed": "高温：关闭是指",
             "window_sill": "窗台距地面高度",
             "window_height": "窗户高度",
             "sun_depth": "阳光入射室内深度",
@@ -337,17 +318,22 @@
             "glare_from": "防眩光起点",
             "motor_power": "电机功率传感器",
             "travel_time": "行程时间",
-            "light_sensor": "外墙光照传感器"
+            "light_sensor": "外墙光照传感器",
+            "slats": "遮阳后调整叶片",
+            "slat_mode": "叶片控制",
+            "slat_opening": "叶片开度",
+            "slat_seconds": "上升时长"
           },
           "data_description": {
-            "cover": "用于移动卷帘的现有窗帘实体。必须支持位置控制。",
-            "name": "留空则使用卷帘的名称。",
             "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
             "tilt": "90 = 垂直窗；天窗则更小。",
             "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
             "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
             "max_position": "自动控制绝不会把卷帘开得更高；手动则可以。",
+            "min_position": "自动控制绝不会把卷帘关得更低；手动则可以。",
+            "reference_moves": "在没有到达端点的情况下移动这么多次后，下一次移动会先到端点，以免位置估计漂移。0 = 从不。",
             "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
+            "heat_closed": "“高于时关闭”和 0 % 的遮热位置会把卷帘送到哪里。",
             "window_sill": "玻璃下边缘距地面的高度。",
             "window_height": "玻璃高度。默认使用校准时的窗户高度。",
             "sun_depth": "防热和防眩光保护只会把卷帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
@@ -359,9 +345,13 @@
             "glare_from": "太阳系数（光伏功率或光照占其晴空值的比例），达到后视为阳光强烈。",
             "motor_power": "可选。告知电机何时运转，使校准知道卷帘何时停止。留空时，使用与卷帘位于同一设备上的功率传感器。",
             "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
-            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。"
+            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。",
+            "slats": "在防热或防眩光功能放下百叶帘后，打开叶片。",
+            "slat_mode": "倾斜位置：设备自行调整叶片。短暂上升：百叶帘短暂上升，从而打开叶片。",
+            "slat_opening": "使叶片打开的倾斜位置。",
+            "slat_seconds": "百叶帘为打开叶片而上升的时间。"
           },
-          "description": "[ⓘ 文档]({docs_url})"
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "卷帘",
@@ -375,11 +365,11 @@
             "contacts": "门窗触点",
             "daylight": "日光覆盖设置"
           },
-          "description": "[ⓘ 文档]({docs_url})"
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "horizon": {
           "title": "地平线",
-          "description": "为每个太阳方向设置最低太阳高度角。点之间的值通过插值得出。当太阳消失在障碍物后面时，按“太阳已离开窗户”可记录一个点。\n\n[ⓘ 文档]({docs_url})",
+          "description": "为每个太阳方向设置最低太阳高度角。点之间的值通过插值得出。当太阳消失在障碍物后面时，按“太阳已离开窗户”可记录一个点。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "地平线点"
           },
@@ -389,7 +379,7 @@
         },
         "add_point": {
           "title": "添加校准点",
-          "description": "卷帘先移动到关闭（↑）或打开（↓），再移动到模块位置，然后询问开口大小。\n\n[ⓘ 文档]({docs_url})",
+          "description": "卷帘先移动到关闭（↑）或打开（↓），再移动到模块位置，然后询问开口大小。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "module": "模块位置",
             "direction": "方向"
@@ -397,25 +387,25 @@
         },
         "cal_measure": {
           "title": "测量",
-          "description": "卷帘位于模块位置 {position} %（{direction}）{reached}。底杆下方窗户打开了多少（{unit}）？如果底杆仍在窗台上则填 0。\n\n[ⓘ 文档]({docs_url})",
+          "description": "卷帘位于模块位置 {position} %（{direction}）{reached}。底杆下方窗户打开了多少（{unit}）？如果底杆仍在窗台上则填 0。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opening": "开口"
           }
         },
         "cal_lift": {
           "title": "底杆",
-          "description": "模块位置自关闭起 {position} %。底杆是否已离开窗台？\n\n[ⓘ 文档]({docs_url})",
+          "description": "模块位置自关闭起 {position} %。底杆是否已离开窗台？\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "lifted": "底杆已升起"
           }
         },
         "cal_review": {
           "title": "结果",
-          "description": "打开 50 % 时的模块位置：{summary}\n\n两个方向之间的差值：{difference} %。差值在 2 % 左右以内时，电机上下速度相同；超过 5 % 通常表示某一方向较慢，校准会对此进行修正。\n\n要保存校准吗？\n\n[ⓘ 文档]({docs_url})"
+          "description": "打开 50 % 时的模块位置：{summary}\n\n两个方向之间的差值：{difference} %。差值在 2 % 左右以内时，电机上下速度相同；超过 5 % 通常表示某一方向较慢，校准会对此进行修正。\n\n要保存校准吗？\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "schedule": {
           "title": "时间表覆盖",
-          "description": "字段留空（或选“继承”）则遵循基础时间表；基础值显示在每个字段下方。\n\n[ⓘ 文档]({docs_url})",
+          "description": "字段留空（或选“继承”）则遵循基础时间表；基础值显示在每个字段下方。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "weekday_slit": "工作日缝隙",
             "weekday_open": "工作日打开",
@@ -431,6 +421,8 @@
             "close_earliest": "关闭不早于",
             "close_latest": "关闭不晚于",
             "open_position": "打开位置",
+            "night_position": "夜间位置",
+            "night_slit": "夜间缝隙",
             "slit_module": "缝隙（模块位置，未校准）",
             "sleep_in_until": "赖床至",
             "manual_mode": "手动操作后",
@@ -454,6 +446,8 @@
             "close_earliest": "基础时间表：{base_close_earliest}",
             "close_latest": "基础时间表：{base_close_latest}",
             "open_position": "基础时间表：{base_open_position}",
+            "night_position": "基础时间表：{base_night_position}",
+            "night_slit": "基础时间表：{base_night_slit}",
             "slit_module": "基础时间表：{base_slit_module}",
             "sleep_in_until": "基础时间表：{base_sleep_in_until}",
             "manual_mode": "基础时间表：{base_manual_mode}",
@@ -465,7 +459,7 @@
         },
         "calibrate": {
           "title": "校准",
-          "description": "让助手移动卷帘并询问测量值，或自行编辑测得的点。\n\n[ⓘ 文档]({docs_url})",
+          "description": "让助手移动卷帘并询问测量值，或自行编辑测得的点。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "助手",
             "cal_table": "编辑表格"
@@ -473,14 +467,14 @@
         },
         "cal_assistant": {
           "title": "校准",
-          "description": "助手首先寻找底杆离开窗台的点：从关闭位置开始分小步上升，并询问底杆是否已升起。然后在该点以上的行程中均匀选取四个点，分别从关闭和从打开方向测量，每次都询问底杆下方窗户打开了多少。在此期间，该卷帘的自动控制会暂停。\n\n请输入要测量的窗户高度（厘米或英寸），或留空以窗户的百分比（%）估算。\n\n[ⓘ 文档]({docs_url})",
+          "description": "助手首先寻找底杆离开窗台的点：从关闭位置开始分小步上升，并询问底杆是否已升起。然后在该点以上的行程中均匀选取四个点，分别从关闭和从打开方向测量，每次都询问底杆下方窗户打开了多少。在此期间，该卷帘的自动控制会暂停。\n\n请输入要测量的窗户高度（厘米或英寸），或留空以窗户的百分比（%）估算。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "window_height_cm": "窗户高度"
           }
         },
         "cal_table": {
           "title": "校准表",
-          "description": "每个模块位置（模块上报的位置，%）一行，并给出底杆下方测得的开口（占窗户的 %）：上升时（卷帘从下方而来）和下降时（卷帘从上方而来）。单元格可以留空。同一方向至少需要两个点；点数不足的方向会使用另一个方向。\n\n[ⓘ 文档]({docs_url})",
+          "description": "每个模块位置（模块上报的位置，%）一行，并给出底杆下方测得的开口（占窗户的 %）：上升时（卷帘从下方而来）和下降时（卷帘从上方而来）。单元格可以留空。同一方向至少需要两个点；点数不足的方向会使用另一个方向。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "测量点",
             "slit_up": "上升时的缝隙",
@@ -494,11 +488,11 @@
         },
         "cal_table_review": {
           "title": "结果",
-          "description": "打开 50 % 时的模块位置：{summary}\n\n两个方向之间的差值：{difference} %。\n\n要保存此校准吗？\n\n[ⓘ 文档]({docs_url})"
+          "description": "打开 50 % 时的模块位置：{summary}\n\n两个方向之间的差值：{difference} %。\n\n要保存此校准吗？\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "contacts": {
           "title": "门窗触点",
-          "description": "切勿把卷帘关在打开的门前，并为倾斜的窗户留出缝隙。触点关闭后，卷帘在 1 分钟后恢复遵循其规则。\n\n[ⓘ 文档]({docs_url})",
+          "description": "切勿把卷帘关在打开的门前，并为倾斜的窗户留出缝隙。触点关闭后，卷帘在 1 分钟后恢复遵循其规则。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opened_contact": "打开触点",
             "tilted_contact": "倾斜触点",
@@ -514,7 +508,7 @@
         },
         "daylight": {
           "title": "光照传感器",
-          "description": "此卷帘专用的传感器,例如在它的窗边。留空:使用基础控制器的传感器。\n\n[ⓘ 文档]({docs_url})",
+          "description": "此卷帘专用的传感器,例如在它的窗边。留空:使用基础控制器的传感器。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "光照传感器"
           },
@@ -524,7 +518,7 @@
         },
         "daylight_levels": {
           "title": "日光覆盖设置",
-          "description": "留空(或“继承”)则沿用基础设置。基础值显示在每个字段下方。\n\n[ⓘ 文档]({docs_url})",
+          "description": "留空(或“继承”)则沿用基础设置。基础值显示在每个字段下方。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_gate": "使用日光",
             "morning_lux": "亮度达到后开启",
@@ -547,6 +541,7 @@
         "no_position": "此窗帘无法设置位置。",
         "already_configured": "此窗帘已有卷帘控制器。",
         "elevation_order": "最高太阳高度角必须高于最低太阳高度角。",
+        "minimum_order": "最小位置不能高于最大位置。",
         "module_range": "模块位置必须在 1 到 99 % 之间。",
         "module_twice": "模块位置重复出现。",
         "opening_range": "开口必须在 0 到 100 % 之间。",
@@ -605,6 +600,9 @@
     "number": {
       "max_position": {
         "name": "最大位置"
+      },
+      "min_position": {
+        "name": "最小位置"
       },
       "shading_position": {
         "name": "防热保护位置"
@@ -776,6 +774,12 @@
         "off": "关"
       }
     },
+    "heat_closed": {
+      "options": {
+        "closed": "关闭",
+        "slit": "缝隙"
+      }
+    },
     "manual_mode": {
       "options": {
         "until_next_phase": "暂停到下一阶段",
@@ -832,6 +836,18 @@
         "hold": "保持",
         "force_open": "强制打开",
         "force_closed": "强制关闭"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "卷帘",
+        "venetian": "百叶帘（实验性）"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "倾斜位置",
+        "short": "短暂上升"
       }
     }
   },

@@ -7,6 +7,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.components.cover import CoverEntityFeature
 from homeassistant.config_entries import (
+    SOURCE_RECONFIGURE,
     ConfigSubentryFlow,
     SubentryFlowResult,
 )
@@ -21,6 +22,7 @@ from .const import (
     CONF_GLARE_FROM,
     CONF_GLARE_POSITION,
     CONF_GLARE_PROTECTION,
+    CONF_HEAT_CLOSED,
     CONF_HEAT_OUTDOOR,
     CONF_HEAT_PROTECTION,
     CONF_HEAT_ROOM,
@@ -31,11 +33,18 @@ from .const import (
     CONF_MAX_ELEVATION,
     CONF_MAX_POSITION,
     CONF_MIN_ELEVATION,
+    CONF_MIN_POSITION,
     CONF_MOTOR_POWER,
     CONF_OPENED_CONTACT,
+    CONF_REFERENCE_MOVES,
     CONF_ROOM_TEMPERATURE,
     CONF_SCHEDULE,
     CONF_SHADING_POSITION,
+    CONF_SHUTTER_TYPE,
+    CONF_SLAT_MODE,
+    CONF_SLAT_OPENING,
+    CONF_SLAT_SECONDS,
+    CONF_SLATS,
     CONF_SUN_DEPTH,
     CONF_SUN_SOURCE,
     CONF_TILT,
@@ -50,6 +59,7 @@ from .const import (
 from .core.horizon import Horizon, from_rows, rows_from
 from .core.horizon import check as check_horizon
 from .core.schedule import merged
+from .core.slats import SlatMode
 from .docs_links import DocsLinks
 from .flow_common import (
     GATE_KEYS,
@@ -65,11 +75,27 @@ from .flow_common import (
     daylight_sensor_field,
     schedule_fields,
 )
+from .shutter_settings import is_blind
 from .units import temperature_unit
 
-SHUTTER = {
+IDENTITY = {  # the first page: what it is; the second page follows the type (#131)
     vol.Required(CONF_COVER): selector.EntitySelector(selector.EntitySelectorConfig(domain="cover")),
     vol.Optional(CONF_NAME): str,
+    vol.Required(CONF_SHUTTER_TYPE): selector.SelectSelector(
+        selector.SelectSelectorConfig(options=["roller", "venetian"], translation_key="shutter_type")
+    ),
+}
+# hidden on a venetian blind's schedule page: it has no slit and a storm always opens it
+NOT_FOR_BLINDS = (
+    "weekday_slit",
+    "weekend_slit",
+    "slit_phase",
+    "night_slit",
+    "slit_module",
+    "storm_position",
+)
+
+SHUTTER = {
     vol.Required(CONF_AZIMUTH): _number(0, 359, 1, "°"),
     vol.Required(CONF_TILT): _number(0, 90, 1, "°"),
     vol.Required(CONF_MIN_ELEVATION): _number(0, 90, 1, "°"),
@@ -78,8 +104,13 @@ SHUTTER = {
     vol.Optional(CONF_MOTOR_POWER): _sensor("power"),
     vol.Optional(CONF_TRAVEL_TIME): _number(5, 300, 0.5, "s"),
     vol.Required(CONF_MAX_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_MIN_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_REFERENCE_MOVES): _number(0, 20, 1),
     vol.Required(CONF_HEAT_PROTECTION): selector.BooleanSelector(),
     vol.Required(CONF_SHADING_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_HEAT_CLOSED): selector.SelectSelector(
+        selector.SelectSelectorConfig(options=["closed", "slit"], translation_key="heat_closed")
+    ),
     vol.Optional(CONF_WINDOW_SILL): _number(0, 300, 1, "cm"),
     vol.Optional(CONF_WINDOW_HEIGHT): _number(10, 400, 1, "cm"),
     vol.Optional(CONF_SUN_DEPTH): _number(0, 10, 0.1, "m"),
@@ -117,43 +148,121 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
     docs_flow = "shutter"
     _sensor_choice: dict[str, Any] | None = None  # the daylight sensor picked on the first page
 
-    def _errors(self, user_input: dict[str, Any], subentry_id: str | None = None) -> dict[str, str]:
+    _identity: dict[str, Any]  # the first page
+
+    def _features(self, cover: str) -> int:
+        state = self.hass.states.get(cover)
+        return int(state.attributes.get(ATTR_SUPPORTED_FEATURES, 0)) if state else 0
+
+    def _cover_errors(self, cover: str, subentry_id: str | None) -> dict[str, str]:
         errors: dict[str, str] = {}
-        state = self.hass.states.get(user_input[CONF_COVER])
-        features = int(state.attributes.get(ATTR_SUPPORTED_FEATURES, 0)) if state else 0
-        if state is not None and not features & CoverEntityFeature.SET_POSITION:
+        if self.hass.states.get(cover) is not None and not self._features(cover) & (
+            CoverEntityFeature.SET_POSITION
+        ):
             errors[CONF_COVER] = "no_position"
         for sub in self._get_entry().subentries.values():
-            if sub.subentry_id != subentry_id and sub.data.get(CONF_COVER) == user_input[CONF_COVER]:
+            if sub.subentry_id != subentry_id and sub.data.get(CONF_COVER) == cover:
                 errors[CONF_COVER] = "already_configured"
-        if user_input[CONF_MIN_ELEVATION] >= user_input[CONF_MAX_ELEVATION]:
-            errors[CONF_MAX_ELEVATION] = "elevation_order"
         return errors
 
-    def _title(self, user_input: dict[str, Any]) -> str:
-        if user_input.get(CONF_NAME):
-            return user_input[CONF_NAME]
-        state = self.hass.states.get(user_input[CONF_COVER])
-        return state.name if state else user_input[CONF_COVER]
+    @staticmethod
+    def _errors(user_input: dict[str, Any]) -> dict[str, str]:
+        errors: dict[str, str] = {}
+        if user_input[CONF_MIN_ELEVATION] >= user_input[CONF_MAX_ELEVATION]:
+            errors[CONF_MAX_ELEVATION] = "elevation_order"
+        if user_input[CONF_MIN_POSITION] > user_input[CONF_MAX_POSITION]:
+            errors[CONF_MIN_POSITION] = "minimum_order"
+        return errors
+
+    def _title(self, data: dict[str, Any]) -> str:
+        if data.get(CONF_NAME):
+            return data[CONF_NAME]
+        state = self.hass.states.get(data[CONF_COVER])
+        return state.name if state else data[CONF_COVER]
+
+    def _slat_modes(self, cover: str) -> list[str]:
+        """What the cover can do for its slats; the tilt position first, it is the default."""
+        features = self._features(cover)
+        short = CoverEntityFeature.OPEN | CoverEntityFeature.STOP
+        return [
+            *([SlatMode.TILT.value] if features & CoverEntityFeature.SET_TILT_POSITION else []),
+            *([SlatMode.SHORT.value] if features & short == short else []),
+        ]
 
     def _schema(self) -> dict:
-        """The shutter's fields; a facade light sensor only when the sun source is light sensors."""
+        """The second page: the fields that fit the type and the cover; a facade light sensor only when the
+        sun source is light sensors."""
+        schema = dict(SHUTTER)
+        if is_blind(self._identity):
+            schema = {k: v for k, v in schema.items() if str(k) != CONF_HEAT_CLOSED}
+            if modes := self._slat_modes(self._identity[CONF_COVER]):
+                schema[vol.Required(CONF_SLATS)] = selector.BooleanSelector()
+                schema[vol.Required(CONF_SLAT_MODE)] = selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=modes, translation_key="slat_mode")
+                )
+                if SlatMode.TILT.value in modes:
+                    schema[vol.Required(CONF_SLAT_OPENING)] = _number(0, 100, 5, "%")
+                if SlatMode.SHORT.value in modes:
+                    schema[vol.Required(CONF_SLAT_SECONDS)] = _number(1, 10, 0.5, "s")
         if self._get_entry().data.get(CONF_SUN_SOURCE) == "light":
-            return {**SHUTTER, vol.Optional(CONF_FACADE_LIGHT): _sensor("illuminance")}
-        return SHUTTER
+            schema[vol.Optional(CONF_FACADE_LIGHT)] = _sensor("illuminance")
+        return schema
 
-    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+    def _defaults(self) -> dict[str, Any]:
+        """The defaults of the second page, then what is stored."""
+        stored: dict[str, Any] = {}
+        if self.source == SOURCE_RECONFIGURE:
+            stored = dict(self._get_reconfigure_subentry().data)
+        values = {**DEFAULT_SHUTTER, **stored}
+        modes = self._slat_modes(self._identity[CONF_COVER]) if is_blind(self._identity) else []
+        if modes and values.get(CONF_SLAT_MODE) not in modes:
+            values[CONF_SLAT_MODE] = modes[0]
+        return values
+
+    async def _identity_step(
+        self, step_id: str, user_input: dict[str, Any] | None, values: dict[str, Any], subentry_id: str | None
+    ) -> SubentryFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            user_input = _stored_input(self.hass, self._schema(), user_input, DEFAULT_SHUTTER)
+            errors = self._cover_errors(user_input[CONF_COVER], subentry_id)
+            if not errors:
+                self._identity = dict(user_input)
+                return await self.async_step_details()
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=_shown_form(self.hass, IDENTITY, {**values, **(user_input or {})}),
+            errors=errors,
+        )
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        return await self._identity_step("user", user_input, DEFAULT_SHUTTER, None)
+
+    async def async_step_details(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        errors: dict[str, str] = {}
+        schema = self._schema()
+        if user_input is not None:
+            user_input = _stored_input(self.hass, schema, user_input, self._defaults())
             errors = self._errors(user_input)
             if not errors:
-                return self.async_create_entry(
-                    title=self._title(user_input), data=user_input, unique_id=user_input[CONF_COVER]
-                )
-        values = {**DEFAULT_SHUTTER, **(user_input or {})}
+                return self._save(schema, user_input)
+        values = {**self._defaults(), **(user_input or {})}
         return self.async_show_form(
-            step_id="user", data_schema=_shown_form(self.hass, self._schema(), values), errors=errors
+            step_id="details", data_schema=_shown_form(self.hass, schema, values), errors=errors
+        )
+
+    def _save(self, schema: dict, details: dict[str, Any]) -> SubentryFlowResult:
+        data = {**self._identity, **details}
+        if self.source != SOURCE_RECONFIGURE:
+            return self.async_create_entry(title=self._title(data), data=data, unique_id=data[CONF_COVER])
+        subentry = self._get_reconfigure_subentry()
+        # a cleared optional field must be removed, not kept: replace the fields of both pages; the settings
+        # of the other type are not on the form and stay
+        return self.async_update_and_abort(
+            self._get_entry(),
+            subentry,
+            title=self._title(data),
+            data={**_without_fields(dict(subentry.data), {**IDENTITY, **schema}), **data},
+            unique_id=data[CONF_COVER],
         )
 
     # --- reconfigure: a menu ------------------------------------------------------------------------
@@ -174,24 +283,8 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
 
     async def async_step_settings(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
         subentry = self._get_reconfigure_subentry()
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            previous = {**DEFAULT_SHUTTER, **dict(subentry.data)}
-            user_input = _stored_input(self.hass, self._schema(), user_input, previous)
-            errors = self._errors(user_input, subentry.subentry_id)
-            if not errors:
-                return self.async_update_and_abort(
-                    self._get_entry(),
-                    subentry,
-                    title=self._title(user_input),
-                    # a cleared optional field must be removed, not kept: replace the form's fields
-                    data={**_without_fields(dict(subentry.data), self._schema()), **user_input},
-                    unique_id=user_input[CONF_COVER],
-                )
-        values = {**DEFAULT_SHUTTER, **dict(subentry.data), **(user_input or {})}
-        return self.async_show_form(
-            step_id="settings", data_schema=_shown_form(self.hass, self._schema(), values), errors=errors
-        )
+        values = {**DEFAULT_SHUTTER, **dict(subentry.data)}
+        return await self._identity_step("settings", user_input, values, subentry.subentry_id)
 
     # --- schedule overrides -----------------------------------------------------------------------
     def _base_schedule(self) -> dict[str, Any]:
@@ -208,13 +301,15 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
     async def async_step_schedule(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
         subentry = self._get_reconfigure_subentry()
         fields = schedule_fields(base=False)
+        hidden = NOT_FOR_BLINDS if is_blind(subentry.data) else ()
+        fields = {k: v for k, v in fields.items() if str(k) not in hidden}
         if user_input is not None:
             previous = dict(subentry.data.get(CONF_SCHEDULE) or {})
             user_input = _stored_input(self.hass, fields, user_input, previous)
             overrides = {k: v for k, v in user_input.items() if v not in (None, "", "inherit")}
             overrides |= {
-                k: previous[k] for k in GATE_KEYS if k in previous
-            }  # the daylight page's settings stay
+                k: previous[k] for k in (*GATE_KEYS, *hidden) if k in previous
+            }  # the daylight page's settings and the hidden ones stay
             return self.async_update_and_abort(
                 self._get_entry(), subentry, data_updates={CONF_SCHEDULE: overrides}
             )

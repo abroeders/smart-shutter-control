@@ -40,7 +40,7 @@ flowchart LR
 | 50 | `WinterRule` | `core/winter.py` | target or cap |
 | 60 | `ScheduleRule` | `core/daily.py` | target |
 
-The chain is built in `ShutterController.__init__`; `PositionLimiter` applies the maximum position after it.
+The chain is built in `ShutterController.__init__`; `PositionLimiter` applies the minimum and the maximum position after it (a slit becomes the minimum when that is above 0; storms and `force_closed` ignore it, #127).
 
 ## 2. Design principles
 
@@ -53,7 +53,7 @@ The chain is built in `ShutterController.__init__`; `PositionLimiter` applies th
 | **Template / inheritance of settings** | `merged(base, overrides)`: every shutter takes the base schedule unless it overrides a setting (#4) |
 | **Strategy** | `Calibration` (`IdentityCalibration`, `RollerCalibration`), `Curve` (`QuadraticCurve`, `MonotoneCurve`) and `ScheduleShift` (`NoShift`, `RandomShift` on holiday, #51) |
 | **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` (rules depend on the `Schedule` protocol, not on either class) and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
-| **Adapter (documentation links)** | `DocsLinks` adds the documentation URL of a step to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
+| **Adapter (documentation links)** | `DocsLinks` adds the parts of a step's documentation URL to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
 | **Decorator (floor)** | `raise_to` puts the window and door contacts' floor over the chain's decision without the rules knowing about it (#49) |
 | **Factory method** | `fit_curve` picks the roller model or the monotone fallback; `RollerCalibration.from_data`; `build_rules` builds a shutter's rule chain (#96); `ShutterSettings.from_data` |
 | **Adapter** | `CoverAdapter` is the only code that moves a physical cover; the ends (100, 0) go by `open_cover`/`close_cover` when the cover supports them, so the module runs to its limit switch |
@@ -126,6 +126,9 @@ classDiagram
         +decision Decision
         +automatic bool
         +max_position int
+        +min_position int
+        +ends EndCounter
+        +detour Target|None
         +position() int|None
         +async_evaluate(inputs, storm) Decision
         +async_manual(position)
@@ -156,7 +159,7 @@ classDiagram
     }
     RuleChain ..> TraceEntry
     class PositionLimiter {
-        +limit(target, max_position, storm) int
+        +limit(target, max_position, storm, min_position) int
     }
     class Calibration {
         <<protocol>>
@@ -1523,6 +1526,28 @@ flowchart LR
     pr[push / PR] --> tests["tests.yml: docs job"] --> mk
 ```
 
+### Languages (#128)
+
+`mkdocs-static-i18n` builds `docs/page.md` as English and `docs/page.<locale>.md` under `/<locale>/`; a page
+without a translation shows the English text. Headings of a translation carry the English anchor
+(`{#daylight-gate}`), so links work in every language. `architecture.md`, the designs and the screenshots stay
+English. Published so far: `nl`, `de`, `fr` and `es`; a language is added when all its pages are translated, and
+the link prefix in its translation file (`{docs_site}de/…`) is switched at the same time. Each translation starts
+with the hash of its English source; `scripts/docs_translations.py` warns about
+pages that are behind. Design: [`design/2026-12-28-docs-languages.md`](design/2026-12-28-docs-languages.md).
+
+`docs/javascripts/language.js` picks the language on English pages; its candidates are the switcher's links.
+
+```mermaid
+flowchart TD
+    open[page opens] --> prefix{language in the URL path?}
+    prefix -- yes --> stay[stay]
+    prefix -- no --> pick["?lang= of this tab, else switcher choice, else navigator.languages"]
+    pick --> en{published and not English?}
+    en -- yes --> go[location.replace to the same page and anchor]
+    en -- no --> stay
+```
+
 ## 25. Flow modules (#97)
 
 The flows are split by responsibility; the step ids, forms and translations did not change.
@@ -1640,7 +1665,7 @@ sequenceDiagram
 - `build_rules` (`core/rule_factory.py`, pure) builds the rule chain from the day schedule, the schedule
   settings, the sun settings, sleep-in, the manual pause and the temperature limits, and returns
   `ShutterRules`: the chain and the rules the controller and its entities talk to.
-- `StoredSetting` (`storage.py`) is a descriptor: `automatic`, `max_position`, `heat_protection`,
+- `StoredSetting` (`storage.py`) is a descriptor: `automatic`, `max_position`, `min_position`, `heat_protection`,
   `shading_position`, `glare_protection`, `glare_position` and `glare_from` are class attributes that read
   the runtime store with the subentry's value as default; the entities assign to them.
 
@@ -1652,6 +1677,7 @@ classDiagram
         +chain RuleChain
         +automatic StoredSetting~bool~
         +max_position StoredSetting~int~
+        +min_position StoredSetting~int~
         +heat_protection StoredSetting~bool~
         +shading_position StoredSetting~int~
         +glare_protection StoredSetting~bool~
@@ -1663,6 +1689,9 @@ classDiagram
         <<frozen>>
         +config ShutterConfig
         +max_position int
+        +min_position int
+        +heat_closed str
+        +reference_moves int
         +heat_protection bool
         +shading_position int
         +glare_protection bool
@@ -1975,7 +2004,153 @@ stateDiagram-v2
 
 ### 16.4 Opening a documentation page
 
-`DocsLinks` fills `description_placeholders["docs_url"]` from `docs_url(flow, step_id)`. The translations end
-every step description with `[ⓘ Documentation]({docs_url})`; Home Assistant renders it as a Markdown link
-that opens in a new tab. `tests/test_docs_links.py` checks that every step of the flows has an entry and that
-every page and anchor exists in `docs/`.
+`DocsLinks` fills the placeholders `docs_site`, `docs_page` and `docs_anchor` from
+`docs_placeholders(flow, step_id)`. A flow only knows the server's language, while Home Assistant picks the
+translation file by the user's profile, so each translation file builds the link itself (#128):
+
+| Translation | Link |
+|---|---|
+| `en` | `{docs_site}{docs_page}?lang=en#{docs_anchor}` |
+| a published site language (`nl`) | `{docs_site}nl/{docs_page}#{docs_anchor}` |
+| any other | `{docs_site}{docs_page}#{docs_anchor}`, the browser decides |
+
+`tests/test_docs_links.py` checks every translation file, and every page and anchor in every published language.
+
+## 30. Minimum position, night position, heat slit and reference run (#127)
+
+- `PositionLimiter.limit(..., min_position)` raises a target to the effective minimum `min(minimum, maximum)`;
+  a storm ignores it. `ShutterController._limited` passes 0 for `Reason.LOCKED` (`force_closed` is an explicit
+  order) and turns a module target (the slit, real 0 %) into the real position `min_position` when that is
+  above 0. Lockout and ventilation floors come after the limiter and are unchanged.
+- `night_position` and `night_slit` are schedule settings (`DEFAULT_SCHEDULE`, per-shutter override).
+  `DaySchedule.target(Phase.NIGHT)` returns the position; `ScheduleRule(schedule, slit_module, night_slit)`
+  sends the slit module target in the night phase when `night_slit` is on.
+- `TemperatureLimitRule` and `HeatProtectionRule` take a `heat_slit` callable (a strategy): it returns the
+  slit's module position when *Heat: closed means* is *Slit*, else `None`. `HEAT_LIMIT` and a heat cap of 0 %
+  then carry `module`; `RuleChain._resolve` keeps the `module` of the winning cap.
+- `core/ends.py` (pure): `EndCounter` counts position commands since an end (`moved`, `reached_end`, `due`),
+  `allowed_ends` leaves out the open end below a maximum of 100 % and the closed end under a floor, and
+  `choose_end` takes the shortest route current → end → target (closed on a tie).
+- `ShutterController` owns the counter (stored under `ends`; `observe` resets it when the module reports 0 or
+  100) and the detour: `_reference_end` decides, `_start_reference_run` sends the end and keeps the target in
+  `detour`, `async_continue_detour` (on the cover's report, and at every evaluation) sends the target when the
+  module is at the end, or at once when the cover is stuck. A new target, a manual action or a stuck report
+  drops the detour. The night phase always takes the closed end first when its target is above 0 %.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running: the night phase moves the shutter to a target above 0 %
+    Idle --> Due: N moves without an end
+    Due --> Running: next automatic move, an allowed end exists
+    Running --> Idle: cover reports the end, count 0, then moves to the target
+    Running --> Due: interrupted or stuck, end not recorded
+    Due --> Idle: an end is reached some other way
+```
+
+```mermaid
+sequenceDiagram
+    participant S as Schedule (night)
+    participant C as ShutterController
+    participant E as EndCounter
+    participant A as CoverAdapter
+    S->>C: target 0 %, minimum 25 % → 25 %
+    C->>E: due(4 moves)?
+    E-->>C: yes
+    C->>C: choose_end(80 %, 25 %, allowed) → closed
+    C->>A: close_cover
+    A-->>C: reports 0 %
+    C->>E: reached_end()
+    C->>A: set_cover_position(module of 25 %)
+```
+
+## 31. Venetian blinds: the slat step (#131)
+
+Experimental. A shutter has a type; a blind has no slit, goes fully up in a storm and gets a follow-up after
+sun protection: the slat step. `core/slats.py` holds the pure part, the controller carries it out through the
+adapter, outside `async_move`, so it has no arrival check and does not count for the reference run.
+
+### 31.1 Classes
+
+```mermaid
+classDiagram
+    class ShutterSettings {
+        +bool blind
+        +SlatSettings slats
+    }
+    class SlatSettings {
+        +SlatMode mode
+        +int opening
+        +float seconds
+    }
+    class SlatState {
+        +SlatStatus status
+        +int base
+        +int rise
+        +order(target)
+        +done(base, until)
+        +observe(module, now)
+        +holds(target, module) bool
+        +moved()
+        +drop()
+    }
+    class ShutterController {
+        +async_continue()
+    }
+    class ManualDetector {
+        +expect_slat(now, seconds)
+    }
+    class CoverAdapter {
+        +tilt_position() int
+        +async_set_tilt(position)
+        +async_open_for(seconds, superseded)
+    }
+    ShutterSettings --> SlatSettings
+    ShutterController --> ShutterSettings
+    ShutterController --> SlatState
+    ShutterController --> ManualDetector
+    ShutterController --> CoverAdapter
+```
+
+`ShutterController._there` also accepts a position that `SlatState.holds`: after a short move the blind stands
+above its target, and sending the target again would close the slats. A finished step is stored, so a restart
+does not close them either. `StormRule`, `storm_target` and `limit` take the type: 100 % for a blind.
+
+### 31.2 A heat move and its slat step
+
+```mermaid
+sequenceDiagram
+    participant C as ShutterController
+    participant S as SlatState
+    participant D as ManualDetector
+    participant A as CoverAdapter
+    C->>S: order(target) (reason sun or glare, move down)
+    C->>A: set_cover_position(30 %)
+    A-->>C: cover reports 30 %
+    C->>D: expect_slat(now, 2.5 s)
+    C->>S: done(30, until)
+    alt tilt position
+        C->>A: async_set_tilt(50)
+    else short move up
+        C->>A: async_open_for(2.5, superseded)
+    end
+    A-->>C: cover reports 33 %
+    C->>S: observe(33) → rise 3
+```
+
+### 31.3 State of the step
+
+```mermaid
+stateDiagram-v2
+    [*] --> None
+    None --> Pending: sun protection orders a move down
+    Pending --> Done: cover reports the target, step starts
+    Pending --> None: manual, off, paused, stuck or no target
+    Done --> None: a move starts, or manual
+```
+
+### 31.4 Forms and card
+
+The add and reconfigure flows have two pages: cover, name and type, then the settings that fit the type. The
+cover entity of a blind has the device class `blind` and a tilt position; the reason sensor has `slat_step`. The
+card reads both (`venetian`, `slats` in `viewmodel.ts`) and `ssc-drawing` draws separate slats, open or closed.

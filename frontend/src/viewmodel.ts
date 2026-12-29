@@ -35,11 +35,16 @@ export interface ShutterModel {
   moving: "opening" | "closing" | null;
   /** fully closed (module at its end): only then are the slats pressed together */
   closed: boolean;
+  /** a venetian blind (#131): drawn with its own slats */
+  venetian: boolean;
+  /** how far the slats of a venetian blind are open, 0 (closed) to 1 */
+  slats: number;
   stand: string | null;
   reason: string | null;
   decision: Decision[];
   target: number | null;
   max: number;
+  min: number;
   phase: string | null;
   automatic: boolean;
   sleepIn: boolean;
@@ -54,6 +59,12 @@ export interface ShutterModel {
 }
 
 const num = (v: unknown): number | null => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
+/** The tilt position when the cover has one; else open after the short move that opens them (#131). */
+const slatOpening = (tilt: unknown, step: unknown): number => {
+  const position = num(tilt);
+  if (position === null) return step === "done" ? 1 : 0;
+  return Math.max(0, Math.min(1, position / 100));
+};
 const isDecision = (value: unknown): value is Decision => {
   if (!value || typeof value !== "object") return false;
   const entry = value as Record<string, unknown>;
@@ -87,11 +98,14 @@ export function shutterModel(hass: HomeAssistant, deviceId: string): ShutterMode
     position: num(cover?.attributes.current_position),
     moving: state === "opening" || state === "closing" ? state : null,
     closed: state === "closed",
+    venetian: cover?.attributes.device_class === "blind",
+    slats: slatOpening(cover?.attributes.current_tilt_position, reason?.attributes.slat_step),
     stand: st("stand")?.state ?? null,
     reason: reason?.state ?? null,
     decision: Array.isArray(reason?.attributes.decision) ? reason.attributes.decision.filter(isDecision) : [],
     target: num(reason?.attributes.target_position),
     max: num(reason?.attributes.max_position) ?? 100,
+    min: num(reason?.attributes.min_position) ?? 0,
     phase: st("phase")?.state ?? null,
     automatic: st("automatic")?.state !== "off",
     sleepIn: on(e.sleep_in),

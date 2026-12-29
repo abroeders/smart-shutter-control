@@ -35,6 +35,7 @@ LINKS: dict[tuple[str, str], tuple[str, str]] = {
     ("shutter", "user"): ("installation", "add-the-shutters"),
     ("shutter", "reconfigure"): (CONFIGURATION, "a-shutter"),
     ("shutter", "settings"): (CONFIGURATION, "settings"),
+    ("shutter", "details"): (CONFIGURATION, "settings"),
     ("shutter", "schedule"): (CONFIGURATION, "schedule-overrides"),
     ("shutter", "daylight"): (CONFIGURATION, "daylight-overrides"),
     ("shutter", "daylight_levels"): (CONFIGURATION, "daylight-overrides"),
@@ -51,22 +52,24 @@ LINKS: dict[tuple[str, str], tuple[str, str]] = {
 }
 
 
-def docs_url(flow: str, step: str) -> str:
-    """The documentation page and heading of a step; the site's front page for a step without an entry."""
+def docs_placeholders(flow: str, step: str) -> dict[str, str]:
+    """Where a step's documentation is: site, page and heading; the front page for a step without an entry.
+
+    A flow only knows the server's language, not that of the user's profile. Home Assistant picks the
+    translation file by the profile, so each file builds its own link from these parts.
+    """
     page, anchor = LINKS.get((flow, step), ("", ""))
-    if not page:
-        return DOCS_SITE
-    return f"{DOCS_SITE}{page}/#{anchor}"
+    return {"docs_site": DOCS_SITE, "docs_page": f"{page}/" if page else "", "docs_anchor": anchor}
 
 
 class DocsLinks:
-    """Mixin for the flows: every form and menu gets `{docs_url}` for its description text."""
+    """Mixin for the flows: every form and menu gets the link parts for its description text."""
 
     docs_flow = "config"
 
     def _with_docs(self, kwargs: dict[str, Any]) -> dict[str, Any]:
-        placeholders = dict(kwargs.get("description_placeholders") or {})
-        placeholders.setdefault("docs_url", docs_url(self.docs_flow, kwargs.get("step_id", "")))
+        parts = docs_placeholders(self.docs_flow, kwargs.get("step_id", ""))
+        placeholders = {**parts, **(kwargs.get("description_placeholders") or {})}
         return {**kwargs, "description_placeholders": placeholders}
 
     def async_show_form(self, **kwargs: Any) -> Any:

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "The base controller holds the settings for all shutters. Add the shutters afterwards on the integration page.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "The base controller holds the settings for all shutters. Add the shutters afterwards on the integration page.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "name": "Name"
         }
@@ -21,7 +21,7 @@
           "wind_gust": "Optional; the storm limit applies to the wind speed and the gusts.",
           "sun_source": "Is it sunny? From PV power or from light sensors, never both. None: the weather entity, else the sun's position only."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
       },
       "reconfigure": {
         "title": "Sources",
@@ -36,11 +36,11 @@
           "wind_gust": "Optional; the storm limit applies to the wind speed and the gusts.",
           "sun_source": "Is it sunny? From PV power or from light sensors, never both. None: the weather entity, else the sun's position only."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
       },
       "pv": {
         "title": "PV power",
-        "description": "The PV power tells how much the sun shines: the integration learns the clear-sky power for each position of the sun.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "The PV power tells how much the sun shines: the integration learns the clear-sky power for each position of the sun.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "pv_power": "PV power sensors",
           "pv_peak": "PV peak power",
@@ -56,7 +56,7 @@
       },
       "light": {
         "title": "Light sensors",
-        "description": "The highest light sensor counts. The integration learns the clear-sky value for each position of the sun; until then it is sunny from the limit below.\n\nHighest in the last 30 days:\n{maxima}\n\nDirect sun gives 50 000–100 000 lx. A sensor that never comes above about 10 000 lx probably saturates and cannot tell sun from bright cloud.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "The highest light sensor counts. The integration learns the clear-sky value for each position of the sun; until then it is sunny from the limit below.\n\nHighest in the last 30 days:\n{maxima}\n\nDirect sun gives 50 000–100 000 lx. A sensor that never comes above about 10 000 lx probably saturates and cannot tell sun from bright cloud.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "light_sensors": "Light sensors",
           "lux_limit": "Sunny from (until learned)"
@@ -88,11 +88,11 @@
           "away": "Away and holiday",
           "daylight": "Daylight"
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
       },
       "storm": {
         "title": "Storm and frost",
-        "description": "In a storm shutters with automatic control are only fully open or fully closed; during frost they do not move.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "In a storm shutters with automatic control are only fully open or fully closed; during frost they do not move.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Storm: wind speed from",
           "storm_gust_limit": "Storm: gusts from",
@@ -130,11 +130,11 @@
           "close_delay": "Minutes of sun on the window before the shutter goes down.",
           "open_delay": "Minutes without sun before it goes up again."
         },
-        "description": "[ⓘ Documentation]({docs_url})"
+        "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
       },
       "schedule": {
         "title": "Base schedule",
-        "description": "The schedule every shutter follows, unless it overrides a setting on its own schedule page.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "The schedule every shutter follows, unless it overrides a setting on its own schedule page.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "weekday_slit": "Slit on weekdays",
           "weekday_open": "Open on weekdays",
@@ -150,6 +150,8 @@
           "close_earliest": "Close not before",
           "close_latest": "Close not after",
           "open_position": "Open position",
+          "night_position": "Night position",
+          "night_slit": "Night slit",
           "slit_module": "Slit (module position, uncalibrated)",
           "sleep_in_until": "Sleep in until",
           "manual_mode": "After a manual action",
@@ -167,7 +169,7 @@
       },
       "holidays": {
         "title": "Holidays",
-        "description": "On weekend days and holidays the schedules use their weekend times. Choose the calendar with the holidays; its holidays are shown on the next page.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "On weekend days and holidays the schedules use their weekend times. Choose the calendar with the holidays; its holidays are shown on the next page.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "holiday_calendar": "Public holidays calendar",
           "weekend_days": "Weekend days"
@@ -178,7 +180,7 @@
       },
       "holiday_days": {
         "title": "Holidays of the calendar",
-        "description": "{count} days read from the calendar. Check the ones that should count as normal days (every year).\n\nHolidays this year:\n{list}\n\n[ⓘ Documentation]({docs_url})",
+        "description": "{count} days read from the calendar. Check the ones that should count as normal days (every year).\n\nHolidays this year:\n{list}\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "holidays_disabled": "Calendar holidays to ignore",
           "holidays_extra": "Extra holidays",
@@ -192,21 +194,21 @@
       },
       "winter": {
         "title": "Winter",
-        "description": "Winter mode is on while the mean outdoor temperature of the last 24 hours is below the limit (with the select Winter mode on auto).\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Winter mode is on while the mean outdoor temperature of the last 24 hours is below the limit (with the select Winter mode on auto).\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "winter_limit": "Winter below (24-hour mean)"
         }
       },
       "language": {
         "title": "Language",
-        "description": "Language of the card and the entity names. Settings screens and state values in Home Assistant's own cards follow your profile language.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Language of the card and the entity names. Settings screens and state values in Home Assistant's own cards follow your profile language.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "language": "Language"
         }
       },
       "away": {
         "title": "Away and holiday",
-        "description": "When nobody is home, heat protection starts at lower temperatures and glare protection is skipped. On holiday the house also counts as away, and the schedule times shift at random per day and per shutter, so the house looks lived in.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "When nobody is home, heat protection starts at lower temperatures and glare protection is skipped. On holiday the house also counts as away, and the schedule times shift at random per day and per shutter, so the house looks lived in.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "presence": "Presence entity",
           "away_delay": "Away after",
@@ -222,7 +224,7 @@
       },
       "daylight": {
         "title": "Daylight sensor",
-        "description": "Pick the outdoor light sensor (lux) that tells how light it is. Empty: the light sensors of the sun source are used. Without any light sensor the daylight settings are not available.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Pick the outdoor light sensor (lux) that tells how light it is. Empty: the light sensors of the sun source are used. Without any light sensor the daylight settings are not available.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "light_sensor": "Light sensor"
         },
@@ -232,7 +234,7 @@
       },
       "daylight_levels": {
         "title": "Daylight",
-        "description": "Open in the morning and close in the evening on the light level. The scheduled times stay the earliest moment; *Open not after* and *Close not after* are the latest. If the level is not reached by then, the shutter moves anyway.\n\n[ⓘ Documentation]({docs_url})",
+        "description": "Open in the morning and close in the evening on the light level. The scheduled times stay the earliest moment; *Open not after* and *Close not after* are the latest. If the level is not reached by then, the shutter moves anyway.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "light_gate": "Use daylight",
           "morning_lux": "Open from",
@@ -268,64 +270,43 @@
           "data": {
             "cover": "Shutter",
             "name": "Name",
-            "azimuth": "Window direction",
-            "tilt": "Window tilt",
-            "min_elevation": "Lowest sun elevation",
-            "max_elevation": "Highest sun elevation",
-            "room_temperature": "Room temperature sensor",
-            "max_position": "Maximum position",
-            "heat_protection": "Heat protection",
-            "shading_position": "Heat protection position",
-            "window_sill": "Window bottom above the floor",
-            "window_height": "Window height",
-            "sun_depth": "Sun into the room",
-            "heat_outdoor": "Heat protection from (outdoor)",
-            "heat_room": "Heat protection from (room)",
-            "hot_day": "Hot day from (forecast)",
-            "glare_protection": "Glare protection",
-            "glare_position": "Glare position",
-            "glare_from": "Glare from",
-            "motor_power": "Motor power sensor",
-            "travel_time": "Travel time",
-            "light_sensor": "Facade light sensor"
+            "shutter_type": "Type"
           },
           "data_description": {
             "cover": "The existing cover entity that moves the shutter. It must support a position.",
             "name": "Leave empty to use the shutter's name.",
-            "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
-            "tilt": "90 = vertical window; less for a roof window.",
-            "min_elevation": "Below this elevation the sun is blocked, e.g. by buildings.",
-            "max_elevation": "Above this elevation the sun is blocked, e.g. by an overhang.",
-            "max_position": "Automatic control never opens the shutter further; by hand it can.",
-            "shading_position": "Position during heat protection: sun on the window, sunny and warm.",
-            "window_sill": "The glass's lower edge above the floor.",
-            "window_height": "The glass height. Defaults to the calibration's window height.",
-            "sun_depth": "Heat and glare protection lower the shutter only as far as needed to keep direct sun within this depth, never lower than the fixed heat protection or glare position.",
-            "heat_outdoor": "Leave empty to use the base controller's value.",
-            "heat_room": "Leave empty to use the base controller's value.",
-            "hot_day": "Override of the base value. Empty: the base value.",
-            "glare_protection": "Lower the shutter while bright sun shines on this window, whatever the temperature (also in winter).",
-            "glare_position": "Position while the sun dazzles.",
-            "glare_from": "Sun factor (PV power or light as a share of its clear-sky value) from which the sun counts as bright.",
-            "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the shutter has stopped. Left empty, a power sensor on the same device as the shutter is used.",
-            "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
-            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny."
+            "shutter_type": "A venetian blind also has slats. The next page shows the settings that fit. Venetian blinds are experimental."
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "settings": {
           "title": "Shutter",
           "data": {
             "cover": "Shutter",
             "name": "Name",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "The existing cover entity that moves the shutter. It must support a position.",
+            "name": "Leave empty to use the shutter's name.",
+            "shutter_type": "A venetian blind also has slats. The next page shows the settings that fit. Venetian blinds are experimental."
+          },
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
+        "details": {
+          "title": "Shutter",
+          "data": {
             "azimuth": "Window direction",
             "tilt": "Window tilt",
             "min_elevation": "Lowest sun elevation",
             "max_elevation": "Highest sun elevation",
             "room_temperature": "Room temperature sensor",
             "max_position": "Maximum position",
+            "min_position": "Minimum position",
+            "reference_moves": "Reference run after",
             "heat_protection": "Heat protection",
             "shading_position": "Heat protection position",
+            "heat_closed": "Heat: closed means",
             "window_sill": "Window bottom above the floor",
             "window_height": "Window height",
             "sun_depth": "Sun into the room",
@@ -337,17 +318,22 @@
             "glare_from": "Glare from",
             "motor_power": "Motor power sensor",
             "travel_time": "Travel time",
-            "light_sensor": "Facade light sensor"
+            "light_sensor": "Facade light sensor",
+            "slats": "Slats after sun protection",
+            "slat_mode": "Slat control",
+            "slat_opening": "Slat opening",
+            "slat_seconds": "Short move"
           },
           "data_description": {
-            "cover": "The existing cover entity that moves the shutter. It must support a position.",
-            "name": "Leave empty to use the shutter's name.",
             "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
             "tilt": "90 = vertical window; less for a roof window.",
             "min_elevation": "Below this elevation the sun is blocked, e.g. by buildings.",
             "max_elevation": "Above this elevation the sun is blocked, e.g. by an overhang.",
             "max_position": "Automatic control never opens the shutter further; by hand it can.",
+            "min_position": "Automatic control never closes the shutter further; by hand it can.",
+            "reference_moves": "After this many moves without reaching an end, the next move first goes to an end, so the position estimate does not drift. 0 = never.",
             "shading_position": "Position during heat protection: sun on the window, sunny and warm.",
+            "heat_closed": "Where 'Close above' and a heat protection position of 0 % send the shutter.",
             "window_sill": "The glass's lower edge above the floor.",
             "window_height": "The glass height. Defaults to the calibration's window height.",
             "sun_depth": "Heat and glare protection lower the shutter only as far as needed to keep direct sun within this depth, never lower than the fixed heat protection or glare position.",
@@ -359,9 +345,13 @@
             "glare_from": "Sun factor (PV power or light as a share of its clear-sky value) from which the sun counts as bright.",
             "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the shutter has stopped. Left empty, a power sensor on the same device as the shutter is used.",
             "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
-            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny."
+            "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny.",
+            "slats": "After heat or glare protection has lowered the blind, open the slats.",
+            "slat_mode": "Tilt position: the cover sets its slats itself. Short move up: the blind moves up briefly, which opens the slats.",
+            "slat_opening": "Tilt position that opens the slats.",
+            "slat_seconds": "How long the blind moves up to open the slats."
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Shutter",
@@ -375,11 +365,11 @@
             "contacts": "Window and door contacts",
             "daylight": "Daylight overrides"
           },
-          "description": "[ⓘ Documentation]({docs_url})"
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "horizon": {
           "title": "Horizon",
-          "description": "Set the lowest sun elevation for each sun direction. Values are interpolated between points. Press “Sun has left the window” when the sun disappears behind an obstruction to record a point.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Set the lowest sun elevation for each sun direction. Values are interpolated between points. Press “Sun has left the window” when the sun disappears behind an obstruction to record a point.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "rows": "Horizon points"
           },
@@ -389,7 +379,7 @@
         },
         "add_point": {
           "title": "Add a calibration point",
-          "description": "The shutter first moves to closed (↑) or open (↓), then to the module position, and asks for the opening.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "The shutter first moves to closed (↑) or open (↓), then to the module position, and asks for the opening.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "module": "Module position",
             "direction": "Direction"
@@ -397,25 +387,25 @@
         },
         "cal_measure": {
           "title": "Measure",
-          "description": "The shutter is at module position {position} % ({direction}) {reached}. How far is the window open below the bottom bar ({unit})? 0 if the bar is still on the sill.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "The shutter is at module position {position} % ({direction}) {reached}. How far is the window open below the bottom bar ({unit})? 0 if the bar is still on the sill.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "opening": "Opening"
           }
         },
         "cal_lift": {
           "title": "Bottom bar",
-          "description": "Module position {position} % from closed. Has the bottom bar left the sill?\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Module position {position} % from closed. Has the bottom bar left the sill?\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "lifted": "The bottom bar has lifted"
           }
         },
         "cal_review": {
           "title": "Result",
-          "description": "Module position for 50 % open: {summary}\n\nDifference between the directions: {difference} %. Up to about 2 % the motor is equally fast up and down; more than 5 % usually means it is slower in one direction, and the calibration corrects that.\n\nSave the calibration?\n\n[ⓘ Documentation]({docs_url})"
+          "description": "Module position for 50 % open: {summary}\n\nDifference between the directions: {difference} %. Up to about 2 % the motor is equally fast up and down; more than 5 % usually means it is slower in one direction, and the calibration corrects that.\n\nSave the calibration?\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "schedule": {
           "title": "Schedule overrides",
-          "description": "Leave a field empty (or 'Inherit') to follow the base schedule; the base value is shown under each field.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Leave a field empty (or 'Inherit') to follow the base schedule; the base value is shown under each field.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "weekday_slit": "Slit on weekdays",
             "weekday_open": "Open on weekdays",
@@ -431,6 +421,8 @@
             "close_earliest": "Close not before",
             "close_latest": "Close not after",
             "open_position": "Open position",
+            "night_position": "Night position",
+            "night_slit": "Night slit",
             "slit_module": "Slit (module position, uncalibrated)",
             "sleep_in_until": "Sleep in until",
             "manual_mode": "After a manual action",
@@ -454,6 +446,8 @@
             "close_earliest": "Base schedule: {base_close_earliest}",
             "close_latest": "Base schedule: {base_close_latest}",
             "open_position": "Base schedule: {base_open_position}",
+            "night_position": "Base schedule: {base_night_position}",
+            "night_slit": "Base schedule: {base_night_slit}",
             "slit_module": "Base schedule: {base_slit_module}",
             "sleep_in_until": "Base schedule: {base_sleep_in_until}",
             "manual_mode": "Base schedule: {base_manual_mode}",
@@ -465,7 +459,7 @@
         },
         "calibrate": {
           "title": "Calibrate",
-          "description": "Let the assistant move the shutter and ask for measurements, or edit the measured points yourself.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Let the assistant move the shutter and ask for measurements, or edit the measured points yourself.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "Assistant",
             "cal_table": "Edit table"
@@ -473,14 +467,14 @@
         },
         "cal_assistant": {
           "title": "Calibrate",
-          "description": "First the assistant looks for the point where the bottom bar leaves the sill: from closed it moves up in small steps and asks whether the bar has lifted. Then it measures four points spread over the travel above that point, from closed and from open, and asks each time how far the window is open below the bottom bar. Automatic control of this shutter is paused meanwhile.\n\nEnter the window height to measure in cm or inches, or leave it empty to estimate in % of the window.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "First the assistant looks for the point where the bottom bar leaves the sill: from closed it moves up in small steps and asks whether the bar has lifted. Then it measures four points spread over the travel above that point, from closed and from open, and asks each time how far the window is open below the bottom bar. Automatic control of this shutter is paused meanwhile.\n\nEnter the window height to measure in cm or inches, or leave it empty to estimate in % of the window.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "window_height_cm": "Window height"
           }
         },
         "cal_table": {
           "title": "Calibration table",
-          "description": "A row per module position (the position the module reports, %), with the measured opening below the bottom bar in % of the window: going up (the shutter came from below) and going down (it came from above). A cell may stay empty. At least two points in one direction are needed; a direction with fewer uses the other one.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "A row per module position (the position the module reports, %), with the measured opening below the bottom bar in % of the window: going up (the shutter came from below) and going down (it came from above). A cell may stay empty. At least two points in one direction are needed; a direction with fewer uses the other one.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "rows": "Measured points",
             "slit_up": "Slit going up",
@@ -494,11 +488,11 @@
         },
         "cal_table_review": {
           "title": "Result",
-          "description": "Module position for 50 % open: {summary}\n\nDifference between the directions: {difference} %.\n\nSave this calibration?\n\n[ⓘ Documentation]({docs_url})"
+          "description": "Module position for 50 % open: {summary}\n\nDifference between the directions: {difference} %.\n\nSave this calibration?\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "contacts": {
           "title": "Window and door contacts",
-          "description": "Never close the shutter in front of an open door, and leave a gap for a tilted window. When the contact closes, the shutter follows its rules again after 1 minute.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Never close the shutter in front of an open door, and leave a gap for a tilted window. When the contact closes, the shutter follows its rules again after 1 minute.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "opened_contact": "Opened contact",
             "tilted_contact": "Tilted contact",
@@ -514,7 +508,7 @@
         },
         "daylight": {
           "title": "Daylight sensor",
-          "description": "A light sensor for this shutter, for example at its own window. Empty: the base controller's sensor.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "A light sensor for this shutter, for example at its own window. Empty: the base controller's sensor.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "light_sensor": "Light sensor"
           },
@@ -524,7 +518,7 @@
         },
         "daylight_levels": {
           "title": "Daylight overrides",
-          "description": "Empty (or *Inherit*) follows the base settings. The base value is shown under each field.\n\n[ⓘ Documentation]({docs_url})",
+          "description": "Empty (or *Inherit*) follows the base settings. The base value is shown under each field.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "light_gate": "Use daylight",
             "morning_lux": "Open from",
@@ -547,6 +541,7 @@
         "no_position": "This cover cannot be set to a position.",
         "already_configured": "This cover already has a shutter controller.",
         "elevation_order": "The highest sun elevation must be above the lowest.",
+        "minimum_order": "The minimum position must not be above the maximum position.",
         "module_range": "A module position must be between 1 and 99 %.",
         "module_twice": "A module position appears twice.",
         "opening_range": "An opening must be between 0 and 100 %.",
@@ -605,6 +600,9 @@
     "number": {
       "max_position": {
         "name": "Maximum position"
+      },
+      "min_position": {
+        "name": "Minimum position"
       },
       "shading_position": {
         "name": "Heat protection position"
@@ -776,6 +774,12 @@
         "off": "Off"
       }
     },
+    "heat_closed": {
+      "options": {
+        "closed": "Closed",
+        "slit": "Slit"
+      }
+    },
     "manual_mode": {
       "options": {
         "until_next_phase": "Pause until the next phase",
@@ -832,6 +836,18 @@
         "hold": "Hold",
         "force_open": "Force open",
         "force_closed": "Force closed"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Roller shutter",
+        "venetian": "Venetian blind (experimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Tilt position",
+        "short": "Short move up"
       }
     }
   },

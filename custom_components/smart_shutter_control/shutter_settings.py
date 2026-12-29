@@ -14,6 +14,7 @@ from .const import (
     CONF_GLARE_FROM,
     CONF_GLARE_POSITION,
     CONF_GLARE_PROTECTION,
+    CONF_HEAT_CLOSED,
     CONF_HEAT_OUTDOOR,
     CONF_HEAT_PROTECTION,
     CONF_HEAT_ROOM,
@@ -23,11 +24,18 @@ from .const import (
     CONF_MAX_ELEVATION,
     CONF_MAX_POSITION,
     CONF_MIN_ELEVATION,
+    CONF_MIN_POSITION,
     CONF_MOTOR_POWER,
     CONF_OPENED_CONTACT,
+    CONF_REFERENCE_MOVES,
     CONF_ROOM_TEMPERATURE,
     CONF_SCHEDULE,
     CONF_SHADING_POSITION,
+    CONF_SHUTTER_TYPE,
+    CONF_SLAT_MODE,
+    CONF_SLAT_OPENING,
+    CONF_SLAT_SECONDS,
+    CONF_SLATS,
     CONF_SUN_DEPTH,
     CONF_TILT,
     CONF_TILTED_CONTACT,
@@ -41,6 +49,7 @@ from .core.heat import SunSettings
 from .core.horizon import Horizon
 from .core.model import ShutterConfig
 from .core.shading import RoomGeometry
+from .core.slats import SlatMode, SlatSettings
 
 SUN_OVERRIDES = {CONF_HEAT_OUTDOOR: "heat_outdoor", CONF_HEAT_ROOM: "heat_room", CONF_HOT_DAY: "hot_day"}
 
@@ -52,6 +61,7 @@ class ShutterSettings:
 
     config: ShutterConfig
     max_position: int
+    min_position: int
     heat_protection: bool
     shading_position: int
     glare_protection: bool
@@ -59,6 +69,10 @@ class ShutterSettings:
     glare_from: int  # % of the clear-sky value
     lockout_position: int
     ventilation_position: int | None = None
+    heat_closed: str = "closed"  # "slit": the heat rules send the shutter to the slit (#127)
+    reference_moves: int = 4  # moves without an end before the next move goes to an end first; 0 = off
+    blind: bool = False  # a venetian blind: slats, no slit, fully up in a storm (#131)
+    slats: SlatSettings = SlatSettings()
     opened_contact: str | None = None
     tilted_contact: str | None = None
     facade_light: str | None = None
@@ -76,6 +90,11 @@ class ShutterSettings:
         return cls(
             config=shutter_config(values),
             max_position=int(values[CONF_MAX_POSITION]),
+            min_position=int(values[CONF_MIN_POSITION]),
+            heat_closed=str(values[CONF_HEAT_CLOSED]),
+            reference_moves=int(values[CONF_REFERENCE_MOVES]),
+            blind=is_blind(values),
+            slats=slat_settings(values),
             heat_protection=bool(values[CONF_HEAT_PROTECTION]),
             shading_position=int(values[CONF_SHADING_POSITION]),
             glare_protection=bool(values[CONF_GLARE_PROTECTION]),
@@ -102,6 +121,17 @@ class ShutterSettings:
     @property
     def calibration_points(self) -> dict:
         return dict((self.calibration or {}).get("points") or {})
+
+
+def is_blind(data: Mapping[str, Any]) -> bool:
+    return data.get(CONF_SHUTTER_TYPE) == "venetian"
+
+
+def slat_settings(values: Mapping[str, Any]) -> SlatSettings:
+    mode = values.get(CONF_SLAT_MODE)
+    if not (is_blind(values) and values[CONF_SLATS] and mode):
+        return SlatSettings()
+    return SlatSettings(SlatMode(mode), int(values[CONF_SLAT_OPENING]), float(values[CONF_SLAT_SECONDS]))
 
 
 def shutter_config(data: Mapping[str, Any]) -> ShutterConfig:

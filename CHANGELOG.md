@@ -6,6 +6,20 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-29
+
+### Added
+- Venetian blinds (**experimental**, to be integrated further): a type per shutter; after heat or glare
+  protection the slats open (tilt position or a short move up), in a storm a blind always goes fully up, and
+  the card draws it with slats that are open or closed (#131).
+- *Minimum position* per shutter (also a number entity and a mark on the card): automatic control never closes
+  the shutter further; *Night position* and *Night slit* in the schedule; *Heat: closed means* (*Closed* or
+  *Slit*) for *Close above* and heat protection with 0 %; a *reference run* after a number of moves without
+  reaching an end, so the module's position estimate does not drift. The night phase closes fully first when it
+  goes to a position above 0 % (#127).
+- Documentation site in Dutch, German, French and Spanish as well as English, with a language switcher; the site follows the browser's
+  language, and the links of the configuration pages open your language (#128).
+
 ## [2026.12.0] - 2026-12-28
 
 ### Added
@@ -551,7 +565,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.0...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.1...HEAD
+[2026.12.1]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.0...2026.12.1
 [2026.12.0]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.32...2026.12.0
 [2026.11.32]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.31...2026.11.32
 [2026.11.31]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.30...2026.11.31

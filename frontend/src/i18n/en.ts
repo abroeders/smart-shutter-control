@@ -25,6 +25,7 @@ export const EN: Record<string, string> = {
   no_device: "Choose a shutter or a base controller of Smart Shutter Control.",
   not_found: "Device not found",
   max: "max",
+  min: "min",
   position: "Position",
   device_id: "Device",
   language: "Language",

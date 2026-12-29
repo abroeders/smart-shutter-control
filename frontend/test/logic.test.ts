@@ -55,7 +55,7 @@ describe("view model", () => {
 
   it("describes a shutter in the sun", () => {
     const m = shutterModel(fakeHass(), LIVING);
-    expect(m).toMatchObject({ position: 62, max: 80, reason: "sun", target: 30, automatic: true, paused: false, storm: false });
+    expect(m).toMatchObject({ position: 62, max: 80, min: 0, reason: "sun", target: 30, automatic: true, paused: false, storm: false });
     const s = nbsp(statusLines(m, localizer("en"), time));
     expect(s).toEqual({
       stand: "partly open",
@@ -174,6 +174,25 @@ describe("view model", () => {
       { rule: "Window and door contacts", text: "closed", applied: false },
     ]);
     expect(decisionLines(decisions, localizer("nl"), "nl")[1].text).toBe("minstens de spleet (minder dan een minuut dicht)");
+  });
+});
+
+describe("venetian blind (#131)", () => {
+  const blind = (cover: Record<string, unknown>, reason: Record<string, unknown> = {}) =>
+    shutterModel(
+      fakeHass({
+        "cover.living": { entity_id: "", state: "open", attributes: { device_class: "blind", current_position: 30, ...cover }, last_updated: "" },
+        "sensor.living_reason": { entity_id: "", state: "sun", attributes: reason, last_updated: "" },
+      }),
+      LIVING,
+    );
+
+  it("takes the slats from the tilt position, else from the slat step", () => {
+    expect(blind({ current_tilt_position: 40 }).slats).toBe(0.4);
+    expect(blind({}, { slat_step: "done" }).slats).toBe(1);
+    expect(blind({}, { slat_step: "pending" }).slats).toBe(0);
+    expect(blind({}).venetian).toBe(true);
+    expect(shutterModel(fakeHass(), LIVING).venetian).toBe(false);
   });
 });
 

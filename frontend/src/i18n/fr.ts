@@ -25,6 +25,7 @@ export const FR: Record<string, string> = {
   no_device: "Choisissez un volet roulant ou un contrôleur de base de Smart Shutter Control.",
   not_found: "Appareil introuvable",
   max: "max",
+  min: "min",
   position: "Position",
   device_id: "Appareil",
   language: "Langue",

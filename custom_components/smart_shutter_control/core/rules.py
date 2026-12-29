@@ -114,7 +114,7 @@ class RuleChain:
                 and target.position <= cast(int, cap.position)
             ):
                 return target, target  # the slit (real 0 %) is below every cap
-            return Decision(cap.position, cap.reason), cap
+            return Decision(cap.position, cap.reason, module=cap.module), cap
         if target is not None:
             return target, target
         return Decision(None, Reason.IDLE), None

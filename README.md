@@ -12,6 +12,10 @@ shutter by hand.
 
 ## Features
 
+- **Venetian blinds (experimental):** choose the type per shutter; the slats open again after heat or glare
+  protection, in a storm a blind goes fully up, and the card shows its slats open or closed. Support is new and not
+  yet tried on many blinds; it will be integrated further, and
+  [feedback](https://github.com/abroeders/smart-shutter-control/issues) is welcome.
 - **Base controller with one device per shutter:** shared settings (sun source: PV power or light sensors, wind, holidays,
   the base schedule) and per shutter its window direction, maximum position and any overrides.
 - **Schedules:** slit, open, dusk and night per shutter, with weekend and holiday times (from a calendar,
@@ -30,6 +34,8 @@ shutter by hand.
 - **Winter mode:** closed all day in severe cold, and a closed shutter stays closed in the evening.
 - **Lovelace card:** drag the grip to a position, up/stop/down, the reason and the next actions; or all
   shutters at a glance.
+- **Documentation in five languages:** English, Nederlands, Deutsch, Français and Español on the
+  [documentation site](https://abroeders.github.io/smart-shutter-control/), in your browser's language; more follow.
 - **Eleven languages:** English, Nederlands, Deutsch, Français, Español, Português, Italiano, 简体中文 (Simplified Chinese), 한국어 (Korean), 日本語 (Japanese) and ไทย (Thai). Corrections by native speakers are welcome: open an issue or a pull request.
 
 | Dragging to a position | Dark theme |
@@ -51,6 +57,9 @@ shutter. Details: [Installation](docs/installation.md).
 
 Read it on the documentation site: **<https://abroeders.github.io/smart-shutter-control/>**, or in
 [`docs/`](docs/).
+
+The documentation is available in [English](https://abroeders.github.io/smart-shutter-control/?lang=en), [Nederlands](https://abroeders.github.io/smart-shutter-control/nl/), [Deutsch](https://abroeders.github.io/smart-shutter-control/de/),
+[Français](https://abroeders.github.io/smart-shutter-control/fr/) and [Español](https://abroeders.github.io/smart-shutter-control/es/); the site follows your browser's language.
 
 | | |
 |---|---|

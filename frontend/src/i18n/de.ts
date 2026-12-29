@@ -25,6 +25,7 @@ export const DE: Record<string, string> = {
   no_device: "Wähle einen Rollladen oder einen Basis-Controller von Smart Shutter Control.",
   not_found: "Gerät nicht gefunden",
   max: "max",
+  min: "min",
   position: "Position",
   device_id: "Gerät",
   language: "Sprache",

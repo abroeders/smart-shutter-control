@@ -26,7 +26,13 @@ async def async_setup_entry(
 
 
 class ShutterCover(ShutterEntity, CoverEntity):
-    _attr_device_class = CoverDeviceClass.SHUTTER
+    @property
+    def device_class(self) -> CoverDeviceClass:
+        return CoverDeviceClass.BLIND if self.controller.settings.blind else CoverDeviceClass.SHUTTER
+
+    @property
+    def current_cover_tilt_position(self) -> int | None:
+        return self.controller.adapter.tilt_position() if self.controller.settings.blind else None
 
     @property
     def supported_features(self) -> CoverEntityFeature:

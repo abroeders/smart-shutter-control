@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "El controlador base contiene los ajustes de todas las persianas. Añade las persianas después en la página de la integración.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "El controlador base contiene los ajustes de todas las persianas. Añade las persianas después en la página de la integración.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "name": "Nombre"
         }
@@ -21,7 +21,7 @@
           "wind_gust": "Opcional; el límite de tormenta se aplica a la velocidad del viento y a las rachas.",
           "sun_source": "¿Hay sol? A partir de la potencia FV o de sensores de luz, nunca ambos. Ninguna: la entidad del tiempo; si no, solo la posición del sol."
         },
-        "description": "[ⓘ Documentación]({docs_url})"
+        "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
       },
       "reconfigure": {
         "title": "Fuentes",
@@ -36,11 +36,11 @@
           "wind_gust": "Opcional; el límite de tormenta se aplica a la velocidad del viento y a las rachas.",
           "sun_source": "¿Hay sol? A partir de la potencia FV o de sensores de luz, nunca ambos. Ninguna: la entidad del tiempo; si no, solo la posición del sol."
         },
-        "description": "[ⓘ Documentación]({docs_url})"
+        "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
       },
       "pv": {
         "title": "Potencia FV",
-        "description": "La potencia FV indica cuánto brilla el sol: la integración aprende la potencia con cielo despejado para cada posición del sol.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "La potencia FV indica cuánto brilla el sol: la integración aprende la potencia con cielo despejado para cada posición del sol.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "pv_power": "Sensores de potencia FV",
           "pv_peak": "Potencia pico FV",
@@ -56,7 +56,7 @@
       },
       "light": {
         "title": "Sensores de luz",
-        "description": "Cuenta el sensor de luz más alto. La integración aprende el valor con cielo despejado para cada posición del sol; hasta entonces hay sol a partir del límite indicado abajo.\n\nMáximo de los últimos 30 días:\n{maxima}\n\nEl sol directo da 50 000–100 000 lx. Un sensor que nunca supera unos 10 000 lx probablemente se satura y no puede distinguir el sol de una nube brillante.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "Cuenta el sensor de luz más alto. La integración aprende el valor con cielo despejado para cada posición del sol; hasta entonces hay sol a partir del límite indicado abajo.\n\nMáximo de los últimos 30 días:\n{maxima}\n\nEl sol directo da 50 000–100 000 lx. Un sensor que nunca supera unos 10 000 lx probablemente se satura y no puede distinguir el sol de una nube brillante.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "light_sensors": "Sensores de luz",
           "lux_limit": "Soleado desde (hasta aprender)"
@@ -88,11 +88,11 @@
           "away": "Ausente y vacaciones",
           "daylight": "Luz del día"
         },
-        "description": "[ⓘ Documentación]({docs_url})"
+        "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
       },
       "storm": {
         "title": "Tormenta y helada",
-        "description": "En una tormenta, las persianas con control automático solo están totalmente abiertas o totalmente cerradas; con helada no se mueven.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "En una tormenta, las persianas con control automático solo están totalmente abiertas o totalmente cerradas; con helada no se mueven.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Tormenta: velocidad del viento desde",
           "storm_gust_limit": "Tormenta: rachas desde",
@@ -130,11 +130,11 @@
           "close_delay": "Minutos de sol en la ventana antes de que la persiana baje.",
           "open_delay": "Minutos sin sol antes de que vuelva a subir."
         },
-        "description": "[ⓘ Documentación]({docs_url})"
+        "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
       },
       "schedule": {
         "title": "Horario base",
-        "description": "El horario que sigue cada persiana, salvo que sustituya un ajuste en su propia página de horario.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "El horario que sigue cada persiana, salvo que sustituya un ajuste en su propia página de horario.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "weekday_slit": "Rendija entre semana",
           "weekday_open": "Abrir entre semana",
@@ -150,6 +150,8 @@
           "close_earliest": "Cerrar no antes de",
           "close_latest": "Cerrar no después de",
           "open_position": "Posición abierta",
+          "night_position": "Posición nocturna",
+          "night_slit": "Rendija nocturna",
           "slit_module": "Rendija (posición del módulo, sin calibrar)",
           "sleep_in_until": "Dormir hasta tarde hasta",
           "manual_mode": "Tras una acción manual",
@@ -167,7 +169,7 @@
       },
       "holidays": {
         "title": "Festivos",
-        "description": "En fines de semana y festivos, los horarios usan sus horas de fin de semana. Elige el calendario con los festivos; sus festivos se muestran en la página siguiente.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "En fines de semana y festivos, los horarios usan sus horas de fin de semana. Elige el calendario con los festivos; sus festivos se muestran en la página siguiente.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "holiday_calendar": "Calendario de festivos",
           "weekend_days": "Días de fin de semana"
@@ -178,7 +180,7 @@
       },
       "holiday_days": {
         "title": "Festivos del calendario",
-        "description": "{count} días leídos del calendario. Marca los que deban contar como días normales (cada año).\n\nFestivos de este año:\n{list}\n\n[ⓘ Documentación]({docs_url})",
+        "description": "{count} días leídos del calendario. Marca los que deban contar como días normales (cada año).\n\nFestivos de este año:\n{list}\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "holidays_disabled": "Festivos del calendario que se ignoran",
           "holidays_extra": "Festivos adicionales",
@@ -192,21 +194,21 @@
       },
       "winter": {
         "title": "Invierno",
-        "description": "El modo invierno está activo mientras la temperatura exterior media de las últimas 24 horas esté por debajo del límite (con el selector Modo invierno en auto).\n\n[ⓘ Documentación]({docs_url})",
+        "description": "El modo invierno está activo mientras la temperatura exterior media de las últimas 24 horas esté por debajo del límite (con el selector Modo invierno en auto).\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "winter_limit": "Invierno por debajo de (media de 24 horas)"
         }
       },
       "language": {
         "title": "Idioma",
-        "description": "Idioma de la tarjeta y de los nombres de las entidades. Las pantallas de ajustes y los valores de estado en las tarjetas propias de Home Assistant siguen el idioma de tu perfil.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "Idioma de la tarjeta y de los nombres de las entidades. Las pantallas de ajustes y los valores de estado en las tarjetas propias de Home Assistant siguen el idioma de tu perfil.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "language": "Idioma"
         }
       },
       "away": {
         "title": "Ausente y vacaciones",
-        "description": "Cuando no hay nadie en casa, la protección contra el calor empieza a temperaturas más bajas y se omite la protección antideslumbramiento. En vacaciones la casa también cuenta como ausente, y las horas del horario se desplazan al azar por día y por persiana, para que la casa parezca habitada.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "Cuando no hay nadie en casa, la protección contra el calor empieza a temperaturas más bajas y se omite la protección antideslumbramiento. En vacaciones la casa también cuenta como ausente, y las horas del horario se desplazan al azar por día y por persiana, para que la casa parezca habitada.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "presence": "Entidad de presencia",
           "away_delay": "Ausente tras",
@@ -222,7 +224,7 @@
       },
       "daylight": {
         "title": "Sensor de luz",
-        "description": "Elige el sensor de luz (lux) exterior. Vacío: los sensores de luz de la fuente solar. Sin sensor de luz, los ajustes de luz del día no están disponibles.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "Elige el sensor de luz (lux) exterior. Vacío: los sensores de luz de la fuente solar. Sin sensor de luz, los ajustes de luz del día no están disponibles.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "light_sensor": "Sensor de luz"
         },
@@ -232,7 +234,7 @@
       },
       "daylight_levels": {
         "title": "Luz del día",
-        "description": "Abrir por la mañana y cerrar por la tarde según la luz. Las horas del horario siguen siendo el momento más temprano; *Abrir no después de* y *Cerrar no después de* son el más tardío. Si no se alcanza el nivel, la persiana se mueve igualmente.\n\n[ⓘ Documentación]({docs_url})",
+        "description": "Abrir por la mañana y cerrar por la tarde según la luz. Las horas del horario siguen siendo el momento más temprano; *Abrir no después de* y *Cerrar no después de* son el más tardío. Si no se alcanza el nivel, la persiana se mueve igualmente.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
         "data": {
           "light_gate": "Usar luz del día",
           "morning_lux": "Abrir desde",
@@ -268,64 +270,43 @@
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
-            "azimuth": "Orientación de la ventana",
-            "tilt": "Inclinación de la ventana",
-            "min_elevation": "Elevación mínima del sol",
-            "max_elevation": "Elevación máxima del sol",
-            "room_temperature": "Sensor de temperatura de la habitación",
-            "max_position": "Posición máxima",
-            "heat_protection": "Protección contra el calor",
-            "shading_position": "Posición de protección contra el calor",
-            "window_sill": "Parte inferior de la ventana sobre el suelo",
-            "window_height": "Altura de la ventana",
-            "sun_depth": "Sol dentro de la habitación",
-            "heat_outdoor": "Protección contra el calor desde (exterior)",
-            "heat_room": "Protección contra el calor desde (habitación)",
-            "hot_day": "Día caluroso desde (previsión)",
-            "glare_protection": "Protección antideslumbramiento",
-            "glare_position": "Posición antideslumbramiento",
-            "glare_from": "Deslumbramiento desde",
-            "motor_power": "Sensor de potencia del motor",
-            "travel_time": "Tiempo de recorrido",
-            "light_sensor": "Sensor de luz de fachada"
+            "shutter_type": "Tipo"
           },
           "data_description": {
             "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
             "name": "Déjalo vacío para usar el nombre de la persiana.",
-            "azimuth": "Grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste.",
-            "tilt": "90 = ventana vertical; menos para una ventana de tejado.",
-            "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
-            "max_elevation": "Por encima de esta elevación el sol queda bloqueado, p. ej. por un alero.",
-            "max_position": "El control automático nunca abre más la persiana; a mano sí se puede.",
-            "shading_position": "Posición durante la protección contra el calor: sol en la ventana, soleado y caluroso.",
-            "window_sill": "El borde inferior del cristal sobre el suelo.",
-            "window_height": "La altura del cristal. Por defecto, la altura de ventana de la calibración.",
-            "sun_depth": "La protección contra el calor y el deslumbramiento baja la persiana solo lo necesario para mantener el sol directo dentro de esta profundidad, nunca más abajo que la posición fija de protección contra el calor o antideslumbramiento.",
-            "heat_outdoor": "Déjalo vacío para usar el valor del controlador base.",
-            "heat_room": "Déjalo vacío para usar el valor del controlador base.",
-            "hot_day": "Sustituye el valor base. Vacío: el valor base.",
-            "glare_protection": "Bajar la persiana mientras el sol brillante incide en esta ventana, sea cual sea la temperatura (también en invierno).",
-            "glare_position": "Posición mientras el sol deslumbra.",
-            "glare_from": "Factor solar (potencia FV o luz como proporción de su valor con cielo despejado) desde el cual el sol se considera brillante.",
-            "motor_power": "Opcional. Indica cuándo funciona el motor, para que la calibración sepa cuándo se ha detenido la persiana. Si se deja vacío, se usa un sensor de potencia del mismo dispositivo que la persiana.",
-            "travel_time": "Segundos de totalmente abierta a totalmente cerrada. Lo mide el asistente de calibración cuando no hay sensor de potencia del motor; se puede introducir a mano.",
-            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol."
+            "shutter_type": "Una persiana veneciana tiene además lamas. La página siguiente muestra los ajustes correspondientes. Las venecianas son experimentales."
           },
-          "description": "[ⓘ Documentación]({docs_url})"
+          "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "settings": {
           "title": "Persiana",
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
+            "name": "Déjalo vacío para usar el nombre de la persiana.",
+            "shutter_type": "Una persiana veneciana tiene además lamas. La página siguiente muestra los ajustes correspondientes. Las venecianas son experimentales."
+          },
+          "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
+        },
+        "details": {
+          "title": "Persiana",
+          "data": {
             "azimuth": "Orientación de la ventana",
             "tilt": "Inclinación de la ventana",
             "min_elevation": "Elevación mínima del sol",
             "max_elevation": "Elevación máxima del sol",
             "room_temperature": "Sensor de temperatura de la habitación",
             "max_position": "Posición máxima",
+            "min_position": "Posición mínima",
+            "reference_moves": "Recorrido de referencia tras",
             "heat_protection": "Protección contra el calor",
             "shading_position": "Posición de protección contra el calor",
+            "heat_closed": "Calor: cerrado significa",
             "window_sill": "Parte inferior de la ventana sobre el suelo",
             "window_height": "Altura de la ventana",
             "sun_depth": "Sol dentro de la habitación",
@@ -337,17 +318,22 @@
             "glare_from": "Deslumbramiento desde",
             "motor_power": "Sensor de potencia del motor",
             "travel_time": "Tiempo de recorrido",
-            "light_sensor": "Sensor de luz de fachada"
+            "light_sensor": "Sensor de luz de fachada",
+            "slats": "Lamas tras la protección solar",
+            "slat_mode": "Control de las lamas",
+            "slat_opening": "Apertura de las lamas",
+            "slat_seconds": "Duración de la subida"
           },
           "data_description": {
-            "cover": "La entidad cover existente que mueve la persiana. Debe admitir una posición.",
-            "name": "Déjalo vacío para usar el nombre de la persiana.",
             "azimuth": "Grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste.",
             "tilt": "90 = ventana vertical; menos para una ventana de tejado.",
             "min_elevation": "Por debajo de esta elevación el sol queda bloqueado, p. ej. por edificios.",
             "max_elevation": "Por encima de esta elevación el sol queda bloqueado, p. ej. por un alero.",
             "max_position": "El control automático nunca abre más la persiana; a mano sí se puede.",
+            "min_position": "El control automático nunca cierra más la persiana; a mano sí se puede.",
+            "reference_moves": "Tras este número de movimientos sin llegar a un extremo, el siguiente movimiento va primero a un extremo, para que la estimación de posición no se desvíe. 0 = nunca.",
             "shading_position": "Posición durante la protección contra el calor: sol en la ventana, soleado y caluroso.",
+            "heat_closed": "Adónde envían la persiana «Cerrar por encima de» y una posición de protección contra el calor de 0 %.",
             "window_sill": "El borde inferior del cristal sobre el suelo.",
             "window_height": "La altura del cristal. Por defecto, la altura de ventana de la calibración.",
             "sun_depth": "La protección contra el calor y el deslumbramiento baja la persiana solo lo necesario para mantener el sol directo dentro de esta profundidad, nunca más abajo que la posición fija de protección contra el calor o antideslumbramiento.",
@@ -359,9 +345,13 @@
             "glare_from": "Factor solar (potencia FV o luz como proporción de su valor con cielo despejado) desde el cual el sol se considera brillante.",
             "motor_power": "Opcional. Indica cuándo funciona el motor, para que la calibración sepa cuándo se ha detenido la persiana. Si se deja vacío, se usa un sensor de potencia del mismo dispositivo que la persiana.",
             "travel_time": "Segundos de totalmente abierta a totalmente cerrada. Lo mide el asistente de calibración cuando no hay sensor de potencia del motor; se puede introducir a mano.",
-            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol."
+            "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol.",
+            "slats": "Después de que la protección contra el calor o el deslumbramiento haya bajado la persiana, abrir las lamas.",
+            "slat_mode": "Posición de inclinación: la persiana ajusta sus lamas. Subida corta: la persiana sube un momento y las lamas se abren.",
+            "slat_opening": "Posición de inclinación que abre las lamas.",
+            "slat_seconds": "Cuánto tiempo sube la persiana para abrir las lamas."
           },
-          "description": "[ⓘ Documentación]({docs_url})"
+          "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Persiana",
@@ -375,11 +365,11 @@
             "contacts": "Contactos de ventana y puerta",
             "daylight": "Luz del día (sustituciones)"
           },
-          "description": "[ⓘ Documentación]({docs_url})"
+          "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "horizon": {
           "title": "Horizonte",
-          "description": "Define la elevación mínima del sol para cada dirección del sol. Los valores se interpolan entre puntos. Pulsa «El sol ha dejado la ventana» cuando el sol desaparezca detrás de un obstáculo para registrar un punto.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Define la elevación mínima del sol para cada dirección del sol. Los valores se interpolan entre puntos. Pulsa «El sol ha dejado la ventana» cuando el sol desaparezca detrás de un obstáculo para registrar un punto.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Puntos del horizonte"
           },
@@ -389,7 +379,7 @@
         },
         "add_point": {
           "title": "Añadir un punto de calibración",
-          "description": "La persiana se mueve primero a cerrada (↑) o abierta (↓), luego a la posición del módulo, y pregunta por la abertura.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "La persiana se mueve primero a cerrada (↑) o abierta (↓), luego a la posición del módulo, y pregunta por la abertura.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "module": "Posición del módulo",
             "direction": "Dirección"
@@ -397,25 +387,25 @@
         },
         "cal_measure": {
           "title": "Medir",
-          "description": "La persiana está en la posición del módulo {position} % ({direction}) {reached}. ¿Cuánto está abierta la ventana por debajo del listón inferior ({unit})? 0 si el listón aún está sobre el alféizar.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "La persiana está en la posición del módulo {position} % ({direction}) {reached}. ¿Cuánto está abierta la ventana por debajo del listón inferior ({unit})? 0 si el listón aún está sobre el alféizar.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Abertura"
           }
         },
         "cal_lift": {
           "title": "Listón inferior",
-          "description": "Posición del módulo {position} % desde cerrada. ¿Se ha despegado el listón inferior del alféizar?\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Posición del módulo {position} % desde cerrada. ¿Se ha despegado el listón inferior del alféizar?\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "lifted": "El listón inferior se ha levantado"
           }
         },
         "cal_review": {
           "title": "Resultado",
-          "description": "Posición del módulo para 50 % abierta: {summary}\n\nDiferencia entre las direcciones: {difference} %. Hasta un 2 % aproximadamente el motor es igual de rápido al subir y al bajar; más de un 5 % suele significar que es más lento en una dirección, y la calibración lo corrige.\n\n¿Guardar la calibración?\n\n[ⓘ Documentación]({docs_url})"
+          "description": "Posición del módulo para 50 % abierta: {summary}\n\nDiferencia entre las direcciones: {difference} %. Hasta un 2 % aproximadamente el motor es igual de rápido al subir y al bajar; más de un 5 % suele significar que es más lento en una dirección, y la calibración lo corrige.\n\n¿Guardar la calibración?\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "schedule": {
           "title": "Sustituciones del horario",
-          "description": "Deja un campo vacío (o «Heredar») para seguir el horario base; el valor base se muestra bajo cada campo.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Deja un campo vacío (o «Heredar») para seguir el horario base; el valor base se muestra bajo cada campo.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "weekday_slit": "Rendija entre semana",
             "weekday_open": "Abrir entre semana",
@@ -431,6 +421,8 @@
             "close_earliest": "Cerrar no antes de",
             "close_latest": "Cerrar no después de",
             "open_position": "Posición abierta",
+            "night_position": "Posición nocturna",
+            "night_slit": "Rendija nocturna",
             "slit_module": "Rendija (posición del módulo, sin calibrar)",
             "sleep_in_until": "Dormir hasta tarde hasta",
             "manual_mode": "Tras una acción manual",
@@ -454,6 +446,8 @@
             "close_earliest": "Horario base: {base_close_earliest}",
             "close_latest": "Horario base: {base_close_latest}",
             "open_position": "Horario base: {base_open_position}",
+            "night_position": "Horario base: {base_night_position}",
+            "night_slit": "Horario base: {base_night_slit}",
             "slit_module": "Horario base: {base_slit_module}",
             "sleep_in_until": "Horario base: {base_sleep_in_until}",
             "manual_mode": "Horario base: {base_manual_mode}",
@@ -465,7 +459,7 @@
         },
         "calibrate": {
           "title": "Calibrar",
-          "description": "Deja que el asistente mueva la persiana y pida mediciones, o edita tú mismo los puntos medidos.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Deja que el asistente mueva la persiana y pida mediciones, o edita tú mismo los puntos medidos.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "Asistente",
             "cal_table": "Editar tabla"
@@ -473,14 +467,14 @@
         },
         "cal_assistant": {
           "title": "Calibrar",
-          "description": "Primero el asistente busca el punto en que el listón inferior se despega del alféizar: desde cerrada sube en pequeños pasos y pregunta si el listón se ha levantado. Luego mide cuatro puntos repartidos por el recorrido por encima de ese punto, desde cerrada y desde abierta, y pregunta cada vez cuánto está abierta la ventana por debajo del listón inferior. Mientras tanto, el control automático de esta persiana queda en pausa.\n\nIntroduce la altura de la ventana que vas a medir en cm o pulgadas, o déjala vacía para estimar en % de la ventana.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Primero el asistente busca el punto en que el listón inferior se despega del alféizar: desde cerrada sube en pequeños pasos y pregunta si el listón se ha levantado. Luego mide cuatro puntos repartidos por el recorrido por encima de ese punto, desde cerrada y desde abierta, y pregunta cada vez cuánto está abierta la ventana por debajo del listón inferior. Mientras tanto, el control automático de esta persiana queda en pausa.\n\nIntroduce la altura de la ventana que vas a medir en cm o pulgadas, o déjala vacía para estimar en % de la ventana.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "window_height_cm": "Altura de la ventana"
           }
         },
         "cal_table": {
           "title": "Tabla de calibración",
-          "description": "Una fila por posición del módulo (la posición que indica el módulo, %), con la abertura medida por debajo del listón inferior en % de la ventana: subiendo (la persiana venía de abajo) y bajando (venía de arriba). Una celda puede quedar vacía. Se necesitan al menos dos puntos en una dirección; una dirección con menos usa la otra.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Una fila por posición del módulo (la posición que indica el módulo, %), con la abertura medida por debajo del listón inferior en % de la ventana: subiendo (la persiana venía de abajo) y bajando (venía de arriba). Una celda puede quedar vacía. Se necesitan al menos dos puntos en una dirección; una dirección con menos usa la otra.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Puntos medidos",
             "slit_up": "Rendija subiendo",
@@ -494,11 +488,11 @@
         },
         "cal_table_review": {
           "title": "Resultado",
-          "description": "Posición del módulo para 50 % abierta: {summary}\n\nDiferencia entre las direcciones: {difference} %.\n\n¿Guardar esta calibración?\n\n[ⓘ Documentación]({docs_url})"
+          "description": "Posición del módulo para 50 % abierta: {summary}\n\nDiferencia entre las direcciones: {difference} %.\n\n¿Guardar esta calibración?\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "contacts": {
           "title": "Contactos de ventana y puerta",
-          "description": "No cerrar nunca la persiana delante de una puerta abierta, y dejar un hueco para una ventana oscilante. Cuando el contacto se cierra, la persiana vuelve a seguir sus reglas tras 1 minuto.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "No cerrar nunca la persiana delante de una puerta abierta, y dejar un hueco para una ventana oscilante. Cuando el contacto se cierra, la persiana vuelve a seguir sus reglas tras 1 minuto.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "opened_contact": "Contacto de abierto",
             "tilted_contact": "Contacto de oscilante",
@@ -514,7 +508,7 @@
         },
         "daylight": {
           "title": "Sensor de luz",
-          "description": "Un sensor propio para esta persiana, por ejemplo en su ventana. Vacío: el sensor de la base.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Un sensor propio para esta persiana, por ejemplo en su ventana. Vacío: el sensor de la base.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Sensor de luz"
           },
@@ -524,7 +518,7 @@
         },
         "daylight_levels": {
           "title": "Luz del día (sustituciones)",
-          "description": "Vacío (o «Heredar») sigue los ajustes base. El valor base aparece bajo cada campo.\n\n[ⓘ Documentación]({docs_url})",
+          "description": "Vacío (o «Heredar») sigue los ajustes base. El valor base aparece bajo cada campo.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})",
           "data": {
             "light_gate": "Usar luz del día",
             "morning_lux": "Abrir desde",
@@ -547,6 +541,7 @@
         "no_position": "Este cover no se puede ajustar a una posición.",
         "already_configured": "Este cover ya tiene un controlador de persiana.",
         "elevation_order": "La elevación máxima del sol debe estar por encima de la mínima.",
+        "minimum_order": "La posición mínima no puede estar por encima de la posición máxima.",
         "module_range": "Una posición del módulo debe estar entre 1 y 99 %.",
         "module_twice": "Una posición del módulo aparece dos veces.",
         "opening_range": "Una abertura debe estar entre 0 y 100 %.",
@@ -605,6 +600,9 @@
     "number": {
       "max_position": {
         "name": "Posición máxima"
+      },
+      "min_position": {
+        "name": "Posición mínima"
       },
       "shading_position": {
         "name": "Posición de protección contra el calor"
@@ -776,6 +774,12 @@
         "off": "Desactivado"
       }
     },
+    "heat_closed": {
+      "options": {
+        "closed": "Cerrada",
+        "slit": "Rendija"
+      }
+    },
     "manual_mode": {
       "options": {
         "until_next_phase": "Pausa hasta la siguiente fase",
@@ -832,6 +836,18 @@
         "hold": "Mantener",
         "force_open": "Forzar abierta",
         "force_closed": "Forzar cerrada"
+      }
+    },
+    "shutter_type": {
+      "options": {
+        "roller": "Persiana enrollable",
+        "venetian": "Persiana veneciana (experimental)"
+      }
+    },
+    "slat_mode": {
+      "options": {
+        "tilt": "Posición de inclinación",
+        "short": "Subida corta"
       }
     }
   },

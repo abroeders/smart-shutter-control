@@ -15,6 +15,85 @@ exclude_docs: |
 hooks:
   - docs/hooks.py
 
+plugins:
+  - search
+  - i18n:  # docs/page.md is English, docs/page.<locale>.md a translation; English fills the gaps (#128)
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: nl
+          name: Nederlands
+          build: true
+          nav_translations:
+            Home: Home
+            Getting started: Aan de slag
+            Installation: Installatie
+            Configuration: Instellingen
+            Calibration: Kalibreren
+            Using it: Gebruik
+            Entities: Entiteiten
+            The card: De kaart
+            How it works: Hoe het werkt
+            Actions: Acties
+            FAQ and troubleshooting: Veelgestelde vragen en problemen
+            Developers: Ontwikkelaars
+            Architecture: Architectuur
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Home: Home
+            Getting started: Erste Schritte
+            Installation: Installation
+            Configuration: Konfiguration
+            Calibration: Kalibrierung
+            Using it: Verwendung
+            Entities: Entitäten
+            The card: Die Karte
+            How it works: So funktioniert es
+            Actions: Aktionen
+            FAQ and troubleshooting: FAQ und Fehlerbehebung
+            Developers: Entwickler
+            Architecture: Architektur
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Home: Accueil
+            Getting started: Premiers pas
+            Installation: Installation
+            Configuration: Configuration
+            Calibration: Calibrage
+            Using it: Utilisation
+            Entities: Entités
+            The card: La carte
+            How it works: Fonctionnement
+            Actions: Actions
+            FAQ and troubleshooting: FAQ et dépannage
+            Developers: Développeurs
+            Architecture: Architecture
+        - locale: es
+          name: Español
+          build: true
+          nav_translations:
+            Home: Inicio
+            Getting started: Primeros pasos
+            Installation: Instalación
+            Configuration: Configuración
+            Calibration: Calibración
+            Using it: Uso
+            Entities: Entidades
+            The card: La tarjeta
+            How it works: Cómo funciona
+            Actions: Acciones
+            FAQ and troubleshooting: Preguntas frecuentes y solución de problemas
+            Developers: Desarrolladores
+            Architecture: Arquitectura
+
 nav:
   - Home: README.md
   - Getting started:
@@ -62,6 +141,9 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/abroeders/smart-shutter-control
       name: Source code on GitHub
+
+extra_javascript:
+  - javascripts/language.js  # picks the language from the browser (#128)
 
 extra_css:
   - stylesheets/extra.css
