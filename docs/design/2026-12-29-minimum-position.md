@@ -1,4 +1,4 @@
-# Minimum position, heat slit and reference run
+# Minimum position, night position, heat slit and reference run
 
 - Issue: #127
 - Status: **draft**
@@ -6,17 +6,19 @@
 
 ## 1. Purpose
 
-Two wishes for shutters that must not close completely:
+Three wishes for shutters that must not close completely:
 
 1. **Minimum position** (from #127): a shutter whose automatic control never goes below, for example, 25 %, so
    a gap stays open. The reporter's case: bedroom shutters at night, so a little light comes in for a trip to
    the bathroom without waking anyone, and a cat that sits on the sill. Today they lower the shutter by hand,
    and automatic control closes it again after the manual pause.
-2. **Slit instead of closed in the heat:** *Close above* (high outdoor temperature) and a heat protection
+2. **Night position** (from the reporter's reply): the night phase does not close fully but goes to the slit
+   or to a chosen position, while heat protection by day may still close fully. Today the night is always 0 %.
+3. **Slit instead of closed in the heat:** *Close above* (high outdoor temperature) and a heat protection
    position of 0 % may send the shutter to the slit (bottom bar on the sill, slats apart) instead of fully
    closed.
 
-Both stop the shutter from visiting a limit switch. Section 3.3 explains why that is a problem for the
+All three stop the shutter from visiting the closed limit switch. Section 3.4 explains why that is a problem for the
 calibration and how it is handled; that part decides whether the feature is safe to ship.
 
 ## 2. What the user sees
@@ -26,6 +28,7 @@ Per shutter, under *Reconfigure → Settings*:
 | Setting | Default | Meaning |
 |---|---|---|
 | Minimum position | 0 % | automatic control never closes the shutter further; by hand it can. At most the maximum position |
+| Night position | Closed | in the schedule (base settings, with a per-shutter override like *Open position*): *Closed*, *Slit* or a position in %; the position of the night phase |
 | Heat: closed means | Closed | *Closed* or *Slit*: where *Close above* and a *Heat protection position* of 0 % send the shutter |
 | Reference run after | 4 moves | after this many moves without reaching an end, the next move first goes to an end; 0 = never |
 
@@ -59,7 +62,26 @@ The limit is applied last, like the maximum, to every automatic target.
 - Home Assistant shows the cover as *closed* only at 0 %: a shutter with a minimum never is. The FAQ says so
   (automations that wait for *closed*).
 
-### 3.2 Slit in the heat
+### 3.2 Night position
+
+- The schedule gets *Night position* beside *Dusk position* and *Open position*: the setting `night_position`
+  (0 to 100 %, default 0) and the switch `night_slit` (default off; on: the night goes to the slit and the
+  percentage is ignored). A shutter can override both, as it can the other schedule values.
+- `DaySchedule.target(Phase.NIGHT)` returns the position; with `night_slit` the daily rule sends the slit
+  module target, as it does in the slit phase.
+- Only the night phase changes. Winter mode ("closed all day") and *Close above/below* stay closed, and a
+  shutter closed in winter stays closed in the evening as before.
+- The *Minimum position* still applies: the night goes to the higher of the two.
+- Because the night no longer reaches the closed end, the reference run (3.4) takes over its job.
+
+| Settings | Night | Heat protection by day |
+|---|---|---|
+| default | closed | as set |
+| *Night position* 25 % | 25 % | as set, may close fully |
+| *Night slit* on | the slit | as set |
+| *Minimum position* 25 % | 25 % | not below 25 % either |
+
+### 3.3 Slit in the heat
 
 - *Heat: closed means = Slit*: the temperature limit (`HEAT_LIMIT`) and heat protection with a target of 0 %
   send the module to the slit position (`slit_module()`), as the schedule's slit phase does. A heat protection
@@ -68,7 +90,7 @@ The limit is applied last, like the maximum, to every automatic target.
 - The decision keeps its reason (`heat_limit`, `sun`); the trace shows the slit as target.
 - With a minimum above 0 the slit becomes the minimum (3.1).
 
-### 3.3 Why the calibration can drift, and the reference run
+### 3.4 Why the calibration can drift, and the reference run
 
 **What is known.** The integration sends intermediate positions as `set_cover_position`. The module runs them
 on its own travel-time estimate, and that estimate is only corrected when it reaches a limit switch
@@ -131,6 +153,8 @@ prove the limit switch was reached. The documentation says so.
 
 - `core/ends.py` (pure): `EndCounter` (`moved()`, `reached_end()`, `due(limit)`) and `choose_end(current, target,
   allowed)` for the shortest route.
+- `night_position` and `night_slit` in the schedule values (`DEFAULT_SCHEDULE`, `schedule_options`, the
+  overrides), used by `DaySchedule.target` and the daily rule.
 - `PositionLimiter.limit(target, maximum, storm, minimum=0)`.
 - `ShutterController`: owns the counter (stored with the runtime state), applies the minimum to module
   targets, performs the detour before an automatic move.
@@ -167,6 +191,8 @@ sequenceDiagram
 ## 5. Tests
 
 - Limiter: minimum with maximum, storm, the effective minimum; a module target (slit) under a minimum.
+- Night position: a percentage, the slit, with and without a minimum, a per-shutter override, winter mode
+  unchanged.
 - Heat slit: `HEAT_LIMIT` and heat protection with 0 %, with and without the choice; positions above 0 unchanged.
 - `EndCounter`: counting, restart at an end (also by hand), first start, 0 = never.
 - `choose_end`: shortest route, the open end excluded below a maximum of 100 %, the closed end excluded under a
@@ -178,7 +204,7 @@ sequenceDiagram
 
 ## 6. Documentation
 
-`docs/configuration.md` (three settings, a worked example per row of the table in 3.3), `docs/entities.md`,
+`docs/configuration.md` (the settings, *Night position* in the schedule table with a worked example, a worked example per row of the table in 3.3), `docs/entities.md`,
 `docs/calibration.md` (a section *Shutters that never reach an end*), `docs/how-it-works.md` (which rule wins:
 minimum, slit), `docs/faq.md` (*closed* never reached), `docs/architecture.md` (diagrams, patterns), the Dutch
 pages, the changelog, screenshots (shutter settings form, the card with the minimum mark; demo data), and
@@ -186,7 +212,7 @@ this design in line with what is built.
 
 ## 7. Out of scope
 
-- A different minimum per phase (for instance a gap only at night); one minimum for all automatic control.
+- A different minimum per phase: the night position covers the night, the minimum covers all control.
 - Measuring the drift or correcting it from the motor power; an automatic recalibration.
 - Slit for the cold limit, winter mode or glare.
 - Venetian blinds (tilt after sun protection, their behaviour in a storm): they work differently from roller
@@ -196,6 +222,7 @@ this design in line with what is built.
 
 1. *Reference run after* 4 moves, 0 = off, per shutter (decided by Arno, 2026-12-29: days were far too long).
 2. `force_closed` ignores the minimum. (Recommended: like `force_open` and the maximum.)
-3. The slit choice applies to both heat rules, per shutter. (Alternative: only *Close above*.)
-4. The card gets a minimum mark. (Alternative: leave the card for later.)
-5. Heat slit in the same issue as the minimum, or a new issue?
+3. The night position is a percentage with a *slit* switch, in the schedule with per-shutter override. (Recommended: it follows *Open position* and *Dusk position*.)
+4. The slit choice applies to both heat rules, per shutter. (Alternative: only *Close above*.)
+5. The card gets a minimum mark. (Alternative: leave the card for later.)
+6. Night position and heat slit in the same issue as the minimum (then #127 gets a new title), or new issues?
