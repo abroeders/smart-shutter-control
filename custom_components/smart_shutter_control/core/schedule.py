@@ -43,6 +43,8 @@ DEFAULT_SCHEDULE: dict[str, Any] = {
     "close_earliest": None,
     "close_latest": None,
     "open_position": 100,  # %
+    "night_position": 0,  # % the night phase goes to; 0 = closed (#127)
+    "night_slit": False,  # the night goes to the slit instead of night_position (#127)
     "slit_module": 20,  # % module position for the slit when the shutter is not calibrated
     "light_gate": False,  # daylight gate (#121): morning, dusk and closing wait for the light level
     "morning_lux": 400,  # lux: open from this level
@@ -315,6 +317,8 @@ class DaySchedule:
             return int(self.values["open_position"])
         if phase is Phase.DUSK:
             return int(self.values["dusk_position"])
+        if phase is Phase.NIGHT:
+            return int(self.values.get("night_position") or 0)
         return 0
 
     def sleep_in_until(self, now: datetime) -> datetime:

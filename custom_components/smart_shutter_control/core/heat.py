@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .model import Decision, Kind, Reason, ShutterContext
@@ -29,8 +30,9 @@ class HeatProtectionRule:
     priority = PRIORITY
     name = "heat"
 
-    def __init__(self, settings: SunSettings) -> None:
+    def __init__(self, settings: SunSettings, heat_slit: Callable[[], int | None] = lambda: None) -> None:
         self.settings = settings
+        self.heat_slit = heat_slit  # the slit as a module position when "closed" means the slit in the heat (#127)
         self.why: tuple[str, dict] | None = None  # (#56)
         self.shade = DepthShading()  # the position from the sun with a room geometry (#55)
         self.state = ProtectionState()
@@ -76,7 +78,7 @@ class HeatProtectionRule:
         self.why = self._why(ctx, window, sun, now)
         if self.state.active:
             position = self.shade(now, cfg.room, sun, cfg.azimuth, cfg.tilt, ctx.shading_position)
-            return Decision(position, Reason.SUN, Kind.CAP)
+            return Decision(position, Reason.SUN, Kind.CAP, module=self.heat_slit() if position <= 0 else None)
         self.shade.reset()
         return None
 

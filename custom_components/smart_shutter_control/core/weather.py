@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .model import Decision, Reason, ShutterContext
@@ -127,9 +128,15 @@ class TemperatureLimitRule:
     name = "temperature_limits"
     why: tuple[str, dict] | None = None
 
-    def __init__(self, close_above: float | None, close_below: float | None) -> None:
+    def __init__(
+        self,
+        close_above: float | None,
+        close_below: float | None,
+        heat_slit: Callable[[], int | None] = lambda: None,
+    ) -> None:
         self.close_above = close_above
         self.close_below = close_below
+        self.heat_slit = heat_slit  # the slit as a module position when "closed" means the slit in the heat (#127)
         self.state: str | None = None  # heat_limit, cold_limit or None
 
     def propose(self, ctx: ShutterContext) -> Decision | None:
@@ -149,4 +156,5 @@ class TemperatureLimitRule:
         if self.state is None:
             self.why = ("within_limits", {"outdoor": t, "above": self.close_above, "below": self.close_below})
             return None
-        return Decision(0, self.state, final=True)
+        module = self.heat_slit() if self.state == Reason.HEAT_LIMIT else None
+        return Decision(0, self.state, final=True, module=module)

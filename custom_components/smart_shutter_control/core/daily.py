@@ -20,9 +20,15 @@ class ScheduleRule:
     priority = 60
     name = "schedule"
 
-    def __init__(self, schedule: Schedule, slit_module: Callable[[], int]) -> None:
+    def __init__(
+        self,
+        schedule: Schedule,
+        slit_module: Callable[[], int],
+        night_slit: Callable[[], bool] = lambda: False,
+    ) -> None:
         self.schedule = schedule
         self.slit_module = slit_module
+        self.night_slit = night_slit  # the night goes to the slit (#127)
         self.why: tuple[str, dict] | None = None  # (#56)
 
     def phase(self, now: float) -> Phase:
@@ -35,7 +41,7 @@ class ScheduleRule:
             today = moment(ctx.inputs.now).astimezone(self.schedule.tz).date()
             morning, evening = self.schedule.shifts(today)
             self.why[1].update(shift_morning=morning, shift_evening=evening)
-        if phase is Phase.SLIT:
+        if phase is Phase.SLIT or (phase is Phase.NIGHT and self.night_slit()):
             return Decision(0, Reason.SCHEDULE, module=self.slit_module())
         return Decision(self.schedule.target(phase), Reason.SCHEDULE)
 
