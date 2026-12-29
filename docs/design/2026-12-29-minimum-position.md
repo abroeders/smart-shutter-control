@@ -72,14 +72,21 @@ The limit is applied last, like the maximum, to every automatic target.
 - Only the night phase changes. Winter mode ("closed all day") and *Close above/below* stay closed, and a
   shutter closed in winter stays closed in the evening as before.
 - The *Minimum position* still applies: the night goes to the higher of the two.
-- Because the night no longer reaches the closed end, the reference run (3.4) takes over its job.
+- **Closed first:** when the night phase moves the shutter to a target above 0 % (night position, slit or
+  minimum), it first goes fully closed with the close command, waits until the cover has arrived, and then
+  moves to the target. The module corrects its position estimate at the closed end every night, so the night
+  position cannot make the calibration drift. This is the reference run of 3.4, forced for the night phase.
+  It adds only the distance from the target to the end and back (100 → 0 → 25 %).
+- No detour when it is not allowed (3.4: a door or tilted-window contact holds a floor, frost, manual pause,
+  lock `hold`, automatic control off): the shutter then goes straight to the target. No detour when the
+  shutter already is at the target.
 
 | Settings | Night | Heat protection by day |
 |---|---|---|
 | default | closed | as set |
-| *Night position* 25 % | 25 % | as set, may close fully |
-| *Night slit* on | the slit | as set |
-| *Minimum position* 25 % | 25 % | not below 25 % either |
+| *Night position* 25 % | closed first, then 25 % | as set, may close fully |
+| *Night slit* on | closed first, then the slit | as set |
+| *Minimum position* 25 % | closed first, then 25 % | not below 25 % either |
 
 ### 3.3 Slit in the heat
 
@@ -142,8 +149,8 @@ Examples (*Reference run after* 4):
 | Settings | What happens |
 |---|---|
 | minimum 0 %, maximum 100 % | nothing: night closes fully every day, the count restarts daily |
-| minimum 25 %, maximum 100 % | the morning opens fully every day (count 0); on a day with many heat protection moves the fifth move first goes via 0 % |
-| minimum 25 %, maximum 80 % | after four moves: night 80 → 0 → 25 %; the open end is never used |
+| minimum 25 %, maximum 100 % | night: closed first, morning: fully open; both ends every day. On a day with many heat protection moves the fifth move first goes via the nearest end |
+| minimum 25 %, maximum 80 % | every night 80 → 0 → 25 % (closed first), so the count restarts daily; the open end is never used |
 | minimum 25 %, maximum 80 %, door contact open | the closed end is not allowed and the open end is excluded: no detour until the door is closed |
 
 A cover without open and close support gets the same detour with `set_cover_position` 0 or 100; that cannot
@@ -165,6 +172,7 @@ prove the limit switch was reached. The documentation says so.
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
+    Idle --> Running: the night phase moves the shutter to a target above 0 %
     Idle --> Due: N moves without an end
     Due --> Running: next automatic move, an allowed end exists
     Running --> Idle: cover reports the end, count 0, then moves to the target
@@ -197,6 +205,8 @@ sequenceDiagram
 - `EndCounter`: counting, restart at an end (also by hand), first start, 0 = never.
 - `choose_end`: shortest route, the open end excluded below a maximum of 100 %, the closed end excluded under a
   contact floor, no allowed end.
+- Night phase: closed first, then the target; straight to the target under a contact floor, during a pause and
+  when already there.
 - Reference run: detour on the fifth move, also for heat protection moves, not during frost, pause, lock,
   lockout, interrupted detour, a storm.
 - Controller with a fake cover: the sequence from section 4, and no detour with minimum 0 and maximum 100.
@@ -225,4 +235,5 @@ this design in line with what is built.
 3. The night position is a percentage with a *slit* switch, in the schedule with per-shutter override. (Recommended: it follows *Open position* and *Dusk position*.)
 4. The slit choice applies to both heat rules, per shutter. (Alternative: only *Close above*.)
 5. The card gets a minimum mark. (Alternative: leave the card for later.)
-6. Night position and heat slit in the same issue as the minimum (then #127 gets a new title), or new issues?
+6. The night phase always closes first (no switch). (Recommended: one rule, and the calibration stays safe.)
+7. Night position and heat slit in the same issue as the minimum (then #127 gets a new title), or new issues?
