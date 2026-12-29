@@ -66,6 +66,8 @@ hat *Maximale Position* 100 %, *Hitzeschutzposition* 30 %, *Blendschutzposition*
 | Schließen unter 5 °C, draußen 3 °C, du öffnest den Rollladen von Hand | Temperaturgrenzen (15) vor manuell (20) | innerhalb von Sekunden wieder geschlossen | Temperaturgrenzen |
 | Tag, keine Sonne, 15 °C, Ausschlafen aktiv | Ausschlafen 0 % | 0 % bis zur Ausschlafzeit | Ausschlafen |
 | Tag, Hitzeschutz-Cap 30 %, *Maximale Position* 80 % | Hitzeschutz-Cap 30 %; das Maximum begrenzt nur nach oben | 30 % | Hitzeschutz |
+| Nacht, *Minimale Position* 25 % | Zeitplan 0 % | 25 %, nachdem zuerst ganz geschlossen wurde | Zeitplan |
+| *Schließen über* erreicht, *Hitze: geschlossen bedeutet* = *Spalt* | Temperaturgrenze (endgültig), Spalt | der Spalt | Hitzegrenze |
 | Tag möchte 100 %, *Maximale Position* 80 % | Zeitplan 100 % | 80 % | Zeitplan |
 | Tür offen, *Aussperrschutz-Position* 100 %, Hitzeschutz-Cap 30 % | Untergrenze nach den Regeln | 100 % | Aussperrschutz |
 | Fenster gekippt, *Lüftungsposition* 50 %, Hitzeschutz-Cap 30 % | Untergrenze nach den Regeln hebt 30 → 50 an | 50 % | Lüftung |
@@ -76,7 +78,7 @@ nichts. Eine Obergrenze (Cap) verringert nur: Ein Rollladen, der bereits auf 20 
 ```mermaid
 flowchart LR
   I["Eingaben: Zeit, Sonne, PV oder Lux, Temperaturen, Wind"] --> R["Regeln nach Priorität"]
-  R --> L["maximale Position"]
+  R --> L["minimale und maximale Position"]
   L --> C["Kalibrierung: tatsächliche → Modulposition"]
   C --> M["cover.set_cover_position, nur wenn sich das Ziel ändert;<br/>ganz offen/geschlossen über cover.open_cover / close_cover"]
 ```
@@ -114,6 +116,21 @@ stateDiagram-v2
 
 Einmal freigegeben bleibt eine Änderung für diesen Tag freigegeben: Das Lichtniveau wird nicht mehr berücksichtigt. Ohne Lichtsensor,
 bei einem unlesbaren Sensor zum spätesten Zeitpunkt oder bei deaktivierter Helligkeitsgrenze läuft der Zeitplan wie gewohnt.
+
+### Nachtposition und Referenzfahrt {#night-position-and-reference-run}
+
+Die Nachtphase fährt auf die *Nachtposition* (0 % = geschlossen), mit *Nachtspalt* in die Spaltstellung oder auf
+die *Minimale Position*, wenn diese höher ist. Über 0 % schließt der Rollladen zuerst ganz (*zuerst ganz zu*),
+damit das Modul seine Positionsschätzung jede Nacht korrigiert.
+
+Ein Modul fährt Zwischenpositionen nach seiner eigenen Laufzeitschätzung und korrigiert sie nur an einem
+Endpunkt. Die Integration zählt die Positionsbefehle seit dem letzten Endpunkt (auch von Hand oder über die Tasten
+des Moduls). Nach *Referenzfahrt nach* Fahrten (Standard 4) geht die nächste automatische Fahrt zuerst zu einem
+Endpunkt und dann an ihre Position. Gewählt wird der Endpunkt mit dem kürzesten Weg; der offene entfällt bei einer
+*Maximalen Position* unter 100 % (etwas könnte den Rollladen blockieren), der geschlossene, solange ein Tür- oder
+Kippkontakt ihn oben hält. Nicht bei Frost, einer manuellen Pause, einer Sperre `hold` oder während der
+Kalibrierung; ein Sturm fährt ohnehin zu einem Endpunkt. Der Sensor *Grund* zeigt `reference_run`, solange eine
+Referenzfahrt läuft. Siehe [Rollläden, die nie einen Endpunkt erreichen](calibration.md#shutters-that-never-reach-an-end).
 
 ## Sonne am Fenster {#sun-on-the-window}
 

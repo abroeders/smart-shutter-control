@@ -67,6 +67,8 @@ Der Basis-Zeitplan: Jeder Rollladen folgt ihm, sofern er keine Einstellung über
 | Schließen nicht vor | – | die Nacht beginnt nie früher als zu dieser Zeit |
 | Schließen nicht nach | – | die Nacht beginnt nie später als zu dieser Zeit. Wird auch anstelle des Sonnenuntergangs verwendet, wo die Sonne nicht untergeht (Polartag oder Polarnacht); ohne diese Angabe 21:00 |
 | Offen-Position | 100 % | Position während des Tages (nie über der maximalen Position des Rollladens) |
+| Nachtposition | 0 % | Position während der Nachtphase; 0 = geschlossen. Liegt sie (oder die *Minimale Position*) über 0 %, schließt der Rollladen zuerst ganz und fährt dann dorthin (siehe [Beispiele](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Nachtspalt | aus | an: Die Nacht fährt in die Spaltstellung statt auf die *Nachtposition* |
 | Spalt (Modulposition, unkalibriert) | 20 % | der Spalt für Rollläden, die nicht kalibriert sind; ein kalibrierter Rollladen verwendet seinen gemessenen Anhebepunkt (siehe [Kalibrieren](calibration.md#the-assistant)) |
 | Ausschlafen bis | 12:00 | Ausschlafen endet spätestens zu dieser Zeit. Ein heute nach dieser Zeit eingeschaltetes Ausschlafen gilt für morgen früh |
 | Nach einer manuellen Aktion | Pause bis zur nächsten Phase | *Pause bis zur nächsten Phase*, *Für eine Weile pausieren* oder *Ignorieren* (siehe [manuelle Bedienung](how-it-works.md#manual-operation)) |
@@ -243,8 +245,11 @@ Sprache zeigt Englisch.
 | Motorleistungssensor | am Gerät der Cover-Entität gefunden | zeigt, wann der Motor läuft: wird von der Kalibrierung genutzt und um manuelle Fahrten sofort zu erkennen |
 | Laufzeit | – | Sekunden von ganz offen bis ganz geschlossen; wird von der Kalibrierung gemessen, wenn es keinen Motorleistungssensor gibt |
 | Maximale Position | 100 % | die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es. Unter 100 % schließt der Rollladen bei Sturm (siehe [Beispiele](#maximum-position)) |
+| Minimale Position | 0 % | die automatische Steuerung schließt den Rollladen nie weiter; von Hand geht es. Höchstens die *Maximale Position* (siehe [Beispiele](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Referenzfahrt nach | 4 Fahrten | nach so vielen Fahrten ohne Endpunkt geht die nächste Fahrt zuerst zu einem Endpunkt, damit die Positionsschätzung des Moduls nicht abweicht; 0 = nie (siehe [Rollläden, die nie einen Endpunkt erreichen](calibration.md#shutters-that-never-reach-an-end)) |
 | Hitzeschutz | an | senkt den Rollladen, wenn die Sonne auf das Fenster scheint und es warm ist |
 | Hitzeschutzposition | 30 % | Position während des Hitzeschutzes; mit den drei nachfolgenden Raumfeldern die niedrigste verwendete Position |
+| Hitze: geschlossen bedeutet | Geschlossen | *Geschlossen* oder *Spalt*: wohin *Schließen über* und eine *Hitzeschutzposition* von 0 % den Rollladen fahren |
 | Fensterunterkante über dem Boden | – | cm (Zoll bei US-amerikanischen Einheiten); mit *Fensterhöhe* und *Sonne in den Raum*: die [Hitzeschutzposition folgt der Sonne](how-it-works.md#heat-protection) |
 | Fensterhöhe | aus der Kalibrierung | cm (Zoll bei US-amerikanischen Einheiten); die Höhe des Glases |
 | Sonne in den Raum | – | m (Fuß bei US-amerikanischen Einheiten); direktes Sonnenlicht darf so weit über den Boden reichen |
@@ -259,7 +264,9 @@ Sprache zeigt Englisch.
 Das Formular lehnt eine Cover-Entität ab, die nicht auf eine Position gestellt werden kann, eine Cover-Entität, die bereits einen
 Rollladen-Controller besitzt, sowie einen *Niedrigsten Sonnenstand*, der nicht unter dem *Höchsten Sonnenstand* liegt.
 
-**Einstellungen, die auch Entitäten sind.** *Maximale Position*, *Hitzeschutz*, *Hitzeschutzposition*,
+Außerdem lehnt es eine *Minimale Position* über der *Maximalen Position* ab.
+
+**Einstellungen, die auch Entitäten sind.** *Maximale Position*, *Minimale Position*, *Hitzeschutz*, *Hitzeschutzposition*,
 *Blendschutz*, *Blendschutzposition* und *Blendschutz ab* sind auch Entitäten des Rollladens
 (siehe [Entitäten](entities.md#each-shutter)). Der Wert in den *Einstellungen* ist der Startwert der Entität. Sobald du
 die Entität änderst (über ein Dashboard oder eine Automation), bleibt deren Wert erhalten und das Formular ändert ihn nicht
@@ -361,6 +368,53 @@ der Fensterbank anstößt. Dann gilt:
 | ein geöffneter Türkontakt mit *Aussperrschutz-Position* 100 % | 100 %: Sicherheit geht vor |
 | ein gekippter Fensterkontakt mit *Lüftungsposition* 90 % | 80 %: Komfort bleibt innerhalb des Maximums |
 | Sturm | 0 %: unter 100 % schließt der Rollladen bei Sturm, da es keinen sicheren offenen Endpunkt gibt |
+
+### Minimale Position, Nachtposition und Spalt bei Hitze {#minimum-position-night-position-and-the-slit-in-the-heat}
+
+Drei Wege, damit ein Rollladen nicht ganz schließt. Home Assistant zeigt eine Abdeckung nur bei 0 % als
+*geschlossen* an, ein Rollladen mit einem Minimum ist also nie *geschlossen* (siehe [FAQ](faq.md)).
+
+**Minimale Position.** `cover.bedroom` hat eine *Minimale Position* von 25 %: Ein Spalt bleibt offen, für etwas
+Licht und für die Katze auf der Fensterbank.
+
+| Was eine Position anfordert | Ergebnis |
+|---|---|
+| der Zeitplan, Nacht (0 %) | 25 % |
+| *Schließen über* erreicht oder Hitzeschutz mit 0 % | 25 % |
+| der Morgenspalt | 25 %: Das Minimum ist der echte Spalt, statt des Spalts des Moduls |
+| Hitzeschutz, *Hitzeschutzposition* 30 % | 30 %: Das Minimum begrenzt nur nach unten |
+| ein Türkontakt mit *Aussperrschutz-Position* 100 % | 100 %: Sicherheit geht vor |
+| Sie ziehen in der Karte oder drücken Schließen | 0 %: Von Hand geht es weiter |
+| die Aktion `set_lock` mit `force_closed` | 0 %: ein ausdrücklicher Befehl |
+| Sturm | 0 % oder 100 %: Bei Sturm sind nur die Endpunkte sicher, das Minimum gilt nicht |
+| Frost | wird nicht bewegt |
+
+Bei einer *Maximalen Position* von 20 % und einer *Minimalen Position* von 25 % gewinnt das Maximum (20 %). Das
+Formular lehnt diese Kombination ab; das Maximum über seine Entität unter das Minimum zu senken, wird akzeptiert
+und ergibt dasselbe.
+
+**Nachtposition.** Der Zeitplan fährt nachts auf eine Position, statt zu schließen: *Nachtposition* 25 % (oder
+*Nachtspalt* an, dann zählt der Prozentwert nicht). Der Hitzeschutz darf tagsüber weiterhin ganz schließen. Der
+Wintermodus (*den ganzen Tag zu*) und *Schließen unter* bleiben geschlossen. Mit einer *Minimalen Position* fährt
+die Nacht auf den höheren der beiden Werte.
+
+| Einstellungen | Nacht | Hitzeschutz am Tag |
+|---|---|---|
+| Standard | geschlossen | wie eingestellt |
+| *Nachtposition* 25 % | zuerst ganz zu, dann 25 % | wie eingestellt, darf ganz schließen |
+| *Nachtspalt* an | zuerst ganz zu, dann Spalt | wie eingestellt |
+| *Minimale Position* 25 % | zuerst ganz zu, dann 25 % | ebenfalls nicht unter 25 % |
+
+*Zuerst ganz zu:* Fährt die Nachtphase auf eine Position über 0 %, schließt der Rollladen zuerst ganz, wartet, bis
+die Abdeckung angekommen ist, und fährt dann an seine Position. So korrigiert das Modul jede Nacht am unteren
+Endpunkt seine Positionsschätzung. Der Rollladen fährt direkt an seine Position, wenn ein Tür- oder Fensterkontakt
+ihn oben hält (Aussperrschutz, Lüftung), wenn er schon dort ist, sowie bei Frost, einer manuellen Pause oder einer
+Sperre.
+
+**Spalt bei Hitze.** *Hitze: geschlossen bedeutet* = *Spalt* schickt *Schließen über* und eine
+*Hitzeschutzposition* von 0 % in die Spaltstellung (Endleiste auf der Fensterbank, Schlitze offen). Eine
+*Hitzeschutzposition* über 0 %, die Kältegrenze, der Wintermodus, die Nacht und der Blendschutz ändern sich nicht.
+Mit einer *Minimalen Position* über 0 wird aus dem Spalt das Minimum.
 
 ### Beschattungstiefe und Raumgeometrie {#shading-depth-and-room-geometry}
 
