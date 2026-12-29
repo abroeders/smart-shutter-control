@@ -1,4 +1,4 @@
-<!-- source: 41f8077f851d -->
+<!-- source: 8edfb9a03cc1 -->
 # Lovelace-kaart {#lovelace-card}
 
 De integratie levert een kaart mee en voegt deze toe aan elk dashboard: er hoeft geen resource te worden toegevoegd. Kies **Smart Shutter** in de kaartenkiezer, of voeg hem toe in YAML.
@@ -29,6 +29,10 @@ Om de kaart in YAML te gebruiken, kopieer je het *apparaat* van het rolluik uit 
 | ![Zomer](images/card-view-summer.png) | ![Storm](images/card-view-storm.png) | ![Nacht](images/card-view-night.png) | ![Sneeuw](images/card-view-snow.png) |
 
 - **Maximale stand:** een oranje markering links op het raam wanneer deze onder de 100 % ligt.
+- **Minimale stand:** een oranje markering links op het raam wanneer deze boven 0 % ligt.
+
+    ![De minimale stand](images/card-minimum.png)
+
 - **Knoppen:** Open, Stop, Dicht.
 - **Status:** stand, waarom het rolluik staat waar het staat (zon, schema, uitslapen, handmatig tot …, storm, vorst, winter, deur open, raam gekanteld), en de volgende twee acties uit het schema. **Waarom?** klapt uit wat elke regel voorstelde, waarbij de doorslaggevende regel vetgedrukt is: *Verblinding: hooguit 40 % (zonfactor 100 % ≥ 55 %)*, *Hittewering: niet warm (9,5 °C < 22 °C)* (temperaturen in je eigen eenhedenstelsel, bijv. *49.1 °F < 71.6 °F*), *Raam- en deurcontacten: minstens 100 % (open)*.
 - **Schakelaars en knoppen:** *Automatisch* en *Uitslapen*; *Hervatten* tijdens een handmatige pauze; *Zon is weg van het raam* zolang de zon het rolluik heeft laten zakken door hitte- of verblindingsbescherming (legt een punt vast van de horizon van het raam).

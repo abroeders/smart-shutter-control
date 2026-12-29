@@ -1,4 +1,4 @@
-<!-- source: be4a2be6fd35 -->
+<!-- source: eac922ef2468 -->
 # Hoe het werkt {#how-it-works}
 
 Elke minuut, en telkens wanneer een invoer verandert, bepaalt de integratie voor elk rolluik waar het moet staan,
@@ -67,6 +67,8 @@ heeft *Maximale stand* 100 %, *Hitteweringsstand* 30 %, *Verblindingsstand* 40 %
 | Dag, geen zon, 15 °C, uitslapen actief | uitslapen 0 % | 0 % tot de uitslaaptijd | uitslapen |
 | Dag, hitte-cap 30 %, *Maximale stand* 80 % | hitte-cap 30 %; het maximum begrenst alleen naar boven | 30 % | hittewering |
 | Dag wil 100 %, *Maximale stand* 80 % | schema 100 % | 80 % | schema |
+| Nacht, *Minimale stand* 25 % | schema 0 % | 25 %, na eerst helemaal sluiten | schema |
+| *Sluiten boven* bereikt, *Hitte: dicht betekent* = *Spleet* | temperatuurgrens (definitief), spleet | de spleet | hittegrens |
 | Deur open, *Buitensluitstand* 100 %, hitte-cap 30 % | ondergrens na de regels | 100 % | buitensluitbeveiliging |
 | Raam gekanteld, *Ventilatiestand* 50 %, hitte-cap 30 % | ondergrens na de regels verhoogt 30 → 50 | 50 % | ventilatie |
 
@@ -114,6 +116,21 @@ stateDiagram-v2
 
 Eenmaal vrijgegeven blijft een wijziging voor die dag vrijgegeven: er wordt niet meer naar het lichtniveau gekeken. Zonder lichtsensor,
 bij een onleesbare sensor op het uiterste tijdstip of met de daglichtgrens uit loopt het schema zoals altijd.
+
+### Nachtstand en referentierit {#reference-run}
+
+De nachtfase gaat naar de *Nachtstand* (0 % = dicht), naar de spleet met *Nacht-spleet*, of naar de *Minimale stand* als
+die hoger is. Boven 0 % sluit het rolluik eerst helemaal (*eerst dicht*), zodat de module elke nacht haar
+positieschatting corrigeert.
+
+Een module voert tussenstanden uit op haar eigen looptijdschatting en corrigeert die alleen aan een eindpunt. De
+integratie telt de standcommando's sinds het rolluik voor het laatst een eindpunt haalde (ook met de hand of met de
+knoppen van de module). Na *Referentierit na* bewegingen (standaard 4) gaat de volgende automatische beweging eerst
+naar een eindpunt en dan naar de stand. Het eindpunt met de kortste route wordt gekozen; het open eindpunt valt af
+onder een *Maximale stand* van 100 % (er kan iets het rolluik blokkeren), het dichte eindpunt zolang een deur- of
+kantelraamcontact het omhoog houdt. Niet bij vorst, een handmatige pauze, een vergrendeling `hold` of de kalibratie;
+een storm gaat sowieso naar een eindpunt. De sensor *Reden* toont `reference_run` zolang er een loopt. Zie
+[Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end).
 
 ## Zon op het raam {#sun-on-the-window}
 

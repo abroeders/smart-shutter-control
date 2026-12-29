@@ -1,4 +1,4 @@
-<!-- source: cd4496938a6e -->
+<!-- source: d6cc6f77f60b -->
 # Acties {#actions}
 
 ## `smart_shutter_control.set_lock` {#smart_shutter_controlset_lock}
@@ -15,7 +15,7 @@ in zonder duur.
 | Veld | Verplicht | Betekenis |
 |---|---|---|
 | target | ja | één of meer rolluikapparaten van de integratie (de apparaten van de rolluiken, niet de basiscontroller) |
-| `mode` | ja | `none` heft de vergrendeling op; `hold`: de regeling beweegt het rolluik niet; `force_open`: helemaal open (100 %, ook boven de *Maximale stand*); `force_closed`: helemaal dicht (0 %) |
+| `mode` | ja | `none` heft de vergrendeling op; `hold`: de regeling beweegt het rolluik niet; `force_open`: helemaal open (100 %, ook boven de *Maximale stand*); `force_closed`: helemaal dicht (0 %, ook onder de *Minimale stand*) |
 | `duration` | nee | hoe lang de vergrendeling duurt. Zonder duurt de vergrendeling tot deze wordt opgeheven |
 
 Een nieuwe vergrendeling op een vergrendeld rolluik vervangt de oude. Een apparaat dat geen rolluik van de integratie is geeft

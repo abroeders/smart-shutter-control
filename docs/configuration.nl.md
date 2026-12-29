@@ -1,4 +1,4 @@
-<!-- source: cf10d19c7776 -->
+<!-- source: c6a6925cfdeb -->
 # Instellingen {#configuration}
 
 De **basiscontroller** bevat de instellingen voor alle rolluiken. Elk **rolluik** heeft zijn eigen instellingen en kan elke instelling van het standaardschema overschrijven.
@@ -67,6 +67,8 @@ Het standaardschema: elk rolluik volgt dit, tenzij het een instelling overrulet 
 | Dicht niet vóór | – | de nacht begint nooit eerder dan dit tijdstip |
 | Dicht niet na | – | de nacht begint nooit later dan dit tijdstip. Wordt ook gebruikt in plaats van zonsondergang waar de zon niet ondergaat (pooldag of poolnacht); zonder deze instelling 21:00 |
 | Open-stand | 100 % | stand overdag (nooit hoger dan de maximale stand van het rolluik) |
+| Nachtstand | 0 % | stand tijdens de nachtfase; 0 = dicht. Is die boven 0 % (of de *Minimale stand*), dan sluit het rolluik eerst helemaal en gaat daarna naar die stand (zie [voorbeelden](#minimum-position)) |
+| Nacht-spleet | uit | aan: de nacht gaat naar de spleetstand in plaats van de *Nachtstand* |
 | Spleetstand (module-stand, niet gekalibreerd) | 20 % | de spleetstand voor rolluiken die niet gekalibreerd zijn; een gekalibreerd rolluik gebruikt zijn gemeten punt van loskomen (zie [Kalibreren](calibration.md#the-assistant)) |
 | Uitslapen tot | 12:00 | uitslapen eindigt uiterlijk op dit tijdstip. Uitslapen dat vandaag na dit tijdstip wordt ingeschakeld, geldt voor morgenochtend |
 | Na handbediening | pauze tot de volgende fase | *pauze tot de volgende fase*, *een tijd lang pauze* of *negeren* (zie [handbediening](how-it-works.md#manual-operation)) |
@@ -242,8 +244,11 @@ taal toont Engels.
 | Motorvermogensensor | gevonden op het apparaat van de cover | geeft aan wanneer de motor draait: gebruikt bij de kalibratie en om handmatige bewegingen direct te herkennen |
 | Looptijd | – | seconden van helemaal open tot helemaal dicht; gemeten door de kalibratie wanneer er geen motorvermogensensor is |
 | Maximale stand | 100 % | de automaat opent het rolluik nooit verder; met de hand kan dit wel. Onder 100 % sluit het rolluik bij storm (zie [voorbeelden](#maximum-position)) |
+| Minimale stand | 0 % | de automaat sluit het rolluik nooit verder; met de hand kan dit wel. Hoogstens de *Maximale stand* (zie [voorbeelden](#minimum-position)) |
+| Referentierit na | 4 bewegingen | na zoveel bewegingen zonder een eindpunt te raken gaat de volgende beweging eerst naar een eindpunt, zodat de positieschatting van de module niet afdrijft; 0 = nooit (zie [Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end)) |
 | Hittewering | aan | laat het rolluik zakken wanneer de zon op het raam schijnt en het warm is |
 | Hitteweringsstand | 30 % | stand tijdens hittewering; met de drie onderstaande kamervelden de laagste stand die wordt gebruikt |
+| Hitte: dicht betekent | Dicht | *Dicht* of *Spleet*: waar *Sluiten boven* en een *Hitteweringsstand* van 0 % het rolluik naartoe sturen |
 | Onderkant raam boven de vloer | – | cm (inches bij Amerikaanse eenheden); met *Raamhoogte* en *Zon de kamer in*: volgt de [hitteweringsstand de zon](how-it-works.md#heat-protection) |
 | Raamhoogte | die uit de kalibratie | cm (inches bij Amerikaanse eenheden); de hoogte van het glas |
 | Zon de kamer in | – | m (feet bij Amerikaanse eenheden); direct zonlicht mag zover over de vloer naar binnen schijnen |
@@ -256,9 +261,9 @@ taal toont Engels.
 | Gevel-lichtsensor | – | alleen bij de zonbron *Lichtsensoren*: een lichtsensor bij dit raam die voor dit rolluik bepaalt of het zonnig is |
 
 Het formulier weigert een cover die niet op een stand kan worden gezet, een cover die al een rolluikcontroller heeft, en
-een *Laagste zonshoogte* die niet onder de *Hoogste zonshoogte* ligt.
+een *Laagste zonshoogte* die niet onder de *Hoogste zonshoogte* ligt, en een *Minimale stand* boven de *Maximale stand*.
 
-**Instellingen die ook entiteiten zijn.** *Maximale stand*, *Hittewering*, *Hitteweringsstand*,
+**Instellingen die ook entiteiten zijn.** *Maximale stand*, *Minimale stand*, *Hittewering*, *Hitteweringsstand*,
 *Verblinding*, *Verblindingsstand* en *Verblinding vanaf* zijn ook entiteiten van het rolluik
 (zie [Entiteiten](entities.md#each-shutter)). De waarde in *Instellingen* is de beginwaarde van de entiteit. Zodra je
 de entiteit wijzigt (een dashboard, een automatisering), wordt de waarde van de entiteit behouden en wijzigt het formulier
@@ -360,6 +365,52 @@ door een plant op de vensterbank. Dan geldt:
 | een geopend deurcontact met *Buitensluitstand* 100 % | 100 %: veiligheid gaat voor |
 | een gekanteld raamcontact met *Ventilatiestand* 90 % | 80 %: comfort blijft binnen het maximum |
 | storm | 0 %: onder 100 % sluit het rolluik bij storm, omdat er geen veilig open eindpunt is |
+
+### Minimale stand, nachtstand en spleet in de hitte {#minimum-position}
+
+Drie manieren om te voorkomen dat een rolluik helemaal sluit. Home Assistant toont een cover alleen bij 0 % als
+*dicht*; een rolluik met een minimum is dus nooit *dicht* (zie de [FAQ](faq.md#never-closed)).
+
+**Minimale stand.** `cover.bedroom` heeft een *Minimale stand* van 25 %: er blijft een kier open voor wat licht en
+voor de kat op de vensterbank.
+
+| Wat om een stand vraagt | Resultaat |
+|---|---|
+| het schema, nacht (0 %) | 25 % |
+| *Sluiten boven* bereikt, of hittewering met 0 % | 25 % |
+| de ochtendspleet | 25 %: het minimum is de echte kier, in plaats van de spleet van de module |
+| hittewering, *Hitteweringsstand* 30 % | 30 %: het minimum begrenst alleen naar beneden |
+| een deurcontact met *Buitensluitstand* 100 % | 100 %: veiligheid gaat voor |
+| je sleept de kaart of drukt op sluiten van de cover | 0 %: met de hand kan het verder |
+| de actie `set_lock` met `force_closed` | 0 %: een expliciete opdracht |
+| storm | 0 % of 100 %: bij storm zijn alleen de eindpunten veilig, het minimum geldt niet |
+| vorst | niet bewogen |
+
+Bij een *Maximale stand* van 20 % en een *Minimale stand* van 25 % wint het maximum (20 %). Het formulier weigert die
+combinatie; het maximum via de entiteit onder het minimum zetten wordt geaccepteerd en geeft hetzelfde resultaat.
+
+**Nachtstand.** Het schema gaat 's nachts naar een stand in plaats van te sluiten: *Nachtstand* 25 % (of *Nacht-spleet*
+aan: naar de spleetstand, het percentage telt dan niet). Hittewering overdag mag het rolluik nog steeds helemaal
+sluiten. Wintermodus (*de hele dag dicht*) en *Sluiten onder* blijven dicht. Met een *Minimale stand* gaat de nacht
+naar de hoogste van de twee.
+
+| Instellingen | Nacht | Hittewering overdag |
+|---|---|---|
+| standaard | dicht | zoals ingesteld |
+| *Nachtstand* 25 % | eerst dicht, dan 25 % | zoals ingesteld, mag helemaal sluiten |
+| *Nacht-spleet* aan | eerst dicht, dan de spleet | zoals ingesteld |
+| *Minimale stand* 25 % | eerst dicht, dan 25 % | ook niet onder 25 % |
+
+*Eerst dicht:* als de nachtfase een rolluik naar een stand boven 0 % stuurt, sluit het eerst helemaal, wacht tot de
+cover is aangekomen en gaat dan naar de stand. Zo corrigeert de module elke nacht haar positieschatting aan het
+dichte eindpunt en kan de nachtstand de kalibratie niet laten afdrijven. Het kost alleen de afstand van de stand
+naar het eindpunt en terug. Het rolluik gaat direct naar de stand als een deur- of raamcontact het omhoog houdt
+(buitensluiting, ventilatie), als het er al staat, en bij vorst, een handmatige pauze of een vergrendeling.
+
+**Spleet in de hitte.** *Hitte: dicht betekent* = *Spleet* stuurt *Sluiten boven* en een *Hitteweringsstand* van 0 %
+naar de spleetstand (onderlat op de vensterbank, lamellen uit elkaar) in plaats van helemaal dicht. Een
+*Hitteweringsstand* boven 0 %, de koudegrens, wintermodus, de nacht en verblindingsbescherming veranderen niet. Met een
+*Minimale stand* boven 0 wordt de spleet het minimum.
 
 ### Beschaduwingsdiepte en kamergeometrie {#shading-depth-and-room-geometry}
 

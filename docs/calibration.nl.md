@@ -1,4 +1,4 @@
-<!-- source: 7494155d7d7f -->
+<!-- source: 116096637106 -->
 # Kalibreren {#calibration}
 
 ## Waarom {#why}
@@ -76,6 +76,29 @@ Waarden worden gecontroleerd bij *Opslaan*:
 | opening neemt af | in één richting mag de opening niet afnemen terwijl de modulestand stijgt |
 
 In minstens één richting zijn twee punten nodig; een richting met minder punten gebruikt de andere. Per richting mag de opening niet afnemen terwijl de modulestand stijgt. Na *Opslaan* zie je het resultaat (de modulestand voor 50 % en de aansluiting per richting); nogmaals *Opslaan* slaat het op.
+
+## Rolluiken die nooit een eindpunt halen {#never-reach-an-end}
+
+De module corrigeert haar positieschatting alleen aan een eindschakelaar, en de kalibratie koppelt echte standen aan
+module-standen: een fout in de schatting verplaatst het rolluik evenveel. Een rolluik dat elke dag een eindpunt bezoekt
+(dicht 's nachts, open overdag) blijft op de maat. Een *Minimale stand* en een *Maximale stand* samen kunnen beide
+bezoeken laten vervallen, bijvoorbeeld 25 % en 80 %. Hoe snel een module afdrijft hangt van de module af; dat is hier
+niet gemeten.
+
+De integratie telt daarom per rolluik de bewegingen zonder eindpunt (*Moves since an end* in de attributen van de sensor
+*Reden*). Na *Referentierit na* bewegingen (standaard 4, 0 = nooit) gaat de volgende beweging eerst naar een eindpunt
+en dan naar de stand:
+
+| Instellingen | Wat er gebeurt |
+|---|---|
+| minimum 0 %, maximum 100 % | niets: de nacht sluit elke dag helemaal, de teller begint dagelijks opnieuw |
+| minimum 25 %, maximum 100 % | nacht: eerst dicht, ochtend: helemaal open; elke dag beide eindpunten. Op een dag met veel hitteweringsbewegingen gaat de vijfde beweging eerst via het dichtstbijzijnde eindpunt |
+| minimum 25 %, maximum 80 % | elke nacht 80 → 0 → 25 % (eerst dicht), dus de teller begint dagelijks opnieuw; het open eindpunt wordt nooit gebruikt |
+| minimum 25 %, maximum 80 %, deurcontact open | het dichte eindpunt mag niet en het open eindpunt valt af: geen omweg tot de deur dicht is |
+
+Een cover zonder open- en sluitondersteuning krijgt dezelfde omweg met `set_cover_position` 0 of 100; dat bewijst niet
+dat de eindschakelaar is gehaald. Een cover die al meldt op het eindpunt te staan dat bezocht moet worden, wordt er niet
+nog eens heen gestuurd.
 
 ## Het model {#the-model}
 
