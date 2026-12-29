@@ -1,4 +1,4 @@
-// The shutter drawing: window, box, slats down to the real position. Drag the grip (or ↑/↓, Home, End, Enter) to
+// The shutter drawing: window, box, slats down to the real position (a venetian blind: separate, tilting slats). Drag the grip (or ↑/↓, Home, End, Enter) to
 // move it; the rest of the drawing leaves touches to the page, so scrolling over it on a phone moves nothing.
 
 import { LitElement, css, html, svg } from "lit";
@@ -23,6 +23,8 @@ export class ShutterDrawing extends LitElement {
     min: { type: Number },
     moving: { type: String },
     gaps: { type: Boolean },
+    venetian: { type: Boolean },
+    slats: { type: Number },
     scene: { attribute: false },
     animated: { type: Boolean },
     storm: { type: Boolean },
@@ -39,6 +41,9 @@ export class ShutterDrawing extends LitElement {
   moving: string | null = null;
   /** light between the slats: whenever the shutter is not fully closed (only then are they pressed together) */
   gaps = false;
+  /** a venetian blind (#131) and how far its slats are open (0 to 1) */
+  venetian = false;
+  slats = 0;
   /** the view through the window (#30); null: just the glass */
   scene: Scene | null = null;
   animated = false;
@@ -157,6 +162,21 @@ export class ShutterDrawing extends LitElement {
     this.dispatchEvent(new CustomEvent("set-position", { detail: { position: this._drag }, bubbles: true, composed: true }));
   }
 
+  /** The curtain of a shutter: pressed together when closed, with light between the slats otherwise. */
+  private shutterSlats() {
+    return svg`<rect class="slats ${this.gaps ? "open" : "closed"}" x="64" y="-170" width="156" height="406" fill=${this.gaps ? "url(#slats-open)" : "url(#slats)"}></rect>`;
+  }
+
+  /** A venetian blind: flat slats that overlap when closed and show their edge when open, on two ladder cords. */
+  private venetianSlats() {
+    const open = Math.max(0, Math.min(1, this.slats));
+    const height = 12 - 9 * open;
+    return svg`<g class="slats venetian" data-open=${open}>
+      ${Array.from({ length: 31 }, (_, i) => svg`<rect class="slat" x="65" y=${230 - 13 * i + (12 - height) / 2} width="154" height=${height} rx=${Math.min(2, height / 2)} fill="url(#slat)" stroke="var(--ssc-slat-line)" stroke-width="0.5"></rect>`)}
+      ${[92, 192].map((x) => svg`<line class="cord" x1=${x} x2=${x} y1="-170" y2="236" stroke="var(--ssc-bar)" stroke-width="1.5"></line>`)}
+    </g>`;
+  }
+
   render() {
     const p = this.position ?? 0;
     const barY = yForPosition(p, BAR);
@@ -203,7 +223,7 @@ export class ShutterDrawing extends LitElement {
       <rect x="220" y="40" width="6" height="206" fill="var(--ssc-slat-2)"></rect>
       <g clip-path="url(#opening)">
         <g class="curtain" style=${`transform: translateY(${shift}px)`}>
-          <rect class="slats ${this.gaps ? "open" : "closed"}" x="64" y="-170" width="156" height="406" fill=${this.gaps ? "url(#slats-open)" : "url(#slats)"}></rect>
+          ${this.venetian ? this.venetianSlats() : this.shutterSlats()}
           <rect class="bar" x="60" y="236" width="164" height="10" rx="3" fill="var(--ssc-bar)"></rect>
           ${handle
             ? svg`<g

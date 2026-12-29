@@ -177,6 +177,25 @@ describe("view model", () => {
   });
 });
 
+describe("venetian blind (#131)", () => {
+  const blind = (cover: Record<string, unknown>, reason: Record<string, unknown> = {}) =>
+    shutterModel(
+      fakeHass({
+        "cover.living": { entity_id: "", state: "open", attributes: { device_class: "blind", current_position: 30, ...cover }, last_updated: "" },
+        "sensor.living_reason": { entity_id: "", state: "sun", attributes: reason, last_updated: "" },
+      }),
+      LIVING,
+    );
+
+  it("takes the slats from the tilt position, else from the slat step", () => {
+    expect(blind({ current_tilt_position: 40 }).slats).toBe(0.4);
+    expect(blind({}, { slat_step: "done" }).slats).toBe(1);
+    expect(blind({}, { slat_step: "pending" }).slats).toBe(0);
+    expect(blind({}).venetian).toBe(true);
+    expect(shutterModel(fakeHass(), LIVING).venetian).toBe(false);
+  });
+});
+
 describe("languages (#119)", () => {
   it("maps region variants to a text set", () => {
     expect(languageKey("de-CH")).toBe("de");
