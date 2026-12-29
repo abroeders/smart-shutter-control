@@ -25,6 +25,7 @@ export const ZH_HANS: Record<string, string> = {
   no_device: "请选择一个卷帘或 Smart Shutter Control 的基础控制器。",
   not_found: "未找到设备",
   max: "最大",
+  min: "最小",
   position: "位置",
   device_id: "设备",
   language: "语言",

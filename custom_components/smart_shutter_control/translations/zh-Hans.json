@@ -150,6 +150,8 @@
           "close_earliest": "关闭不早于",
           "close_latest": "关闭不晚于",
           "open_position": "打开位置",
+          "night_position": "夜间位置",
+          "night_slit": "夜间缝隙",
           "slit_module": "缝隙（模块位置，未校准）",
           "sleep_in_until": "赖床至",
           "manual_mode": "手动操作后",
@@ -274,8 +276,11 @@
             "max_elevation": "最高太阳高度角",
             "room_temperature": "室温传感器",
             "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "参考行程间隔",
             "heat_protection": "防热保护",
             "shading_position": "防热保护位置",
+            "heat_closed": "高温：关闭是指",
             "window_sill": "窗台距地面高度",
             "window_height": "窗户高度",
             "sun_depth": "阳光入射室内深度",
@@ -297,7 +302,10 @@
             "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
             "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
             "max_position": "自动控制绝不会把卷帘开得更高；手动则可以。",
+            "min_position": "自动控制绝不会把卷帘关得更低；手动则可以。",
+            "reference_moves": "在没有到达端点的情况下移动这么多次后，下一次移动会先到端点，以免位置估计漂移。0 = 从不。",
             "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
+            "heat_closed": "“高于时关闭”和 0 % 的遮热位置会把卷帘送到哪里。",
             "window_sill": "玻璃下边缘距地面的高度。",
             "window_height": "玻璃高度。默认使用校准时的窗户高度。",
             "sun_depth": "防热和防眩光保护只会把卷帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
@@ -324,8 +332,11 @@
             "max_elevation": "最高太阳高度角",
             "room_temperature": "室温传感器",
             "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "参考行程间隔",
             "heat_protection": "防热保护",
             "shading_position": "防热保护位置",
+            "heat_closed": "高温：关闭是指",
             "window_sill": "窗台距地面高度",
             "window_height": "窗户高度",
             "sun_depth": "阳光入射室内深度",
@@ -347,7 +358,10 @@
             "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
             "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
             "max_position": "自动控制绝不会把卷帘开得更高；手动则可以。",
+            "min_position": "自动控制绝不会把卷帘关得更低；手动则可以。",
+            "reference_moves": "在没有到达端点的情况下移动这么多次后，下一次移动会先到端点，以免位置估计漂移。0 = 从不。",
             "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
+            "heat_closed": "“高于时关闭”和 0 % 的遮热位置会把卷帘送到哪里。",
             "window_sill": "玻璃下边缘距地面的高度。",
             "window_height": "玻璃高度。默认使用校准时的窗户高度。",
             "sun_depth": "防热和防眩光保护只会把卷帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
@@ -431,6 +445,8 @@
             "close_earliest": "关闭不早于",
             "close_latest": "关闭不晚于",
             "open_position": "打开位置",
+            "night_position": "夜间位置",
+            "night_slit": "夜间缝隙",
             "slit_module": "缝隙（模块位置，未校准）",
             "sleep_in_until": "赖床至",
             "manual_mode": "手动操作后",
@@ -454,6 +470,8 @@
             "close_earliest": "基础时间表：{base_close_earliest}",
             "close_latest": "基础时间表：{base_close_latest}",
             "open_position": "基础时间表：{base_open_position}",
+            "night_position": "基础时间表：{base_night_position}",
+            "night_slit": "基础时间表：{base_night_slit}",
             "slit_module": "基础时间表：{base_slit_module}",
             "sleep_in_until": "基础时间表：{base_sleep_in_until}",
             "manual_mode": "基础时间表：{base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "此窗帘无法设置位置。",
         "already_configured": "此窗帘已有卷帘控制器。",
         "elevation_order": "最高太阳高度角必须高于最低太阳高度角。",
+        "minimum_order": "最小位置不能高于最大位置。",
         "module_range": "模块位置必须在 1 到 99 % 之间。",
         "module_twice": "模块位置重复出现。",
         "opening_range": "开口必须在 0 到 100 % 之间。",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "最大位置"
+      },
+      "min_position": {
+        "name": "最小位置"
       },
       "shading_position": {
         "name": "防热保护位置"
@@ -774,6 +796,12 @@
         "inherit": "继承",
         "on": "开",
         "off": "关"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "关闭",
+        "slit": "缝隙"
       }
     },
     "manual_mode": {

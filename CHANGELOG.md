@@ -7,6 +7,11 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 ## [Unreleased]
 
 ### Added
+- *Minimum position* per shutter (also a number entity and a mark on the card): automatic control never closes
+  the shutter further; *Night position* and *Night slit* in the schedule; *Heat: closed means* (*Closed* or
+  *Slit*) for *Close above* and heat protection with 0 %; a *reference run* after a number of moves without
+  reaching an end, so the module's position estimate does not drift. The night phase closes fully first when it
+  goes to a position above 0 % (#127).
 - Documentation site in Dutch, German, French and Spanish as well as English, with a language switcher; the site follows the browser's
   language, and the links of the configuration pages open your language (#128).
 

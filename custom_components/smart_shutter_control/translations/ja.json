@@ -150,6 +150,8 @@
           "close_earliest": "閉じる最早時刻",
           "close_latest": "閉じる最遅時刻",
           "open_position": "開放位置",
+          "night_position": "夜間の位置",
+          "night_slit": "夜間のスリット",
           "slit_module": "スリット（モジュール位置、未キャリブレーション）",
           "sleep_in_until": "朝寝坊の終了時刻",
           "manual_mode": "手動操作の後",
@@ -274,8 +276,11 @@
             "max_elevation": "最高太陽高度",
             "room_temperature": "室温センサー",
             "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "基準動作の間隔",
             "heat_protection": "暑さ対策",
             "shading_position": "暑さ対策の位置",
+            "heat_closed": "暑さ：閉じるとは",
             "window_sill": "床から窓下端までの高さ",
             "window_height": "窓の高さ",
             "sun_depth": "室内への日差しの深さ",
@@ -297,7 +302,10 @@
             "min_elevation": "この高度より低いと、建物などによって太陽が遮られます。",
             "max_elevation": "この高度より高いと、庇などによって太陽が遮られます。",
             "max_position": "自動制御ではシャッターをこれ以上開けません。手動なら開けられます。",
+            "min_position": "自動制御ではシャッターをこれ以上閉じません。手動なら閉じられます。",
+            "reference_moves": "端に達しない移動がこの回数続くと、次の移動はまず端まで動き、位置の推定がずれないようにします。0 = なし。",
             "shading_position": "暑さ対策中の位置: 窓に日が当たり、晴れて暖かいとき。",
+            "heat_closed": "「次を超えたら閉じる」と遮熱位置 0 % がシャッターを動かす先です。",
             "window_sill": "ガラスの下端の床からの高さです。",
             "window_height": "ガラスの高さです。デフォルトはキャリブレーションの窓の高さです。",
             "sun_depth": "暑さ対策とまぶしさ対策は、直射日光をこの深さ以内に収めるのに必要な分だけシャッターを下げ、固定の暑さ対策位置やまぶしさ対策位置より下げることはありません。",
@@ -324,8 +332,11 @@
             "max_elevation": "最高太陽高度",
             "room_temperature": "室温センサー",
             "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "基準動作の間隔",
             "heat_protection": "暑さ対策",
             "shading_position": "暑さ対策の位置",
+            "heat_closed": "暑さ：閉じるとは",
             "window_sill": "床から窓下端までの高さ",
             "window_height": "窓の高さ",
             "sun_depth": "室内への日差しの深さ",
@@ -347,7 +358,10 @@
             "min_elevation": "この高度より低いと、建物などによって太陽が遮られます。",
             "max_elevation": "この高度より高いと、庇などによって太陽が遮られます。",
             "max_position": "自動制御ではシャッターをこれ以上開けません。手動なら開けられます。",
+            "min_position": "自動制御ではシャッターをこれ以上閉じません。手動なら閉じられます。",
+            "reference_moves": "端に達しない移動がこの回数続くと、次の移動はまず端まで動き、位置の推定がずれないようにします。0 = なし。",
             "shading_position": "暑さ対策中の位置: 窓に日が当たり、晴れて暖かいとき。",
+            "heat_closed": "「次を超えたら閉じる」と遮熱位置 0 % がシャッターを動かす先です。",
             "window_sill": "ガラスの下端の床からの高さです。",
             "window_height": "ガラスの高さです。デフォルトはキャリブレーションの窓の高さです。",
             "sun_depth": "暑さ対策とまぶしさ対策は、直射日光をこの深さ以内に収めるのに必要な分だけシャッターを下げ、固定の暑さ対策位置やまぶしさ対策位置より下げることはありません。",
@@ -431,6 +445,8 @@
             "close_earliest": "閉じる最早時刻",
             "close_latest": "閉じる最遅時刻",
             "open_position": "開放位置",
+            "night_position": "夜間の位置",
+            "night_slit": "夜間のスリット",
             "slit_module": "スリット（モジュール位置、未キャリブレーション）",
             "sleep_in_until": "朝寝坊の終了時刻",
             "manual_mode": "手動操作の後",
@@ -454,6 +470,8 @@
             "close_earliest": "ベーススケジュール: {base_close_earliest}",
             "close_latest": "ベーススケジュール: {base_close_latest}",
             "open_position": "ベーススケジュール: {base_open_position}",
+            "night_position": "ベーススケジュール: {base_night_position}",
+            "night_slit": "ベーススケジュール: {base_night_slit}",
             "slit_module": "ベーススケジュール: {base_slit_module}",
             "sleep_in_until": "ベーススケジュール: {base_sleep_in_until}",
             "manual_mode": "ベーススケジュール: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "このカバーには位置を設定できません。",
         "already_configured": "このカバーにはすでにシャッターコントローラーがあります。",
         "elevation_order": "最高太陽高度は最低太陽高度より高くなければなりません。",
+        "minimum_order": "最小位置は最大位置より大きくできません。",
         "module_range": "モジュール位置は 1～99 % の範囲でなければなりません。",
         "module_twice": "モジュール位置が重複しています。",
         "opening_range": "開き具合は 0～100 % の範囲でなければなりません。",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "最大位置"
+      },
+      "min_position": {
+        "name": "最小位置"
       },
       "shading_position": {
         "name": "暑さ対策の位置"
@@ -774,6 +796,12 @@
         "inherit": "継承",
         "on": "オン",
         "off": "オフ"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "閉",
+        "slit": "スリット"
       }
     },
     "manual_mode": {

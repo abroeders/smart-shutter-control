@@ -25,6 +25,7 @@ export const JA: Record<string, string> = {
   no_device: "シャッターまたは Smart Shutter Control のベースコントローラーを選択してください。",
   not_found: "デバイスが見つかりません",
   max: "最大",
+  min: "最小",
   position: "位置",
   device_id: "デバイス",
   language: "言語",

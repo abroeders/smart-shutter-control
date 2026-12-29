@@ -25,6 +25,7 @@ export const TH: Record<string, string> = {
   no_device: "เลือกม่านม้วนหรือตัวควบคุมหลักของ Smart Shutter Control",
   not_found: "ไม่พบอุปกรณ์",
   max: "สูงสุด",
+  min: "ต่ำสุด",
   position: "ตำแหน่ง",
   device_id: "อุปกรณ์",
   language: "ภาษา",

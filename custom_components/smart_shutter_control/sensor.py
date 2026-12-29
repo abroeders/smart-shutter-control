@@ -52,6 +52,9 @@ class ReasonSensor(ShutterEntity, SensorEntity):
         return {
             "target_position": self.controller.decision.position,
             "max_position": self.controller.max_position,
+            "min_position": self.controller.min_position,
+            "moves_since_end": self.controller.ends.count,
+            "reference_run": self.controller.detour is not None,
             "language": self.coordinator.language,
             "decision": self.controller.trace(),
         }

@@ -21,6 +21,7 @@ from .const import (
     CONF_GLARE_FROM,
     CONF_GLARE_POSITION,
     CONF_GLARE_PROTECTION,
+    CONF_HEAT_CLOSED,
     CONF_HEAT_OUTDOOR,
     CONF_HEAT_PROTECTION,
     CONF_HEAT_ROOM,
@@ -31,8 +32,10 @@ from .const import (
     CONF_MAX_ELEVATION,
     CONF_MAX_POSITION,
     CONF_MIN_ELEVATION,
+    CONF_MIN_POSITION,
     CONF_MOTOR_POWER,
     CONF_OPENED_CONTACT,
+    CONF_REFERENCE_MOVES,
     CONF_ROOM_TEMPERATURE,
     CONF_SCHEDULE,
     CONF_SHADING_POSITION,
@@ -78,8 +81,13 @@ SHUTTER = {
     vol.Optional(CONF_MOTOR_POWER): _sensor("power"),
     vol.Optional(CONF_TRAVEL_TIME): _number(5, 300, 0.5, "s"),
     vol.Required(CONF_MAX_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_MIN_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_REFERENCE_MOVES): _number(0, 20, 1),
     vol.Required(CONF_HEAT_PROTECTION): selector.BooleanSelector(),
     vol.Required(CONF_SHADING_POSITION): _number(0, 100, 5, "%"),
+    vol.Required(CONF_HEAT_CLOSED): selector.SelectSelector(
+        selector.SelectSelectorConfig(options=["closed", "slit"], translation_key="heat_closed")
+    ),
     vol.Optional(CONF_WINDOW_SILL): _number(0, 300, 1, "cm"),
     vol.Optional(CONF_WINDOW_HEIGHT): _number(10, 400, 1, "cm"),
     vol.Optional(CONF_SUN_DEPTH): _number(0, 10, 0.1, "m"),
@@ -128,6 +136,8 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
                 errors[CONF_COVER] = "already_configured"
         if user_input[CONF_MIN_ELEVATION] >= user_input[CONF_MAX_ELEVATION]:
             errors[CONF_MAX_ELEVATION] = "elevation_order"
+        if user_input[CONF_MIN_POSITION] > user_input[CONF_MAX_POSITION]:
+            errors[CONF_MIN_POSITION] = "minimum_order"
         return errors
 
     def _title(self, user_input: dict[str, Any]) -> str:

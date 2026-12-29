@@ -1,4 +1,4 @@
-<!-- source: 3cb8590db045 -->
+<!-- source: d619fc4b608c -->
 # Veelgestelde vragen en problemen {#faq-and-troubleshooting}
 
 ## Veelgestelde vragen {#faq}
@@ -44,6 +44,17 @@ De schakelaar *Uitslapen* houdt het rolluik dicht in de komende spleet- en dagfa
 
 **Waarom opent het rolluik niet helemaal?**
 Controleer de *Maximale stand* en de *Open-stand* van het schema. De automaat gaat nooit boven de maximale stand; met de hand kan dat wel.
+
+**Waarom toont het rolluik nooit *dicht*?** {#never-closed}
+Met een *Minimale stand* (of een *Nachtstand* boven 0 %, of *Nacht-spleet*) stopt het rolluik voor 0 %, en Home
+Assistant toont een cover alleen bij 0 % als *dicht*. Een automatisering die op *dicht* wacht, gaat nooit af; gebruik
+de stand, bijvoorbeeld *huidige stand is hoogstens 25*.
+
+**Waarom gaat het rolluik eerst helemaal omlaag en dan een stukje omhoog?**
+Dat is *eerst dicht*: als de nachtfase een rolluik naar een stand boven 0 % stuurt, sluit het eerst helemaal zodat de
+module haar positieschatting corrigeert, en gaat dan naar de stand. Na *Referentierit na* bewegingen zonder eindpunt
+gebeurt hetzelfde bij elke beweging. Zet *Referentierit na* op 0 om het tellen uit te zetten (de nacht blijft eerst
+sluiten). Zie [Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end).
 
 **Mijn rolluiken gingen op een grijze ochtend omlaag voor verblinding. Waarom?**
 In de eerste weken heeft de integratie het pv-vermogen bij heldere hemel nog niet voor elke stand van de zon geleerd (attribuut `learned_days` van de zonfactor ligt onder `learned_days_needed`) en gebruikt hij een globale curve op basis van het piekvermogen pv. Stel *Helling panelen* en *Richting panelen* van je panelen in (configureer de basiscontroller opnieuw) zodat die curve klopt; in het begin voorkomt een weerentiteit die bewolking meldt ook dat zon als fel wordt gezien. Heb je geen weerentiteit, voeg er dan een toe of verhoog *Verblinding vanaf* voor de eerste weken.

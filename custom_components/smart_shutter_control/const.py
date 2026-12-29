@@ -104,6 +104,9 @@ CONF_ROOM_TEMPERATURE = "room_temperature"
 CONF_TRAVEL_TIME = "travel_time"  # s from fully open to fully closed (#18)
 CONF_MOTOR_POWER = "motor_power"  # optional; found on the cover's device when left empty
 CONF_MAX_POSITION = "max_position"
+CONF_MIN_POSITION = "min_position"  # automatic control never closes further (#127)
+CONF_HEAT_CLOSED = "heat_closed"  # "closed" or "slit": where the heat rules send the shutter (#127)
+CONF_REFERENCE_MOVES = "reference_moves"  # moves without an end before a reference run; 0 = off (#127)
 CONF_CALIBRATION = "calibration"
 CONF_WINDOW_SILL = "window_sill"  # cm: the glass's lower edge above the floor (#55)
 CONF_WINDOW_HEIGHT = "window_height"  # cm: the height of the glass; else the calibration's
@@ -128,6 +131,9 @@ DEFAULT_SHUTTER = {
     CONF_MIN_ELEVATION: 0,
     CONF_MAX_ELEVATION: 90,
     CONF_MAX_POSITION: 100,
+    CONF_MIN_POSITION: 0,
+    CONF_HEAT_CLOSED: "closed",
+    CONF_REFERENCE_MOVES: 4,
     CONF_HEAT_PROTECTION: True,
     CONF_SHADING_POSITION: 30,
     CONF_GLARE_PROTECTION: False,

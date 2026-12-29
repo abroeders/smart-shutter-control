@@ -150,6 +150,8 @@
           "close_earliest": "Chiudi non prima di",
           "close_latest": "Chiudi non dopo",
           "open_position": "Posizione aperta",
+          "night_position": "Posizione notturna",
+          "night_slit": "Fessura notturna",
           "slit_module": "Fessura (posizione del modulo, non calibrata)",
           "sleep_in_until": "Dormire di più fino a",
           "manual_mode": "Dopo un'azione manuale",
@@ -274,8 +276,11 @@
             "max_elevation": "Elevazione massima del sole",
             "room_temperature": "Sensore di temperatura della stanza",
             "max_position": "Posizione massima",
+            "min_position": "Posizione minima",
+            "reference_moves": "Corsa di riferimento dopo",
             "heat_protection": "Protezione dal caldo",
             "shading_position": "Posizione di protezione dal caldo",
+            "heat_closed": "Caldo: chiuso significa",
             "window_sill": "Parte inferiore della finestra sopra il pavimento",
             "window_height": "Altezza della finestra",
             "sun_depth": "Sole nella stanza",
@@ -297,7 +302,10 @@
             "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
             "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
             "max_position": "Il controllo automatico non apre mai di più la tapparella; a mano si può.",
+            "min_position": "Il controllo automatico non chiude mai di più la tapparella; a mano si può.",
+            "reference_moves": "Dopo questo numero di movimenti senza raggiungere un fine corsa, il movimento successivo va prima a un fine corsa, così la stima della posizione non deriva. 0 = mai.",
             "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
+            "heat_closed": "Dove «Chiudi sopra» e una posizione di protezione dal caldo dello 0 % mandano la tapparella.",
             "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
             "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
             "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la tapparella solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
@@ -324,8 +332,11 @@
             "max_elevation": "Elevazione massima del sole",
             "room_temperature": "Sensore di temperatura della stanza",
             "max_position": "Posizione massima",
+            "min_position": "Posizione minima",
+            "reference_moves": "Corsa di riferimento dopo",
             "heat_protection": "Protezione dal caldo",
             "shading_position": "Posizione di protezione dal caldo",
+            "heat_closed": "Caldo: chiuso significa",
             "window_sill": "Parte inferiore della finestra sopra il pavimento",
             "window_height": "Altezza della finestra",
             "sun_depth": "Sole nella stanza",
@@ -347,7 +358,10 @@
             "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
             "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
             "max_position": "Il controllo automatico non apre mai di più la tapparella; a mano si può.",
+            "min_position": "Il controllo automatico non chiude mai di più la tapparella; a mano si può.",
+            "reference_moves": "Dopo questo numero di movimenti senza raggiungere un fine corsa, il movimento successivo va prima a un fine corsa, così la stima della posizione non deriva. 0 = mai.",
             "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
+            "heat_closed": "Dove «Chiudi sopra» e una posizione di protezione dal caldo dello 0 % mandano la tapparella.",
             "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
             "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
             "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la tapparella solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
@@ -431,6 +445,8 @@
             "close_earliest": "Chiudi non prima di",
             "close_latest": "Chiudi non dopo",
             "open_position": "Posizione aperta",
+            "night_position": "Posizione notturna",
+            "night_slit": "Fessura notturna",
             "slit_module": "Fessura (posizione del modulo, non calibrata)",
             "sleep_in_until": "Dormire di più fino a",
             "manual_mode": "Dopo un'azione manuale",
@@ -454,6 +470,8 @@
             "close_earliest": "Programma base: {base_close_earliest}",
             "close_latest": "Programma base: {base_close_latest}",
             "open_position": "Programma base: {base_open_position}",
+            "night_position": "Programma base: {base_night_position}",
+            "night_slit": "Programma base: {base_night_slit}",
             "slit_module": "Programma base: {base_slit_module}",
             "sleep_in_until": "Programma base: {base_sleep_in_until}",
             "manual_mode": "Programma base: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "Questa cover non può essere impostata su una posizione.",
         "already_configured": "Questa cover ha già un controller della tapparella.",
         "elevation_order": "L'elevazione massima del sole deve essere sopra la minima.",
+        "minimum_order": "La posizione minima non può essere superiore alla posizione massima.",
         "module_range": "Una posizione del modulo deve essere tra 1 e 99 %.",
         "module_twice": "Una posizione del modulo compare due volte.",
         "opening_range": "Un'apertura deve essere tra 0 e 100 %.",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "Posizione massima"
+      },
+      "min_position": {
+        "name": "Posizione minima"
       },
       "shading_position": {
         "name": "Posizione di protezione dal caldo"
@@ -774,6 +796,12 @@
         "inherit": "Eredita",
         "on": "Acceso",
         "off": "Spento"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "Chiusa",
+        "slit": "Fessura"
       }
     },
     "manual_mode": {

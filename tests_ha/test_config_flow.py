@@ -273,6 +273,7 @@ async def test_add_shutters_as_devices_under_the_base(hass: HomeAssistant, cover
         "lock",
         "manual_pause",
         "max_position",
+        "min_position",
         "next_action",
         "opening",
         "phase",

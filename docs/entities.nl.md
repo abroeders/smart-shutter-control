@@ -1,4 +1,4 @@
-<!-- source: 951f0b829b17 -->
+<!-- source: 749e4590359d -->
 # Entiteiten {#entities}
 
 Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home Assistant).
@@ -32,6 +32,7 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 | cover *Rolluik* | de werkelijke (gekalibreerde) stand; openen, sluiten, stoppen en stand instellen werken als een handbediening. *Openen*/*sluiten* terwijl het beweegt. Attributen `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (het entiteit-id van de cover die het beweegt) |
 | number *Opening raam* | de werkelijke opening in %; instellen beweegt het rolluik daarnaartoe (handmatig, negeert de maximale stand) |
 | number *Maximale stand* | de automaat opent het rolluik nooit verder |
+| number *Minimale stand* | de automaat sluit het rolluik nooit verder |
 | number *Hitteweringsstand* | stand tijdens hittewering |
 | number *Verblindingsstand* | stand tijdens verblinding |
 | number *Verblinding vanaf* | zonfactor (%) vanaf welke de zon als fel telt voor verblindingsbescherming |
@@ -43,7 +44,7 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 | select *Vergrendeling* | *Geen*, *Vasthouden*, *Geforceerd open* of *Geforceerd dicht*: toont de vergrendeling van het rolluik en stelt er een in zonder eindtijd; attribuut `until` (de eindtijd van een vergrendeling met een duur, anders leeg). Zie [Vergrendeling](how-it-works.md#locks) en de [actie](actions.md) |
 | button *Automaat hervatten* | beëindigt een handmatige pauze en een vergrendeling, en beweegt het rolluik naar de gewenste stand |
 | button *Zon is weg van het raam* | legt vast waar de zon nu het raam verlaat als een punt van zijn [horizon](how-it-works.md#sun-on-the-window) |
-| sensor *Reden* | waarom het rolluik staat waar het staat: geen actie, automatisch uit, automatische sturing gepauzeerd (alle rolluiken), handmatig, kalibreren, zon, schema, uitslapen, storm, vorst, hittegrens, koudegrens, winter, verblinding, vergrendeld, buitensluitbeveiliging, ventilatie. Attributen `target_position`, `max_position`, `language`, `decision` (wat elke regel voorstelde, zie [Hoe het werkt](how-it-works.md#rules-and-priorities)) |
+| sensor *Reden* | waarom het rolluik staat waar het staat: geen actie, automatisch uit, automatische sturing gepauzeerd (alle rolluiken), handmatig, kalibreren, zon, schema, uitslapen, storm, vorst, hittegrens, koudegrens, winter, verblinding, vergrendeld, buitensluitbeveiliging, ventilatie. Attributen `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (een referentierit loopt), `language`, `decision` (wat elke regel voorstelde, zie [Hoe het werkt](how-it-works.md#rules-and-priorities)) |
 | sensor *Volgende actie* | tijdstip van de volgende faseverandering; attributen `phase`, `position`, `following` (de twee erna), `overrides`, en met een lichtsensor `light_gate` (`off`, `waiting`, `passed`, `fallback`), `light_level` en `light_released` (de [daglichtgrens](configuration.md#daylight-gate)) |
 | sensor *Fase* | nacht, spleetstand, dag of schemer |
 | sensor *Stand* | dicht, spleetstand (spleten open, onderlat op de dorpel), deels open, open; attributen `opening`, `module_position` |
@@ -53,4 +54,4 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 
 Het besluitoverzicht (decision trace) bevat een regel *contacts* zolang een geopend of gekanteld contact een buitensluit- of ventilatiestand afdwingt, en zolang deze na het sluiten één minuut wordt vastgehouden.
 
-**Instellingen en entiteiten.** *Maximale stand*, *Hitteweringsstand*, *Verblindingsstand*, *Verblinding vanaf* en de schakelaars *Hittewering* en *Verblinding* beginnen met de waarde uit *Instellingen* van het rolluik (*Automatisch* begint aan). Nadat je de entiteit hebt gewijzigd, blijft die waarde behouden; het veld later aanpassen in *Instellingen* overschrijft deze niet. Voorbeeld: *Maximale stand* staat op 100 % in *Instellingen*; je stelt het getal in op 80 %; een latere wijziging in *Instellingen* naar 90 % laat het getal op 80 % staan. Stel het in op de entiteit.
+**Instellingen en entiteiten.** *Maximale stand*, *Minimale stand*, *Hitteweringsstand*, *Verblindingsstand*, *Verblinding vanaf* en de schakelaars *Hittewering* en *Verblinding* beginnen met de waarde uit *Instellingen* van het rolluik (*Automatisch* begint aan). Nadat je de entiteit hebt gewijzigd, blijft die waarde behouden; het veld later aanpassen in *Instellingen* overschrijft deze niet. Voorbeeld: *Maximale stand* staat op 100 % in *Instellingen*; je stelt het getal in op 80 %; een latere wijziging in *Instellingen* naar 90 % laat het getal op 80 % staan. Stel het in op de entiteit.

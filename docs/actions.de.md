@@ -15,7 +15,7 @@ ohne Dauer ein.
 | Feld | Erforderlich | Bedeutung |
 |---|---|---|
 | target | ja | ein oder mehrere Rollladengeräte der Integration (die Geräte der Rollläden, nicht der Basis-Controller) |
-| `mode` | ja | `none` beendet die Sperre; `hold`: die Steuerung bewegt den Rollladen nicht; `force_open`: ganz offen (100 %, auch über der *Maximale Position*); `force_closed`: ganz geschlossen (0 %) |
+| `mode` | ja | `none` beendet die Sperre; `hold`: die Steuerung bewegt den Rollladen nicht; `force_open`: ganz offen (100 %, auch über der *Maximale Position*); `force_closed`: ganz geschlossen (0 %, auch unter der *Minimalen Position*) |
 | `duration` | nein | wie lange die Sperre gilt. Ohne Angabe gilt die Sperre, bis sie beendet wird |
 
 Eine neue Sperre für einen gesperrten Rollladen ersetzt die alte. Ein Gerät, das kein Rollladen der Integration ist, gibt

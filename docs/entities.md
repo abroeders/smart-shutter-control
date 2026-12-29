@@ -31,6 +31,7 @@ Names follow the integration's *Language* setting (or Home Assistant's system la
 | cover *Shutter* | the real (calibrated) position; open, close, stop and set position act as a manual action. *Opening*/*closing* while it moves. Attributes `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (the entity id of the cover it moves) |
 | number *Opening* | the real opening in %; setting it moves the shutter there (manual, ignores the maximum position) |
 | number *Maximum position* | automatic control never opens the shutter further |
+| number *Minimum position* | automatic control never closes the shutter further |
 | number *Heat protection position* | position during heat protection |
 | number *Glare position* | position during glare protection |
 | number *Glare from* | sun factor (%) from which the sun counts as bright for glare protection |
@@ -42,7 +43,7 @@ Names follow the integration's *Language* setting (or Home Assistant's system la
 | select *Lock* | *None*, *Hold*, *Force open* or *Force closed*: shows the shutter's lock and sets one without an end time; attribute `until` (the end time of a lock set with a duration, otherwise empty). See [Locks](how-it-works.md#locks) and the [action](actions.md) |
 | button *Resume automatic control* | ends a manual pause and a lock, and moves the shutter to the wanted position |
 | button *Sun has left the window* | records where the sun leaves the window now as a point of its [horizon](how-it-works.md#sun-on-the-window) |
-| sensor *Reason* | why the shutter is where it is: idle, automatic control off, automatic control paused (all shutters), manual, calibrating, sun, schedule, sleep in, storm, frost, heat limit, cold limit, winter, glare, locked, lockout, ventilation. Attributes `target_position`, `max_position`, `language`, `decision` (what every rule said, see [How it works](how-it-works.md#rules-and-priorities)) |
+| sensor *Reason* | why the shutter is where it is: idle, automatic control off, automatic control paused (all shutters), manual, calibrating, sun, schedule, sleep in, storm, frost, heat limit, cold limit, winter, glare, locked, lockout, ventilation. Attributes `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (a reference run is going on), `language`, `decision` (what every rule said, see [How it works](how-it-works.md#rules-and-priorities)) |
 | sensor *Next action* | time of the next phase change; attributes `phase`, `position`, `following` (the two after it), `overrides`, and with a light sensor `light_gate` (`off`, `waiting`, `passed`, `fallback`), `light_level` and `light_released` (the [daylight gate](configuration.md#daylight-gate)) |
 | sensor *Phase* | night, slit, day or dusk |
 | sensor *State* | closed, slit (gaps open, bar on the sill), partly open, open; attributes `opening`, `module_position` |
@@ -53,7 +54,7 @@ Names follow the integration's *Language* setting (or Home Assistant's system la
 The decision trace includes a *contacts* line while an opened or tilted contact applies a lockout or
 ventilation floor, and while it is holding for one minute after closing.
 
-**Settings and entities.** *Maximum position*, *Heat protection position*, *Glare position*, *Glare from* and the
+**Settings and entities.** *Maximum position*, *Minimum position*, *Heat protection position*, *Glare position*, *Glare from* and the
 switches *Heat protection* and *Glare protection* start with the value from the shutter's *Settings*
 (*Automatic control* starts on). After you change the entity, its value is kept; changing the field in *Settings* later
 does not overwrite it. Example: *Maximum position* is 100 % in *Settings*; you set the number to 80 %; a later

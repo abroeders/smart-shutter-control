@@ -107,6 +107,28 @@ At least one direction needs two points; a direction with fewer uses the other o
 opening may not fall while the module position rises. After *Submit* you see the result (the module position
 for 50 % and the fit per direction); *Submit* again saves it.
 
+## Shutters that never reach an end
+
+The module corrects its position estimate only at a limit switch, and the calibration maps real positions to
+module positions: an error in the estimate moves the shutter by the same amount. A shutter that visits an end
+every day (closed at night, open by day) stays in step. A *Minimum position* and a *Maximum position* together
+can remove both visits, for example 25 % and 80 %. How fast a module drifts depends on the module; it is not
+measured here.
+
+The integration therefore counts the moves without an end per shutter (*Moves since an end* in the attributes of
+the sensor *Reason*). After *Reference run after* moves (4 by default, 0 = never) the next move first goes to an
+end and then to its position:
+
+| Settings | What happens |
+|---|---|
+| minimum 0 %, maximum 100 % | nothing: the night closes fully every day, the count restarts daily |
+| minimum 25 %, maximum 100 % | night: closed first, morning: fully open; both ends every day. On a day with many heat protection moves the fifth move first goes via the nearest end |
+| minimum 25 %, maximum 80 % | every night 80 → 0 → 25 % (closed first), so the count restarts daily; the open end is never used |
+| minimum 25 %, maximum 80 %, door contact open | the closed end is not allowed and the open end is excluded: no detour until the door is closed |
+
+A cover without open and close support gets the same detour with `set_cover_position` 0 or 100; that cannot
+prove the limit switch was reached. A cover that already reports the end it should visit is not sent there again.
+
 ## The model
 
 Per direction the real opening `o` follows from the module position `m` as a clipped quadratic,

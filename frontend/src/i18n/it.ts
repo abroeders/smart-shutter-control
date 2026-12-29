@@ -25,6 +25,7 @@ export const IT: Record<string, string> = {
   no_device: "Scegli una tapparella o un controller base di Smart Shutter Control.",
   not_found: "Dispositivo non trovato",
   max: "max",
+  min: "min",
   position: "Posizione",
   device_id: "Dispositivo",
   language: "Lingua",

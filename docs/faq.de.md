@@ -45,6 +45,17 @@ Der Schalter *Ausschlafen* hält den Rollladen in den kommenden Phasen Spalt und
 **Warum öffnet der Rollladen nicht ganz?**
 Überprüfe die *Maximale Position* und die *Offen-Position* des Zeitplans. Die automatische Steuerung fährt nie über die maximale Position hinaus; von Hand ist das möglich.
 
+**Warum zeigt der Rollladen nie *geschlossen* an?**
+Mit einer *Minimalen Position* (oder einer *Nachtposition* über 0 % oder *Nacht-Spalt*) hält der Rollladen vor 0 %,
+und Home Assistant zeigt eine Abdeckung nur bei 0 % als *geschlossen* an. Eine Automation, die auf *geschlossen*
+wartet, löst nie aus; nutzen Sie stattdessen die Position, zum Beispiel *aktuelle Position höchstens 25*.
+
+**Warum fährt der Rollladen zuerst ganz herunter und dann ein Stück hoch?**
+Das ist *zuerst ganz zu*: Schickt die Nachtphase den Rollladen auf eine Position über 0 %, schließt er zuerst ganz,
+damit das Modul seine Positionsschätzung korrigiert. Nach *Referenzfahrt nach* Fahrten ohne Endpunkt passiert
+dasselbe bei jeder Fahrt. Mit 0 wird das Zählen abgeschaltet (nachts wird weiterhin zuerst geschlossen). Siehe
+[Rollläden, die nie einen Endpunkt erreichen](calibration.md#shutters-that-never-reach-an-end).
+
 **Meine Rollläden sind an einem grauen Morgen wegen Blendschutz heruntergefahren. Warum?**
 In den ersten Wochen hat die Integration die PV-Leistung bei klarem Himmel noch nicht für jeden Sonnenstand gelernt (Attribut `learned_days` des Sonnenfaktors liegt unter `learned_days_needed`) und verwendet eine grobe Kurve anhand der PV-Spitzenleistung. Stelle *Modulneigung* und *Modulausrichtung* deiner Module ein (Basis-Controller neu konfigurieren), damit diese Kurve passt; anfangs verhindert eine Wetter-Entität, die Bewölkung meldet, ebenfalls die Annahme greller Sonne. Wenn keine Wetter-Entität vorhanden ist, füge eine hinzu oder erhöhe *Blendschutz ab* für die ersten Wochen.
 

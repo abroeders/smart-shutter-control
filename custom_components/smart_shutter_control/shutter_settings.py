@@ -14,6 +14,7 @@ from .const import (
     CONF_GLARE_FROM,
     CONF_GLARE_POSITION,
     CONF_GLARE_PROTECTION,
+    CONF_HEAT_CLOSED,
     CONF_HEAT_OUTDOOR,
     CONF_HEAT_PROTECTION,
     CONF_HEAT_ROOM,
@@ -23,8 +24,10 @@ from .const import (
     CONF_MAX_ELEVATION,
     CONF_MAX_POSITION,
     CONF_MIN_ELEVATION,
+    CONF_MIN_POSITION,
     CONF_MOTOR_POWER,
     CONF_OPENED_CONTACT,
+    CONF_REFERENCE_MOVES,
     CONF_ROOM_TEMPERATURE,
     CONF_SCHEDULE,
     CONF_SHADING_POSITION,
@@ -52,6 +55,7 @@ class ShutterSettings:
 
     config: ShutterConfig
     max_position: int
+    min_position: int
     heat_protection: bool
     shading_position: int
     glare_protection: bool
@@ -59,6 +63,8 @@ class ShutterSettings:
     glare_from: int  # % of the clear-sky value
     lockout_position: int
     ventilation_position: int | None = None
+    heat_closed: str = "closed"  # "slit": the heat rules send the shutter to the slit (#127)
+    reference_moves: int = 4  # moves without an end before the next move goes to an end first; 0 = off
     opened_contact: str | None = None
     tilted_contact: str | None = None
     facade_light: str | None = None
@@ -76,6 +82,9 @@ class ShutterSettings:
         return cls(
             config=shutter_config(values),
             max_position=int(values[CONF_MAX_POSITION]),
+            min_position=int(values[CONF_MIN_POSITION]),
+            heat_closed=str(values[CONF_HEAT_CLOSED]),
+            reference_moves=int(values[CONF_REFERENCE_MOVES]),
             heat_protection=bool(values[CONF_HEAT_PROTECTION]),
             shading_position=int(values[CONF_SHADING_POSITION]),
             glare_protection=bool(values[CONF_GLARE_PROTECTION]),

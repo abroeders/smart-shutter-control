@@ -150,6 +150,8 @@
           "close_earliest": "Schließen nicht vor",
           "close_latest": "Schließen nicht nach",
           "open_position": "Offen-Position",
+          "night_position": "Nachtposition",
+          "night_slit": "Nacht-Spalt",
           "slit_module": "Spalt (Modulposition, unkalibriert)",
           "sleep_in_until": "Ausschlafen bis",
           "manual_mode": "Nach einer manuellen Aktion",
@@ -274,8 +276,11 @@
             "max_elevation": "Höchster Sonnenstand",
             "room_temperature": "Raumtemperatursensor",
             "max_position": "Maximale Position",
+            "min_position": "Minimale Position",
+            "reference_moves": "Referenzfahrt nach",
             "heat_protection": "Hitzeschutz",
             "shading_position": "Hitzeschutzposition",
+            "heat_closed": "Hitze: geschlossen bedeutet",
             "window_sill": "Fensterunterkante über dem Boden",
             "window_height": "Fensterhöhe",
             "sun_depth": "Sonne in den Raum",
@@ -297,7 +302,10 @@
             "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
             "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
             "max_position": "Die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es.",
+            "min_position": "Die automatische Steuerung schließt den Rollladen nie weiter; von Hand geht es.",
+            "reference_moves": "Nach so vielen Fahrten ohne Endlage fährt die nächste Fahrt zuerst in eine Endlage, damit die Positionsschätzung nicht abdriftet. 0 = nie.",
             "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
+            "heat_closed": "Wohin „Schließen über“ und eine Hitzeschutzposition von 0 % den Rollladen fahren.",
             "window_sill": "Die Unterkante des Glases über dem Boden.",
             "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
             "sun_depth": "Hitze- und Blendschutz senken den Rollladen nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
@@ -324,8 +332,11 @@
             "max_elevation": "Höchster Sonnenstand",
             "room_temperature": "Raumtemperatursensor",
             "max_position": "Maximale Position",
+            "min_position": "Minimale Position",
+            "reference_moves": "Referenzfahrt nach",
             "heat_protection": "Hitzeschutz",
             "shading_position": "Hitzeschutzposition",
+            "heat_closed": "Hitze: geschlossen bedeutet",
             "window_sill": "Fensterunterkante über dem Boden",
             "window_height": "Fensterhöhe",
             "sun_depth": "Sonne in den Raum",
@@ -347,7 +358,10 @@
             "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
             "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
             "max_position": "Die automatische Steuerung öffnet den Rollladen nie weiter; von Hand geht es.",
+            "min_position": "Die automatische Steuerung schließt den Rollladen nie weiter; von Hand geht es.",
+            "reference_moves": "Nach so vielen Fahrten ohne Endlage fährt die nächste Fahrt zuerst in eine Endlage, damit die Positionsschätzung nicht abdriftet. 0 = nie.",
             "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
+            "heat_closed": "Wohin „Schließen über“ und eine Hitzeschutzposition von 0 % den Rollladen fahren.",
             "window_sill": "Die Unterkante des Glases über dem Boden.",
             "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
             "sun_depth": "Hitze- und Blendschutz senken den Rollladen nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
@@ -431,6 +445,8 @@
             "close_earliest": "Schließen nicht vor",
             "close_latest": "Schließen nicht nach",
             "open_position": "Offen-Position",
+            "night_position": "Nachtposition",
+            "night_slit": "Nacht-Spalt",
             "slit_module": "Spalt (Modulposition, unkalibriert)",
             "sleep_in_until": "Ausschlafen bis",
             "manual_mode": "Nach einer manuellen Aktion",
@@ -454,6 +470,8 @@
             "close_earliest": "Basis-Zeitplan: {base_close_earliest}",
             "close_latest": "Basis-Zeitplan: {base_close_latest}",
             "open_position": "Basis-Zeitplan: {base_open_position}",
+            "night_position": "Basis-Zeitplan: {base_night_position}",
+            "night_slit": "Basis-Zeitplan: {base_night_slit}",
             "slit_module": "Basis-Zeitplan: {base_slit_module}",
             "sleep_in_until": "Basis-Zeitplan: {base_sleep_in_until}",
             "manual_mode": "Basis-Zeitplan: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "Dieses Cover kann nicht auf eine Position gestellt werden.",
         "already_configured": "Dieses Cover hat bereits einen Rollladen-Controller.",
         "elevation_order": "Der höchste Sonnenstand muss über dem niedrigsten liegen.",
+        "minimum_order": "Die minimale Position darf nicht über der maximalen Position liegen.",
         "module_range": "Eine Modulposition muss zwischen 1 und 99 % liegen.",
         "module_twice": "Eine Modulposition kommt doppelt vor.",
         "opening_range": "Eine Öffnung muss zwischen 0 und 100 % liegen.",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "Maximale Position"
+      },
+      "min_position": {
+        "name": "Minimale Position"
       },
       "shading_position": {
         "name": "Hitzeschutzposition"
@@ -774,6 +796,12 @@
         "inherit": "Erben",
         "on": "An",
         "off": "Aus"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "Geschlossen",
+        "slit": "Spalt"
       }
     },
     "manual_mode": {

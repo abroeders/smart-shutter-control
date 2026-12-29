@@ -150,6 +150,8 @@
           "close_earliest": "Fechar não antes de",
           "close_latest": "Fechar não depois de",
           "open_position": "Posição aberta",
+          "night_position": "Posição noturna",
+          "night_slit": "Fresta noturna",
           "slit_module": "Fresta (posição do módulo, não calibrada)",
           "sleep_in_until": "Dormir até mais tarde até",
           "manual_mode": "Após uma ação manual",
@@ -274,8 +276,11 @@
             "max_elevation": "Elevação máxima do sol",
             "room_temperature": "Sensor de temperatura da divisão",
             "max_position": "Posição máxima",
+            "min_position": "Posição mínima",
+            "reference_moves": "Percurso de referência após",
             "heat_protection": "Proteção contra o calor",
             "shading_position": "Posição de proteção contra o calor",
+            "heat_closed": "Calor: fechado significa",
             "window_sill": "Parte inferior da janela acima do chão",
             "window_height": "Altura da janela",
             "sun_depth": "Sol dentro da divisão",
@@ -297,7 +302,10 @@
             "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
             "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
             "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
+            "min_position": "O controlo automático nunca fecha mais o estore; à mão é possível.",
+            "reference_moves": "Após este número de movimentos sem chegar a um extremo, o movimento seguinte vai primeiro a um extremo, para que a estimativa de posição não derive. 0 = nunca.",
             "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
+            "heat_closed": "Para onde «Fechar acima de» e uma posição de proteção contra o calor de 0 % enviam o estore.",
             "window_sill": "A margem inferior do vidro acima do chão.",
             "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
             "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
@@ -324,8 +332,11 @@
             "max_elevation": "Elevação máxima do sol",
             "room_temperature": "Sensor de temperatura da divisão",
             "max_position": "Posição máxima",
+            "min_position": "Posição mínima",
+            "reference_moves": "Percurso de referência após",
             "heat_protection": "Proteção contra o calor",
             "shading_position": "Posição de proteção contra o calor",
+            "heat_closed": "Calor: fechado significa",
             "window_sill": "Parte inferior da janela acima do chão",
             "window_height": "Altura da janela",
             "sun_depth": "Sol dentro da divisão",
@@ -347,7 +358,10 @@
             "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
             "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
             "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
+            "min_position": "O controlo automático nunca fecha mais o estore; à mão é possível.",
+            "reference_moves": "Após este número de movimentos sem chegar a um extremo, o movimento seguinte vai primeiro a um extremo, para que a estimativa de posição não derive. 0 = nunca.",
             "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
+            "heat_closed": "Para onde «Fechar acima de» e uma posição de proteção contra o calor de 0 % enviam o estore.",
             "window_sill": "A margem inferior do vidro acima do chão.",
             "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
             "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
@@ -431,6 +445,8 @@
             "close_earliest": "Fechar não antes de",
             "close_latest": "Fechar não depois de",
             "open_position": "Posição aberta",
+            "night_position": "Posição noturna",
+            "night_slit": "Fresta noturna",
             "slit_module": "Fresta (posição do módulo, não calibrada)",
             "sleep_in_until": "Dormir até mais tarde até",
             "manual_mode": "Após uma ação manual",
@@ -454,6 +470,8 @@
             "close_earliest": "Horário base: {base_close_earliest}",
             "close_latest": "Horário base: {base_close_latest}",
             "open_position": "Horário base: {base_open_position}",
+            "night_position": "Horário base: {base_night_position}",
+            "night_slit": "Horário base: {base_night_slit}",
             "slit_module": "Horário base: {base_slit_module}",
             "sleep_in_until": "Horário base: {base_sleep_in_until}",
             "manual_mode": "Horário base: {base_manual_mode}",
@@ -547,6 +565,7 @@
         "no_position": "Esta cover não pode ser definida para uma posição.",
         "already_configured": "Esta cover já tem um controlador de estore.",
         "elevation_order": "A elevação máxima do sol tem de estar acima da mínima.",
+        "minimum_order": "A posição mínima não pode estar acima da posição máxima.",
         "module_range": "Uma posição do módulo tem de estar entre 1 e 99 %.",
         "module_twice": "Uma posição do módulo aparece duas vezes.",
         "opening_range": "Uma abertura tem de estar entre 0 e 100 %.",
@@ -605,6 +624,9 @@
     "number": {
       "max_position": {
         "name": "Posição máxima"
+      },
+      "min_position": {
+        "name": "Posição mínima"
       },
       "shading_position": {
         "name": "Posição de proteção contra o calor"
@@ -774,6 +796,12 @@
         "inherit": "Herdar",
         "on": "Ligado",
         "off": "Desligado"
+      }
+    },
+    "heat_closed": {
+      "options": {
+        "closed": "Fechado",
+        "slit": "Fresta"
       }
     },
     "manual_mode": {

@@ -77,6 +77,29 @@ Werte werden beim *Absenden* geprüft:
 
 Mindestens eine Richtung benötigt zwei Punkte; eine Richtung mit weniger Punkten verwendet die andere. Pro Richtung darf die Öffnung nicht sinken, während die Modulposition steigt. Nach dem *Absenden* siehst du das Ergebnis (die Modulposition für 50 % und die Anpassung pro Richtung); ein erneutes *Absenden* speichert die Kalibrierung.
 
+## Rollläden, die nie einen Endpunkt erreichen {#shutters-that-never-reach-an-end}
+
+Das Modul korrigiert seine Positionsschätzung nur an einem Endschalter, und die Kalibrierung bildet reale
+Positionen auf Modulpositionen ab: Ein Fehler in der Schätzung verschiebt den Rollladen um denselben Betrag. Ein
+Rollladen, der jeden Tag einen Endpunkt anfährt (nachts geschlossen, tagsüber offen), bleibt genau. Eine *Minimale
+Position* und eine *Maximale Position* zusammen können beide Besuche verhindern, zum Beispiel 25 % und 80 %. Wie
+schnell ein Modul abweicht, hängt vom Modul ab; das wird hier nicht gemessen.
+
+Die Integration zählt deshalb pro Rollladen die Fahrten ohne Endpunkt (`moves_since_end` in den Attributen des
+Sensors *Grund*). Nach *Referenzfahrt nach* Fahrten (Standard 4, 0 = nie) fährt die nächste Fahrt zuerst zu einem
+Endpunkt und dann an ihre Position:
+
+| Einstellungen | Was passiert |
+|---|---|
+| Minimum 0 %, Maximum 100 % | nichts: nachts wird jeden Tag ganz geschlossen, die Zählung beginnt täglich neu |
+| Minimum 25 %, Maximum 100 % | nachts zuerst ganz zu, morgens ganz offen; jeden Tag beide Endpunkte. An einem Tag mit vielen Hitzeschutzfahrten geht die fünfte Fahrt zuerst über den nächsten Endpunkt |
+| Minimum 25 %, Maximum 80 % | jede Nacht 80 → 0 → 25 % (zuerst ganz zu), die Zählung beginnt also täglich neu; der offene Endpunkt wird nie benutzt |
+| Minimum 25 %, Maximum 80 %, Türkontakt offen | der geschlossene Endpunkt ist nicht erlaubt und der offene ist ausgeschlossen: kein Umweg, bis die Tür zu ist |
+
+Eine Abdeckung ohne Öffnen und Schließen macht denselben Umweg mit `set_cover_position` 0 oder 100; das kann
+nicht belegen, dass der Endschalter erreicht wurde. Eine Abdeckung, die schon den anzufahrenden Endpunkt meldet,
+wird nicht erneut dorthin geschickt.
+
 ## Das Modell {#the-model}
 
 Pro Richtung ergibt sich die tatsächliche Öffnung `o` aus der Modulposition `m` als begrenzte quadratische Funktion, `o = a·m + b·m² − c`, angepasst an deine Punkte (die Rolle wächst mit jeder Umdrehung linear; `c` ist der Spaltenbereich). Wenn dies nicht innerhalb von 3 % des Fensters passt, wird stattdessen eine glatte monotone Kurve durch die Punkte verwendet. Der Sensor *Kalibrierung* zeigt das Modell und die Anpassung pro Richtung an.

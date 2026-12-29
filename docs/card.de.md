@@ -29,6 +29,10 @@ Um die Karte in YAML zu verwenden, kopiere das *Gerät* des Rollladens aus der A
 | ![Sommer](images/card-view-summer.png) | ![Sturm](images/card-view-storm.png) | ![Nacht](images/card-view-night.png) | ![Schnee](images/card-view-snow.png) |
 
 - **Maximale Position:** eine orangefarbene Markierung links am Fenster, wenn sie unter 100 % liegt.
+- **Minimale Position:** eine orangefarbene Markierung links am Fenster, wenn sie über 0 % liegt.
+
+    ![Die minimale Position](images/card-minimum.png)
+
 - **Tasten:** Auf, Stopp, Zu.
 - **Status:** Position, warum der Rollladen dort steht, wo er steht (Sonne, Zeitplan, Ausschlafen, manuell bis …, Sturm, Frost, Winter, Tür offen, Fenster gekippt) und die nächsten beiden Aktionen des Zeitplans. **Warum?** klappt auf, was jede Regel vorschlug, wobei die entscheidende Regel fett gedruckt ist: *Blendschutz: höchstens 40 % (Sonnenfaktor 100 % ≥ 55 %)*, *Hitzeschutz: nicht warm (9,5 °C < 22 °C)* (Temperaturen in deinem Einheitensystem, z. B. *49.1 °F < 71.6 °F*), *Fenster- und Türkontakte: mindestens 100 % (offen)*.
 - **Schalter und Tasten:** *Automatisch* und *Ausschlafen*; *Fortsetzen* während einer manuellen Pause; *Die Sonne hat das Fenster verlassen*, solange die Sonne den Rollladen durch Hitze- oder Blendschutz abgesenkt hat (erfasst einen Punkt des Fensterhorizonts).

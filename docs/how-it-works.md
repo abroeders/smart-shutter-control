@@ -66,6 +66,8 @@ has *Maximum position* 100 %, *Heat protection position* 30 %, *Glare position* 
 | Day, no sun, 15 °C, sleep-in active | sleep-in 0 % | 0 % until the sleep-in time | sleep-in |
 | Day, heat cap 30 %, *Maximum position* 80 % | heat cap 30 %; the maximum only limits upward | 30 % | heat protection |
 | Day wants 100 %, *Maximum position* 80 % | schedule 100 % | 80 % | schedule |
+| Night, *Minimum position* 25 % | schedule 0 % | 25 %, after closing fully first | schedule |
+| *Close above* reached, *Heat: closed means* = *Slit* | temperature limit (final), slit | the slit | heat limit |
 | Door open, *Lockout position* 100 %, heat cap 30 % | floor after the rules | 100 % | lockout |
 | Window tilted, *Ventilation position* 50 %, heat cap 30 % | floor after the rules raises 30 → 50 | 50 % | ventilation |
 
@@ -75,7 +77,7 @@ moves. A cap only lowers: a shutter already at 20 % is not raised to 30 % by hea
 ```mermaid
 flowchart LR
   I["inputs: time, sun, PV or lux, temperatures, wind"] --> R["rules by priority"]
-  R --> L["maximum position"]
+  R --> L["minimum and maximum position"]
   L --> C["calibration: real → module position"]
   C --> M["cover.set_cover_position, only when the target changes;<br/>fully open/closed by cover.open_cover / close_cover"]
 ```
@@ -113,6 +115,21 @@ stateDiagram-v2
 
 Once released, a change stays released for that day: the light level is no longer looked at. Without a light
 sensor, with an unreadable sensor at the latest time, or with the gate off, the schedule runs as it always did.
+
+### Night position and reference run
+
+The night phase goes to *Night position* (0 % = closed), the slit with *Night slit*, or the *Minimum position* when
+that is higher. Above 0 % the shutter first closes fully (*closed first*), so the module corrects its position
+estimate every night.
+
+A module runs intermediate positions on its own travel-time estimate and corrects it only at an end. The
+integration counts the position commands since the shutter last reached an end (also by hand, or by the
+module's own buttons). After *Reference run after* moves (4 by default), the next automatic move first goes to
+an end and then to its position. The end is the one with the shortest route; the open end is left out below a
+*Maximum position* of 100 % (something may block the shutter), the closed end while a door or tilted-window
+contact holds it up. Not during frost, a manual pause, a lock `hold` or the calibration; a storm goes to an end
+anyway. The card's sensor *Reason* shows `reference_run` while one is going on. See
+[Shutters that never reach an end](calibration.md#shutters-that-never-reach-an-end).
 
 ## Sun on the window
 

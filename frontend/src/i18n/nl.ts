@@ -25,6 +25,7 @@ export const NL: Record<string, string> = {
   no_device: "Kies een rolluik of een basiscontroller van Smart Shutter Control.",
   not_found: "Apparaat niet gevonden",
   max: "max",
+  min: "min",
   position: "Stand",
   device_id: "Apparaat",
   language: "Taal",
