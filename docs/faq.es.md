@@ -89,6 +89,7 @@ No. Las páginas de luz del día solo ofrecen sus ajustes con un sensor de luz, 
 | La protección contra el calor nunca actúa | sensor binario *Sol en la ventana* (orientación de la ventana, elevaciones); sensor *Factor solar*; los límites de calor |
 | Faltan festivos | *Configurar → Festivos*: elige el calendario, el segundo paso enumera sus días. Un calendario que cargue tarde se lee de nuevo en cuanto está disponible |
 | La calibración se detiene antes de tiempo o espera mucho | configura o comprueba el *Sensor de potencia del motor* (debe marcar unos 0 W en reposo), o mide el *Tiempo de recorrido* |
+| La persiana se queda en *abriendo* o *cerrando* | el *Sensor de potencia del motor* se ha quedado por encima de 5 W (se perdió el aviso de 0 W). Deja de contar cuando no ha informado durante tiempo de recorrido × 1,5 + 30 s (180 s sin tiempo de recorrido), como mucho un minuto después. Ejemplo: tiempo de recorrido de 40 s, es decir, 90 s tras el último informe |
 | La tarjeta no aparece en el selector de tarjetas | recarga el navegador (tras una actualización la tarjeta antigua puede quedar en caché) |
 | El formulario de ajustes rechaza un valor | el mensaje indica cuál: una dirección debe ser 0–360°, la elevación mínima del sol inferior a la máxima, una posición de calibración 1–99 sin duplicados, una línea de festivo como `2026-12-24 nombre` o `12-31 nombre` |
 | Nombres de entidad en el idioma incorrecto | *Configurar → Idioma*; los nombres que hayas cambiado manualmente se conservan |

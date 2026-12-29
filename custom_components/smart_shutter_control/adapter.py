@@ -28,6 +28,9 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.util import dt as dt_util
+
+from .core.arrival import motor_running
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -108,6 +111,16 @@ class CoverAdapter:
             return float(state.state) if state else None
         except ValueError:
             return None
+
+    def motor_running(self, limit: float) -> bool | None:
+        """Whether the motor runs; a reading not reported for `limit` seconds no longer counts (#134)."""
+        power = self.motor_power()
+        reading = self.hass.states.get(self.power_entity) if self.power_entity else None
+        if power is None or reading is None:
+            return None
+        cover = self.hass.states.get(self.entity_id)
+        age = (dt_util.utcnow() - reading.last_reported).total_seconds()
+        return motor_running(power, age, limit, cover is not None and cover.state in ("opening", "closing"))
 
     def module_position(self) -> int | None:
         state = self.hass.states.get(self.entity_id)

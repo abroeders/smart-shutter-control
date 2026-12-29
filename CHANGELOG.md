@@ -6,6 +6,10 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Fixed
+- A motor power sensor that keeps its last value (the report of 0 W got lost) no longer leaves the shutter
+  *opening* or *closing* (#134).
+
 ## [2026.12.1] - 2026-12-29
 
 ### Added
