@@ -1,7 +1,7 @@
 # Minimum position, night position, heat slit and reference run
 
 - Issue: #127
-- Status: **draft**
+- Status: **approved** (2026-12-29)
 - Date: 2026-12-29
 
 ## 1. Purpose
@@ -228,7 +228,7 @@ this design in line with what is built.
 - Venetian blinds (tilt after sun protection, their behaviour in a storm): they work differently from roller
   shutters and need their own design; a separate issue.
 
-## 8. Decisions for approval
+## 8. Decisions (all approved 2026-12-29)
 
 1. *Reference run after* 4 moves, 0 = off, per shutter (decided by Arno, 2026-12-29: days were far too long).
 2. `force_closed` ignores the minimum. (Recommended: like `force_open` and the maximum.)
@@ -236,4 +236,4 @@ this design in line with what is built.
 4. The slit choice applies to both heat rules, per shutter. (Alternative: only *Close above*.)
 5. The card gets a minimum mark. (Alternative: leave the card for later.)
 6. The night phase always closes first (no switch). (Recommended: one rule, and the calibration stays safe.)
-7. Night position and heat slit in the same issue as the minimum (then #127 gets a new title), or new issues?
+7. Night position and heat slit are part of #127 (renamed). Venetian blinds are #131.
