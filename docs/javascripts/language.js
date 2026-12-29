@@ -60,7 +60,6 @@
   if (code === "en" || !target) return;
   var url = new URL(target.href, window.location.href);
   if (url.origin !== window.location.origin) return; // only ever a page of this site
-  url.search = window.location.search;
   url.hash = window.location.hash;
   window.location.replace(url.href);
 })();
