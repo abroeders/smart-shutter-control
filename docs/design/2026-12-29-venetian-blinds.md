@@ -1,7 +1,7 @@
 # Venetian blinds: slat step after sun protection and storm
 
 - Issue: #131
-- Status: **draft** (2026-12-29)
+- Status: **approved** (2026-12-29)
 - Date: 2026-12-29
 
 ## 1. Purpose
