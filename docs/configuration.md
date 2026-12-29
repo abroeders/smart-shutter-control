@@ -76,6 +76,8 @@ The base schedule: every shutter follows it unless it overrides a setting (see
 | Close not before | – | the night never starts earlier than this |
 | Close not after | – | the night never starts later than this. Also used instead of sunset where the sun does not set (polar day or night); without it 21:00 |
 | Open position | 100 % | position during the day (never above the shutter's maximum position) |
+| Night position | 0 % | position during the night phase; 0 = closed. When it is above 0 % (or the *Minimum position* is), the shutter first closes fully and then goes there (see [examples](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Night slit | off | on: the night goes to the slit instead of *Night position* |
 | Slit (module position, uncalibrated) | 20 % | the slit for shutters that are not calibrated; a calibrated shutter uses its measured lift point (see [Calibration](calibration.md#the-assistant)) |
 | Sleep in until | 12:00 | sleep-in ends at the latest at this time. A sleep-in switched on after this time today is for tomorrow morning |
 | After a manual action | pause until the next phase | *pause until the next phase*, *pause for a while* or *ignore* (see [manual operation](how-it-works.md#manual-operation)) |
@@ -251,8 +253,11 @@ language shows English.
 | Motor power sensor | found on the cover's device | tells when the motor runs: used by the calibration and to recognise manual moves at once |
 | Travel time | – | seconds from fully open to fully closed; measured by the calibration when there is no motor power sensor |
 | Maximum position | 100 % | automatic control never opens the shutter further; by hand it can. Below 100 % the shutter closes in a storm (see [examples](#maximum-position)) |
+| Minimum position | 0 % | automatic control never closes the shutter further; by hand it can. At most the *Maximum position* (see [examples](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Reference run after | 4 moves | after this many moves without reaching an end, the next move first goes to an end, so the module's position estimate does not drift; 0 = never (see [Shutters that never reach an end](calibration.md#shutters-that-never-reach-an-end)) |
 | Heat protection | on | lower the shutter when the sun shines on the window and it is warm |
 | Heat protection position | 30 % | position during heat protection; with the three room fields below the lowest it uses |
+| Heat: closed means | Closed | *Closed* or *Slit*: where *Close above* and a *Heat protection position* of 0 % send the shutter |
 | Window bottom above the floor | – | cm (inches with US customary units); with *Window height* and *Sun into the room*: the [shading position follows the sun](how-it-works.md#heat-protection) |
 | Window height | the calibration's | cm (inches with US customary units); the height of the glass |
 | Sun into the room | – | m (feet with US customary units); direct sun may reach this far over the floor |
@@ -265,9 +270,10 @@ language shows English.
 | Facade light sensor | – | only with the sun source *Light sensors*: a light sensor at this window that decides for this shutter whether it is sunny |
 
 The form refuses a cover that cannot be set to a position, a cover that already has a shutter controller, and
-a *Lowest sun elevation* that is not below the *Highest sun elevation*.
+a *Lowest sun elevation* that is not below the *Highest sun elevation*, and a *Minimum position* above the
+*Maximum position*.
 
-**Settings that are also entities.** *Maximum position*, *Heat protection*, *Heat
+**Settings that are also entities.** *Maximum position*, *Minimum position*, *Heat protection*, *Heat
 protection position*, *Glare protection*, *Glare position* and *Glare from* are entities of the shutter too
 (see [Entities](entities.md#each-shutter)). The value in *Settings* is where the entity starts. Once you change
 the entity (a dashboard, an automation), the entity's value is kept and the form no longer changes it: change
@@ -369,6 +375,52 @@ when fully open. Then:
 | an opened door contact with *Lockout position* 100 % | 100 %: safety goes first |
 | a tilted window contact with *Ventilation position* 90 % | 80 %: comfort stays within the maximum |
 | storm | 0 %: below 100 % the shutter closes in a storm, because there is no safe open end |
+
+### Minimum position, night position and the slit in the heat
+
+Three ways to keep a shutter from closing completely. Home Assistant shows a cover as *closed* only at 0 %, so
+a shutter with a minimum is never *closed* (see the [FAQ](faq.md#why-does-the-shutter-never-show-closed)).
+
+**Minimum position.** `cover.bedroom` has a *Minimum position* of 25 %: a gap stays open for a little light and
+for the cat on the sill.
+
+| What asks for a position | Result |
+|---|---|
+| the schedule, night (0 %) | 25 % |
+| *Close above* reached, or heat protection with 0 % | 25 % |
+| the morning slit | 25 %: the minimum is the real gap, instead of the module's slit |
+| heat protection, *Heat protection position* 30 % | 30 %: the minimum only limits downward |
+| a door contact with *Lockout position* 100 % | 100 %: safety goes first |
+| you drag the card or press close on the cover | 0 %: by hand it can go further |
+| the action `set_lock` with `force_closed` | 0 %: an explicit order |
+| storm | 0 % or 100 %: in a storm only the ends are safe, the minimum does not apply |
+| frost | not moved |
+
+With a *Maximum position* of 20 % and a *Minimum position* of 25 %, the maximum wins (20 %). The form refuses
+that combination; lowering the maximum through its entity below the minimum is accepted and gives the same result.
+
+**Night position.** The schedule goes to a position at night instead of closing: *Night position* 25 % (or
+*Night slit* on, which goes to the slit; the percentage is then ignored). Heat protection by day may still close
+the shutter fully. Winter mode (*closed all day*) and *Close below* stay closed. With a *Minimum position* the
+night goes to the higher of the two.
+
+| Settings | Night | Heat protection by day |
+|---|---|---|
+| default | closed | as set |
+| *Night position* 25 % | closed first, then 25 % | as set, may close fully |
+| *Night slit* on | closed first, then the slit | as set |
+| *Minimum position* 25 % | closed first, then 25 % | not below 25 % either |
+
+*Closed first:* when the night phase moves a shutter to a position above 0 %, it first closes fully, waits until
+the cover has arrived, and then goes to its position. The module corrects its position estimate at the closed
+end every night that way, so the night position cannot make the calibration drift. It adds only the distance
+from the position to the end and back. The shutter goes straight to its position when a door or window contact
+holds it up (lockout, ventilation), when it is already there, and during frost, a manual pause or a lock.
+
+**Slit in the heat.** *Heat: closed means* = *Slit* sends *Close above* and a *Heat protection position* of
+0 % to the slit (bar on the sill, slats apart) instead of fully closed. A *Heat protection position* above 0 %,
+the cold limit, winter mode, the night and glare protection are not changed. With a *Minimum position* above
+0 the slit becomes the minimum.
 
 ### Shading depth and room geometry
 

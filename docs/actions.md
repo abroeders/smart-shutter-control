@@ -14,7 +14,7 @@ without a duration.
 | Field | Required | Meaning |
 |---|---|---|
 | target | yes | one or more shutter devices of the integration (the devices of the shutters, not the base controller) |
-| `mode` | yes | `none` ends the lock; `hold`: the controller does not move the shutter; `force_open`: fully open (100 %, also above the *Maximum position*); `force_closed`: fully closed (0 %) |
+| `mode` | yes | `none` ends the lock; `hold`: the controller does not move the shutter; `force_open`: fully open (100 %, also above the *Maximum position*); `force_closed`: fully closed (0 %, also below the *Minimum position*) |
 | `duration` | no | how long the lock lasts. Without it the lock lasts until it is ended |
 
 A new lock on a locked shutter replaces the old one. A device that is not a shutter of the integration gives

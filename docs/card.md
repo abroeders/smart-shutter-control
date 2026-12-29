@@ -43,6 +43,10 @@ To use the card in YAML, copy the shutter's *device* from the device page's addr
 | ![Summer](images/card-view-summer.png) | ![Storm](images/card-view-storm.png) | ![Night](images/card-view-night.png) | ![Snow](images/card-view-snow.png) |
 
 - **Maximum position:** an orange mark on the left of the window when it is below 100 %.
+- **Minimum position:** an orange mark on the left of the window when it is above 0 %.
+
+    ![The minimum position](images/card-minimum.png)
+
 - **Buttons:** open, stop, close.
 - **Status:** position, why the shutter is where it is (sun, schedule, sleep-in, manual until …, storm,
   frost, winter, door open, window tilted), and the next two actions of the schedule. **Why?** unfolds what

@@ -28,6 +28,7 @@ SHOTS = (
     ("card-overview.png", BASE, "light", 900, "", None),
     ("card-overview-dark.png", BASE, "dark", 900, "", None),
     ("card-slit.png", LIVING, "light", 520, "", None),
+    ("card-minimum.png", LIVING, "light", 520, "", None),
     ("card-view-summer.png", LIVING, "light", 520, "", None),
     ("card-view-storm.png", LIVING, "light", 520, "", None),
     ("card-view-night.png", LIVING, "dark", 520, "", None),
@@ -68,6 +69,15 @@ OVERRIDES = {
         "cover.living_shutter": OPEN,
         "sensor.base_sun_factor": ("5", {"sun_azimuth": 170, "sun_elevation": 14, "weather": "snowy"}),
         "binary_sensor.base_storm": ("off", {"wind": 22, "gust": 35}),
+    },
+    "card-minimum.png": {  # night: closed first, then at the minimum (#127)
+        "cover.living_shutter": ("open", {"current_position": 25}),
+        "sensor.living_stand": ("open", {"opening": 25}),
+        "sensor.living_reason": (
+            "schedule",
+            {"target_position": 25, "max_position": 80, "min_position": 25, "language": None},
+        ),
+        "sensor.living_phase": ("night", {}),
     },
     "card-slit.png": {
         "cover.living_shutter": ("open", {"current_position": 0}),

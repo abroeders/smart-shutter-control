@@ -40,7 +40,7 @@ flowchart LR
 | 50 | `WinterRule` | `core/winter.py` | target or cap |
 | 60 | `ScheduleRule` | `core/daily.py` | target |
 
-The chain is built in `ShutterController.__init__`; `PositionLimiter` applies the maximum position after it.
+The chain is built in `ShutterController.__init__`; `PositionLimiter` applies the minimum and the maximum position after it (a slit becomes the minimum when that is above 0; storms and `force_closed` ignore it, #127).
 
 ## 2. Design principles
 
@@ -126,6 +126,9 @@ classDiagram
         +decision Decision
         +automatic bool
         +max_position int
+        +min_position int
+        +ends EndCounter
+        +detour Target|None
         +position() int|None
         +async_evaluate(inputs, storm) Decision
         +async_manual(position)
@@ -156,7 +159,7 @@ classDiagram
     }
     RuleChain ..> TraceEntry
     class PositionLimiter {
-        +limit(target, max_position, storm) int
+        +limit(target, max_position, storm, min_position) int
     }
     class Calibration {
         <<protocol>>
@@ -1662,7 +1665,7 @@ sequenceDiagram
 - `build_rules` (`core/rule_factory.py`, pure) builds the rule chain from the day schedule, the schedule
   settings, the sun settings, sleep-in, the manual pause and the temperature limits, and returns
   `ShutterRules`: the chain and the rules the controller and its entities talk to.
-- `StoredSetting` (`storage.py`) is a descriptor: `automatic`, `max_position`, `heat_protection`,
+- `StoredSetting` (`storage.py`) is a descriptor: `automatic`, `max_position`, `min_position`, `heat_protection`,
   `shading_position`, `glare_protection`, `glare_position` and `glare_from` are class attributes that read
   the runtime store with the subentry's value as default; the entities assign to them.
 
@@ -1674,6 +1677,7 @@ classDiagram
         +chain RuleChain
         +automatic StoredSetting~bool~
         +max_position StoredSetting~int~
+        +min_position StoredSetting~int~
         +heat_protection StoredSetting~bool~
         +shading_position StoredSetting~int~
         +glare_protection StoredSetting~bool~
@@ -1685,6 +1689,9 @@ classDiagram
         <<frozen>>
         +config ShutterConfig
         +max_position int
+        +min_position int
+        +heat_closed str
+        +reference_moves int
         +heat_protection bool
         +shading_position int
         +glare_protection bool
@@ -2009,3 +2016,50 @@ translation file by the user's profile, so each translation file builds the link
 
 `tests/test_docs_links.py` checks every translation file, and every page and anchor in every published language.
 
+## 30. Minimum position, night position, heat slit and reference run (#127)
+
+- `PositionLimiter.limit(..., min_position)` raises a target to the effective minimum `min(minimum, maximum)`;
+  a storm ignores it. `ShutterController._limited` passes 0 for `Reason.LOCKED` (`force_closed` is an explicit
+  order) and turns a module target (the slit, real 0 %) into the real position `min_position` when that is
+  above 0. Lockout and ventilation floors come after the limiter and are unchanged.
+- `night_position` and `night_slit` are schedule settings (`DEFAULT_SCHEDULE`, per-shutter override).
+  `DaySchedule.target(Phase.NIGHT)` returns the position; `ScheduleRule(schedule, slit_module, night_slit)`
+  sends the slit module target in the night phase when `night_slit` is on.
+- `TemperatureLimitRule` and `HeatProtectionRule` take a `heat_slit` callable (a strategy): it returns the
+  slit's module position when *Heat: closed means* is *Slit*, else `None`. `HEAT_LIMIT` and a heat cap of 0 %
+  then carry `module`; `RuleChain._resolve` keeps the `module` of the winning cap.
+- `core/ends.py` (pure): `EndCounter` counts position commands since an end (`moved`, `reached_end`, `due`),
+  `allowed_ends` leaves out the open end below a maximum of 100 % and the closed end under a floor, and
+  `choose_end` takes the shortest route current → end → target (closed on a tie).
+- `ShutterController` owns the counter (stored under `ends`; `observe` resets it when the module reports 0 or
+  100) and the detour: `_reference_end` decides, `_start_reference_run` sends the end and keeps the target in
+  `detour`, `async_continue_detour` (on the cover's report, and at every evaluation) sends the target when the
+  module is at the end, or at once when the cover is stuck. A new target, a manual action or a stuck report
+  drops the detour. The night phase always takes the closed end first when its target is above 0 %.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running: the night phase moves the shutter to a target above 0 %
+    Idle --> Due: N moves without an end
+    Due --> Running: next automatic move, an allowed end exists
+    Running --> Idle: cover reports the end, count 0, then moves to the target
+    Running --> Due: interrupted or stuck, end not recorded
+    Due --> Idle: an end is reached some other way
+```
+
+```mermaid
+sequenceDiagram
+    participant S as Schedule (night)
+    participant C as ShutterController
+    participant E as EndCounter
+    participant A as CoverAdapter
+    S->>C: target 0 %, minimum 25 % → 25 %
+    C->>E: due(4 moves)?
+    E-->>C: yes
+    C->>C: choose_end(80 %, 25 %, allowed) → closed
+    C->>A: close_cover
+    A-->>C: reports 0 %
+    C->>E: reached_end()
+    C->>A: set_cover_position(module of 25 %)
+```

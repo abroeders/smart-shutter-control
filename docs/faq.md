@@ -63,6 +63,17 @@ The switch *Sleep in* keeps the shutter closed in the coming slit and day phases
 Check the *Maximum position* and the *Open position* of the schedule. Automatic control never goes above the
 maximum position; by hand it can.
 
+**Why does the shutter never show *closed*?**
+With a *Minimum position* (or a *Night position* above 0 %, or *Night slit*) the shutter stops short of 0 %, and
+Home Assistant shows a cover as *closed* only at 0 %. An automation that waits for *closed* never fires; use the
+position instead, for example *current position is at most 25*.
+
+**Why does the shutter first go all the way down and then up a bit?**
+That is *closed first*: when the night phase sends a shutter to a position above 0 %, it first closes fully so the
+module corrects its position estimate, then moves to the position. After *Reference run after* moves without an end
+the same happens for any move. Set *Reference run after* to 0 to switch the counting off (the night keeps closing
+first). See [Shutters that never reach an end](calibration.md#shutters-that-never-reach-an-end).
+
 **My shutters went down for glare on a grey morning. Why?**
 In the first weeks the integration has not learned the clear-sky PV power for every position of the sun yet
 (sun factor attribute `learned_days` below `learned_days_needed`) and uses a rough curve from the PV peak

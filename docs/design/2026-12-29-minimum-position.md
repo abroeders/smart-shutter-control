@@ -1,7 +1,7 @@
 # Minimum position, night position, heat slit and reference run
 
 - Issue: #127
-- Status: **approved** (2026-12-29)
+- Status: **built** (2026-12-29; approved the same day)
 - Date: 2026-12-29
 
 ## 1. Purpose
@@ -35,7 +35,7 @@ Per shutter, under *Reconfigure → Settings*:
 - *Minimum position* is also a number entity next to *Maximum position*, with the same *Settings and entities*
   behaviour. The card shows it as a mark at the bottom of the window, like the orange mark of the maximum.
 - The shutter's sensor shows the number of moves since an end and whether a reference run is due. The card's
-  reason list shows *Reference run* while one is going on.
+  `reference_run` attribute tells when one is going on.
 - Defaults change nothing for existing installations.
 
 ## 3. Behaviour
@@ -167,7 +167,7 @@ prove the limit switch was reached. The documentation says so.
   targets, performs the detour before an automatic move.
 - `TemperatureLimitRule` and the heat rule get the choice and `slit_module`, like the daily rule.
 - Settings: `CONF_MIN_POSITION` (number entity too), `CONF_HEAT_CLOSED` (select `closed`/`slit`),
-  `CONF_REFERENCE_DAYS`; translations in all eleven languages, `docs_links` unchanged (same page).
+  `CONF_REFERENCE_MOVES`; translations in all eleven languages, `docs_links` unchanged (same page).
 
 ```mermaid
 stateDiagram-v2
@@ -237,3 +237,16 @@ this design in line with what is built.
 5. The card gets a minimum mark. (Alternative: leave the card for later.)
 6. The night phase always closes first (no switch). (Recommended: one rule, and the calibration stays safe.)
 7. Night position and heat slit are part of #127 (renamed). Venetian blinds are #131.
+
+## 9. As built
+
+- The move counter counts position commands sent through `_move` and `_move_module` (automatic and by hand via
+  our cover entity); end commands (0 and 100) are not counted. The count restarts when the cover reports 0 or
+  100, whoever sent the command.
+- A detour is skipped when the cover already reports the end it should visit; the night's *closed first* is
+  skipped the same way (already closed).
+- The reference run applies to targets that are not themselves an end, and not to `force_open`, `force_closed`,
+  storm or frost decisions.
+- The card shows the minimum as an orange mark with a label; the sensor *Reason* has the attributes
+  `min_position`, `moves_since_end` and `reference_run`. A *Reference run* entry in the card's reason list was
+  left out: `reference_run` is available for it later.
