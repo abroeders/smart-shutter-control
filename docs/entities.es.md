@@ -1,4 +1,4 @@
-<!-- source: 951f0b829b17 -->
+<!-- source: 6a158f7affca -->
 # Entidades {#entities}
 
 Los nombres siguen el ajuste *Idioma* de la integración (o el idioma del sistema de Home Assistant).
@@ -29,7 +29,7 @@ Los nombres siguen el ajuste *Idioma* de la integración (o el idioma del sistem
 
 | Entidad | Muestra o hace |
 |---|---|
-| cover *Persiana* | la posición real (calibrada); abrir, cerrar, detener y ajustar la posición actúan como una acción manual. *Abriendo*/*cerrando* mientras se mueve. Atributos `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (el id de entidad del cover que mueve) |
+| cover *Persiana* (en una veneciana: *Veneciana*) | la posición real (calibrada); abrir, cerrar, detener y ajustar la posición actúan como una acción manual. *Abriendo*/*cerrando* mientras se mueve. Atributos `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (el id de entidad del cover que mueve) |
 | number *Abertura* | la abertura real en %; ajustarla mueve la persiana allí (manual, ignora la posición máxima) |
 | number *Posición máxima* | el control automático nunca abre la persiana más allá |
 | number *Posición de protección contra el calor* | posición durante la protección contra el calor |

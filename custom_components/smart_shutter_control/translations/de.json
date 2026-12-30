@@ -97,6 +97,9 @@
           "storm_wind_limit": "Sturm: Windgeschwindigkeit ab",
           "storm_gust_limit": "Sturm: Böen ab",
           "storm_release": "Sturm endet nach",
+          "storm_dark_release": "Im Dunkeln: Sturm endet nach",
+          "storm_dark_wind_limit": "Im Dunkeln: ruhig unter (Wind)",
+          "storm_dark_gust_limit": "Im Dunkeln: ruhig unter (Böen)",
           "frost_limit": "Frost bei oder unter",
           "frost_release": "Frost endet nach",
           "close_above": "Schließen über",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Höchstwert der letzten 30 Tage: {wind_max}. Leer: nicht verwendet.",
           "storm_gust_limit": "Höchstwert der letzten 30 Tage: {gust_max}. Leer: nicht verwendet.",
           "storm_release": "Minuten nach dem letzten Wert über einer Grenze.",
+          "storm_dark_release": "Solange die Sonne unter dem Horizont steht. Leer: wie oben.",
+          "storm_dark_wind_limit": "Der Sturm endet nicht, solange der Wind im Dunkeln diesen Wert erreicht. Leer: die Sturmgrenze.",
+          "storm_dark_gust_limit": "Dasselbe für Böen. Leer: die Sturmgrenze.",
           "frost_limit": "Bei Frost bewegen sich die Rollläden nicht automatisch (sie könnten eingefroren sein).",
           "close_above": "Außentemperatur; leer: aus.",
           "close_below": "Außentemperatur; leer: aus."
@@ -259,10 +265,10 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Rollladen",
+      "entry_type": "Rollladen / Jalousie",
       "initiate_flow": {
-        "user": "Rollladen hinzufügen",
-        "reconfigure": "Rollladen ändern"
+        "user": "Rollladen oder Jalousie hinzufügen",
+        "reconfigure": "Rollladen oder Jalousie ändern"
       },
       "step": {
         "user": {
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Rollladen"
+      },
+      "blind": {
+        "name": "Jalousie"
       }
     },
     "switch": {

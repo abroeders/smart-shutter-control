@@ -1,4 +1,4 @@
-<!-- source: be4a2be6fd35 -->
+<!-- source: b3f34d17e62a -->
 # Fonctionnement {#how-it-works}
 
 Chaque minute, et chaque fois qu'une entrée change, l'intégration détermine pour chaque volet roulant où il doit se trouver,
@@ -412,6 +412,23 @@ intermédiaire (les lames entrouvertes prennent le vent) :
 
 Un déplacement manuel vers une position intermédiaire est ramené à une extrémité en quelques secondes ; glisser sur la carte s'aimante
 sur une extrémité.
+
+### Calme plus long dans l'obscurité {#calm-in-the-dark}
+
+Un volet ou un store qui redescend la nuit est bruyant : la levée de la tempête peut donc être plus stricte tant
+que le soleil est sous l'horizon. Les seuils d'obscurité ne déclenchent jamais une tempête, ils maintiennent
+seulement une tempête en cours. Exemple avec un seuil de vent de 22 km/h, une fin après 10 min, 70 min dans
+l'obscurité et un calme sous 14 km/h :
+
+| Heure | Vent | Résultat |
+|---|---|---|
+| 23:00 | 25 km/h | tempête, complètement ouvert |
+| 23:10 | 18 km/h | sous le seuil de tempête mais pas calme : l'attente recommence |
+| 23:30 | 8 km/h | calme, la dernière agitation date de 23:10 |
+| 00:20 | 8 km/h | 70 minutes après 23:10 : la tempête est finie, la position de nuit s'applique à nouveau |
+
+De jour, ces mêmes 18 km/h ne retardent rien : la tempête se termine 10 minutes après la dernière valeur de
+22 km/h ou plus. L'attribut `until` du capteur de tempête indique la fin prévue.
 
 ## Gel {#frost}
 

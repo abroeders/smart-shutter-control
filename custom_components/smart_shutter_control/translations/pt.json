@@ -97,6 +97,9 @@
           "storm_wind_limit": "Tempestade: velocidade do vento a partir de",
           "storm_gust_limit": "Tempestade: rajadas a partir de",
           "storm_release": "A tempestade termina após",
+          "storm_dark_release": "No escuro: a tempestade termina após",
+          "storm_dark_wind_limit": "No escuro: calma abaixo de (vento)",
+          "storm_dark_gust_limit": "No escuro: calma abaixo de (rajadas)",
           "frost_limit": "Geada a ou abaixo de",
           "frost_release": "A geada termina após",
           "close_above": "Fechar acima de",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Máximo dos últimos 30 dias: {wind_max}. Vazio: não utilizado.",
           "storm_gust_limit": "Máximo dos últimos 30 dias: {gust_max}. Vazio: não utilizado.",
           "storm_release": "Minutos após o último valor acima de um limite.",
+          "storm_dark_release": "Enquanto o sol está abaixo do horizonte. Vazio: como acima.",
+          "storm_dark_wind_limit": "A tempestade não termina enquanto o vento atingir este valor no escuro. Vazio: o limite de tempestade.",
+          "storm_dark_gust_limit": "O mesmo para as rajadas. Vazio: o limite de tempestade.",
           "frost_limit": "Com geada, os estores não se movem automaticamente (podem estar congelados).",
           "close_above": "Temperatura exterior; vazio: desligado.",
           "close_below": "Temperatura exterior; vazio: desligado."
@@ -259,10 +265,10 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Estore",
+      "entry_type": "Estore / persiana",
       "initiate_flow": {
-        "user": "Adicionar estore",
-        "reconfigure": "Alterar estore"
+        "user": "Adicionar estore ou persiana",
+        "reconfigure": "Alterar estore ou persiana"
       },
       "step": {
         "user": {
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Estore"
+      },
+      "blind": {
+        "name": "Persiana"
       }
     },
     "switch": {

@@ -6,6 +6,11 @@ the weather and the time of day, and leaves them alone when you move them by han
 ![A dashboard with the card for all shutters and two single shutters](images/dashboard-light.png#gh-light-mode-only)
 ![A dashboard with the card for all shutters and two single shutters](images/dashboard-dark.png#gh-dark-mode-only)
 
+| ![The card of a venetian blind, slats open and closed](images/card-blind-open.png) | ![The card of a venetian blind, slats open and closed](images/card-blind-closed.png) |
+|---|---|
+
+*A venetian blind in the card: slats open and slats closed.*
+
 | Page | What |
 |---|---|
 | [Installation](installation.md) | HACS, the base controller, adding shutters |

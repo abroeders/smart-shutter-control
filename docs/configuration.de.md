@@ -1,4 +1,4 @@
-<!-- source: cf10d19c7776 -->
+<!-- source: c257ec2625ee -->
 # Einstellungen {#configuration}
 
 Der **Basis-Controller** enthält die Einstellungen für alle Rollläden. Jeder **Rollladen** hat seine eigenen Einstellungen und kann jede Einstellung des Basis-Zeitplans überschreiben.
@@ -180,6 +180,9 @@ Eine Zeile, die nicht gelesen werden kann, bricht die Seite mit einer Fehlermeld
 | Sturm: Windgeschwindigkeit ab | 50 km/h | Sturm bei oder über dieser Windgeschwindigkeit; leer: nicht verwendet. Die Seite zeigt den Höchstwert der letzten 30 Tage |
 | Sturm: Böen ab | 60 km/h | dasselbe für Böen |
 | Sturm endet nach | 15 min | Minuten nach dem letzten Wert über einer Grenze |
+| Im Dunkeln: Sturm endet nach | – | ruhige Zeit, solange die Sonne unter dem Horizont steht; leer: wie oben |
+| Im Dunkeln: ruhig unter (Wind) | – | im Dunkeln endet der Sturm nicht, solange der Wind diesen Wert erreicht; leer: die Sturmgrenze |
+| Im Dunkeln: ruhig unter (Böen) | – | dasselbe für Böen |
 | Frost bei oder unter | 0 °C | bei Frost bewegen sich Rollläden nicht automatisch |
 | Frost endet nach | 60 min | nachdem die Temperatur wieder über die Grenze gestiegen ist |
 | Schließen über | – | Außentemperatur, ab der Rollläden schließen, bis sie wieder um 1 °C gesunken ist; leer: aus |

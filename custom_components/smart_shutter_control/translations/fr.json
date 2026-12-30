@@ -97,6 +97,9 @@
           "storm_wind_limit": "Tempête : vitesse du vent à partir de",
           "storm_gust_limit": "Tempête : rafales à partir de",
           "storm_release": "La tempête prend fin après",
+          "storm_dark_release": "Dans l'obscurité : la tempête se termine après",
+          "storm_dark_wind_limit": "Dans l'obscurité : calme sous (vent)",
+          "storm_dark_gust_limit": "Dans l'obscurité : calme sous (rafales)",
           "frost_limit": "Gel à ou en dessous de",
           "frost_release": "Le gel prend fin après",
           "close_above": "Fermer au-dessus de",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Maximum des 30 derniers jours : {wind_max}. Vide : non utilisé.",
           "storm_gust_limit": "Maximum des 30 derniers jours : {gust_max}. Vide : non utilisé.",
           "storm_release": "Minutes après la dernière valeur au-dessus d'une limite.",
+          "storm_dark_release": "Tant que le soleil est sous l'horizon. Vide : comme ci-dessus.",
+          "storm_dark_wind_limit": "La tempête ne se termine pas tant que le vent atteint cette valeur dans l'obscurité. Vide : le seuil de tempête.",
+          "storm_dark_gust_limit": "De même pour les rafales. Vide : le seuil de tempête.",
           "frost_limit": "En cas de gel, les volets roulants ne bougent pas automatiquement (ils peuvent être pris par le gel).",
           "close_above": "Température extérieure ; vide : désactivé.",
           "close_below": "Température extérieure ; vide : désactivé."
@@ -259,10 +265,10 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Volet roulant",
+      "entry_type": "Volet / store",
       "initiate_flow": {
-        "user": "Ajouter un volet roulant",
-        "reconfigure": "Modifier le volet roulant"
+        "user": "Ajouter un volet ou un store",
+        "reconfigure": "Modifier le volet ou le store"
       },
       "step": {
         "user": {
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Volet roulant"
+      },
+      "blind": {
+        "name": "Store vénitien"
       }
     },
     "switch": {

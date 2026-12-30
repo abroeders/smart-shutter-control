@@ -97,6 +97,9 @@
           "storm_wind_limit": "Storm: wind speed from",
           "storm_gust_limit": "Storm: gusts from",
           "storm_release": "Storm ends after",
+          "storm_dark_release": "In the dark: storm ends after",
+          "storm_dark_wind_limit": "In the dark: calm below (wind)",
+          "storm_dark_gust_limit": "In the dark: calm below (gusts)",
           "frost_limit": "Frost at or below",
           "frost_release": "Frost ends after",
           "close_above": "Close above",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Highest in the last 30 days: {wind_max}. Empty: not used.",
           "storm_gust_limit": "Highest in the last 30 days: {gust_max}. Empty: not used.",
           "storm_release": "Minutes after the last value above a limit.",
+          "storm_dark_release": "While the sun is below the horizon. Empty: as above.",
+          "storm_dark_wind_limit": "The storm does not end while the wind reaches this in the dark. Empty: the storm limit.",
+          "storm_dark_gust_limit": "The same for gusts. Empty: the storm limit.",
           "frost_limit": "During frost the shutters do not move automatically (they may be frozen).",
           "close_above": "Outdoor temperature; empty: off.",
           "close_below": "Outdoor temperature; empty: off."
@@ -259,10 +265,10 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Shutter",
+      "entry_type": "Shutter / blind",
       "initiate_flow": {
-        "user": "Add shutter",
-        "reconfigure": "Change shutter"
+        "user": "Add shutter or blind",
+        "reconfigure": "Change shutter or blind"
       },
       "step": {
         "user": {
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Shutter"
+      },
+      "blind": {
+        "name": "Blind"
       }
     },
     "switch": {

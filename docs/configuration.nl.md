@@ -1,4 +1,4 @@
-<!-- source: c6a6925cfdeb -->
+<!-- source: c257ec2625ee -->
 # Instellingen {#configuration}
 
 De **basiscontroller** bevat de instellingen voor alle rolluiken. Elk **rolluik** heeft zijn eigen instellingen en kan elke instelling van het standaardschema overschrijven.
@@ -180,6 +180,9 @@ Een regel die niet kan worden gelezen, stopt de pagina met een foutmelding waari
 | Storm: windsnelheid vanaf | 50 km/h | storm bij of boven deze windsnelheid; leeg: niet gebruikt. De pagina toont de hoogste waarde van de afgelopen 30 dagen |
 | Storm: windstoten vanaf | 60 km/h | hetzelfde voor windstoten |
 | Storm voorbij na | 15 min | na de laatste waarde boven een grens |
+| In het donker: storm voorbij na | – | rustige tijd zolang de zon onder de horizon staat; leeg: zoals hierboven |
+| In het donker: rustig onder (wind) | – | in het donker eindigt de storm niet zolang de wind deze waarde haalt; leeg: de stormgrens |
+| In het donker: rustig onder (windstoten) | – | hetzelfde voor windstoten |
 | Vorst bij of onder | 0 °C | bij vorst bewegen rolluiken niet automatisch |
 | Vorst voorbij na | 60 min | nadat de temperatuur weer tot boven de grens is gestegen |
 | Dicht boven | – | buitentemperatuur waarboven rolluiken sluiten, totdat het weer 1 °C koeler is; leeg: uit |

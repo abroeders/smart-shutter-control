@@ -6,7 +6,10 @@ import { DOMAIN, type HomeAssistant } from "./types";
 export function deviceEntities(hass: HomeAssistant, deviceId: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const e of Object.values(hass.entities ?? {})) {
-    if (e.platform === DOMAIN && e.device_id === deviceId && e.translation_key) out[e.translation_key] = e.entity_id;
+    if (e.platform === DOMAIN && e.device_id === deviceId && e.translation_key) {
+      // a venetian blind's cover is named after its type, the card treats it like a shutter
+      out[e.translation_key === "blind" ? "shutter" : e.translation_key] = e.entity_id;
+    }
   }
   return out;
 }

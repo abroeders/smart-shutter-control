@@ -1,4 +1,4 @@
-<!-- source: d5d9cc700b46 -->
+<!-- source: 0cd1c61346cb -->
 # Documentatie {#documentation}
 
 Smart Shutter Control is een Home Assistant-integratie die je rolluiken stuurt op basis van de zon, de hitte,
@@ -6,6 +6,11 @@ het weer en het tijdstip van de dag, en ze met rust laat wanneer je ze met de ha
 
 ![Een dashboard met de kaart voor alle rolluiken en twee losse rolluiken](images/dashboard-light.png#gh-light-mode-only)
 ![Een dashboard met de kaart voor alle rolluiken en twee losse rolluiken](images/dashboard-dark.png#gh-dark-mode-only)
+
+| ![De kaart van een jaloezie, lamellen open en dicht](images/card-blind-open.png) | ![De kaart van een jaloezie, lamellen open en dicht](images/card-blind-closed.png) |
+|---|---|
+
+*Een jaloezie in de kaart: lamellen open en lamellen dicht.*
 
 | Pagina | Wat |
 |---|---|

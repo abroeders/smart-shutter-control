@@ -97,6 +97,9 @@
           "storm_wind_limit": "폭풍: 풍속 기준",
           "storm_gust_limit": "폭풍: 돌풍 기준",
           "storm_release": "폭풍 종료까지",
+          "storm_dark_release": "어두울 때: 폭풍 해제까지",
+          "storm_dark_wind_limit": "어두울 때: 잔잔함 기준 (풍속)",
+          "storm_dark_gust_limit": "어두울 때: 잔잔함 기준 (돌풍)",
           "frost_limit": "서리 기준 온도(이하)",
           "frost_release": "서리 종료까지",
           "close_above": "이 값을 넘으면 닫기",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "최근 30일 중 최고값: {wind_max}. 비워 두면 사용하지 않습니다.",
           "storm_gust_limit": "최근 30일 중 최고값: {gust_max}. 비워 두면 사용하지 않습니다.",
           "storm_release": "한계를 넘은 마지막 값 이후의 분 수입니다.",
+          "storm_dark_release": "해가 지평선 아래에 있는 동안. 비움: 위와 동일.",
+          "storm_dark_wind_limit": "어두울 때 풍속이 이 값에 도달하는 동안에는 폭풍이 끝나지 않습니다. 비움: 폭풍 기준.",
+          "storm_dark_gust_limit": "돌풍도 동일합니다. 비움: 폭풍 기준.",
           "frost_limit": "서리가 내리면 셔터가 자동으로 움직이지 않습니다(얼어붙었을 수 있음).",
           "close_above": "실외 온도이며, 비워 두면 꺼짐입니다.",
           "close_below": "실외 온도이며, 비워 두면 꺼짐입니다."
@@ -259,10 +265,10 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "셔터",
+      "entry_type": "셔터 / 블라인드",
       "initiate_flow": {
-        "user": "셔터 추가",
-        "reconfigure": "셔터 변경"
+        "user": "셔터 또는 블라인드 추가",
+        "reconfigure": "셔터 또는 블라인드 변경"
       },
       "step": {
         "user": {
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "셔터"
+      },
+      "blind": {
+        "name": "블라인드"
       }
     },
     "switch": {

@@ -1,4 +1,4 @@
-<!-- source: 2593b9a06976 -->
+<!-- source: a0b4bfb5f3ce -->
 # Instalación {#installation}
 
 ## Requisitos {#requirements}
@@ -43,9 +43,9 @@ El controlador base es un dispositivo propio. Contiene los ajustes compartidos p
 
 ## Añadir las persianas {#add-the-shutters}
 
-En la página de la integración: **Añadir persiana** (una vez por persiana).
+En la página de la integración: **Añadir persiana o veneciana** (una vez por persiana).
 
-![Formulario Añadir persiana](images/ha-install-shutter.png)
+![Formulario Añadir persiana o veneciana](images/ha-install-shutter.png)
 
 1. **Persiana**: la entidad cover existente; debe admitir el ajuste de una posición. Cada persiana solo puede tener un controlador.
 2. **Orientación de la ventana** en grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste. Una aplicación de brújula sostenida contra el cristal, apuntando hacia fuera, la proporciona con una precisión de pocos grados. Una ventana orientada al suroeste tiene 225°, una un poco al oeste del sur 200° (más ejemplos en [Configuración](configuration.md#window-direction-tilt-and-sun-elevations)).

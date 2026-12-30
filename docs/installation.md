@@ -50,9 +50,9 @@ The base controller is a device of its own. It holds the settings shared by all 
 
 ## Add the shutters
 
-On the integration's page: **Add shutter** (once per shutter).
+On the integration's page: **Add shutter or blind** (once per shutter).
 
-![Add shutter form](images/ha-install-shutter.png)
+![Add shutter or blind form](images/ha-install-shutter.png)
 
 1. **Shutter**: the existing cover entity; it must support setting a position. Each cover can have one controller.
 2. **Window direction** in degrees: 0 = north, 90 = east, 180 = south, 270 = west. A compass app held

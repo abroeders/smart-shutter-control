@@ -333,7 +333,7 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
 
     def add_shutter() -> None:
         browser.open(f"/config/integrations/integration/{DOMAIN}")
-        page.get_by_role("button", name="Add shutter").first.click()
+        page.get_by_role("button", name="Add shutter or blind").first.click()
         browser.dialog("ha-install-shutter.png", tall=True)
 
     def options(item: str, name: str) -> None:
@@ -382,7 +382,7 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
     def living_room(item: str) -> None:
         """The reconfigure menu of the shutter 'Living room' (the third, alphabetically)."""
         browser.open(f"/config/integrations/integration/{DOMAIN}")
-        page.get_by_role("button", name="Change shutter").nth(2).click()
+        page.get_by_role("button", name="Change shutter or blind").nth(2).click()
         browser.choose(item)
         browser.wait()
 

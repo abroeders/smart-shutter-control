@@ -29,7 +29,7 @@ Die Namen folgen der Einstellung *Sprache* der Integration (oder der Systemsprac
 
 | Entität | Zeigt oder tut |
 |---|---|
-| Cover *Rollladen* | die reale (kalibrierte) Position; Öffnen, Schließen, Stoppen und Position einstellen wirken als manuelle Aktion. *Öffnet*/*Schließt*, während er fährt. Attribute `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (die Entitäts-ID des Covers, das er bewegt) |
+| Cover *Rollladen* (bei einer Jalousie: *Jalousie*) | die reale (kalibrierte) Position; Öffnen, Schließen, Stoppen und Position einstellen wirken als manuelle Aktion. *Öffnet*/*Schließt*, während er fährt. Attribute `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (die Entitäts-ID des Covers, das er bewegt) |
 | Nummer *Öffnung* | die reale Öffnung in %; Einstellen fährt den Rollladen dorthin (manuell, ignoriert die maximale Position) |
 | Nummer *Maximale Position* | die automatische Steuerung öffnet den Rollladen nie weiter |
 | Nummer *Minimale Position* | die automatische Steuerung schließt den Rollladen nie weiter |

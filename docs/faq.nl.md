@@ -1,4 +1,4 @@
-<!-- source: d619fc4b608c -->
+<!-- source: 3c78a99f3bb3 -->
 # Veelgestelde vragen en problemen {#faq-and-troubleshooting}
 
 ## Veelgestelde vragen {#faq}
@@ -100,6 +100,29 @@ blijven, zet de tijd van die situatie op 0 of kies een kortere. Zie
 *Donkere ochtend* vraagt de daglichtgrens met een lichtsensor, een waarde boven 0 en de jaloezie op de stand van
 de nacht. Na een handbediening pauzeert de automatische sturing eerst. Een korte beweging geeft geen stap nadat
 de jaloezie omhoog is gegaan.
+
+### Kan ik een melding krijgen bij storm? {#storm-notification}
+
+De integratie stuurt zelf geen berichten. Gebruik de stormsensor van de basiscontroller in een automatisering
+(jouw entiteit en meldactie kunnen anders heten):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "off"
+    to: "on"
+    id: storm
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "on"
+    to: "off"
+    id: calm
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: "{{ 'Storm: rolluiken en jaloezieën gaan omhoog' if trigger.id == 'storm' else 'De storm is voorbij' }}"
+```
 
 ## Problemen oplossen {#troubleshooting}
 
