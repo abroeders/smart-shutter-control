@@ -29,7 +29,7 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 
 | Entiteit | Toont of doet |
 |---|---|
-| cover *Rolluik* | de werkelijke (gekalibreerde) stand; openen, sluiten, stoppen en stand instellen werken als een handbediening. *Openen*/*sluiten* terwijl het beweegt. Attributen `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (het entiteit-id van de cover die het beweegt) |
+| cover *Rolluik* (bij een jaloezie: *Jaloezie*) | de werkelijke (gekalibreerde) stand; openen, sluiten, stoppen en stand instellen werken als een handbediening. *Openen*/*sluiten* terwijl het beweegt. Attributen `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (het entiteit-id van de cover die het beweegt) |
 | number *Opening raam* | de werkelijke opening in %; instellen beweegt het rolluik daarnaartoe (handmatig, negeert de maximale stand) |
 | number *Maximale stand* | de automaat opent het rolluik nooit verder |
 | number *Minimale stand* | de automaat sluit het rolluik nooit verder |

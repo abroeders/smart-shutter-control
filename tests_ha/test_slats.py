@@ -178,3 +178,9 @@ async def test_the_form_follows_the_type(hass: HomeAssistant, covers) -> None:
     fields = {str(k) for k in result["data_schema"].schema}
     assert {"slats", "slat_mode", "slat_opening", "slat_seconds"} <= fields
     assert "heat_closed" not in fields
+
+
+async def test_a_blind_cover_is_named_after_its_type(hass: HomeAssistant, covers) -> None:
+    await blind(hass)
+    state = hass.states.get("cover.living_room_blind")
+    assert state is not None and state.attributes["friendly_name"] == "living room Blind"

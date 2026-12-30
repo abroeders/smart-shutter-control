@@ -39,6 +39,9 @@ OPT_STORM_LIMIT = "storm_limit"  # km/h; before 0.4: one limit, now the gust lim
 OPT_STORM_WIND_LIMIT = "storm_wind_limit"  # km/h
 OPT_STORM_GUST_LIMIT = "storm_gust_limit"  # km/h
 OPT_STORM_RELEASE = "storm_release"  # min
+OPT_STORM_DARK_RELEASE = "storm_dark_release"  # min, optional (#137)
+OPT_STORM_DARK_WIND_LIMIT = "storm_dark_wind_limit"  # km/h, optional
+OPT_STORM_DARK_GUST_LIMIT = "storm_dark_gust_limit"  # km/h, optional
 OPT_FROST_LIMIT = "frost_limit"  # °C
 OPT_FROST_RELEASE = "frost_release"  # min
 OPT_CLOSE_ABOVE = "close_above"  # °C, optional
@@ -78,6 +81,9 @@ DEFAULT_OPTIONS = {
     OPT_STORM_WIND_LIMIT: 50,
     OPT_STORM_GUST_LIMIT: 60,
     OPT_STORM_RELEASE: 15,
+    OPT_STORM_DARK_RELEASE: None,
+    OPT_STORM_DARK_WIND_LIMIT: None,
+    OPT_STORM_DARK_GUST_LIMIT: None,
     OPT_FROST_LIMIT: 0,
     OPT_FROST_RELEASE: 60,
     OPT_WINTER_LIMIT: 12,

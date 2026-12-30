@@ -1,4 +1,4 @@
-<!-- source: d5d9cc700b46 -->
+<!-- source: 0cd1c61346cb -->
 # Dokumentation {#documentation}
 
 Smart Shutter Control ist eine Home-Assistant-Integration, die deine Rollläden anhand von Sonne, Hitze,
@@ -6,6 +6,11 @@ Wetter und Tageszeit steuert und sie in Ruhe lässt, wenn du sie von Hand bedien
 
 ![Ein Dashboard mit der Karte für alle Rollläden und zwei einzelnen Rollläden](images/dashboard-light.png#gh-light-mode-only)
 ![Ein Dashboard mit der Karte für alle Rollläden und zwei einzelnen Rollläden](images/dashboard-dark.png#gh-dark-mode-only)
+
+| ![Die Karte einer Jalousie, Lamellen offen und geschlossen](images/card-blind-open.png) | ![Die Karte einer Jalousie, Lamellen offen und geschlossen](images/card-blind-closed.png) |
+|---|---|
+
+*Eine Jalousie in der Karte: Lamellen offen und Lamellen geschlossen.*
 
 | Seite | Was |
 |---|---|

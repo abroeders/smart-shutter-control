@@ -55,6 +55,9 @@ from .const import (
     OPT_OPEN_DELAY,
     OPT_PRESENCE,
     OPT_SCHEDULE,
+    OPT_STORM_DARK_GUST_LIMIT,
+    OPT_STORM_DARK_RELEASE,
+    OPT_STORM_DARK_WIND_LIMIT,
     OPT_STORM_GUST_LIMIT,
     OPT_STORM_LIMIT,
     OPT_STORM_RELEASE,
@@ -100,6 +103,9 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
             _num(o.get(OPT_STORM_WIND_LIMIT)),
             _num(o.get(OPT_STORM_GUST_LIMIT)),
             float(o[OPT_STORM_RELEASE]) * 60,
+            None if (dark := _num(o.get(OPT_STORM_DARK_RELEASE))) is None else dark * 60,
+            _num(o.get(OPT_STORM_DARK_WIND_LIMIT)),
+            _num(o.get(OPT_STORM_DARK_GUST_LIMIT)),
         )
         self.frost = FrostDetector(float(o[OPT_FROST_LIMIT]), float(o[OPT_FROST_RELEASE]) * 60)
         self.safety = {
@@ -323,6 +329,7 @@ class BaseCoordinator(DataUpdateCoordinator[None]):
             self._speed(CONF_WIND_SPEED),
             self._speed(CONF_WIND_GUST),
             now,
+            dark=sun.elevation < 0,
         )
         frost = self.frost.update(outdoor, now)
         before = len(self.outdoor_mean.samples)

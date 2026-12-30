@@ -28,7 +28,7 @@ Names follow the integration's *Language* setting (or Home Assistant's system la
 
 | Entity | Shows or does |
 |---|---|
-| cover *Shutter* | the real (calibrated) position; open, close, stop and set position act as a manual action. *Opening*/*closing* while it moves. Attributes `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (the entity id of the cover it moves). A venetian blind has the device class *blind* and shows the tilt position when its cover reports one |
+| cover *Shutter* (a venetian blind: *Blind*) | the real (calibrated) position; open, close, stop and set position act as a manual action. *Opening*/*closing* while it moves. Attributes `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (the entity id of the cover it moves). A venetian blind has the device class *blind* and shows the tilt position when its cover reports one |
 | number *Opening* | the real opening in %; setting it moves the shutter there (manual, ignores the maximum position) |
 | number *Maximum position* | automatic control never opens the shutter further |
 | number *Minimum position* | automatic control never closes the shutter further |

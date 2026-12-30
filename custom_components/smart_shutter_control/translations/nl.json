@@ -97,6 +97,9 @@
           "storm_wind_limit": "Storm: windsnelheid vanaf",
           "storm_gust_limit": "Storm: windstoten vanaf",
           "storm_release": "Storm voorbij na",
+          "storm_dark_release": "In het donker: storm voorbij na",
+          "storm_dark_wind_limit": "In het donker: rustig onder (wind)",
+          "storm_dark_gust_limit": "In het donker: rustig onder (windstoten)",
           "frost_limit": "Vorst bij of onder",
           "frost_release": "Vorst voorbij na",
           "close_above": "Dicht boven",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Hoogste in de afgelopen 30 dagen: {wind_max}. Leeg: niet gebruiken.",
           "storm_gust_limit": "Hoogste in de afgelopen 30 dagen: {gust_max}. Leeg: niet gebruiken.",
           "storm_release": "Minuten na de laatste waarde boven een grens.",
+          "storm_dark_release": "Als de zon onder de horizon staat. Leeg: zoals hierboven.",
+          "storm_dark_wind_limit": "De storm eindigt niet zolang de wind in het donker deze waarde haalt. Leeg: de stormgrens.",
+          "storm_dark_gust_limit": "Hetzelfde voor windstoten. Leeg: de stormgrens.",
           "frost_limit": "Bij vorst bewegen de rolluiken niet automatisch (ze kunnen vastgevroren zijn).",
           "close_above": "Buitentemperatuur; leeg: uit.",
           "close_below": "Buitentemperatuur; leeg: uit."
@@ -259,14 +265,14 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Rolluik",
+      "entry_type": "Rolluik / jaloezie",
       "initiate_flow": {
-        "user": "Rolluik toevoegen",
-        "reconfigure": "Rolluik wijzigen"
+        "user": "Rolluik of jaloezie toevoegen",
+        "reconfigure": "Rolluik of jaloezie wijzigen"
       },
       "step": {
         "user": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "cover": "Rolluik",
             "name": "Naam",
@@ -280,7 +286,7 @@
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "cover": "Rolluik",
             "name": "Naam",
@@ -294,7 +300,7 @@
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "azimuth": "Raamrichting",
             "tilt": "Hellingshoek raam",
@@ -378,7 +384,7 @@
           "description": "De opening van de lamellen in elke andere situatie. 0 = dicht.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "menu_options": {
             "settings": "Instellingen",
             "calibrate": "Kalibreren",
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Rolluik"
+      },
+      "blind": {
+        "name": "Jaloezie"
       }
     },
     "switch": {

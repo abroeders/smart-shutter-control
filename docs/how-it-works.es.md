@@ -1,4 +1,4 @@
-<!-- source: be4a2be6fd35 -->
+<!-- source: b3f34d17e62a -->
 # Cómo funciona {#how-it-works}
 
 Cada minuto, y cada vez que cambia una entrada, la integración determina para cada persiana dónde debe estar,
@@ -413,6 +413,23 @@ en una posición intermedia (las lamas semiabiertas ofrecen resistencia al vient
 
 Un movimiento manual a una posición intermedia se devuelve a un extremo en cuestión de segundos; arrastrar en la tarjeta se ajusta
 a un extremo.
+
+### Más calma de noche {#calm-in-the-dark}
+
+Una persiana o veneciana que vuelve a bajar de noche hace ruido, por eso el fin de la tormenta puede ser más
+estricto mientras el sol está bajo el horizonte. Los límites nocturnos nunca inician una tormenta, solo mantienen
+una en curso. Un ejemplo con un límite de viento de 22 km/h, fin tras 10 min, 70 min de noche y calma por debajo
+de 14 km/h:
+
+| Hora | Viento | Resultado |
+|---|---|---|
+| 23:00 | 25 km/h | tormenta, totalmente arriba |
+| 23:10 | 18 km/h | por debajo del límite de tormenta pero sin calma: la espera vuelve a empezar |
+| 23:30 | 8 km/h | calma, la última agitación fue a las 23:10 |
+| 00:20 | 8 km/h | 70 minutos después de las 23:10: la tormenta termina y vuelve la posición de noche |
+
+De día, esos mismos 18 km/h no retrasan nada: la tormenta termina 10 minutos después del último valor de 22 km/h
+o más. El atributo `until` del sensor de tormenta muestra el fin previsto.
 
 ## Helada {#frost}
 

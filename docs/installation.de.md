@@ -1,4 +1,4 @@
-<!-- source: 2593b9a06976 -->
+<!-- source: a0b4bfb5f3ce -->
 # Installation {#installation}
 
 ## Voraussetzungen {#requirements}
@@ -43,9 +43,9 @@ Der Basis-Controller ist ein eigenes Gerät. Er enthält die Einstellungen, die 
 
 ## Rollläden hinzufügen {#add-the-shutters}
 
-Auf der Seite der Integration: **Rollladen hinzufügen** (einmal pro Rollladen).
+Auf der Seite der Integration: **Rollladen oder Jalousie hinzufügen** (einmal pro Rollladen).
 
-![Formular Rollladen hinzufügen](images/ha-install-shutter.png)
+![Formular Rollladen oder Jalousie hinzufügen](images/ha-install-shutter.png)
 
 1. **Rollladen**: die bestehende Cover-Entität; sie muss das Einstellen einer Position unterstützen. Jedes Cover kann einen Controller haben.
 2. **Fensterrichtung** in Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen. Eine flach an die Scheibe gehaltene Kompass-App, nach außen gerichtet, liefert diesen Wert auf wenige Grad genau. Ein Fenster nach Südwesten hat 225°, eines etwas westlich von Süden 200° (weitere Beispiele unter [Einstellungen](configuration.md#window-direction-tilt-and-sun-elevations)).

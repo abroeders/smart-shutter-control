@@ -73,3 +73,37 @@ def test_cloud_coverage_from_the_weather_attributes():
     assert cloud_coverage({"cloud_coverage": "120"}) == 100.0
     assert cloud_coverage({"cloud_coverage": None}) is None
     assert cloud_coverage({"temperature": 12}) is None
+
+
+def test_dark_release_takes_longer_and_needs_calm() -> None:
+    storm = StormDetector(
+        wind_limit=22.0, gust_limit=None, release=600.0, dark_release=3600.0, dark_wind_limit=14.0
+    )
+    assert not storm.update(20.0, None, 0.0, dark=True)  # the dark limit never starts a storm
+    assert storm.update(25.0, None, 0.0, dark=True)
+    assert storm.update(18.0, None, 1000.0, dark=True)  # above the dark limit: the wait starts again
+    assert storm.until == 4600.0
+    assert storm.update(5.0, None, 4599.0, dark=True)
+    assert not storm.update(5.0, None, 4600.0, dark=True)
+
+
+def test_dark_wind_does_not_delay_the_release_by_day() -> None:
+    storm = StormDetector(
+        wind_limit=22.0, gust_limit=None, release=600.0, dark_release=3600.0, dark_wind_limit=14.0
+    )
+    storm.update(25.0, None, 0.0)
+    assert storm.update(18.0, None, 500.0)
+    assert not storm.update(18.0, None, 600.0)
+
+
+def test_nightfall_during_the_calm_time_uses_the_dark_release() -> None:
+    storm = StormDetector(wind_limit=22.0, gust_limit=None, release=600.0, dark_release=3600.0)
+    storm.update(25.0, None, 0.0)
+    assert storm.update(5.0, None, 700.0, dark=True)
+    assert not storm.update(5.0, None, 3600.0, dark=True)
+
+
+def test_without_dark_settings_dark_is_like_day() -> None:
+    storm = StormDetector(wind_limit=22.0, gust_limit=None, release=600.0)
+    storm.update(25.0, None, 0.0, dark=True)
+    assert not storm.update(5.0, None, 600.0, dark=True)

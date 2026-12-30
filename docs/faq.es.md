@@ -1,4 +1,4 @@
-<!-- source: 3cb8590db045 -->
+<!-- source: 3c78a99f3bb3 -->
 # Preguntas frecuentes y problemas {#faq-and-troubleshooting}
 
 ## Preguntas frecuentes {#faq}
@@ -77,6 +77,29 @@ Con el [control por luz del día](configuration.md#daylight-gate) activado, un c
 
 **¿Puedo utilizar el control por luz del día sin un sensor de luz?**
 No. Las páginas de luz del día solo ofrecen sus ajustes con un sensor de luz, ya sea el del controlador base o uno de la persiana. Sin él, el horario funciona con el reloj y el sol.
+
+### ¿Puedo recibir una notificación con tormenta? {#storm-notification}
+
+La integración no envía mensajes. Usa el sensor de tormenta del controlador base en una automatización (tu
+entidad y tu acción de notificación pueden llamarse de otra forma):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "off"
+    to: "on"
+    id: storm
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "on"
+    to: "off"
+    id: calm
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: "{{ 'Tormenta: las persianas suben' if trigger.id == 'storm' else 'La tormenta ha terminado' }}"
+```
 
 ## Solución de problemas {#troubleshooting}
 

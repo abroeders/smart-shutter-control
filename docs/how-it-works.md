@@ -439,6 +439,23 @@ A venetian blind ignores *Storm position* and the maximum position: it always go
 | storm, maximum 80 % | 0 % | 100 % |
 | storm, *closed* | 0 % | 100 % |
 
+### Longer calm in the dark
+
+A shutter or blind that comes down again at night is loud, so the release can be stricter while the sun is below
+the horizon. The dark limits never start a storm, they only keep a running one from ending. An example with
+*Storm: wind speed from* 22 km/h, *Storm ends after* 10 min, *In the dark: storm ends after* 70 min and
+*In the dark: calm below (wind)* 14 km/h:
+
+| Time | Wind | Result |
+|---|---|---|
+| 23:00 | 25 km/h | storm, fully up |
+| 23:10 | 18 km/h | below the storm limit but not calm: the wait starts again |
+| 23:30 | 8 km/h | calm, the last unrest was at 23:10 |
+| 00:20 | 8 km/h | 70 minutes after 23:10: the storm ends, the night position applies again |
+
+By day the same wind of 18 km/h would not delay anything: the storm ends 10 minutes after the last value of
+22 km/h or more. The attribute `until` of the storm sensor shows the expected end.
+
 ## Venetian blinds: the slats
 
 (Experimental.) Each situation has its own slat opening: after sun protection, a dark morning (the daylight

@@ -97,6 +97,9 @@
           "storm_wind_limit": "风暴：风速起点",
           "storm_gust_limit": "风暴：阵风起点",
           "storm_release": "风暴结束于",
+          "storm_dark_release": "天黑时:风暴结束等待时间",
+          "storm_dark_wind_limit": "天黑时:低于此风速视为平静",
+          "storm_dark_gust_limit": "天黑时:低于此阵风视为平静",
           "frost_limit": "霜冻温度不高于",
           "frost_release": "霜冻结束于",
           "close_above": "高于此值时关闭",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "最近 30 天的最高值：{wind_max}。留空：不使用。",
           "storm_gust_limit": "最近 30 天的最高值：{gust_max}。留空：不使用。",
           "storm_release": "最后一次超过限值之后的分钟数。",
+          "storm_dark_release": "太阳位于地平线以下时。留空:同上。",
+          "storm_dark_wind_limit": "天黑时只要风速达到此值,风暴就不会结束。留空:使用风暴阈值。",
+          "storm_dark_gust_limit": "阵风同理。留空:使用风暴阈值。",
           "frost_limit": "霜冻期间卷帘不会自动移动（可能已被冻住）。",
           "close_above": "室外温度；留空：关闭。",
           "close_below": "室外温度；留空：关闭。"
@@ -259,14 +265,14 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "卷帘",
+      "entry_type": "卷帘 / 百叶帘",
       "initiate_flow": {
-        "user": "添加卷帘",
-        "reconfigure": "更改卷帘"
+        "user": "添加卷帘或百叶帘",
+        "reconfigure": "更改卷帘或百叶帘"
       },
       "step": {
         "user": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "cover": "卷帘",
             "name": "名称",
@@ -280,7 +286,7 @@
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "cover": "卷帘",
             "name": "名称",
@@ -294,7 +300,7 @@
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "azimuth": "窗户朝向",
             "tilt": "窗户倾角",
@@ -378,7 +384,7 @@
           "description": "其他各种情况下叶片的开度。0 = 关闭。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "menu_options": {
             "settings": "设置",
             "calibrate": "校准",
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "卷帘"
+      },
+      "blind": {
+        "name": "百叶帘"
       }
     },
     "switch": {

@@ -29,7 +29,7 @@ Les noms suivent le réglage *Langue* de l'intégration (ou la langue du systèm
 
 | Entité | Affiche ou fait |
 |---|---|
-| cover *Volet roulant* | la position réelle (étalonnée) ; ouvrir, fermer, arrêter et définir la position agissent comme une action manuelle. *En cours d'ouverture*/*en cours de fermeture* pendant le déplacement. Attributs `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (l'identifiant d'entité du cover qu'il déplace) |
+| cover *Volet roulant* (pour un store vénitien : *Store vénitien*) | la position réelle (étalonnée) ; ouvrir, fermer, arrêter et définir la position agissent comme une action manuelle. *En cours d'ouverture*/*en cours de fermeture* pendant le déplacement. Attributs `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (l'identifiant d'entité du cover qu'il déplace) |
 | number *Ouverture* | l'ouverture réelle en % ; la définir déplace le volet roulant à cette valeur (manuel, ignore la position maximale) |
 | number *Position maximale* | la commande automatique n'ouvre jamais le volet roulant au-delà |
 | number *Position de protection contre la chaleur* | position pendant la protection contre la chaleur |

@@ -1,4 +1,4 @@
-<!-- source: d5d9cc700b46 -->
+<!-- source: 0cd1c61346cb -->
 # Documentation {#documentation}
 
 Smart Shutter Control est une intégration Home Assistant qui déplace vos volets roulants en fonction du soleil, de la chaleur,
@@ -6,6 +6,11 @@ de la météo et du moment de la journée, et les laisse tranquilles lorsque vou
 
 ![Un tableau de bord avec la carte pour tous les volets roulants et deux volets roulants individuels](images/dashboard-light.png#gh-light-mode-only)
 ![Un tableau de bord avec la carte pour tous les volets roulants et deux volets roulants individuels](images/dashboard-dark.png#gh-dark-mode-only)
+
+| ![La carte d'un store vénitien, lames ouvertes et fermées](images/card-blind-open.png) | ![La carte d'un store vénitien, lames ouvertes et fermées](images/card-blind-closed.png) |
+|---|---|
+
+*Un store vénitien dans la carte : lames ouvertes et lames fermées.*
 
 | Page | Contenu |
 |---|---|

@@ -97,6 +97,9 @@
           "storm_wind_limit": "Tormenta: velocidad del viento desde",
           "storm_gust_limit": "Tormenta: rachas desde",
           "storm_release": "La tormenta termina tras",
+          "storm_dark_release": "De noche: la tormenta termina tras",
+          "storm_dark_wind_limit": "De noche: calma por debajo de (viento)",
+          "storm_dark_gust_limit": "De noche: calma por debajo de (rachas)",
           "frost_limit": "Helada a o por debajo de",
           "frost_release": "La helada termina tras",
           "close_above": "Cerrar por encima de",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "Máximo de los últimos 30 días: {wind_max}. Vacío: no se usa.",
           "storm_gust_limit": "Máximo de los últimos 30 días: {gust_max}. Vacío: no se usa.",
           "storm_release": "Minutos tras el último valor por encima de un límite.",
+          "storm_dark_release": "Mientras el sol está bajo el horizonte. Vacío: como arriba.",
+          "storm_dark_wind_limit": "La tormenta no termina mientras el viento alcance este valor de noche. Vacío: el límite de tormenta.",
+          "storm_dark_gust_limit": "Lo mismo para las rachas. Vacío: el límite de tormenta.",
           "frost_limit": "Con helada las persianas no se mueven automáticamente (pueden estar congeladas).",
           "close_above": "Temperatura exterior; vacío: desactivado.",
           "close_below": "Temperatura exterior; vacío: desactivado."
@@ -259,14 +265,14 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "Persiana",
+      "entry_type": "Persiana / veneciana",
       "initiate_flow": {
-        "user": "Añadir persiana",
-        "reconfigure": "Cambiar persiana"
+        "user": "Añadir persiana o veneciana",
+        "reconfigure": "Cambiar persiana o veneciana"
       },
       "step": {
         "user": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
@@ -280,7 +286,7 @@
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
@@ -294,7 +300,7 @@
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "azimuth": "Orientación de la ventana",
             "tilt": "Inclinación de la ventana",
@@ -378,7 +384,7 @@
           "description": "La apertura de las lamas en cada una de las demás situaciones. 0 = cerradas.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "menu_options": {
             "settings": "Ajustes",
             "calibrate": "Calibrar",
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "Persiana"
+      },
+      "blind": {
+        "name": "Veneciana"
       }
     },
     "switch": {
