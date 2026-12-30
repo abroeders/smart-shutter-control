@@ -1,7 +1,7 @@
 # Slat opening of venetian blinds per situation
 
 - Issue: #135
-- Status: **draft**
+- Status: **approved** (2026-12-30)
 - Date: 2026-12-30
 - Builds on [venetian blinds](2026-12-29-venetian-blinds.md)
 
