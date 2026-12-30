@@ -1,4 +1,4 @@
-<!-- source: cf10d19c7776 -->
+<!-- source: c257ec2625ee -->
 # Configuration {#configuration}
 
 Le **contrôleur de base** contient les réglages de tous les volets roulants. Chaque **volet roulant** a ses propres réglages et peut remplacer n'importe quel réglage du programme de base.
@@ -178,6 +178,9 @@ Une ligne qui ne peut pas être lue bloque la page avec une erreur mentionnant l
 | Tempête : vitesse du vent à partir de | 50 km/h | tempête à ou au-dessus de cette vitesse de vent ; vide : non utilisé. La page affiche la valeur maximale des 30 derniers jours |
 | Tempête : rafales à partir de | 60 km/h | identique pour les rafales |
 | La tempête prend fin après | 15 min | après la dernière valeur au-dessus d'une limite |
+| Dans l'obscurité : la tempête se termine après | – | temps calme tant que le soleil est sous l'horizon ; vide : comme ci-dessus |
+| Dans l'obscurité : calme sous (vent) | – | dans l'obscurité, la tempête ne se termine pas tant que le vent atteint cette valeur ; vide : le seuil de tempête |
+| Dans l'obscurité : calme sous (rafales) | – | de même pour les rafales |
 | Gel à ou en dessous de | 0 °C | en cas de gel, les volets roulants ne bougent pas automatiquement |
 | Le gel prend fin après | 60 min | après que la température est remontée au-dessus de la limite |
 | Fermer au-dessus de | – | température extérieure au-dessus de laquelle les volets roulants se ferment, jusqu'à ce qu'elle baisse à nouveau de 1 °C ; vide : désactivé |

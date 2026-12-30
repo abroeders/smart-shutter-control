@@ -6,6 +6,17 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Added
+- Storm: optional settings for the release in the dark (a longer calm time, and lower wind and gust speeds that
+  count as calm), so shutters and blinds do not come down again too soon at night (#137).
+- Documentation: a storm notification example, and the card of a venetian blind in the README and on the
+  documentation home page.
+
+### Fixed
+- The integration page and the add button now say shutter or blind, not only roller shutter (#137).
+- The cover of a venetian blind is named *Blind* (German *Jalousie*) instead of *Shutter*; entity ids do not
+  change (#137).
+
 ## [2026.12.2] - 2026-12-30
 
 ### Added

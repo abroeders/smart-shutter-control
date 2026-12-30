@@ -1,4 +1,4 @@
-<!-- source: eac922ef2468 -->
+<!-- source: b3f34d17e62a -->
 # Hoe het werkt {#how-it-works}
 
 Elke minuut, en telkens wanneer een invoer verandert, bepaalt de integratie voor elk rolluik waar het moet staan,
@@ -430,6 +430,23 @@ ertussenin (halfopen lamellen vangen wind):
 
 Een handmatige beweging naar een tussenstand wordt binnen enkele seconden teruggestuurd naar een uiteinde; slepen op de kaart
 springt direct naar een uiteinde.
+
+### Langer rust in het donker {#calm-in-the-dark}
+
+Een rolluik of jaloezie die 's nachts weer zakt maakt lawaai, daarom kan de vrijgave strenger zijn zolang de zon
+onder de horizon staat. De grenzen voor het donker starten nooit een storm, ze houden alleen een lopende storm
+vast. Een voorbeeld met *Storm: windsnelheid vanaf* 22 km/h, *Storm voorbij na* 10 min, *In het donker: storm
+voorbij na* 70 min en *In het donker: rustig onder (wind)* 14 km/h:
+
+| Tijd | Wind | Gevolg |
+|---|---|---|
+| 23:00 | 25 km/h | storm, helemaal omhoog |
+| 23:10 | 18 km/h | onder de stormgrens maar niet rustig: het wachten begint opnieuw |
+| 23:30 | 8 km/h | rustig, de laatste onrust was om 23:10 |
+| 00:20 | 8 km/h | 70 minuten na 23:10: de storm is voorbij, de nachtpositie geldt weer |
+
+Overdag zou dezelfde 18 km/h niets uitstellen: de storm eindigt 10 minuten na de laatste waarde van 22 km/h of
+meer. Het attribuut `until` van de stormsensor toont het verwachte einde.
 
 ## Jaloezieën: de lamellen {#venetian-blinds-the-slats}
 

@@ -1,4 +1,4 @@
-<!-- source: be4a2be6fd35 -->
+<!-- source: b3f34d17e62a -->
 # Funktionsweise {#how-it-works}
 
 Jede Minute und immer dann, wenn sich eine Eingabe ändert, bestimmt die Integration für jeden Rollladen, wo er stehen soll,
@@ -430,6 +430,23 @@ dazwischen (halb geöffnete Lamellen bieten Angriffsfläche für den Wind):
 
 Eine manuelle Fahrt auf eine Zwischenposition wird innerhalb weniger Sekunden wieder auf ein Ende zurückgesetzt; das Ziehen auf der Karte
 rastet direkt an einem Ende ein.
+
+### Längere Ruhe im Dunkeln {#calm-in-the-dark}
+
+Ein Rollladen oder eine Jalousie, die nachts wieder herunterfährt, ist laut. Deshalb kann die Freigabe strenger
+sein, solange die Sonne unter dem Horizont steht. Die Grenzen für das Dunkle lösen nie einen Sturm aus, sie
+halten nur einen laufenden Sturm aufrecht. Ein Beispiel mit *Sturm: Windgeschwindigkeit ab* 22 km/h,
+*Sturm endet nach* 10 min, *Im Dunkeln: Sturm endet nach* 70 min und *Im Dunkeln: ruhig unter (Wind)* 14 km/h:
+
+| Zeit | Wind | Ergebnis |
+|---|---|---|
+| 23:00 | 25 km/h | Sturm, ganz hoch |
+| 23:10 | 18 km/h | unter der Sturmgrenze, aber nicht ruhig: die Wartezeit beginnt neu |
+| 23:30 | 8 km/h | ruhig, die letzte Unruhe war um 23:10 |
+| 00:20 | 8 km/h | 70 Minuten nach 23:10: der Sturm ist vorbei, die Nachtposition gilt wieder |
+
+Tagsüber würden dieselben 18 km/h nichts verzögern: Der Sturm endet 10 Minuten nach dem letzten Wert ab
+22 km/h. Das Attribut `until` des Sturmsensors zeigt das erwartete Ende.
 
 ## Jalousien: die Lamellen {#venetian-blinds-the-slats}
 

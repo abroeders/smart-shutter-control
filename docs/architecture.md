@@ -29,7 +29,7 @@ flowchart LR
 
 | Priority | Rule | Module | Kind |
 |---|---|---|---|
-| 10 | `StormRule` | `core/weather.py` | final: 0 or 100 |
+| 10 | `StormRule` | `core/weather.py` | final: 0 or 100; in the dark the release can take longer and need calmer wind (#137) |
 | 11 | `FrostRule` | `core/weather.py` | final: no move |
 | 12 | `LockRule` | `core/lock.py` | final: no move (`hold`), 100 or 0 (#52) |
 | 15 | `TemperatureLimitRule` | `core/weather.py` | final: closed |
@@ -745,12 +745,16 @@ Design: [`design/2026-11-20-weather-and-safety.md`](design/2026-11-20-weather-an
 ```mermaid
 classDiagram
     class StormDetector {
+        +dark_release
+        +dark_wind_limit
+        +dark_gust_limit
+        +last_unrest
         +wind_limit float|None
         +gust_limit float|None
         +release float
         +active bool
         +source str|None
-        +update(wind, gust, now) bool
+        +update(wind, gust, now, dark) bool
     }
     class FrostDetector {
         +limit float
@@ -787,7 +791,7 @@ sequenceDiagram
     participant SC as ShutterController
     participant S as StormRule
     W->>C: gust 75 km/h
-    C->>C: StormDetector.update: storm
+    C->>C: StormDetector.update(wind, gust, now, dark): storm
     C->>SC: evaluate(inputs.storm)
     SC->>S: propose
     S->>SC: wanted by the other rules (day: 100, evening: 0)

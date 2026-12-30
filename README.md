@@ -16,6 +16,11 @@ shutter by hand.
   protection, in a storm a blind goes fully up, and the card shows its slats open or closed. Support is new and not
   yet tried on many blinds; it will be integrated further, and
   [feedback](https://github.com/abroeders/smart-shutter-control/issues) is welcome.
+
+  | Slats open | Slats closed |
+  |---|---|
+  | ![Card of a venetian blind with the slats open](https://raw.githubusercontent.com/abroeders/smart-shutter-control/main/docs/images/card-blind-open.png) | ![Card of a venetian blind with the slats closed](https://raw.githubusercontent.com/abroeders/smart-shutter-control/main/docs/images/card-blind-closed.png) |
+
 - **Base controller with one device per shutter:** shared settings (sun source: PV power or light sensors, wind, holidays,
   the base schedule) and per shutter its window direction, maximum position and any overrides.
 - **Schedules:** slit, open, dusk and night per shutter, with weekend and holiday times (from a calendar,
@@ -50,7 +55,7 @@ All shutters of a base controller:
 
 *Settings → Marketplace* → search for **Smart Shutter Control** → **Install** → restart (Home Assistant
 2026.11 and later; before that: HACS → search → *Download*). Then
-*Settings → Devices & services → Add integration → Smart Shutter Control*, and *Add shutter* for each
+*Settings → Devices & services → Add integration → Smart Shutter Control*, and *Add shutter or blind* for each
 shutter. Details: [Installation](docs/installation.md).
 
 ## Documentation

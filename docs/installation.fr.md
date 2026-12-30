@@ -1,4 +1,4 @@
-<!-- source: 2593b9a06976 -->
+<!-- source: a0b4bfb5f3ce -->
 # Installation {#installation}
 
 ## Prérequis {#requirements}
@@ -43,9 +43,9 @@ Le contrôleur de base est un appareil à part entière. Il contient les réglag
 
 ## Ajouter les volets roulants {#add-the-shutters}
 
-Sur la page de l'intégration : **Ajouter un volet roulant** (une fois par volet roulant).
+Sur la page de l'intégration : **Ajouter un volet ou un store** (une fois par volet roulant).
 
-![Formulaire Ajouter un volet roulant](images/ha-install-shutter.png)
+![Formulaire Ajouter un volet ou un store](images/ha-install-shutter.png)
 
 1. **Volet roulant** : l'entité cover existante ; elle doit prendre en charge le réglage d'une position. Chaque cover peut avoir un contrôleur.
 2. **Orientation de la fenêtre** en degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest. Une application de boussole plaquée contre la vitre, tournée vers l'extérieur, la donne à quelques degrés près. Une fenêtre orientée sud-ouest est à 225°, une fenêtre légèrement à l'ouest du sud à 200° (plus d'exemples dans [Configuration](configuration.md#window-direction-tilt-and-sun-elevations)).

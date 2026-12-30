@@ -1,4 +1,4 @@
-<!-- source: 3cb8590db045 -->
+<!-- source: 3c78a99f3bb3 -->
 # FAQ et dépannage {#faq-and-troubleshooting}
 
 ## Questions fréquentes {#faq}
@@ -77,6 +77,29 @@ Lorsque la [lumière du jour](configuration.md#daylight-gate) est activée, un c
 
 **Puis-je utiliser la lumière du jour sans capteur de lumière ?**
 Non. Les pages de lumière du jour ne proposent leurs réglages qu'avec un capteur de lumière, soit celui du contrôleur de base, soit celui du volet roulant. Sans capteur, le programme fonctionne selon l'horloge et le soleil.
+
+### Puis-je recevoir une notification en cas de tempête ? {#storm-notification}
+
+L'intégration n'envoie pas de messages elle-même. Utilisez le capteur de tempête du contrôleur de base dans une
+automatisation (votre entité et votre action de notification peuvent porter d'autres noms) :
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "off"
+    to: "on"
+    id: storm
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "on"
+    to: "off"
+    id: calm
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: "{{ 'Tempête : les volets et stores remontent' if trigger.id == 'storm' else 'La tempête est finie' }}"
+```
 
 ## Dépannage {#troubleshooting}
 

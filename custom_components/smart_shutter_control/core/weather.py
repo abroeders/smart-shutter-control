@@ -19,18 +19,27 @@ def cloud_coverage(attributes: dict) -> float | None:
 
 @dataclass
 class StormDetector:
-    """Storm while any source is at or above its own limit, until `release` seconds after the last time."""
+    """Storm while any source is at or above its own limit, until `release` seconds after the last time.
+
+    In the dark (#137) the release can take longer (`dark_release`) and need calmer wind: a value at or above
+    a dark limit keeps a running storm alive, it never starts one. None means: as by day."""
 
     wind_limit: float | None = 50.0
     gust_limit: float | None = 60.0
     release: float = 900.0
+    dark_release: float | None = None
+    dark_wind_limit: float | None = None
+    dark_gust_limit: float | None = None
     active: bool = False
     since: float | None = None
     last_exceed: float | None = None
+    last_unrest: float | None = None  # last value at or above a dark limit, during a storm
     source: str | None = None
     value: float | None = None
+    dark: bool = False
 
-    def update(self, wind: float | None, gust: float | None, now: float) -> bool:
+    def update(self, wind: float | None, gust: float | None, now: float, dark: bool = False) -> bool:
+        self.dark = dark
         exceeded = None
         if gust is not None and self.gust_limit is not None and gust >= self.gust_limit:
             exceeded = ("gust", gust)
@@ -41,13 +50,26 @@ class StormDetector:
                 self.active, self.since = True, now
             self.last_exceed = now
             self.source, self.value = exceeded
-        elif self.active and self.last_exceed is not None and now - self.last_exceed >= self.release:
+        if self.active and self._unrest(wind, gust):
+            self.last_unrest = now
+        if exceeded is None and self.until is not None and now >= self.until:
             self.active, self.since, self.source, self.value = False, None, None, None
+            self.last_unrest = None
         return self.active
+
+    def _unrest(self, wind: float | None, gust: float | None) -> bool:
+        pairs = ((wind, self.dark_wind_limit), (gust, self.dark_gust_limit))
+        return any(value is not None and limit is not None and value >= limit for value, limit in pairs)
 
     @property
     def until(self) -> float | None:
-        return None if not self.active or self.last_exceed is None else self.last_exceed + self.release
+        """When the storm ends if it stays calm, by the rule for daylight or dark as of the last update."""
+        if not self.active or self.last_exceed is None:
+            return None
+        if not self.dark:
+            return self.last_exceed + self.release
+        calm_from = max(self.last_exceed, self.last_unrest or self.last_exceed)
+        return calm_from + (self.release if self.dark_release is None else self.dark_release)
 
 
 @dataclass

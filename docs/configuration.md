@@ -188,6 +188,9 @@ A line that cannot be read stops the page with an error naming the line numbers.
 | Storm: wind speed from | 50 km/h | storm at or above this wind speed; empty: not used. The page shows the highest value of the last 30 days |
 | Storm: gusts from | 60 km/h | the same for gusts |
 | Storm ends after | 15 min | after the last value above a limit |
+| In the dark: storm ends after | – | calm time while the sun is below the horizon; empty: as above |
+| In the dark: calm below (wind) | – | in the dark the storm does not end while the wind reaches this; empty: the storm limit |
+| In the dark: calm below (gusts) | – | the same for gusts |
 | Frost at or below | 0 °C | during frost shutters do not move automatically |
 | Frost ends after | 60 min | after the temperature rose above the limit |
 | Close above | – | outdoor temperature above which shutters close, until it is 1 °C lower again; empty: off |

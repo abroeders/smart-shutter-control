@@ -1,4 +1,4 @@
-<!-- source: 2593b9a06976 -->
+<!-- source: a0b4bfb5f3ce -->
 # Installatie {#installation}
 
 ## Vereisten {#requirements}
@@ -43,9 +43,9 @@ De basiscontroller is een eigen apparaat. Deze bevat de instellingen die door al
 
 ## De rolluiken toevoegen {#add-the-shutters}
 
-Op de pagina van de integratie: **Rolluik toevoegen** (eenmaal per rolluik).
+Op de pagina van de integratie: **Rolluik of jaloezie toevoegen** (eenmaal per rolluik).
 
-![Formulier Rolluik toevoegen](images/ha-install-shutter.png)
+![Formulier Rolluik of jaloezie toevoegen](images/ha-install-shutter.png)
 
 1. **Rolluik**: de bestaande cover-entiteit; deze moet het instellen van een stand ondersteunen. Elke cover kan één controller hebben.
 2. **Raamrichting** in graden: 0 = noord, 90 = oost, 180 = zuid, 270 = west. Een kompas-app die je tegen het glas houdt, naar buiten gericht, geeft dit tot op enkele graden nauwkeurig. Een raam op het zuidwesten heeft 225°, eentje net ten westen van zuid 200° (meer voorbeelden in [Instellingen](configuration.md#window-direction-tilt-and-sun-elevations)).

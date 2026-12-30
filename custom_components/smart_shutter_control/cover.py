@@ -9,6 +9,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .controller import ShutterController
+from .coordinator import BaseCoordinator
 from .entity import ShutterEntity, add_per_shutter
 
 FEATURES = (
@@ -22,10 +24,17 @@ FEATURES = (
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    add_per_shutter(entry.runtime_data, async_add_entities, lambda c, s: [ShutterCover(c, s, "shutter")])
+    add_per_shutter(entry.runtime_data, async_add_entities, lambda c, s: [ShutterCover(c, s)])
 
 
 class ShutterCover(ShutterEntity, CoverEntity):
+    def __init__(self, coordinator: BaseCoordinator, controller: ShutterController) -> None:
+        super().__init__(coordinator, controller, "shutter")
+        if controller.settings.blind:  # named after its type (#137); the unique id stays
+            self._attr_translation_key = "blind"
+            if name := coordinator.entity_names.get("blind"):
+                self._attr_name = name
+
     @property
     def device_class(self) -> CoverDeviceClass:
         return CoverDeviceClass.BLIND if self.controller.settings.blind else CoverDeviceClass.SHUTTER

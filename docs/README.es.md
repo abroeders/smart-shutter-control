@@ -1,4 +1,4 @@
-<!-- source: d5d9cc700b46 -->
+<!-- source: 0cd1c61346cb -->
 # Documentación {#documentation}
 
 Smart Shutter Control es una integración de Home Assistant que controla tus persianas según el sol, el calor,
@@ -6,6 +6,11 @@ el tiempo meteorológico y la hora del día, y las deja en paz cuando las accion
 
 ![Un panel con la tarjeta para todas las persianas y dos persianas individuales](images/dashboard-light.png#gh-light-mode-only)
 ![Un panel con la tarjeta para todas las persianas y dos persianas individuales](images/dashboard-dark.png#gh-dark-mode-only)
+
+| ![La tarjeta de una veneciana, lamas abiertas y cerradas](images/card-blind-open.png) | ![La tarjeta de una veneciana, lamas abiertas y cerradas](images/card-blind-closed.png) |
+|---|---|
+
+*Una veneciana en la tarjeta: lamas abiertas y lamas cerradas.*
 
 | Página | Contenido |
 |---|---|

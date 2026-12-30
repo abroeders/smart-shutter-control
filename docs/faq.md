@@ -1,5 +1,28 @@
 # FAQ and troubleshooting
 
+### Can I get a notification in a storm?
+
+The integration does not send messages itself. Use the storm sensor of the base controller in an automation
+(your entity and notify action may have other names):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "off"
+    to: "on"
+    id: storm
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "on"
+    to: "off"
+    id: calm
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: "{{ 'Storm: shutters and blinds go up' if trigger.id == 'storm' else 'The storm is over' }}"
+```
+
 ## FAQ
 
 **Does it replace my shutter modules' own control?**

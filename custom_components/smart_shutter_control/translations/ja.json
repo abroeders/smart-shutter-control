@@ -97,6 +97,9 @@
           "storm_wind_limit": "暴風: 風速の基準",
           "storm_gust_limit": "暴風: 突風の基準",
           "storm_release": "暴風の終了まで",
+          "storm_dark_release": "暗い間:暴風の終了まで",
+          "storm_dark_wind_limit": "暗い間:この風速未満で静穏",
+          "storm_dark_gust_limit": "暗い間:この突風未満で静穏",
           "frost_limit": "霜: この温度以下",
           "frost_release": "霜の終了まで",
           "close_above": "これを超えたら閉じる",
@@ -106,6 +109,9 @@
           "storm_wind_limit": "過去 30 日間の最大値: {wind_max}。空欄: 使用しません。",
           "storm_gust_limit": "過去 30 日間の最大値: {gust_max}。空欄: 使用しません。",
           "storm_release": "上限を超えた最後の値からの分数です。",
+          "storm_dark_release": "太陽が地平線の下にある間。空欄:上と同じ。",
+          "storm_dark_wind_limit": "暗い間は、風速がこの値に達するかぎり暴風は終了しません。空欄:暴風のしきい値。",
+          "storm_dark_gust_limit": "突風についても同じです。空欄:暴風のしきい値。",
           "frost_limit": "霜の間、シャッターは自動では動きません（凍結している可能性があるため）。",
           "close_above": "屋外温度。空欄: オフ。",
           "close_below": "屋外温度。空欄: オフ。"
@@ -259,14 +265,14 @@
   },
   "config_subentries": {
     "shutter": {
-      "entry_type": "シャッター",
+      "entry_type": "シャッター/ブラインド",
       "initiate_flow": {
-        "user": "シャッターを追加",
-        "reconfigure": "シャッターを変更"
+        "user": "シャッターまたはブラインドを追加",
+        "reconfigure": "シャッターまたはブラインドを変更"
       },
       "step": {
         "user": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "cover": "シャッター",
             "name": "名前",
@@ -280,7 +286,7 @@
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "cover": "シャッター",
             "name": "名前",
@@ -294,7 +300,7 @@
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "azimuth": "窓の向き",
             "tilt": "窓の傾斜",
@@ -378,7 +384,7 @@
           "description": "その他の各状況でのスラットの開きです。0 = 閉じる。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "menu_options": {
             "settings": "設定",
             "calibrate": "キャリブレーション",
@@ -596,6 +602,9 @@
     "cover": {
       "shutter": {
         "name": "シャッター"
+      },
+      "blind": {
+        "name": "ブラインド"
       }
     },
     "switch": {

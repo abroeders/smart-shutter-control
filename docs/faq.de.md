@@ -1,4 +1,4 @@
-<!-- source: 3cb8590db045 -->
+<!-- source: 3c78a99f3bb3 -->
 # Häufige Fragen und Fehlerbehebung {#faq-and-troubleshooting}
 
 ## Häufig gestellte Fragen {#faq}
@@ -100,6 +100,29 @@ geschlossen bleiben sollen, setzen Sie die Dauer dieser Situation auf 0 oder wä
 *Dunkler Morgen* braucht die Helligkeitsgrenze mit einem Lichtsensor, einen Wert über 0 und die Jalousie an der
 Position der Nacht. Nach einer manuellen Bedienung pausiert die Automatik zuerst. Eine kurze Fahrt gibt keinen
 Schritt, nachdem die Jalousie hochgefahren ist.
+
+### Kann ich bei Sturm eine Benachrichtigung bekommen? {#storm-notification}
+
+Die Integration verschickt selbst keine Nachrichten. Verwende den Sturmsensor des Basis-Controllers in einer
+Automation (deine Entität und Benachrichtigungsaktion heißen eventuell anders):
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "off"
+    to: "on"
+    id: storm
+  - trigger: state
+    entity_id: binary_sensor.smart_shutter_control_storm
+    from: "on"
+    to: "off"
+    id: calm
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: "{{ 'Sturm: Rollläden und Jalousien fahren hoch' if trigger.id == 'storm' else 'Der Sturm ist vorbei' }}"
+```
 
 ## Fehlerbehebung {#troubleshooting}
 

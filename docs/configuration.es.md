@@ -1,4 +1,4 @@
-<!-- source: cf10d19c7776 -->
+<!-- source: c257ec2625ee -->
 # Configuración {#configuration}
 
 El **controlador base** contiene los ajustes de todas las persianas. Cada **persiana** tiene sus propios ajustes y puede
@@ -188,6 +188,9 @@ Una línea que no se pueda leer detiene la página con un error que indica los n
 | Tormenta: velocidad del viento desde | 50 km/h | tormenta a esta velocidad del viento o por encima; vacío: no se usa. La página muestra el valor más alto de los últimos 30 días |
 | Tormenta: rachas desde | 60 km/h | lo mismo para las rachas de viento |
 | La tormenta termina tras | 15 min | tras el último valor por encima de un límite |
+| De noche: la tormenta termina tras | – | tiempo de calma mientras el sol está bajo el horizonte; vacío: como arriba |
+| De noche: calma por debajo de (viento) | – | de noche la tormenta no termina mientras el viento alcance este valor; vacío: el límite de tormenta |
+| De noche: calma por debajo de (rachas) | – | lo mismo para las rachas |
 | Helada a o por debajo de | 0 °C | con helada las persianas no se mueven automáticamente |
 | La helada termina tras | 60 min | después de que la temperatura suba por encima del límite |
 | Cerrar por encima de | – | temperatura exterior por encima de la cual las persianas se cierran, hasta que vuelva a estar 1 °C más fresco; vacío: desactivado |

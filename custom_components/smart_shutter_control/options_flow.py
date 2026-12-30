@@ -37,6 +37,9 @@ from .const import (
     OPT_OPEN_DELAY,
     OPT_PRESENCE,
     OPT_SCHEDULE,
+    OPT_STORM_DARK_GUST_LIMIT,
+    OPT_STORM_DARK_RELEASE,
+    OPT_STORM_DARK_WIND_LIMIT,
     OPT_STORM_GUST_LIMIT,
     OPT_STORM_LIMIT,
     OPT_STORM_RELEASE,
@@ -281,6 +284,9 @@ class SmartShutterControlOptionsFlow(DocsLinks, OptionsFlow):
             vol.Optional(OPT_STORM_WIND_LIMIT): _number(10, 200, 1, "km/h"),
             vol.Optional(OPT_STORM_GUST_LIMIT): _number(10, 250, 1, "km/h"),
             vol.Required(OPT_STORM_RELEASE): _number(1, 180, 1, "min"),
+            vol.Optional(OPT_STORM_DARK_RELEASE): _number(1, 720, 1, "min"),
+            vol.Optional(OPT_STORM_DARK_WIND_LIMIT): _number(1, 200, 1, "km/h"),
+            vol.Optional(OPT_STORM_DARK_GUST_LIMIT): _number(1, 250, 1, "km/h"),
             vol.Required(OPT_FROST_LIMIT): _number(-20, 10, 0.5, "°C"),
             vol.Required(OPT_FROST_RELEASE): _number(0, 720, 5, "min"),
             vol.Optional(OPT_CLOSE_ABOVE): _number(15, 50, 0.5, "°C"),
@@ -289,7 +295,15 @@ class SmartShutterControlOptionsFlow(DocsLinks, OptionsFlow):
         if user_input is not None:
             user_input = _stored_input(self.hass, schema, user_input, current)
             data = {**current, **user_input}
-            for key in (OPT_STORM_WIND_LIMIT, OPT_STORM_GUST_LIMIT, OPT_CLOSE_ABOVE, OPT_CLOSE_BELOW):
+            for key in (
+                OPT_STORM_WIND_LIMIT,
+                OPT_STORM_GUST_LIMIT,
+                OPT_STORM_DARK_RELEASE,
+                OPT_STORM_DARK_WIND_LIMIT,
+                OPT_STORM_DARK_GUST_LIMIT,
+                OPT_CLOSE_ABOVE,
+                OPT_CLOSE_BELOW,
+            ):
                 data[key] = user_input.get(key)  # empty = off
             data.pop(OPT_STORM_LIMIT, None)
             return self.async_create_entry(data=data)
