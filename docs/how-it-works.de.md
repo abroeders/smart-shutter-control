@@ -431,6 +431,19 @@ dazwischen (halb geöffnete Lamellen bieten Angriffsfläche für den Wind):
 Eine manuelle Fahrt auf eine Zwischenposition wird innerhalb weniger Sekunden wieder auf ein Ende zurückgesetzt; das Ziehen auf der Karte
 rastet direkt an einem Ende ein.
 
+## Jalousien: die Lamellen {#venetian-blinds-the-slats}
+
+(Experimentell.) Jede Situation hat ihre eigene Lamellenöffnung: nach dem Sonnenschutz, ein dunkler Morgen (die
+Helligkeitsgrenze wartet), der Tag, die Dämmerung und die Nacht (siehe
+[Jalousien](configuration.md#venetian-blinds)). Steht die Jalousie dort, wo sie stehen soll, und verlangt die
+Situation eine andere Öffnung als die der Lamellen, stellt die Steuerung sie ein: mit der Lamellenposition oder
+mit einer kurzen Fahrt nach oben. Sturm, Frost, eine Sperre, die Fensterkontakte und eine manuelle Pause lösen
+keinen Lamellenschritt aus. Nach einer kurzen Fahrt steht die Jalousie einige Prozent höher als ihr Ziel; die
+Steuerung merkt sich das und fährt sie nicht erneut nach unten, was die Lamellen schließen würde. Meldungen
+während dieser Fahrt gelten nicht als manuelle Bedienung; eine Fahrt nach unten während des Schritts schon.
+
+Eine Jalousie ignoriert *Sturmposition* und die maximale Position: Bei Sturm fährt sie immer ganz hoch.
+
 ## Frost {#frost}
 
 Bei oder unter der Frostgrenze bewegen sich die Rollläden nicht automatisch: Sie könnten am Fensterrahmen festgefroren sein. Frost
