@@ -431,6 +431,18 @@ ertussenin (halfopen lamellen vangen wind):
 Een handmatige beweging naar een tussenstand wordt binnen enkele seconden teruggestuurd naar een uiteinde; slepen op de kaart
 springt direct naar een uiteinde.
 
+## Jaloezieën: de lamellen {#venetian-blinds-the-slats}
+
+(Experimenteel.) Elke situatie heeft een eigen lamellenopening: na zonwering, een donkere ochtend (de
+daglichtgrens wacht), overdag, schemering en nacht (zie [Jaloezieën](configuration.md#venetian-blinds)). Staat
+de jaloezie waar ze moet staan en vraagt de situatie een andere opening dan de lamellen hebben, dan stelt de
+sturing die in: met de kantelstand of met een korte beweging omhoog. Storm, vorst, een slot, de raamcontacten en
+een handmatige pauze geven geen lamellenstap. Na een korte beweging staat de jaloezie een paar procent hoger dan
+het doel; de sturing onthoudt dat en stuurt haar niet opnieuw omlaag, want dat zou de lamellen sluiten.
+Meldingen tijdens die beweging gelden niet als handbediening; een beweging omlaag tijdens de stap wel.
+
+Een jaloezie negeert *Stand bij storm* en de maximale stand: bij storm gaat ze altijd helemaal omhoog.
+
 ## Vorst {#frost}
 
 Bij of onder de vorstgrens bewegen de rolluiken niet automatisch: ze kunnen vastgevroren zijn aan het kozijn. Vorst

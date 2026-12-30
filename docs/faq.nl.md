@@ -89,6 +89,18 @@ Met de [daglichtgrens](configuration.md#daylight-gate) aan wacht een verandering
 **Kan ik de daglichtgrens gebruiken zonder lichtsensor?**
 Nee. De daglichtpagina's bieden hun instellingen alleen aan met een lichtsensor, hetzij die van de basiscontroller of een van het rolluik. Zonder lichtsensor werkt het schema op basis van de klok en de zon.
 
+### De jaloezie gaat na de zonwering een stukje omhoog
+
+Dat is *Kort omhoog*, waarmee de lamellen van een jaloezie openen. Zet *Lamellen* uit als ze dicht moeten
+blijven, zet de tijd van die situatie op 0 of kies een kortere. Zie
+[Jaloezieën](configuration.md#venetian-blinds).
+
+### De lamellen gaan niet open op een donkere ochtend
+
+*Donkere ochtend* vraagt de daglichtgrens met een lichtsensor, een waarde boven 0 en de jaloezie op de stand van
+de nacht. Na een handbediening pauzeert de automatische sturing eerst. Een korte beweging geeft geen stap nadat
+de jaloezie omhoog is gegaan.
+
 ## Problemen oplossen {#troubleshooting}
 
 | Probleem | Controleer |

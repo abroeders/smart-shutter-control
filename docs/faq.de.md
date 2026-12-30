@@ -89,6 +89,18 @@ Bei aktiver [Helligkeitsgrenze](configuration.md#daylight-gate) wartet eine Änd
 **Kann ich die Helligkeitsgrenze ohne Lichtsensor nutzen?**
 Nein. Die Tageslichtseiten bieten ihre Einstellungen nur mit einem Lichtsensor an, entweder dem des Basis-Controllers oder einem des Rollladens. Ohne Lichtsensor arbeitet der Zeitplan nach Uhrzeit und Sonne.
 
+### Die Jalousie fährt nach dem Sonnenschutz ein Stück hoch
+
+Das ist *Kurz hochfahren*, das die Lamellen einer Jalousie öffnet. Schalten Sie *Lamellen* aus, wenn sie
+geschlossen bleiben sollen, setzen Sie die Dauer dieser Situation auf 0 oder wählen Sie eine kürzere. Siehe
+[Jalousien](configuration.md#venetian-blinds).
+
+### Die Lamellen öffnen sich an einem dunklen Morgen nicht
+
+*Dunkler Morgen* braucht die Helligkeitsgrenze mit einem Lichtsensor, einen Wert über 0 und die Jalousie an der
+Position der Nacht. Nach einer manuellen Bedienung pausiert die Automatik zuerst. Eine kurze Fahrt gibt keinen
+Schritt, nachdem die Jalousie hochgefahren ist.
+
 ## Fehlerbehebung {#troubleshooting}
 
 | Problem | Prüfung |
