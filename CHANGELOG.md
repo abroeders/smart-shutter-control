@@ -6,6 +6,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2026.12.4] - 2026-12-30
+
 ### Fixed
 - The settings, calibration and contact pages of a venetian blind now call it a blind (German *Jalousie*), not a
   shutter, and the pages of the base controller name both (#137).
@@ -593,7 +595,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.3...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.4...HEAD
+[2026.12.4]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.3...2026.12.4
 [2026.12.3]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.2...2026.12.3
 [2026.12.2]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.1...2026.12.2
 [2026.12.1]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.0...2026.12.1
