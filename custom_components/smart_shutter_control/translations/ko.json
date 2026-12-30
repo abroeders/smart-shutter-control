@@ -319,10 +319,10 @@
             "motor_power": "모터 전력 센서",
             "travel_time": "이동 시간",
             "light_sensor": "외벽 조도 센서",
-            "slats": "차광 후 슬랫 열기",
+            "slats": "슬랫",
             "slat_mode": "슬랫 제어",
-            "slat_opening": "슬랫 열림",
-            "slat_seconds": "올리는 시간"
+            "slat_opening": "차광 후 슬랫 열림",
+            "slat_seconds": "차광 후 올리는 시간"
           },
           "data_description": {
             "azimuth": "각도: 0 = 북, 90 = 동, 180 = 남, 270 = 서.",
@@ -346,12 +346,36 @@
             "motor_power": "선택 사항. 모터가 언제 작동하는지 알려 주어 보정이 셔터가 멈춘 시점을 알 수 있게 합니다. 비워 두면 셔터와 같은 기기에 있는 전력 센서를 사용합니다.",
             "travel_time": "완전히 열린 상태에서 완전히 닫힐 때까지의 초입니다. 모터 전력 센서가 없으면 보정 도우미가 측정하며, 직접 입력할 수도 있습니다.",
             "light_sensor": "선택 사항. 이 창문에 설치된 조도 센서로, 이 센서가 이 셔터에 해가 나 있는지를 결정합니다.",
-            "slats": "열 차단 또는 눈부심 방지로 블라인드를 내린 뒤 슬랫을 엽니다.",
+            "slats": "상황별 설정대로 슬랫을 엽니다. 열 차단 또는 눈부심 방지 후, 그리고 다음 페이지에서 하루의 나머지 시간을 설정합니다.",
             "slat_mode": "기울기 위치: 커버가 직접 슬랫을 조절합니다. 짧게 올리기: 블라인드를 잠깐 올려 슬랫을 엽니다.",
             "slat_opening": "슬랫이 열리는 기울기 위치입니다.",
             "slat_seconds": "슬랫을 열기 위해 블라인드를 올리는 시간입니다."
           },
           "description": "[ⓘ 문서]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "슬랫 열림",
+          "data": {
+            "slat_opening_dark": "어두운 아침",
+            "slat_opening_open": "열림",
+            "slat_opening_dusk": "해 질 녘",
+            "slat_opening_night": "밤",
+            "slat_seconds_dark": "어두운 아침",
+            "slat_seconds_open": "열림",
+            "slat_seconds_dusk": "해 질 녘",
+            "slat_seconds_night": "밤"
+          },
+          "data_description": {
+            "slat_opening_dark": "아침 시간부터 조도 기준에 도달할 때까지. 주광 기준과 조도 센서가 필요하며, 없으면 아무것도 하지 않습니다.",
+            "slat_opening_open": "낮 동안.",
+            "slat_opening_dusk": "해 질 녘 단계 동안.",
+            "slat_opening_night": "밤. 겨울철 닫힘이나 '이하에서 닫기'로 닫힌 경우도 포함합니다.",
+            "slat_seconds_dark": "아침 시간부터 조도 기준에 도달할 때까지. 주광 기준과 조도 센서가 필요하며, 없으면 아무것도 하지 않습니다.",
+            "slat_seconds_open": "낮 동안.",
+            "slat_seconds_dusk": "해 질 녘 단계 동안.",
+            "slat_seconds_night": "밤. 겨울철 닫힘이나 '이하에서 닫기'로 닫힌 경우도 포함합니다."
+          },
+          "description": "그 밖의 각 상황에서 슬랫이 열리는 정도입니다. 0 = 닫힘.\n\n[ⓘ 문서]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "셔터",

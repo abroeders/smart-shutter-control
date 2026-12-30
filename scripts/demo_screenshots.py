@@ -402,6 +402,9 @@ def shots(browser: Browser, devices: dict[str, str]) -> dict:
         page.get_by_role("button", name="Submit").click()
         browser.wait()
         browser.dialog("ha-config-blind.png", tall=True)
+        page.get_by_role("button", name="Submit").click()
+        browser.wait()
+        browser.dialog("ha-config-blind-slats.png", tall=True)
 
     def assistant() -> None:
         living_room("Calibrate")

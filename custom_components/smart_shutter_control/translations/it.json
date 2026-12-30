@@ -319,10 +319,10 @@
             "motor_power": "Sensore di potenza del motore",
             "travel_time": "Tempo di corsa",
             "light_sensor": "Sensore di luce della facciata",
-            "slats": "Lamelle dopo la protezione solare",
+            "slats": "Lamelle",
             "slat_mode": "Controllo delle lamelle",
-            "slat_opening": "Apertura delle lamelle",
-            "slat_seconds": "Durata della salita"
+            "slat_opening": "Apertura dopo la protezione solare",
+            "slat_seconds": "Durata della salita dopo la protezione solare"
           },
           "data_description": {
             "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
@@ -346,12 +346,36 @@
             "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la tapparella si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della tapparella.",
             "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
             "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa tapparella se c'è il sole.",
-            "slats": "Dopo che la protezione dal caldo o dall'abbagliamento ha abbassato la veneziana, aprire le lamelle.",
+            "slats": "Aprire le lamelle come impostato per ogni situazione: dopo la protezione dal caldo o dall'abbagliamento e, nella pagina successiva, per il resto della giornata.",
             "slat_mode": "Posizione di inclinazione: la copertura regola le lamelle da sé. Breve salita: la veneziana sale un attimo e le lamelle si aprono.",
             "slat_opening": "Posizione di inclinazione che apre le lamelle.",
             "slat_seconds": "Per quanto tempo la veneziana sale per aprire le lamelle."
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Aperture delle lamelle",
+          "data": {
+            "slat_opening_dark": "Mattina buia",
+            "slat_opening_open": "Aperto",
+            "slat_opening_dusk": "Crepuscolo",
+            "slat_opening_night": "Notte",
+            "slat_seconds_dark": "Mattina buia",
+            "slat_seconds_open": "Aperto",
+            "slat_seconds_dusk": "Crepuscolo",
+            "slat_seconds_night": "Notte"
+          },
+          "data_description": {
+            "slat_opening_dark": "Dall'orario del mattino finché non si raggiunge il livello di luce. Richiede la soglia di luce diurna e un sensore di luce, altrimenti non fa nulla.",
+            "slat_opening_open": "Durante il giorno.",
+            "slat_opening_dusk": "Durante la fase del crepuscolo.",
+            "slat_opening_night": "Di notte, anche quando è chiusa per l'inverno o da Chiudi sotto.",
+            "slat_seconds_dark": "Dall'orario del mattino finché non si raggiunge il livello di luce. Richiede la soglia di luce diurna e un sensore di luce, altrimenti non fa nulla.",
+            "slat_seconds_open": "Durante il giorno.",
+            "slat_seconds_dusk": "Durante la fase del crepuscolo.",
+            "slat_seconds_night": "Di notte, anche quando è chiusa per l'inverno o da Chiudi sotto."
+          },
+          "description": "L'apertura delle lamelle in ogni altra situazione. 0 = chiuse.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Tapparella",

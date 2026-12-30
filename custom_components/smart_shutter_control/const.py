@@ -143,6 +143,12 @@ DEFAULT_SHUTTER = {
     CONF_SLATS: True,
     CONF_SLAT_OPENING: 50,
     CONF_SLAT_SECONDS: 2.5,
+    # the other situations (#135): 0 = closed
+    **{
+        f"{key}_{what}": 0
+        for key in (CONF_SLAT_OPENING, CONF_SLAT_SECONDS)
+        for what in ("dark", "open", "dusk", "night")
+    },
     CONF_HEAT_PROTECTION: True,
     CONF_SHADING_POSITION: 30,
     CONF_GLARE_PROTECTION: False,

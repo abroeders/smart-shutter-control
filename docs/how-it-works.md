@@ -441,11 +441,13 @@ A venetian blind ignores *Storm position* and the maximum position: it always go
 
 ## Venetian blinds: the slats
 
-(Experimental.) When heat or glare protection moves a blind **down** and it has arrived, the controller opens
-the slats, once per move: with the tilt position, or with a short move up. The schedule, a storm, frost, a lock
-and a manual pause give no slat step. After a short move the blind stands a few per cent higher than its
-target; the controller remembers that and does not send it down again, which would close the slats. Reports
-during the move are not taken for manual operation; a move down during the step is.
+(Experimental.) Each situation has its own slat opening: after sun protection, a dark morning (the daylight
+gate is waiting), the day, dusk and the night (see [Venetian blinds](configuration.md#venetian-blinds)). Once
+the blind stands where it should and the situation wants another opening than the slats have, the controller
+sets it: with the tilt position, or with a short move up. A storm, frost, a lock, the window contacts and a
+manual pause give no slat step. After a short move the blind stands a few per cent higher than its target; the
+controller remembers that and does not send it down again, which would close the slats. Reports during the move
+are not taken for manual operation; a move down during the step is.
 
 ## Frost
 

@@ -37,6 +37,7 @@ async def test_stuck_reading_stops_counting(hass: HomeAssistant, covers, freezer
     assert not controller.detector.motor  # the next start by hand is seen again
 
     controller.resume()
+    controller.detector.command = None  # at night the schedule's own move would explain the motor start
     power(hass, "0")
     power(hass, "80")
     await hass.async_block_till_done()
