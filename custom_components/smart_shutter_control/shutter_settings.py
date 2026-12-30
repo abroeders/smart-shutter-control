@@ -49,7 +49,7 @@ from .core.heat import SunSettings
 from .core.horizon import Horizon
 from .core.model import ShutterConfig
 from .core.shading import RoomGeometry
-from .core.slats import SlatMode, SlatSettings
+from .core.slats import SlatMode, SlatSettings, SlatSituation
 
 SUN_OVERRIDES = {CONF_HEAT_OUTDOOR: "heat_outdoor", CONF_HEAT_ROOM: "heat_room", CONF_HOT_DAY: "hot_day"}
 
@@ -123,6 +123,16 @@ class ShutterSettings:
         return dict((self.calibration or {}).get("points") or {})
 
 
+def _slat_keys(protection: str) -> dict[SlatSituation, str]:
+    keys = {what: f"{protection}_{what.value}" for what in SlatSituation}
+    keys[SlatSituation.PROTECTION] = protection  # the setting that existed before (#131)
+    return keys
+
+
+# the setting of each situation, per way of control: the unit differs (#135)
+SLAT_KEYS = {SlatMode.TILT: _slat_keys(CONF_SLAT_OPENING), SlatMode.SHORT: _slat_keys(CONF_SLAT_SECONDS)}
+
+
 def is_blind(data: Mapping[str, Any]) -> bool:
     return data.get(CONF_SHUTTER_TYPE) == "venetian"
 
@@ -131,7 +141,9 @@ def slat_settings(values: Mapping[str, Any]) -> SlatSettings:
     mode = values.get(CONF_SLAT_MODE)
     if not (is_blind(values) and values[CONF_SLATS] and mode):
         return SlatSettings()
-    return SlatSettings(SlatMode(mode), int(values[CONF_SLAT_OPENING]), float(values[CONF_SLAT_SECONDS]))
+    mode = SlatMode(mode)
+    keys = SLAT_KEYS[mode]
+    return SlatSettings(mode, {what: float(values[key]) for what, key in keys.items()})
 
 
 def shutter_config(data: Mapping[str, Any]) -> ShutterConfig:

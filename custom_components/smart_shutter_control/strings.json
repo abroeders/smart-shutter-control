@@ -319,10 +319,10 @@
             "motor_power": "Motor power sensor",
             "travel_time": "Travel time",
             "light_sensor": "Facade light sensor",
-            "slats": "Slats after sun protection",
+            "slats": "Slats",
             "slat_mode": "Slat control",
-            "slat_opening": "Slat opening",
-            "slat_seconds": "Short move"
+            "slat_opening": "Slat opening after sun protection",
+            "slat_seconds": "Short move after sun protection"
           },
           "data_description": {
             "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
@@ -346,12 +346,36 @@
             "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the shutter has stopped. Left empty, a power sensor on the same device as the shutter is used.",
             "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
             "light_sensor": "Optional. A light sensor at this window: it then decides for this shutter whether it is sunny.",
-            "slats": "After heat or glare protection has lowered the blind, open the slats.",
+            "slats": "Open the slats as set for each situation: after heat or glare protection, and on the next page for the rest of the day.",
             "slat_mode": "Tilt position: the cover sets its slats itself. Short move up: the blind moves up briefly, which opens the slats.",
             "slat_opening": "Tilt position that opens the slats.",
             "slat_seconds": "How long the blind moves up to open the slats."
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Slat openings",
+          "data": {
+            "slat_opening_dark": "Dark morning",
+            "slat_opening_open": "Open",
+            "slat_opening_dusk": "Dusk",
+            "slat_opening_night": "Night",
+            "slat_seconds_dark": "Dark morning",
+            "slat_seconds_open": "Open",
+            "slat_seconds_dusk": "Dusk",
+            "slat_seconds_night": "Night"
+          },
+          "data_description": {
+            "slat_opening_dark": "From the morning time until the light level is reached. Needs the daylight gate and a light sensor, else it does nothing.",
+            "slat_opening_open": "During the day.",
+            "slat_opening_dusk": "During the dusk phase.",
+            "slat_opening_night": "At night, also when closed for the winter or by Close below.",
+            "slat_seconds_dark": "From the morning time until the light level is reached. Needs the daylight gate and a light sensor, else it does nothing.",
+            "slat_seconds_open": "During the day.",
+            "slat_seconds_dusk": "During the dusk phase.",
+            "slat_seconds_night": "At night, also when closed for the winter or by Close below."
+          },
+          "description": "The opening of the slats in each other situation. 0 = closed.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Shutter",

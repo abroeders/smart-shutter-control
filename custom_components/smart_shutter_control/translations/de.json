@@ -319,10 +319,10 @@
             "motor_power": "Motorleistungssensor",
             "travel_time": "Laufzeit",
             "light_sensor": "Fassaden-Lichtsensor",
-            "slats": "Lamellen nach dem Sonnenschutz",
+            "slats": "Lamellen",
             "slat_mode": "Lamellensteuerung",
-            "slat_opening": "Lamellenöffnung",
-            "slat_seconds": "Kurze Fahrt"
+            "slat_opening": "Lamellenöffnung nach Sonnenschutz",
+            "slat_seconds": "Kurze Fahrt nach Sonnenschutz"
           },
           "data_description": {
             "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
@@ -346,12 +346,36 @@
             "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann der Rollladen angehalten hat. Leer: ein Leistungssensor am selben Gerät wie der Rollladen wird verwendet.",
             "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
             "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diesen Rollladen, ob die Sonne scheint.",
-            "slats": "Nachdem der Hitze- oder Blendschutz die Jalousie heruntergefahren hat, die Lamellen öffnen.",
+            "slats": "Die Lamellen wie je Situation eingestellt öffnen: nach Hitze- oder Blendschutz und, auf der nächsten Seite, für den Rest des Tages.",
             "slat_mode": "Lamellenposition: Die Abdeckung stellt ihre Lamellen selbst. Kurz hochfahren: Die Jalousie fährt kurz hoch, wodurch sich die Lamellen öffnen.",
             "slat_opening": "Lamellenposition, bei der die Lamellen offen sind.",
             "slat_seconds": "Wie lange die Jalousie hochfährt, um die Lamellen zu öffnen."
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Lamellenöffnungen",
+          "data": {
+            "slat_opening_dark": "Dunkler Morgen",
+            "slat_opening_open": "Offen",
+            "slat_opening_dusk": "Dämmerung",
+            "slat_opening_night": "Nacht",
+            "slat_seconds_dark": "Dunkler Morgen",
+            "slat_seconds_open": "Offen",
+            "slat_seconds_dusk": "Dämmerung",
+            "slat_seconds_night": "Nacht"
+          },
+          "data_description": {
+            "slat_opening_dark": "Ab der Morgenzeit, bis die Helligkeit erreicht ist. Benötigt die Tageslichtschwelle und einen Lichtsensor, sonst ohne Wirkung.",
+            "slat_opening_open": "Tagsüber.",
+            "slat_opening_dusk": "Während der Dämmerungsphase.",
+            "slat_opening_night": "Nachts, auch wenn für den Winter oder durch Schließen unter geschlossen ist.",
+            "slat_seconds_dark": "Ab der Morgenzeit, bis die Helligkeit erreicht ist. Benötigt die Tageslichtschwelle und einen Lichtsensor, sonst ohne Wirkung.",
+            "slat_seconds_open": "Tagsüber.",
+            "slat_seconds_dusk": "Während der Dämmerungsphase.",
+            "slat_seconds_night": "Nachts, auch wenn für den Winter oder durch Schließen unter geschlossen ist."
+          },
+          "description": "Die Öffnung der Lamellen in jeder anderen Situation. 0 = geschlossen.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Rollladen",

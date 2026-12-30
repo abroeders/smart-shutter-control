@@ -319,10 +319,10 @@
             "motor_power": "Sensor de potência do motor",
             "travel_time": "Tempo de curso",
             "light_sensor": "Sensor de luz da fachada",
-            "slats": "Lâminas após a proteção solar",
+            "slats": "Lâminas",
             "slat_mode": "Controlo das lâminas",
-            "slat_opening": "Abertura das lâminas",
-            "slat_seconds": "Duração da subida"
+            "slat_opening": "Abertura após a proteção solar",
+            "slat_seconds": "Duração da subida após a proteção solar"
           },
           "data_description": {
             "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
@@ -346,12 +346,36 @@
             "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
             "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
             "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol.",
-            "slats": "Depois de a proteção contra o calor ou o encandeamento baixar o estore, abrir as lâminas.",
+            "slats": "Abrir as lâminas conforme definido para cada situação: após a proteção contra o calor ou o encandeamento e, na página seguinte, para o resto do dia.",
             "slat_mode": "Posição de inclinação: o estore ajusta as suas lâminas. Subida curta: o estore sobe um instante e as lâminas abrem.",
             "slat_opening": "Posição de inclinação que abre as lâminas.",
             "slat_seconds": "Quanto tempo o estore sobe para abrir as lâminas."
           },
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Aberturas das lâminas",
+          "data": {
+            "slat_opening_dark": "Manhã escura",
+            "slat_opening_open": "Aberto",
+            "slat_opening_dusk": "Crepúsculo",
+            "slat_opening_night": "Noite",
+            "slat_seconds_dark": "Manhã escura",
+            "slat_seconds_open": "Aberto",
+            "slat_seconds_dusk": "Crepúsculo",
+            "slat_seconds_night": "Noite"
+          },
+          "data_description": {
+            "slat_opening_dark": "Desde a hora da manhã até o nível de luz ser atingido. Requer o limiar de luz do dia e um sensor de luz; caso contrário não faz nada.",
+            "slat_opening_open": "Durante o dia.",
+            "slat_opening_dusk": "Durante a fase do crepúsculo.",
+            "slat_opening_night": "À noite, também quando fechado para o inverno ou por Fechar abaixo.",
+            "slat_seconds_dark": "Desde a hora da manhã até o nível de luz ser atingido. Requer o limiar de luz do dia e um sensor de luz; caso contrário não faz nada.",
+            "slat_seconds_open": "Durante o dia.",
+            "slat_seconds_dusk": "Durante a fase do crepúsculo.",
+            "slat_seconds_night": "À noite, também quando fechado para o inverno ou por Fechar abaixo."
+          },
+          "description": "A abertura das lâminas em cada uma das outras situações. 0 = fechadas.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Estore",

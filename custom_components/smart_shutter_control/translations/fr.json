@@ -319,10 +319,10 @@
             "motor_power": "Capteur de puissance du moteur",
             "travel_time": "Temps de course",
             "light_sensor": "Capteur de lumière de façade",
-            "slats": "Lamelles après la protection solaire",
+            "slats": "Lamelles",
             "slat_mode": "Commande des lamelles",
-            "slat_opening": "Ouverture des lamelles",
-            "slat_seconds": "Durée de la montée"
+            "slat_opening": "Ouverture après protection solaire",
+            "slat_seconds": "Durée de la montée après protection solaire"
           },
           "data_description": {
             "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
@@ -346,12 +346,36 @@
             "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le volet roulant s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le volet roulant est utilisé.",
             "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
             "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce volet roulant s'il y a du soleil.",
-            "slats": "Après que la protection contre la chaleur ou l'éblouissement a baissé le store, ouvrir les lamelles.",
+            "slats": "Ouvrir les lamelles selon le réglage de chaque situation : après la protection contre la chaleur ou l'éblouissement, et à la page suivante pour le reste de la journée.",
             "slat_mode": "Position d'inclinaison : le volet règle lui-même ses lamelles. Brève montée : le store monte un instant, ce qui ouvre les lamelles.",
             "slat_opening": "Position d'inclinaison qui ouvre les lamelles.",
             "slat_seconds": "Durée de la montée du store pour ouvrir les lamelles."
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Ouvertures des lamelles",
+          "data": {
+            "slat_opening_dark": "Matin sombre",
+            "slat_opening_open": "Ouvert",
+            "slat_opening_dusk": "Crépuscule",
+            "slat_opening_night": "Nuit",
+            "slat_seconds_dark": "Matin sombre",
+            "slat_seconds_open": "Ouvert",
+            "slat_seconds_dusk": "Crépuscule",
+            "slat_seconds_night": "Nuit"
+          },
+          "data_description": {
+            "slat_opening_dark": "De l'heure du matin jusqu'à ce que le niveau de lumière soit atteint. Nécessite le seuil de lumière du jour et un capteur de lumière, sinon sans effet.",
+            "slat_opening_open": "Pendant la journée.",
+            "slat_opening_dusk": "Pendant la phase de crépuscule.",
+            "slat_opening_night": "La nuit, aussi quand le store est fermé pour l'hiver ou par Fermer en dessous.",
+            "slat_seconds_dark": "De l'heure du matin jusqu'à ce que le niveau de lumière soit atteint. Nécessite le seuil de lumière du jour et un capteur de lumière, sinon sans effet.",
+            "slat_seconds_open": "Pendant la journée.",
+            "slat_seconds_dusk": "Pendant la phase de crépuscule.",
+            "slat_seconds_night": "La nuit, aussi quand le store est fermé pour l'hiver ou par Fermer en dessous."
+          },
+          "description": "L'ouverture des lamelles dans chaque autre situation. 0 = fermées.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Volet roulant",

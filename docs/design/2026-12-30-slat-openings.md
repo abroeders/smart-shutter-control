@@ -1,7 +1,7 @@
 # Slat opening of venetian blinds per situation
 
 - Issue: #135
-- Status: **approved** (2026-12-30)
+- Status: **built** (2026-12-30)
 - Date: 2026-12-30
 - Builds on [venetian blinds](2026-12-29-venetian-blinds.md)
 
@@ -13,7 +13,8 @@ into a lit room.
 
 ## 2. What the user sees
 
-On the settings page of a blind, one value per situation. The unit follows *Slat control*: seconds (*Short move
+One value per situation: sun protection on the settings page of a blind, the others on a further page that
+follows it (so their unit matches the chosen *Slat control*; each way of control keeps its own values). The unit follows *Slat control*: seconds (*Short move
 up*, 0–10) or percent (*Tilt position*, 0–100). 0 means closed: no slat step.
 
 | Situation | When | Default (short / tilt) |
@@ -49,7 +50,10 @@ Manual operation, lock, storm, frost and contact limits never give a slat step.
   waiting)` and a `step(...)` that returns what to do. `SlatState` remembers the opening it set.
 - `GatedSchedule` tells whether the morning transition is waiting.
 - `ShutterController` orders the step from these; the adapter does not change.
-- `subentry_flow`: four extra fields for blinds; translations in all languages of the integration.
+- `subentry_flow`: a `slat_openings` page with four fields for blinds; translations in all languages of the integration.
+
+- After a manual pause that ends because the blind stands where it is wanted, there is no step until a
+  situation wants another opening.
 
 ## 5. Tests
 

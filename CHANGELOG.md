@@ -6,6 +6,11 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Added
+- Venetian blinds: a slat opening per situation (dark morning, open, dusk, night, besides sun protection), on a
+  further page of the shutter's settings; with the daylight gate the slats can open a little on a dark morning
+  (#135).
+
 ### Fixed
 - A motor power sensor that keeps its last value (the report of 0 W got lost) no longer leaves the shutter
   *opening* or *closing* (#134).

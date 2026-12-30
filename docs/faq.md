@@ -132,9 +132,15 @@ shutter. Without one the schedule works on the clock and the sun.
 
 ### The blind goes up a little after sun protection
 
-That is the *Short move up* that opens the slats of a venetian blind. Turn off *Slats after sun protection* if
-you want them to stay closed, or choose a shorter *Short move*. See
+That is the *Short move up* that opens the slats of a venetian blind. Turn off *Slats* if you want them to stay
+closed, set the time of that situation to 0, or choose a shorter one. See
 [Venetian blinds](configuration.md#venetian-blinds).
+
+### The slats do not open on a dark morning
+
+*Dark morning* needs the daylight gate with a light sensor, a value above 0, and the blind at the position of
+the night. After a manual action automatic control pauses first. A short move gives no step after the blind has
+moved up.
 
 ## Troubleshooting
 

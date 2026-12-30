@@ -228,6 +228,15 @@ class GatedSchedule:
         before = datetime.combine(local.date(), datetime.min.time(), self.schedule.tz) - timedelta(seconds=1)
         return self.schedule.phase_at(before)
 
+    def morning_waiting(self, now: datetime) -> bool:
+        """The morning time has come, the light level has not yet (#135)."""
+        if not self.active:
+            return False
+        local = now.astimezone(self.schedule.tz)
+        self._effective(local)
+        morning = self._gates(local.date()).get(MORNING)
+        return morning is not None and MORNING not in self.released and morning[1].start <= local
+
     def state(self, now: datetime) -> GateState:
         """For the schedule sensor."""
         if not self.active:
