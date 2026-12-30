@@ -35,7 +35,7 @@ from .core.presence import ScheduleShift
 from .core.rule_factory import build_rules
 from .core.rules import RuleChain
 from .core.schedule import DaySchedule, HolidayCalendar, Phase, SunTimes, Transition, merged, overridden
-from .core.slats import SlatMode, SlatState, SlatStatus, step_wanted
+from .core.slats import SlatMode, SlatState, SlatStatus, situation
 from .core.sun import SunPosition, WindowGeometry
 from .core.sunny import ClearSkyReference, LuxBaseline, SunnyDetector
 from .shutter_settings import ShutterSettings
@@ -59,7 +59,6 @@ KEY_PAUSE = "pause"
 KEY_LOCK = "lock"  # set by an automation (#52)
 KEY_POSITION = "position"  # the last command and direction (#75)
 KEY_SLATS = "slats"  # where the slat step left a venetian blind (#131)
-RUNNING = 5.0  # W: the motor runs above this
 SLAT_REPORT = 10.0  # s: a late report of where a slat step left the blind (#131)
 
 
@@ -283,8 +282,7 @@ class ShutterController:
 
     # --- position ---------------------------------------------------------------------------------
     def _motor_running(self) -> bool | None:
-        power = self.adapter.motor_power()
-        return None if power is None else power > RUNNING
+        return self.adapter.motor_running(self.arrival.deadline)
 
     def observe(self) -> None:
         """The physical cover or its power sensor reported."""
@@ -297,9 +295,16 @@ class ShutterController:
         if self.detector.observe(module, self._motor_running(), now):
             self._manual(now, "switch")
 
+    async def async_expire_motor(self) -> None:
+        """The power reading went stale without a new event: take it as a report that the motor stopped."""
+        if self.detector.motor and self._motor_running() is False:
+            self.observe()
+            await self.async_continue()
+
     def _on_send(self, module: int, before: int | None, automatic: bool) -> None:
         self._slat_superseded.set()  # a command takes over from a short move up
-        self.slats.moved()
+        up = before is not None and module > before
+        self.slats.moved(opens=up and self.settings.slats.mode is SlatMode.SHORT)
         self.detector.sent(module, before, time.time())
         if not self.paused:  # the calibration assistant checks its own moves
             self.arrival.sent(module, time.time())
@@ -540,24 +545,26 @@ class ShutterController:
             if wanted is not None and self._there(wanted):
                 self.resume()
                 self.last_target = wanted
+                # the slats are left as they are: no step until the situation wants another opening
+                self.slats.assume(self._opening(self.chain.decide(ctx).reason, inputs.now) or 0)
         storm = storm or inputs.storm
         decision = self.chain.decide(ctx)
         target = self._limited(decision, storm)
         decision, target = self._with_floor(decision, target, storm, inputs.now)
         if target is None:
-            if self.slats.status is SlatStatus.PENDING:
-                self.slats.drop()  # frost, a lock or a pause: no step later either
+            self.slats.cancel()  # frost, a lock or a pause: no step later either
             self.decision = decision
             return decision
         slit = decision.module if target[0] == "module" else None
         decision = Decision(target[1] if target[0] == "real" else 0, decision.reason, module=slit)
+        sent = False
         if target != self.last_target:
             self.last_target = target
             self.detour = None  # a new target replaces a reference run that was under way
-            if not self._there(target):
-                self._order_slat_step(target, decision.reason)
-            if not self._there(target) and not await self._start_reference_run(target, decision, inputs.now):
+            sent = not self._there(target)
+            if sent and not await self._start_reference_run(target, decision, inputs.now):
                 await self._send(target)
+        await self._plan_slat_step(target, decision.reason, inputs.now, sent)
         self.decision = decision
         return decision
 
@@ -612,49 +619,79 @@ class ShutterController:
             await self._send(target)
 
     # --- slat step of a venetian blind (#131) --------------------------------------------------------
-    def _order_slat_step(self, target: Target, reason: str) -> None:
-        kind, value = target
-        if (
-            self.settings.slats.mode is not None
-            and kind == "real"
-            and not self.storm
-            and step_wanted(reason, self.position(), value)
-        ):
-            self.slats.order(target)
-        else:
-            self.slats.drop()
+    def _opening(self, reason: str, now: float) -> float | None:
+        """The slat opening the situation wants; None: no slat step."""
+        if self.settings.slats.mode is None or self.storm:
+            return None
+        moment = datetime.fromtimestamp(now, UTC)
+        waiting = self.schedule.morning_waiting(moment)
+        what = situation(reason, self.rules.schedule.phase(now), waiting)
+        return None if what is None else self.settings.slats.opening(what)
+
+    async def _plan_slat_step(self, target: Target, reason: str, now: float, sent: bool) -> None:
+        """Order the step of the situation; `sent`: a move has just started, the step follows on arrival."""
+        opening = self._opening(reason, now) if target[0] == "real" else None
+        if opening is None:
+            self.slats.cancel()
+            return
+        # a short move cannot close the slats a little: send the position again, which closes them
+        closing = (
+            self.settings.slats.mode is SlatMode.SHORT
+            and not sent
+            and self.detour is None
+            and not self.arrival.active
+            and self.slats.status is SlatStatus.DONE
+            and self.slats.holds(target, self.adapter.module_position())
+            and (self.slats.has or 0) > opening
+        )
+        if closing:
+            await self._send(target)
+            sent = True
+        self.slats.order(target, opening)
+        if not sent:
+            self._start_slat_step()
 
     def _start_slat_step(self) -> None:
-        """Open the slats once the blind stands at the target; in a task, as a short move takes seconds."""
-        module, sent = self.adapter.module_position(), self.arrival.target
+        """Set the slats once the blind stands at the target; in a task, as a short move takes seconds."""
+        module, target = self.adapter.module_position(), self.slats.target
         if (
             self.slats.status is not SlatStatus.PENDING
+            or target is None
             or self.detour is not None
             or module is None
-            or sent is None
-            or abs(module - sent) > 2
             or self._motor_running()
             or self.moving() is not None
             or (self._slat_task is not None and not self._slat_task.done())
         ):
             return
+        if self.arrival.active:
+            if self.arrival.target is None or abs(module - self.arrival.target) > 2:
+                return
+        elif not self._there(target):
+            return
         settings, now = self.settings.slats, time.time()
-        seconds = settings.seconds if settings.mode is SlatMode.SHORT else 0.0
+        amount = self.slats.wanted
+        if settings.mode is SlatMode.SHORT:
+            amount -= self.slats.has or 0  # only the difference with what the slats have
+        seconds = amount if settings.mode is SlatMode.SHORT else 0.0
+        if settings.mode is SlatMode.SHORT and (amount <= 0 or module >= 100):
+            self.slats.done(module, now)  # nothing to move
+            return
         self.arrival.cancel()  # arrived: the step must not look like a command that missed its target
         self.detector.expect_slat(now, seconds + SETTLE)
         self.slats.done(module, now + seconds + SETTLE + SLAT_REPORT)
         self._slat_superseded = asyncio.Event()
-        self._slat_task = self.hass.async_create_task(self._async_slat_step(self._slat_superseded))
+        self._slat_task = self.hass.async_create_task(self._async_slat_step(amount, self._slat_superseded))
 
-    async def _async_slat_step(self, superseded: asyncio.Event) -> None:
+    async def _async_slat_step(self, amount: float, superseded: asyncio.Event) -> None:
         settings = self.settings.slats
         try:
             if settings.mode is SlatMode.TILT:
-                await self.adapter.async_set_tilt(settings.opening)
+                await self.adapter.async_set_tilt(int(amount))
                 return
-            await self.adapter.async_open_for(settings.seconds, superseded)
+            await self.adapter.async_open_for(amount, superseded)
         except HomeAssistantError as err:
-            _LOGGER.warning("Could not open the slats of %s: %s", self.title, err)
+            _LOGGER.warning("Could not set the slats of %s: %s", self.title, err)
             return
         try:  # not every module reports by itself: ask where the blind ended up
             async with asyncio.timeout(SETTLE):

@@ -89,6 +89,18 @@ Bei aktiver [Helligkeitsgrenze](configuration.md#daylight-gate) wartet eine Änd
 **Kann ich die Helligkeitsgrenze ohne Lichtsensor nutzen?**
 Nein. Die Tageslichtseiten bieten ihre Einstellungen nur mit einem Lichtsensor an, entweder dem des Basis-Controllers oder einem des Rollladens. Ohne Lichtsensor arbeitet der Zeitplan nach Uhrzeit und Sonne.
 
+### Die Jalousie fährt nach dem Sonnenschutz ein Stück hoch
+
+Das ist *Kurz hochfahren*, das die Lamellen einer Jalousie öffnet. Schalten Sie *Lamellen* aus, wenn sie
+geschlossen bleiben sollen, setzen Sie die Dauer dieser Situation auf 0 oder wählen Sie eine kürzere. Siehe
+[Jalousien](configuration.md#venetian-blinds).
+
+### Die Lamellen öffnen sich an einem dunklen Morgen nicht
+
+*Dunkler Morgen* braucht die Helligkeitsgrenze mit einem Lichtsensor, einen Wert über 0 und die Jalousie an der
+Position der Nacht. Nach einer manuellen Bedienung pausiert die Automatik zuerst. Eine kurze Fahrt gibt keinen
+Schritt, nachdem die Jalousie hochgefahren ist.
+
 ## Fehlerbehebung {#troubleshooting}
 
 | Problem | Prüfung |
@@ -100,6 +112,7 @@ Nein. Die Tageslichtseiten bieten ihre Einstellungen nur mit einem Lichtsensor a
 | Der Hitzeschutz wird nie aktiv | Binärsensor *Sonne am Fenster* (Fensterrichtung, Sonnenstände); Sensor *Sonnenfaktor*; die Hitzegrenzen |
 | Feiertage fehlen | *Konfigurieren → Feiertage*: Kalender auswählen, danach listet der zweite Schritt seine Tage auf. Ein Kalender, der spät lädt, wird erneut eingelesen, sobald er verfügbar ist |
 | Kalibrierung bricht vorzeitig ab oder wartet lange | *Motorleistungssensor* einstellen oder prüfen (muss in Ruhe etwa 0 W anzeigen) oder *Laufzeit* messen |
+| Der Rollladen bleibt auf *öffnet* oder *schließt* | der *Motorleistungssensor* hängt über 5 W fest (die Meldung 0 W ging verloren). Er zählt nicht mehr, wenn er Laufzeit × 1,5 + 30 s nichts gemeldet hat (180 s ohne Laufzeit), spätestens eine Minute danach. Beispiel: Laufzeit 40 s, also 90 s nach der letzten Meldung |
 | Die Karte ist nicht in der Kartenauswahl | Browser neu laden (nach einem Update kann die alte Karte im Zwischenspeicher liegen) |
 | Das Einstellungsformular verweigert einen Wert | Die Meldung gibt an, welcher: Eine Richtung muss 0–360° sein, der niedrigste Sonnenstand unter dem höchsten, eine Kalibrierungsposition 1–99 ohne Duplikate, eine Feiertagszeile wie `2026-12-24 Name` oder `12-31 Name` |
 | Entitätsnamen in der falschen Sprache | *Konfigurieren → Sprache*; selbst geänderte Namen bleiben erhalten |

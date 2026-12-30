@@ -319,10 +319,10 @@
             "motor_power": "电机功率传感器",
             "travel_time": "行程时间",
             "light_sensor": "外墙光照传感器",
-            "slats": "遮阳后调整叶片",
+            "slats": "叶片",
             "slat_mode": "叶片控制",
-            "slat_opening": "叶片开度",
-            "slat_seconds": "上升时长"
+            "slat_opening": "遮阳后的叶片开度",
+            "slat_seconds": "遮阳后的上升时长"
           },
           "data_description": {
             "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
@@ -346,12 +346,36 @@
             "motor_power": "可选。告知电机何时运转，使校准知道卷帘何时停止。留空时，使用与卷帘位于同一设备上的功率传感器。",
             "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
             "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该卷帘是否有阳光。",
-            "slats": "在防热或防眩光功能放下百叶帘后，打开叶片。",
+            "slats": "按各情况的设置打开叶片：防热或防眩光之后，以及在下一页设置的一天中其他时段。",
             "slat_mode": "倾斜位置：设备自行调整叶片。短暂上升：百叶帘短暂上升，从而打开叶片。",
             "slat_opening": "使叶片打开的倾斜位置。",
             "slat_seconds": "百叶帘为打开叶片而上升的时间。"
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "叶片开度",
+          "data": {
+            "slat_opening_dark": "昏暗的早晨",
+            "slat_opening_open": "打开",
+            "slat_opening_dusk": "黄昏",
+            "slat_opening_night": "夜间",
+            "slat_seconds_dark": "昏暗的早晨",
+            "slat_seconds_open": "打开",
+            "slat_seconds_dusk": "黄昏",
+            "slat_seconds_night": "夜间"
+          },
+          "data_description": {
+            "slat_opening_dark": "从早晨时间起，直到达到光照水平。需要日光门限和光照传感器，否则不起作用。",
+            "slat_opening_open": "白天。",
+            "slat_opening_dusk": "黄昏阶段。",
+            "slat_opening_night": "夜间，包括因冬季或“低于时关闭”而关闭时。",
+            "slat_seconds_dark": "从早晨时间起，直到达到光照水平。需要日光门限和光照传感器，否则不起作用。",
+            "slat_seconds_open": "白天。",
+            "slat_seconds_dusk": "黄昏阶段。",
+            "slat_seconds_night": "夜间，包括因冬季或“低于时关闭”而关闭时。"
+          },
+          "description": "其他各种情况下叶片的开度。0 = 关闭。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "卷帘",

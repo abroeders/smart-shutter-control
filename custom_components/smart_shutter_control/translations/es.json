@@ -319,10 +319,10 @@
             "motor_power": "Sensor de potencia del motor",
             "travel_time": "Tiempo de recorrido",
             "light_sensor": "Sensor de luz de fachada",
-            "slats": "Lamas tras la protección solar",
+            "slats": "Lamas",
             "slat_mode": "Control de las lamas",
-            "slat_opening": "Apertura de las lamas",
-            "slat_seconds": "Duración de la subida"
+            "slat_opening": "Apertura tras la protección solar",
+            "slat_seconds": "Duración de la subida tras la protección solar"
           },
           "data_description": {
             "azimuth": "Grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste.",
@@ -346,12 +346,36 @@
             "motor_power": "Opcional. Indica cuándo funciona el motor, para que la calibración sepa cuándo se ha detenido la persiana. Si se deja vacío, se usa un sensor de potencia del mismo dispositivo que la persiana.",
             "travel_time": "Segundos de totalmente abierta a totalmente cerrada. Lo mide el asistente de calibración cuando no hay sensor de potencia del motor; se puede introducir a mano.",
             "light_sensor": "Opcional. Un sensor de luz en esta ventana: entonces decide para esta persiana si hay sol.",
-            "slats": "Después de que la protección contra el calor o el deslumbramiento haya bajado la persiana, abrir las lamas.",
+            "slats": "Abrir las lamas según lo ajustado para cada situación: tras la protección contra el calor o el deslumbramiento y, en la página siguiente, para el resto del día.",
             "slat_mode": "Posición de inclinación: la persiana ajusta sus lamas. Subida corta: la persiana sube un momento y las lamas se abren.",
             "slat_opening": "Posición de inclinación que abre las lamas.",
             "slat_seconds": "Cuánto tiempo sube la persiana para abrir las lamas."
           },
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Aperturas de las lamas",
+          "data": {
+            "slat_opening_dark": "Mañana oscura",
+            "slat_opening_open": "Abierto",
+            "slat_opening_dusk": "Crepúsculo",
+            "slat_opening_night": "Noche",
+            "slat_seconds_dark": "Mañana oscura",
+            "slat_seconds_open": "Abierto",
+            "slat_seconds_dusk": "Crepúsculo",
+            "slat_seconds_night": "Noche"
+          },
+          "data_description": {
+            "slat_opening_dark": "Desde la hora de la mañana hasta que se alcanza el nivel de luz. Necesita el umbral de luz diurna y un sensor de luz; si no, no hace nada.",
+            "slat_opening_open": "Durante el día.",
+            "slat_opening_dusk": "Durante la fase de crepúsculo.",
+            "slat_opening_night": "Por la noche, también cuando se cierra por el invierno o por Cerrar por debajo.",
+            "slat_seconds_dark": "Desde la hora de la mañana hasta que se alcanza el nivel de luz. Necesita el umbral de luz diurna y un sensor de luz; si no, no hace nada.",
+            "slat_seconds_open": "Durante el día.",
+            "slat_seconds_dusk": "Durante la fase de crepúsculo.",
+            "slat_seconds_night": "Por la noche, también cuando se cierra por el invierno o por Cerrar por debajo."
+          },
+          "description": "La apertura de las lamas en cada una de las demás situaciones. 0 = cerradas.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Persiana",

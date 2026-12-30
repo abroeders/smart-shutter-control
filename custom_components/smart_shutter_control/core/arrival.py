@@ -10,6 +10,7 @@ from enum import StrEnum
 MATCH = 2  # % : within this of the target counts as arrived
 EARLIEST = 10.0  # s : a module needs a moment to start; a motor still off after this never got the command
 DEFAULT_TRAVEL = 180.0  # s : the deadline when the travel time is not known
+RUNNING_W = 5.0  # motor power above this: the motor runs
 
 
 class State(StrEnum):
@@ -28,6 +29,17 @@ class Verdict(StrEnum):
 def deadline_for(travel: float | None) -> float:
     """Seconds after a command by which a move is due at the latest."""
     return travel * 1.5 + 30 if travel else DEFAULT_TRAVEL
+
+
+def motor_running(power: float | None, age: float, limit: float, cover_moving: bool) -> bool | None:
+    """Whether the motor runs, from a power reading of `age` seconds old; None without a reading.
+
+    A reading older than the longest move (`limit`) is stale: the report that the motor stopped got lost
+    (#134). It still counts while the cover itself says it is opening or closing.
+    """
+    if power is None:
+        return None
+    return power > RUNNING_W and (cover_moving or age <= limit)
 
 
 class ArrivalCheck:

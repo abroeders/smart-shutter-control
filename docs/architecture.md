@@ -173,6 +173,7 @@ classDiagram
         +module_position() int|None
         +power_entity str|None
         +motor_power() float|None
+        +motor_running(limit) bool|None
         +async_move(position, automatic)
         +async_stop()
         +diagnostics() dict
@@ -686,6 +687,11 @@ sensor a motor that stops short of the target and stays there for 5 s is a stop:
 [`design/2026-11-25-manual-during-move.md`](design/2026-11-25-manual-during-move.md)). A command the motor
 never started stays with the arrival check (#48).
 
+The motor runs when the power reading is above 5 W (`motor_running` in `core/arrival.py`). A reading that has
+not been reported for longer than the longest move (`deadline_for`: travel time × 1.5 + 30 s, else 180 s) no
+longer counts, unless the cover itself is `opening` or `closing`: the report of 0 W got lost (#134). The tick
+notices this without a new event ([`design/2026-12-29-stale-motor-power.md`](design/2026-12-29-stale-motor-power.md)).
+
 ```mermaid
 sequenceDiagram
     participant C as BaseCoordinator
@@ -693,6 +699,10 @@ sequenceDiagram
     participant MD as ManualDetector
     participant AC as ArrivalCheck
     participant A as CoverAdapter
+    opt every tick, the power reading went stale with the motor still on (#134)
+        C->>SC: async_expire_motor()
+        SC->>MD: observe(position, motor off)
+    end
     C->>SC: observe() (cover or power sensor reported)
     SC->>MD: observe(position, motor)
     alt reversal: further from the target than before
@@ -2064,10 +2074,10 @@ sequenceDiagram
     C->>A: set_cover_position(module of 25 %)
 ```
 
-## 31. Venetian blinds: the slat step (#131)
+## 31. Venetian blinds: the slat step (#131, #135)
 
-Experimental. A shutter has a type; a blind has no slit, goes fully up in a storm and gets a follow-up after
-sun protection: the slat step. `core/slats.py` holds the pure part, the controller carries it out through the
+Experimental. A shutter has a type; a blind has no slit, goes fully up in a storm and gets a follow-up per
+situation: the slat step. `core/slats.py` holds the pure part, the controller carries it out through the
 adapter, outside `async_move`, so it has no arrival check and does not count for the reference run.
 
 ### 31.1 Classes
@@ -2080,22 +2090,29 @@ classDiagram
     }
     class SlatSettings {
         +SlatMode mode
-        +int opening
-        +float seconds
+        +Mapping openings
+        +opening(situation) float
     }
     class SlatState {
         +SlatStatus status
         +int base
         +int rise
-        +order(target)
-        +done(base, until)
+        +float has
+        +float wanted
+        +order(target, wanted)
+        +cancel()
+        +assume(opening)
+        +done(module, until)
         +observe(module, now)
         +holds(target, module) bool
-        +moved()
+        +moved(opens)
         +drop()
     }
     class ShutterController {
         +async_continue()
+    }
+    class GatedSchedule {
+        +morning_waiting(now) bool
     }
     class ManualDetector {
         +expect_slat(now, seconds)
@@ -2110,13 +2127,18 @@ classDiagram
     ShutterController --> SlatState
     ShutterController --> ManualDetector
     ShutterController --> CoverAdapter
+    ShutterController --> GatedSchedule
 ```
 
-`ShutterController._there` also accepts a position that `SlatState.holds`: after a short move the blind stands
-above its target, and sending the target again would close the slats. A finished step is stored, so a restart
-does not close them either. `StormRule`, `storm_target` and `limit` take the type: 100 % for a blind.
+`situation(reason, phase, waiting)` maps a decision to a `SlatSituation`: *protection* (sun, glare, *Close
+above*), *dark morning* (schedule or winter while the daylight gate holds the morning), *open*, *dusk*, *night*
+(also winter closing and *Close below*), or none (manual, lock, storm, frost, contacts).
 
-### 31.2 A heat move and its slat step
+`ShutterController._there` also accepts a position that `SlatState.holds`: after a short move the blind stands
+above its target, and sending the target again would close the slats. What the slats have and where a step left the
+blind are stored, so a restart does not close them either. `StormRule`, `storm_target` and `limit` take the type: 100 % for a blind.
+
+### 31.2 A move and its slat step
 
 ```mermaid
 sequenceDiagram
@@ -2124,15 +2146,15 @@ sequenceDiagram
     participant S as SlatState
     participant D as ManualDetector
     participant A as CoverAdapter
-    C->>S: order(target) (reason sun or glare, move down)
     C->>A: set_cover_position(30 %)
+    C->>S: moved(), then order(target, opening of the situation)
     A-->>C: cover reports 30 %
     C->>D: expect_slat(now, 2.5 s)
-    C->>S: done(30, until)
+    C->>S: done(30, until): has = wanted
     alt tilt position
-        C->>A: async_set_tilt(50)
+        C->>A: async_set_tilt(opening)
     else short move up
-        C->>A: async_open_for(2.5, superseded)
+        C->>A: async_open_for(wanted - has, superseded)
     end
     A-->>C: cover reports 33 %
     C->>S: observe(33) → rise 3
@@ -2143,14 +2165,21 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
     [*] --> None
-    None --> Pending: sun protection orders a move down
-    Pending --> Done: cover reports the target, step starts
-    Pending --> None: manual, off, paused, stuck or no target
+    None --> Pending: the situation wants another opening
+    Pending --> Done: blind at the target, step starts
+    Pending --> None: manual, off, stuck or no situation
+    Done --> Pending: another opening at the same position
     Done --> None: a move starts, or manual
 ```
 
+A step is planned at every evaluation and starts when the blind stands at the target. `has` is the opening
+the slats have: 0 after a move, the set value after a step, and unknown (no step) after a short-move blind has
+gone up. A smaller short opening at the same position is reached by sending the position again. When a manual
+pause ends because the blind stands where it is wanted, `assume` takes the slats as wanted: no step.
+
 ### 31.4 Forms and card
 
-The add and reconfigure flows have two pages: cover, name and type, then the settings that fit the type. The
+The add and reconfigure flows have two pages: cover, name and type, then the settings that fit the type; a
+blind with *Slats* on gets a third, `slat_openings`, in the unit of the chosen slat control. The
 cover entity of a blind has the device class `blind` and a tilt position; the reason sensor has `slat_step`. The
 card reads both (`venetian`, `slats` in `viewmodel.ts`) and `ssc-drawing` draws separate slats, open or closed.

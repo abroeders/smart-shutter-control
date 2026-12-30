@@ -132,9 +132,15 @@ shutter. Without one the schedule works on the clock and the sun.
 
 ### The blind goes up a little after sun protection
 
-That is the *Short move up* that opens the slats of a venetian blind. Turn off *Slats after sun protection* if
-you want them to stay closed, or choose a shorter *Short move*. See
+That is the *Short move up* that opens the slats of a venetian blind. Turn off *Slats* if you want them to stay
+closed, set the time of that situation to 0, or choose a shorter one. See
 [Venetian blinds](configuration.md#venetian-blinds).
+
+### The slats do not open on a dark morning
+
+*Dark morning* needs the daylight gate with a light sensor, a value above 0, and the blind at the position of
+the night. After a manual action automatic control pauses first. A short move gives no step after the blind has
+moved up.
 
 ## Troubleshooting
 
@@ -147,6 +153,7 @@ you want them to stay closed, or choose a shorter *Short move*. See
 | Heat protection never acts | binary sensor *Sun on the window* (window direction, elevations); sensor *Sun factor*; the heat limits |
 | Holidays are missing | *Configure → Holidays*: choose the calendar, then the second step lists its days. A calendar that loads late is read again when it becomes available |
 | Calibration stops early or waits long | set or check the *Motor power sensor* (it must read about 0 W at rest), or measure the *Travel time* |
+| The shutter stays *opening* or *closing* | the *Motor power sensor* is stuck above 5 W (the report of 0 W got lost). It stops counting when it has not reported for travel time × 1.5 + 30 s (180 s without a travel time), at the latest a minute later. Example: travel time 40 s, so 90 s after the last report |
 | The card is not in the card picker | reload the browser (after an update the old card may be cached) |
 | The settings form refuses a value | the message says which: a direction must be 0–360°, the lowest sun elevation below the highest, a calibration position 1–99 with no duplicates, a holiday line as `2026-12-24 name` or `12-31 name` |
 | Entity names in the wrong language | *Configure → Language*; names you changed yourself stay |

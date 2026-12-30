@@ -36,6 +36,7 @@ LINKS: dict[tuple[str, str], tuple[str, str]] = {
     ("shutter", "reconfigure"): (CONFIGURATION, "a-shutter"),
     ("shutter", "settings"): (CONFIGURATION, "settings"),
     ("shutter", "details"): (CONFIGURATION, "settings"),
+    ("shutter", "slat_openings"): (CONFIGURATION, "settings"),
     ("shutter", "schedule"): (CONFIGURATION, "schedule-overrides"),
     ("shutter", "daylight"): (CONFIGURATION, "daylight-overrides"),
     ("shutter", "daylight_levels"): (CONFIGURATION, "daylight-overrides"),

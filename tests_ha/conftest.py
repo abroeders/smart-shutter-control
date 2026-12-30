@@ -34,7 +34,8 @@ def covers(hass: HomeAssistant) -> None:
 
 
 async def configure_shutter(hass: HomeAssistant, flow_id: str, data: dict):
-    """Both pages of the add or settings flow: what the shutter is, then its settings (#131)."""
+    """All pages of the add or settings flow: what the shutter is, its settings (#131) and, for a blind, the
+    slat openings (#135)."""
     identity = {
         "shutter_type": "roller",
         **{k: data[k] for k in ("cover", "name", "shutter_type") if k in data},
@@ -42,8 +43,12 @@ async def configure_shutter(hass: HomeAssistant, flow_id: str, data: dict):
     result = await hass.config_entries.subentries.async_configure(flow_id, identity)
     if result.get("step_id") != "details":
         return result
-    details = {k: v for k, v in data.items() if k not in ("cover", "name", "shutter_type")}
-    return await hass.config_entries.subentries.async_configure(result["flow_id"], details)
+    openings = {k: v for k, v in data.items() if k.startswith(("slat_opening_", "slat_seconds_"))}
+    details = {k: v for k, v in data.items() if k not in ("cover", "name", "shutter_type", *openings)}
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], details)
+    if result.get("step_id") != "slat_openings":
+        return result
+    return await hass.config_entries.subentries.async_configure(result["flow_id"], openings)
 
 
 async def add_shutter(hass: HomeAssistant, entry, cover: str, **extra):

@@ -280,15 +280,48 @@ Kies per apparaat het **type** (*Rolluik* of *Jaloezie*) op de eerste pagina; de
 
 | Instelling | Standaard | Werking |
 |---|---|---|
-| Lamellen na zonwering | aan | na hitte- of verblindingsbeveiliging de lamellen openen |
-| Lamellenbediening | wat de cover kan | *Kantelstand* of *Kort omhoog* (vraagt openen en stoppen) |
-| Lamellenopening | 50 % | bij *Kantelstand*: de stand waarbij de lamellen open zijn |
-| Korte beweging | 2,5 s | bij *Kort omhoog*: hoe lang de jaloezie omhoog gaat, 1–10 s |
+| Lamellen | aan | de lamellen openen zoals per situatie is ingesteld |
+| Lamellenbediening | wat de cover kan | *Kantelstand* (de cover zet zijn lamellen zelf; de standaard als dat kan) of *Kort omhoog* (vraagt openen en stoppen) |
+| Lamellenopening na zonwering | 50 % | bij *Kantelstand*: na hitte- of verblindingsbeveiliging en *Dicht boven* |
+| Korte beweging na zonwering | 2,5 s | bij *Kort omhoog*: hetzelfde, als de tijd dat de jaloezie omhoog gaat, 1–10 s |
 
-*Voorbeeld:* de jaloezie zakt voor de zon naar 30 %, gaat 2,5 s omhoog en staat dan op ongeveer 33 % met open
-lamellen. Dat telt niet als handbediening en de jaloezie wordt niet teruggestuurd. Bij storm gaat een jaloezie
-altijd helemaal omhoog; spleetstand, *Hitte: dicht betekent* en *Stormstand* gelden niet. De card tekent de
-jaloezie met open of dichte lamellen.
+Een jaloezie heeft geen *Hitte: dicht betekent*, spleetstand of *Stand bij storm*: bij storm gaat ze altijd helemaal
+omhoog. De card tekent de jaloezie met open of dichte lamellen.
+
+Staat *Lamellen* aan, dan vraagt een volgende pagina de opening in de andere situaties, in % kantelstand of in
+seconden (0–10) van de korte beweging, zoals gekozen bij *Lamellenbediening*. 0 betekent dicht: geen
+lamellenstap.
+
+![De pagina met de lamellenopeningen](images/ha-config-blind-slats.png)
+
+| Instelling | Standaard | Wanneer |
+|---|---|---|
+| Donkere ochtend | 0 | vanaf de ochtendtijd tot de [daglichtgrens](#daylight-gate) het niveau *Open vanaf* haalt (of tot de laatste openingstijd) |
+| Open | 0 | overdag |
+| Schemering | 0 | tijdens de schemerfase |
+| Nacht | 0 | 's nachts, bij de nachtsluiting in de winter en bij *Dicht onder* |
+
+*Donkere ochtend* vraagt de daglichtgrens en een lichtsensor; zonder die twee doet het niets. Handbediening, een
+slot, storm, vorst en de raamcontacten geven nooit een lamellenstap.
+
+*Voorbeeld met een korte beweging:* hittestand 30 %, *Korte beweging na zonwering* 2,5 s. De zon komt op het
+raam: de jaloezie zakt naar 30 %, gaat 2,5 s omhoog en stopt, op ongeveer 33 %. De lamellen zijn open. Dat telt
+niet als handbediening en de jaloezie wordt niet teruggestuurd naar 30 %. Gaan de lamellen niet ver genoeg open,
+maak de tijd dan langer; klimt de jaloezie te ver, maak hem korter.
+
+*Voorbeeld van een donkere ochtend:* ochtendtijd 07:00, *Open vanaf* 400 lx, *Donkere ochtend*
+1,5 s. Om 07:00 is het nog donker: de jaloezie blijft beneden en gaat 1,5 s omhoog, zodat de lamellen een
+beetje open staan. Om 07:45 is het niveau bereikt en gaat de jaloezie zoals gewoonlijk omhoog.
+
+Bij een korte beweging:
+
+- nadat de jaloezie **omhoog** is gegaan, heeft die beweging de lamellen al geopend: er volgt geen stap;
+- vraagt een situatie op dezelfde stand een **grotere** opening, dan gaat de jaloezie het verschil omhoog;
+- vraagt ze een **kleinere**, dan wordt de stand opnieuw gestuurd, wat de lamellen sluit, en volgt daarna de
+  stap.
+
+De standaardwaarden zijn een uitgangspunt: probeer ze uit op je jaloezie. Een kalibratie meet de hele slag (er
+is geen loslaatpunt of spleet te vinden).
 
 ### Raam- en deurcontacten {#window-and-door-contacts}
 

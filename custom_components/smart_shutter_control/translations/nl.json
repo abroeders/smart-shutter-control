@@ -319,10 +319,10 @@
             "motor_power": "Motorvermogensensor",
             "travel_time": "Looptijd",
             "light_sensor": "Gevel-lichtsensor",
-            "slats": "Lamellen na zonwering",
+            "slats": "Lamellen",
             "slat_mode": "Lamellenbediening",
-            "slat_opening": "Lamellenopening",
-            "slat_seconds": "Korte beweging"
+            "slat_opening": "Lamellenopening na zonwering",
+            "slat_seconds": "Korte beweging na zonwering"
           },
           "data_description": {
             "azimuth": "Graden: 0 = noord, 90 = oost, 180 = zuid, 270 = west.",
@@ -346,12 +346,36 @@
             "motor_power": "Optioneel. Geeft aan wanneer de motor draait, zodat de kalibratie weet wanneer het rolluik stilstaat. Leeg gelaten wordt een vermogenssensor van hetzelfde apparaat als het rolluik gebruikt.",
             "travel_time": "Seconden van helemaal open tot helemaal dicht. De kalibratie-assistent meet hem als er geen motorvermogensensor is; je kunt hem ook zelf invullen.",
             "light_sensor": "Optioneel. Een lichtsensor bij dit raam: die bepaalt dan voor dit rolluik of het zonnig is.",
-            "slats": "Nadat de hitte- of verblindingsbeveiliging de jaloezie heeft laten zakken, de lamellen openen.",
+            "slats": "Open de lamellen zoals ingesteld per situatie: na hitte- of verblindingsbeveiliging, en op de volgende pagina voor de rest van de dag.",
             "slat_mode": "Kantelstand: de cover zet zijn lamellen zelf. Kort omhoog: de jaloezie gaat even omhoog, waardoor de lamellen openen.",
             "slat_opening": "Kantelstand waarbij de lamellen open zijn.",
             "slat_seconds": "Hoe lang de jaloezie omhoog gaat om de lamellen te openen."
           },
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
+        },
+        "slat_openings": {
+          "title": "Lamellenopeningen",
+          "data": {
+            "slat_opening_dark": "Donkere ochtend",
+            "slat_opening_open": "Open",
+            "slat_opening_dusk": "Schemering",
+            "slat_opening_night": "Nacht",
+            "slat_seconds_dark": "Donkere ochtend",
+            "slat_seconds_open": "Open",
+            "slat_seconds_dusk": "Schemering",
+            "slat_seconds_night": "Nacht"
+          },
+          "data_description": {
+            "slat_opening_dark": "Vanaf de ochtendtijd tot het lichtniveau is bereikt. Vereist de daglichtdrempel en een lichtsensor, anders doet dit niets.",
+            "slat_opening_open": "Overdag.",
+            "slat_opening_dusk": "Tijdens de schemerfase.",
+            "slat_opening_night": "'s Nachts, ook als de jaloezie dicht is voor de winter of door Dicht onder.",
+            "slat_seconds_dark": "Vanaf de ochtendtijd tot het lichtniveau is bereikt. Vereist de daglichtdrempel en een lichtsensor, anders doet dit niets.",
+            "slat_seconds_open": "Overdag.",
+            "slat_seconds_dusk": "Tijdens de schemerfase.",
+            "slat_seconds_night": "'s Nachts, ook als de jaloezie dicht is voor de winter of door Dicht onder."
+          },
+          "description": "De opening van de lamellen in elke andere situatie. 0 = dicht.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "Rolluik",

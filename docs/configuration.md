@@ -292,17 +292,43 @@ integrated further; [feedback](https://github.com/abroeders/smart-shutter-contro
 
 | Setting | Default | Effect |
 |---|---|---|
-| Slats after sun protection | on | after heat or glare protection has lowered the blind, open the slats |
+| Slats | on | open the slats as set for each situation |
 | Slat control | what the cover can do | *Tilt position* (the cover sets its slats itself; the default when it can) or *Short move up* (needs open and stop) |
-| Slat opening | 50 % | with *Tilt position*: the tilt position that opens the slats |
-| Short move | 2.5 s | with *Short move up*: how long the blind moves up, 1–10 s |
+| Slat opening after sun protection | 50 % | with *Tilt position*: after heat or glare protection and *Close above* |
+| Short move after sun protection | 2.5 s | with *Short move up*: the same, as the time the blind moves up, 1–10 s |
 
 A blind has no *Heat: closed means*, slit or *Storm position*: in a storm it always goes fully up.
 
-*Example with a short move:* heat protection position 30 %, *Short move* 2.5 s. The sun comes onto the window:
-the blind goes down to 30 %, moves up for 2.5 s and stops, at about 33 %. The slats are open. This does not
-count as manual operation, and the blind is not sent back to 30 %. If the slats do not open far enough, make
-*Short move* longer; if the blind climbs too far, make it shorter.
+With *Slats* on, a further page asks the opening in the other situations, in % tilt position or in seconds
+(0–10) of the short move, as chosen in *Slat control*. 0 means closed: no slat step.
+
+![The page with the slat openings](images/ha-config-blind-slats.png)
+
+| Setting | Default | When |
+|---|---|---|
+| Dark morning | 0 | from the morning time until the [daylight gate](#daylight-gate) reaches *Morning light level* (or the latest opening time) |
+| Open | 0 | during the day |
+| Dusk | 0 | during the dusk phase |
+| Night | 0 | at night, night closing in winter and *Close below* |
+
+*Dark morning* needs the daylight gate and a light sensor; without them it does nothing. Manual operation, a
+lock, a storm, frost and the window contacts never give a slat step.
+
+*Example with a short move:* heat protection position 30 %, *Short move after sun protection* 2.5 s. The sun
+comes onto the window: the blind goes down to 30 %, moves up for 2.5 s and stops, at about 33 %. The slats are
+open. This does not count as manual operation, and the blind is not sent back to 30 %. If the slats do not open
+far enough, make the time longer; if the blind climbs too far, make it shorter.
+
+*Example of a dark morning:* morning time 07:00, *Morning light level* 400 lx, *Dark morning* 1.5 s. At 07:00
+it is still dark: the blind stays down and moves up for 1.5 s, so the slats are a little open. At 07:45 the
+level is reached and the blind goes up as usual.
+
+With a short move:
+
+- after the blind has moved **up**, the movement itself has opened the slats: no step follows;
+- when a situation wants a **larger** opening at the same position, the blind moves up for the difference;
+- when it wants a **smaller** one, the position is sent again, which closes the slats, and then the step
+  follows.
 
 The default values are a starting point: try them on your blind. A calibration measures the whole travel
 (there is no lift point or slit to find).

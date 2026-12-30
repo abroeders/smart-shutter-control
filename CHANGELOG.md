@@ -6,6 +6,17 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-30
+
+### Added
+- Venetian blinds: a slat opening per situation (dark morning, open, dusk, night, besides sun protection), on a
+  further page of the shutter's settings; with the daylight gate the slats can open a little on a dark morning
+  (#135).
+
+### Fixed
+- A motor power sensor that keeps its last value (the report of 0 W got lost) no longer leaves the shutter
+  *opening* or *closing* (#134).
+
 ## [2026.12.1] - 2026-12-29
 
 ### Added
@@ -565,7 +576,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.1...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.2...HEAD
+[2026.12.2]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.1...2026.12.2
 [2026.12.1]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.0...2026.12.1
 [2026.12.0]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.32...2026.12.0
 [2026.11.32]: https://github.com/abroeders/smart-shutter-control/compare/2026.11.31...2026.11.32

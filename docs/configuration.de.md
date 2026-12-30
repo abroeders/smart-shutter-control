@@ -283,15 +283,49 @@ Wählen Sie je Gerät den **Typ** (*Rollladen* oder *Jalousie*) auf der ersten S
 
 | Einstellung | Standard | Wirkung |
 |---|---|---|
-| Lamellen nach dem Sonnenschutz | ein | nach Hitze- oder Blendschutz die Lamellen öffnen |
-| Lamellensteuerung | was die Abdeckung kann | *Lamellenposition* oder *Kurz hochfahren* (braucht Öffnen und Stopp) |
-| Lamellenöffnung | 50 % | bei *Lamellenposition*: die Position mit offenen Lamellen |
-| Kurze Fahrt | 2,5 s | bei *Kurz hochfahren*: Dauer der Fahrt nach oben, 1–10 s |
+| Lamellen | ein | die Lamellen so öffnen, wie für jede Situation eingestellt |
+| Lamellensteuerung | was die Abdeckung kann | *Lamellenposition* (die Abdeckung stellt ihre Lamellen selbst; Standard, wenn sie das kann) oder *Kurz hochfahren* (braucht Öffnen und Stopp) |
+| Lamellenöffnung nach Sonnenschutz | 50 % | bei *Lamellenposition*: nach Hitze- oder Blendschutz und *Schließen über* |
+| Kurze Fahrt nach Sonnenschutz | 2,5 s | bei *Kurz hochfahren*: dasselbe, als Dauer der Fahrt nach oben, 1–10 s |
 
-*Beispiel:* Die Jalousie fährt wegen der Sonne auf 30 %, dann 2,5 s hoch und steht bei etwa 33 % mit offenen
-Lamellen. Das zählt nicht als manuelle Bedienung, und sie wird nicht zurückgefahren. Bei Sturm fährt eine
-Jalousie immer ganz hoch; Spalt, *Hitze: geschlossen bedeutet* und *Sturmposition* gelten nicht. Die Karte
-zeichnet die Jalousie mit offenen oder geschlossenen Lamellen.
+Eine Jalousie hat kein *Hitze: geschlossen bedeutet*, keinen Spalt und keine *Sturmposition*: Bei Sturm fährt
+sie immer ganz hoch. Die Karte zeichnet die Jalousie mit offenen oder geschlossenen Lamellen.
+
+Ist *Lamellen* eingeschaltet, fragt eine weitere Seite die Öffnung in den anderen Situationen ab, in %
+Lamellenposition oder in Sekunden (0–10) der kurzen Fahrt, je nach *Lamellensteuerung*. 0 bedeutet geschlossen:
+kein Lamellenschritt.
+
+![Die Seite mit den Lamellenöffnungen](images/ha-config-blind-slats.png)
+
+| Einstellung | Standard | Wann |
+|---|---|---|
+| Dunkler Morgen | 0 | ab der Morgenzeit, bis die [Helligkeitsgrenze](#daylight-gate) die Helligkeit *Öffnen ab* erreicht (oder bis zur spätesten Öffnungszeit) |
+| Offen | 0 | tagsüber |
+| Dämmerung | 0 | während der Dämmerungsphase |
+| Nacht | 0 | nachts, beim nächtlichen Schließen im Winter und bei *Schließen unter* |
+
+*Dunkler Morgen* braucht die Helligkeitsgrenze und einen Lichtsensor; ohne beides hat es keine Wirkung.
+Manuelle Bedienung, eine Sperre, Sturm, Frost und die Fensterkontakte lösen nie einen Lamellenschritt aus.
+
+*Beispiel mit kurzer Fahrt:* Hitzeschutz-Position 30 %, *Kurze Fahrt nach Sonnenschutz* 2,5 s. Die Sonne kommt
+auf das Fenster: Die Jalousie fährt auf 30 %, dann 2,5 s hoch und hält bei etwa 33 %. Die Lamellen sind offen.
+Das zählt nicht als manuelle Bedienung, und die Jalousie wird nicht auf 30 % zurückgefahren. Öffnen sich die
+Lamellen nicht weit genug, verlängern Sie die Dauer; fährt die Jalousie zu weit hoch, verkürzen Sie sie.
+
+*Beispiel für einen dunklen Morgen:* Morgenzeit 07:00, *Öffnen ab* 400 lx, *Dunkler Morgen*
+1,5 s. Um 07:00 ist es noch dunkel: Die Jalousie bleibt unten und fährt 1,5 s hoch, sodass die Lamellen ein
+wenig offen sind. Um 07:45 ist die Helligkeit erreicht, und die Jalousie fährt wie gewohnt hoch.
+
+Bei kurzer Fahrt:
+
+- ist die Jalousie **hochgefahren**, hat die Fahrt die Lamellen schon geöffnet: es folgt kein Schritt;
+- verlangt eine Situation an derselben Position eine **größere** Öffnung, fährt die Jalousie um die Differenz
+  hoch;
+- verlangt sie eine **kleinere**, wird die Position erneut gesendet, was die Lamellen schließt, und danach folgt
+  der Schritt.
+
+Die Standardwerte sind ein Ausgangspunkt: Probieren Sie sie an Ihrer Jalousie aus. Eine Kalibrierung misst den
+gesamten Fahrweg (ein Abhebepunkt oder Spalt ist nicht zu finden).
 
 ### Fenster- und Türkontakte {#window-and-door-contacts}
 

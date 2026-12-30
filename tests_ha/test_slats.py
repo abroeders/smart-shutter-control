@@ -8,6 +8,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from custom_components.smart_shutter_control import controller as controller_module
 from custom_components.smart_shutter_control.core.model import Decision, Reason
 from custom_components.smart_shutter_control.core.rules import RuleChain
+from custom_components.smart_shutter_control.core.schedule import Phase
 from custom_components.smart_shutter_control.core.slats import SlatStatus
 
 from .conftest import LIVING, add_shutter, mock_moves, setup_base
@@ -40,6 +41,8 @@ async def blind(hass: HomeAssistant, features: int = 15, **extra):
     await add_shutter(hass, entry, LIVING, shutter_type="venetian", **extra)
     calls = mock_moves(hass)
     controller = next(iter(entry.runtime_data.shutters.values()))
+    # the day phase, whatever the clock says: at night a move goes to the closed end first (#127)
+    controller.rules.schedule.phase = lambda now: Phase.DAY
     return entry, controller, calls
 
 
@@ -85,6 +88,64 @@ async def test_tilt_after_glare_protection(hass: HomeAssistant, covers) -> None:
     at(hass, 30, TILT)
     await hass.async_block_till_done()
     assert len(tilts) == 1  # once per move
+
+
+async def test_a_dark_morning_opens_the_slats(hass: HomeAssistant, covers, monkeypatch) -> None:
+    entry, controller, calls = await blind(hass, features=TILT, slat_opening_dark=20)
+    tilts: list[ServiceCall] = []
+
+    async def tilt(call: ServiceCall) -> None:
+        tilts.append(call)
+
+    hass.services.async_register("cover", "set_cover_tilt_position", tilt)
+    monkeypatch.setattr(controller.schedule, "morning_waiting", lambda now: True)
+    at(hass, 0, TILT)
+    await protect(hass, entry, controller, 0, Reason.SCHEDULE)
+    await hass.async_block_till_done()
+    assert [c.data["tilt_position"] for c in tilts] == [20]
+    assert not controller.pause.on and not calls
+    monkeypatch.setattr(controller.schedule, "morning_waiting", lambda now: False)
+    await protect(hass, entry, controller, 100, Reason.SCHEDULE)  # light enough: up as usual
+    at(hass, 100, TILT)
+    await hass.async_block_till_done()
+    assert calls[-1].service == "open_cover" and len(tilts) == 1
+    assert controller.slats.status is SlatStatus.NONE
+
+
+async def test_a_smaller_short_opening_sends_the_position_again(hass: HomeAssistant, covers) -> None:
+    entry, controller, calls = await blind(hass, slat_seconds=1)
+    stops: list[ServiceCall] = []
+
+    async def stop(call: ServiceCall) -> None:
+        stops.append(call)
+
+    hass.services.async_register("cover", "stop_cover", stop)
+    await protect(hass, entry, controller, 30)
+    at(hass, 30)
+    await hass.async_block_till_done()
+    at(hass, 34)
+    await hass.async_block_till_done()
+    await protect(hass, entry, controller, 30, Reason.SCHEDULE)  # this time of day: slats closed
+    assert [c.service for c in calls] == ["set_cover_position", "open_cover", "set_cover_position"]
+    assert calls[-1].data["position"] == 30 and controller.slats.status is SlatStatus.NONE
+
+
+async def test_the_second_page_asks_the_openings(hass: HomeAssistant, covers) -> None:
+    at(hass, 100)
+    entry = await setup_base(hass)
+    result = await hass.config_entries.subentries.async_init(
+        (entry.entry_id, "shutter"), context={"source": "user"}
+    )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"cover": LIVING, "shutter_type": "venetian"}
+    )
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {"azimuth": 180})
+    assert result["step_id"] == "slat_openings"
+    assert {str(k) for k in result["data_schema"].schema} == {
+        f"slat_seconds_{what}" for what in ("dark", "open", "dusk", "night")
+    }
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {"slat_seconds_dark": 2})
+    assert result["type"] == "create_entry" and result["data"]["slat_seconds_dark"] == 2
 
 
 async def test_no_step_after_the_schedule_or_for_a_roller_shutter(hass: HomeAssistant, covers) -> None:

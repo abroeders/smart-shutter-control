@@ -89,6 +89,18 @@ Met de [daglichtgrens](configuration.md#daylight-gate) aan wacht een verandering
 **Kan ik de daglichtgrens gebruiken zonder lichtsensor?**
 Nee. De daglichtpagina's bieden hun instellingen alleen aan met een lichtsensor, hetzij die van de basiscontroller of een van het rolluik. Zonder lichtsensor werkt het schema op basis van de klok en de zon.
 
+### De jaloezie gaat na de zonwering een stukje omhoog
+
+Dat is *Kort omhoog*, waarmee de lamellen van een jaloezie openen. Zet *Lamellen* uit als ze dicht moeten
+blijven, zet de tijd van die situatie op 0 of kies een kortere. Zie
+[Jaloezieën](configuration.md#venetian-blinds).
+
+### De lamellen gaan niet open op een donkere ochtend
+
+*Donkere ochtend* vraagt de daglichtgrens met een lichtsensor, een waarde boven 0 en de jaloezie op de stand van
+de nacht. Na een handbediening pauzeert de automatische sturing eerst. Een korte beweging geeft geen stap nadat
+de jaloezie omhoog is gegaan.
+
 ## Problemen oplossen {#troubleshooting}
 
 | Probleem | Controleer |
@@ -100,6 +112,7 @@ Nee. De daglichtpagina's bieden hun instellingen alleen aan met een lichtsensor,
 | Hittewering treedt nooit in werking | binaire sensor *Zon op het raam* (raamrichting, zonshoogtes); sensor *Zonfactor*; de hittegrenzen |
 | Feestdagen ontbreken | *Configureren → Feestdagen*: kies de agenda, waarna de tweede stap de dagen toont. Een agenda die laat laadt, wordt opnieuw gelezen zodra deze beschikbaar is |
 | Kalibratie stopt voortijdig of wacht lang | stel de *Motorvermogensensor* in of controleer deze (deze moet in rust rond 0 W meten), of meet de *Looptijd* |
+| Het rolluik blijft *openen* of *sluiten* | de *Motorvermogensensor* is blijven hangen boven 5 W (de melding van 0 W is verloren gegaan). Hij telt niet meer mee als hij looptijd × 1,5 + 30 s niets heeft gemeld (180 s zonder looptijd), uiterlijk een minuut later. Voorbeeld: looptijd 40 s, dus 90 s na de laatste melding |
 | De kaart staat niet in de kaartenkiezer | laad de browser opnieuw (na een update kan de oude kaart nog in de cache staan) |
 | Het instelformulier weigert een waarde | het bericht geeft aan welke: een richting moet 0–360° zijn, de laagste zonshoogte onder de hoogste, een kalibratiestand 1–99 zonder dubbelen, een feestdagregel als `2026-12-24 naam` of `12-31 naam` |
 | Entiteitnamen in de verkeerde taal | *Configureren → Taal*; namen die je zelf hebt aangepast blijven behouden |

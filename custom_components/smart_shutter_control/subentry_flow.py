@@ -59,7 +59,7 @@ from .const import (
 from .core.horizon import Horizon, from_rows, rows_from
 from .core.horizon import check as check_horizon
 from .core.schedule import merged
-from .core.slats import SlatMode
+from .core.slats import SlatMode, SlatSituation
 from .docs_links import DocsLinks
 from .flow_common import (
     GATE_KEYS,
@@ -75,7 +75,7 @@ from .flow_common import (
     daylight_sensor_field,
     schedule_fields,
 )
-from .shutter_settings import is_blind
+from .shutter_settings import SLAT_KEYS, is_blind
 from .units import temperature_unit
 
 IDENTITY = {  # the first page: what it is; the second page follows the type (#131)
@@ -149,6 +149,7 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
     _sensor_choice: dict[str, Any] | None = None  # the daylight sensor picked on the first page
 
     _identity: dict[str, Any]  # the first page
+    _details: tuple[dict, dict[str, Any]]  # the second page's schema and input
 
     def _features(self, cover: str) -> int:
         state = self.hass.states.get(cover)
@@ -244,10 +245,29 @@ class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
             user_input = _stored_input(self.hass, schema, user_input, self._defaults())
             errors = self._errors(user_input)
             if not errors:
+                if is_blind(self._identity) and user_input.get(CONF_SLATS):
+                    self._details = (schema, user_input)
+                    return await self.async_step_slat_openings()
                 return self._save(schema, user_input)
         values = {**self._defaults(), **(user_input or {})}
         return self.async_show_form(
             step_id="details", data_schema=_shown_form(self.hass, schema, values), errors=errors
+        )
+
+    async def async_step_slat_openings(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        """The opening of the other situations (#135), in the unit of the chosen slat control."""
+        schema, details = self._details
+        mode = SlatMode(details[CONF_SLAT_MODE])
+        field = _number(0, 100, 5, "%") if mode is SlatMode.TILT else _number(0, 10, 0.5, "s")
+        openings = {
+            vol.Required(key): field
+            for what, key in SLAT_KEYS[mode].items()
+            if what != SlatSituation.PROTECTION
+        }
+        if user_input is not None:
+            return self._save({**schema, **openings}, {**details, **user_input})
+        return self.async_show_form(
+            step_id="slat_openings", data_schema=_shown_form(self.hass, openings, self._defaults())
         )
 
     def _save(self, schema: dict, details: dict[str, Any]) -> SubentryFlowResult:
