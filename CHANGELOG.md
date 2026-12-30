@@ -6,6 +6,10 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Fixed
+- The settings, calibration and contact pages of a venetian blind now call it a blind (German *Jalousie*), not a
+  shutter, and the pages of the base controller name both (#137).
+
 ## [2026.12.3] - 2026-12-30
 
 ### Added

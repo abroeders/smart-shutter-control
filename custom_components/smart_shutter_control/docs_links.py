@@ -59,7 +59,7 @@ def docs_placeholders(flow: str, step: str) -> dict[str, str]:
     A flow only knows the server's language, not that of the user's profile. Home Assistant picks the
     translation file by the profile, so each file builds its own link from these parts.
     """
-    page, anchor = LINKS.get((flow, step), ("", ""))
+    page, anchor = LINKS.get((flow, step.removesuffix("_blind")), ("", ""))  # a blind's step (#137)
     return {"docs_site": DOCS_SITE, "docs_page": f"{page}/" if page else "", "docs_anchor": anchor}
 
 

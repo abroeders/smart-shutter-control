@@ -77,7 +77,7 @@ def test_every_step_has_a_link_in_its_text_and_in_the_table(language):
     for flow, steps in _steps(language).items():
         for step, texts in steps.items():
             assert link(language) in texts.get("description", ""), f"{language} {flow}/{step}: wrong link"
-            assert (flow, step) in LINKS, f"{flow}/{step} is not in LINKS"
+            assert (flow, step.removesuffix("_blind")) in LINKS, f"{flow}/{step} is not in LINKS"
 
 
 def test_unknown_step_falls_back_to_the_front_page():
