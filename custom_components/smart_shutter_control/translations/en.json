@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Shutter",
+          "title": "Shutter / blind",
           "data": {
             "cover": "Shutter",
             "name": "Name",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "settings": {
-          "title": "Shutter",
+          "title": "Shutter / blind",
           "data": {
             "cover": "Shutter",
             "name": "Name",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "details": {
-          "title": "Shutter",
+          "title": "Shutter / blind",
           "data": {
             "azimuth": "Window direction",
             "tilt": "Window tilt",
@@ -384,7 +384,7 @@
           "description": "The opening of the slats in each other situation. 0 = closed.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Shutter",
+          "title": "Shutter / blind",
           "menu_options": {
             "settings": "Settings",
             "calibrate": "Calibrate",

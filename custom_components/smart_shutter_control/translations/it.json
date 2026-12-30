@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Tapparella",
+          "title": "Tapparella / veneziana",
           "data": {
             "cover": "Tapparella",
             "name": "Nome",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Tapparella",
+          "title": "Tapparella / veneziana",
           "data": {
             "cover": "Tapparella",
             "name": "Nome",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Tapparella",
+          "title": "Tapparella / veneziana",
           "data": {
             "azimuth": "Orientamento della finestra",
             "tilt": "Inclinazione della finestra",
@@ -384,7 +384,7 @@
           "description": "L'apertura delle lamelle in ogni altra situazione. 0 = chiuse.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Tapparella",
+          "title": "Tapparella / veneziana",
           "menu_options": {
             "settings": "Impostazioni",
             "calibrate": "Calibra",

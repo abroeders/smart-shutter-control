@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Estore",
+          "title": "Estore / persiana",
           "data": {
             "cover": "Estore",
             "name": "Nome",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Estore",
+          "title": "Estore / persiana",
           "data": {
             "cover": "Estore",
             "name": "Nome",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Estore",
+          "title": "Estore / persiana",
           "data": {
             "azimuth": "Orientação da janela",
             "tilt": "Inclinação da janela",
@@ -384,7 +384,7 @@
           "description": "A abertura das lâminas em cada uma das outras situações. 0 = fechadas.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Estore",
+          "title": "Estore / persiana",
           "menu_options": {
             "settings": "Definições",
             "calibrate": "Calibrar",

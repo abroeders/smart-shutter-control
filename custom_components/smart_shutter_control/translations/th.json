@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "ม่านม้วน",
+          "title": "ม่านม้วน / มู่ลี่",
           "data": {
             "cover": "ม่านม้วน",
             "name": "ชื่อ",
@@ -286,7 +286,7 @@
           "description": "[ⓘ เอกสาร]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "ม่านม้วน",
+          "title": "ม่านม้วน / มู่ลี่",
           "data": {
             "cover": "ม่านม้วน",
             "name": "ชื่อ",
@@ -300,7 +300,7 @@
           "description": "[ⓘ เอกสาร]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "ม่านม้วน",
+          "title": "ม่านม้วน / มู่ลี่",
           "data": {
             "azimuth": "ทิศของหน้าต่าง",
             "tilt": "มุมเอียงของหน้าต่าง",
@@ -384,7 +384,7 @@
           "description": "การเปิดใบมู่ลี่ในสถานการณ์อื่นแต่ละแบบ 0 = ปิด\n\n[ⓘ เอกสาร]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "ม่านม้วน",
+          "title": "ม่านม้วน / มู่ลี่",
           "menu_options": {
             "settings": "การตั้งค่า",
             "calibrate": "สอบเทียบ",

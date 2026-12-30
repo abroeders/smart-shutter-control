@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Rollladen",
+          "title": "Rollladen / Jalousie",
           "data": {
             "cover": "Rollladen",
             "name": "Name",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Rollladen",
+          "title": "Rollladen / Jalousie",
           "data": {
             "cover": "Rollladen",
             "name": "Name",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Rollladen",
+          "title": "Rollladen / Jalousie",
           "data": {
             "azimuth": "Fensterrichtung",
             "tilt": "Fensterneigung",
@@ -384,7 +384,7 @@
           "description": "Die Öffnung der Lamellen in jeder anderen Situation. 0 = geschlossen.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Rollladen",
+          "title": "Rollladen / Jalousie",
           "menu_options": {
             "settings": "Einstellungen",
             "calibrate": "Kalibrieren",

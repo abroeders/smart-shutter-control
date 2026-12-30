@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "cover": "Persiana",
             "name": "Nombre",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "data": {
             "azimuth": "Orientación de la ventana",
             "tilt": "Inclinación de la ventana",
@@ -384,7 +384,7 @@
           "description": "La apertura de las lamas en cada una de las demás situaciones. 0 = cerradas.\n\n[ⓘ Documentación]({docs_site}es/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Persiana",
+          "title": "Persiana / veneciana",
           "menu_options": {
             "settings": "Ajustes",
             "calibrate": "Calibrar",

@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Volet roulant",
+          "title": "Volet / store",
           "data": {
             "cover": "Volet roulant",
             "name": "Nom",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Volet roulant",
+          "title": "Volet / store",
           "data": {
             "cover": "Volet roulant",
             "name": "Nom",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Volet roulant",
+          "title": "Volet / store",
           "data": {
             "azimuth": "Orientation de la fenêtre",
             "tilt": "Inclinaison de la fenêtre",
@@ -384,7 +384,7 @@
           "description": "L'ouverture des lamelles dans chaque autre situation. 0 = fermées.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Volet roulant",
+          "title": "Volet / store",
           "menu_options": {
             "settings": "Réglages",
             "calibrate": "Étalonner",

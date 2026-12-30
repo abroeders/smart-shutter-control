@@ -221,10 +221,11 @@ class Browser:
     def open(self, path: str) -> None:
         self.page.goto(URL + path)
         self.page.wait_for_load_state("networkidle")
-        confirm = self.page.get_by_role("button", name="Confirm")  # the new HTTP port, once
+        self.page.wait_for_timeout(1500)
+        confirm = self.page.get_by_role("button", name="Confirm")  # the new HTTP port, once; it shows late
         if confirm.count():
             confirm.first.click()
-        self.page.wait_for_timeout(1500)
+            self.page.wait_for_timeout(1000)
 
     def wait(self) -> None:
         self.page.wait_for_timeout(1200)

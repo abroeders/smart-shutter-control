@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "셔터",
+          "title": "셔터 / 블라인드",
           "data": {
             "cover": "셔터",
             "name": "이름",
@@ -286,7 +286,7 @@
           "description": "[ⓘ 문서]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "셔터",
+          "title": "셔터 / 블라인드",
           "data": {
             "cover": "셔터",
             "name": "이름",
@@ -300,7 +300,7 @@
           "description": "[ⓘ 문서]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "셔터",
+          "title": "셔터 / 블라인드",
           "data": {
             "azimuth": "창문 방향",
             "tilt": "창문 경사각",
@@ -384,7 +384,7 @@
           "description": "그 밖의 각 상황에서 슬랫이 열리는 정도입니다. 0 = 닫힘.\n\n[ⓘ 문서]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "셔터",
+          "title": "셔터 / 블라인드",
           "menu_options": {
             "settings": "설정",
             "calibrate": "보정",

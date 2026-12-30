@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "cover": "Rolluik",
             "name": "Naam",
@@ -286,7 +286,7 @@
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "cover": "Rolluik",
             "name": "Naam",
@@ -300,7 +300,7 @@
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "data": {
             "azimuth": "Raamrichting",
             "tilt": "Hellingshoek raam",
@@ -384,7 +384,7 @@
           "description": "De opening van de lamellen in elke andere situatie. 0 = dicht.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "Rolluik",
+          "title": "Rolluik / jaloezie",
           "menu_options": {
             "settings": "Instellingen",
             "calibrate": "Kalibreren",

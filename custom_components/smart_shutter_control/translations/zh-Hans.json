@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "cover": "卷帘",
             "name": "名称",
@@ -286,7 +286,7 @@
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "cover": "卷帘",
             "name": "名称",
@@ -300,7 +300,7 @@
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "data": {
             "azimuth": "窗户朝向",
             "tilt": "窗户倾角",
@@ -384,7 +384,7 @@
           "description": "其他各种情况下叶片的开度。0 = 关闭。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "卷帘",
+          "title": "卷帘 / 百叶帘",
           "menu_options": {
             "settings": "设置",
             "calibrate": "校准",

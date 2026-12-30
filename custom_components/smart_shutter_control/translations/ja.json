@@ -272,7 +272,7 @@
       },
       "step": {
         "user": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "cover": "シャッター",
             "name": "名前",
@@ -286,7 +286,7 @@
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "settings": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "cover": "シャッター",
             "name": "名前",
@@ -300,7 +300,7 @@
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "details": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "data": {
             "azimuth": "窓の向き",
             "tilt": "窓の傾斜",
@@ -384,7 +384,7 @@
           "description": "その他の各状況でのスラットの開きです。0 = 閉じる。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
-          "title": "シャッター",
+          "title": "シャッター/ブラインド",
           "menu_options": {
             "settings": "設定",
             "calibrate": "キャリブレーション",
