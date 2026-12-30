@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "The base controller holds the settings for all shutters. Add the shutters afterwards on the integration page.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+        "description": "The base controller holds the settings for all shutters and blinds. Add the shutters afterwards on the integration page.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "name": "Name"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "Storm and frost",
-        "description": "In a storm shutters with automatic control are only fully open or fully closed; during frost they do not move.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+        "description": "In a storm shutters and blinds with automatic control are only fully open or fully closed; during frost they do not move.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Storm: wind speed from",
           "storm_gust_limit": "Storm: gusts from",
@@ -112,7 +112,7 @@
           "storm_dark_release": "While the sun is below the horizon. Empty: as above.",
           "storm_dark_wind_limit": "The storm does not end while the wind reaches this in the dark. Empty: the storm limit.",
           "storm_dark_gust_limit": "The same for gusts. Empty: the storm limit.",
-          "frost_limit": "During frost the shutters do not move automatically (they may be frozen).",
+          "frost_limit": "During frost the shutters and blinds do not move automatically (they may be frozen).",
           "close_above": "Outdoor temperature; empty: off.",
           "close_below": "Outdoor temperature; empty: off."
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Blind",
+          "data": {
+            "cover": "Blind",
+            "name": "Name",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "The existing cover entity that moves the blind. It must support a position.",
+            "name": "Leave empty to use the blind's name.",
+            "shutter_type": "A venetian blind also has slats. The next page shows the settings that fit. Venetian blinds are experimental."
+          },
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
         "details": {
           "title": "Shutter / blind",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "Blind",
+          "data": {
+            "azimuth": "Window direction",
+            "tilt": "Window tilt",
+            "min_elevation": "Lowest sun elevation",
+            "max_elevation": "Highest sun elevation",
+            "room_temperature": "Room temperature sensor",
+            "max_position": "Maximum position",
+            "min_position": "Minimum position",
+            "reference_moves": "Reference run after",
+            "heat_protection": "Heat protection",
+            "shading_position": "Heat protection position",
+            "heat_closed": "Heat: closed means",
+            "window_sill": "Window bottom above the floor",
+            "window_height": "Window height",
+            "sun_depth": "Sun into the room",
+            "heat_outdoor": "Heat protection from (outdoor)",
+            "heat_room": "Heat protection from (room)",
+            "hot_day": "Hot day from (forecast)",
+            "glare_protection": "Glare protection",
+            "glare_position": "Glare position",
+            "glare_from": "Glare from",
+            "motor_power": "Motor power sensor",
+            "travel_time": "Travel time",
+            "light_sensor": "Facade light sensor",
+            "slats": "Slats",
+            "slat_mode": "Slat control",
+            "slat_opening": "Slat opening after sun protection",
+            "slat_seconds": "Short move after sun protection"
+          },
+          "data_description": {
+            "azimuth": "Degrees: 0 = north, 90 = east, 180 = south, 270 = west.",
+            "tilt": "90 = vertical window; less for a roof window.",
+            "min_elevation": "Below this elevation the sun is blocked, e.g. by buildings.",
+            "max_elevation": "Above this elevation the sun is blocked, e.g. by an overhang.",
+            "max_position": "Automatic control never opens the blind further; by hand it can.",
+            "min_position": "Automatic control never closes the blind further; by hand it can.",
+            "reference_moves": "After this many moves without reaching an end, the next move first goes to an end, so the position estimate does not drift. 0 = never.",
+            "shading_position": "Position during heat protection: sun on the window, sunny and warm.",
+            "heat_closed": "Where 'Close above' and a heat protection position of 0 % send the blind.",
+            "window_sill": "The glass's lower edge above the floor.",
+            "window_height": "The glass height. Defaults to the calibration's window height.",
+            "sun_depth": "Heat and glare protection lower the blind only as far as needed to keep direct sun within this depth, never lower than the fixed heat protection or glare position.",
+            "heat_outdoor": "Leave empty to use the base controller's value.",
+            "heat_room": "Leave empty to use the base controller's value.",
+            "hot_day": "Override of the base value. Empty: the base value.",
+            "glare_protection": "Lower the blind while bright sun shines on this window, whatever the temperature (also in winter).",
+            "glare_position": "Position while the sun dazzles.",
+            "glare_from": "Sun factor (PV power or light as a share of its clear-sky value) from which the sun counts as bright.",
+            "motor_power": "Optional. Tells when the motor runs, so the calibration knows when the blind has stopped. Left empty, a power sensor on the same device as the blind is used.",
+            "travel_time": "Seconds from fully open to fully closed. Measured by the calibration assistant when there is no motor power sensor; can be entered by hand.",
+            "light_sensor": "Optional. A light sensor at this window: it then decides for this blind whether it is sunny.",
+            "slats": "Open the slats as set for each situation: after heat or glare protection, and on the next page for the rest of the day.",
+            "slat_mode": "Tilt position: the cover sets its slats itself. Short move up: the blind moves up briefly, which opens the slats.",
+            "slat_opening": "Tilt position that opens the slats.",
+            "slat_seconds": "How long the blind moves up to open the slats."
+          },
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "Slat openings",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Blind",
+          "menu_options": {
+            "settings": "Settings",
+            "calibrate": "Calibrate",
+            "add_point": "Add a calibration point",
+            "horizon": "Horizon",
+            "schedule": "Schedule overrides",
+            "schedule_reset": "Reset to the base schedule",
+            "contacts": "Window and door contacts",
+            "daylight": "Daylight overrides"
+          },
+          "description": "[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})"
+        },
         "horizon": {
           "title": "Horizon",
           "description": "Set the lowest sun elevation for each sun direction. Values are interpolated between points. Press “Sun has left the window” when the sun disappears behind an obstruction to record a point.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "Direction"
           }
         },
+        "add_point_blind": {
+          "title": "Add a calibration point",
+          "description": "The blind first moves to closed (↑) or open (↓), then to the module position, and asks for the opening.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "module": "Module position",
+            "direction": "Direction"
+          }
+        },
         "cal_measure": {
           "title": "Measure",
           "description": "The shutter is at module position {position} % ({direction}) {reached}. How far is the window open below the bottom bar ({unit})? 0 if the bar is still on the sill.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "opening": "Opening"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "Measure",
+          "description": "The blind is at module position {position} % ({direction}) {reached}. How far is the window open below the bottom bar ({unit})? 0 if the bar is still on the sill.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "opening": "Opening"
           }
@@ -495,6 +598,14 @@
             "cal_table": "Edit table"
           }
         },
+        "calibrate_blind": {
+          "title": "Calibrate",
+          "description": "Let the assistant move the blind and ask for measurements, or edit the measured points yourself.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistant",
+            "cal_table": "Edit table"
+          }
+        },
         "cal_assistant": {
           "title": "Calibrate",
           "description": "First the assistant looks for the point where the bottom bar leaves the sill: from closed it moves up in small steps and asks whether the bar has lifted. Then it measures four points spread over the travel above that point, from closed and from open, and asks each time how far the window is open below the bottom bar. Automatic control of this shutter is paused meanwhile.\n\nEnter the window height to measure in cm or inches, or leave it empty to estimate in % of the window.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "Window height"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Calibrate",
+          "description": "First the assistant looks for the point where the bottom bar leaves the sill: from closed it moves up in small steps and asks whether the bar has lifted. Then it measures four points spread over the travel above that point, from closed and from open, and asks each time how far the window is open below the bottom bar. Automatic control of this blind is paused meanwhile.\n\nEnter the window height to measure in cm or inches, or leave it empty to estimate in % of the window.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Window height"
+          }
+        },
         "cal_table": {
           "title": "Calibration table",
           "description": "A row per module position (the position the module reports, %), with the measured opening below the bottom bar in % of the window: going up (the shutter came from below) and going down (it came from above). A cell may stay empty. At least two points in one direction are needed; a direction with fewer uses the other one.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "rows": "Measured points",
+            "slit_up": "Slit going up",
+            "slit_down": "Slit going down"
+          },
+          "data_description": {
+            "rows": "Add, change or remove rows.",
+            "slit_up": "Module position with the slat gaps open and the bottom bar still on the sill. Optional.",
+            "slit_down": "Module position with the slat gaps open and the bottom bar still on the sill. Optional."
+          }
+        },
+        "cal_table_blind": {
+          "title": "Calibration table",
+          "description": "A row per module position (the position the module reports, %), with the measured opening below the bottom bar in % of the window: going up (the blind came from below) and going down (it came from above). A cell may stay empty. At least two points in one direction are needed; a direction with fewer uses the other one.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "rows": "Measured points",
             "slit_up": "Slit going up",
@@ -536,9 +668,35 @@
             "ventilation_position": "While tilted, automatic control keeps the shutter at least this high. Leave empty for the slit."
           }
         },
+        "contacts_blind": {
+          "title": "Window and door contacts",
+          "description": "Never close the blind in front of an open door, and leave a gap for a tilted window. When the contact closes, the blind follows its rules again after 1 minute.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "opened_contact": "Opened contact",
+            "tilted_contact": "Tilted contact",
+            "lockout_position": "Lockout position",
+            "ventilation_position": "Ventilation position"
+          },
+          "data_description": {
+            "opened_contact": "On while the door or window is open. Automatic control then raises the blind to the lockout position and keeps it there, also in a storm.",
+            "tilted_contact": "On while the window is tilted.",
+            "lockout_position": "While opened, automatic control keeps the blind at least this high.",
+            "ventilation_position": "While tilted, automatic control keeps the blind at least this high. Leave empty for the slit."
+          }
+        },
         "daylight": {
           "title": "Daylight sensor",
           "description": "A light sensor for this shutter, for example at its own window. Empty: the base controller's sensor.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
+          "data": {
+            "light_sensor": "Light sensor"
+          },
+          "data_description": {
+            "light_sensor": "Empty: the base controller's sensor."
+          }
+        },
+        "daylight_blind": {
+          "title": "Daylight sensor",
+          "description": "A light sensor for this blind, for example at its own window. Empty: the base controller's sensor.\n\n[ⓘ Documentation]({docs_site}{docs_page}?lang=en#{docs_anchor})",
           "data": {
             "light_sensor": "Light sensor"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "The shutter was saved.",
+        "reconfigure_successful_blind": "The blind was saved.",
         "not_loaded": "The integration is not loaded; try again after it has started.",
-        "storm": "Not during a storm: calibrating moves the shutter to positions in between."
+        "storm": "Not during a storm: calibrating moves the shutter to positions in between.",
+        "storm_blind": "Not during a storm: calibrating moves the blind to positions in between."
       },
       "progress": {
         "moving": "The shutter moves to module position {position} %…",
-        "timing": "Measuring the travel time: the shutter opens fully and then closes fully…"
+        "moving_blind": "The blind moves to module position {position} %…",
+        "timing": "Measuring the travel time: the shutter opens fully and then closes fully…",
+        "timing_blind": "Measuring the travel time: the blind opens fully and then closes fully…"
       }
     }
   },

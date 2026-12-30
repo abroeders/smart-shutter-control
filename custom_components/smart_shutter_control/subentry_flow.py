@@ -14,6 +14,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import ATTR_SUPPORTED_FEATURES, CONF_NAME
 from homeassistant.helpers import selector
 
+from .blind_steps import BlindSteps
 from .calibration_flow import CalibrationSteps
 from .const import (
     CONF_AZIMUTH,
@@ -142,7 +143,7 @@ def _without_fields(data: dict[str, Any], schema: dict) -> dict[str, Any]:
     return {k: v for k, v in data.items() if k not in keys}
 
 
-class ShutterSubentryFlow(DocsLinks, CalibrationSteps, ConfigSubentryFlow):
+class ShutterSubentryFlow(BlindSteps, DocsLinks, CalibrationSteps, ConfigSubentryFlow):
     """Add or change one shutter."""
 
     docs_flow = "shutter"

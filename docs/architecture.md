@@ -54,6 +54,7 @@ The chain is built in `ShutterController.__init__`; `PositionLimiter` applies th
 | **Strategy** | `Calibration` (`IdentityCalibration`, `RollerCalibration`), `Curve` (`QuadraticCurve`, `MonotoneCurve`) and `ScheduleShift` (`NoShift`, `RandomShift` on holiday, #51) |
 | **Proxy / Null object** | `GatedSchedule` wraps a `DaySchedule` (rules depend on the `Schedule` protocol, not on either class) and delays its transitions until the light level is reached; `GateSettings` None (gate off) or no sensor makes it the plain schedule (#121) |
 | **Adapter (documentation links)** | `DocsLinks` adds the parts of a step's documentation URL to every form, menu and progress page of the three flows; `LINKS` maps step to page and anchor (#121) |
+| **Decorator (blind texts)** | `BlindSteps` adds `_blind` to the step, abort and progress ids of a venetian blind, so its own translations are used; the step's method stays the same (#137) |
 | **Decorator (floor)** | `raise_to` puts the window and door contacts' floor over the chain's decision without the rules knowing about it (#49) |
 | **Factory method** | `fit_curve` picks the roller model or the monotone fallback; `RollerCalibration.from_data`; `build_rules` builds a shutter's rule chain (#96); `ShutterSettings.from_data` |
 | **Adapter** | `CoverAdapter` is the only code that moves a physical cover; the ends (100, 0) go by `open_cover`/`close_cover` when the cover supports them, so the module runs to its limit switch |
@@ -345,6 +346,7 @@ classDiagram
         +cal_review
     }
     CalibrationSteps <|-- ShutterSubentryFlow
+    BlindSteps <|-- ShutterSubentryFlow : ids with _blind (#137)
     Calibration <|.. IdentityCalibration
     Calibration <|.. RollerCalibration
     RollerCalibration o-- Curve

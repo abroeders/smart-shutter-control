@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "Il controller base contiene le impostazioni di tutte le tapparelle. Aggiungi le tapparelle in seguito dalla pagina dell'integrazione.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "Il controller base contiene le impostazioni di tutte le tapparelle e veneziane. Aggiungi le tapparelle in seguito dalla pagina dell'integrazione.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "name": "Nome"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "Tempesta e gelo",
-        "description": "In caso di tempesta le tapparelle con controllo automatico sono solo completamente aperte o completamente chiuse; con il gelo non si muovono.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "In caso di tempesta le tapparelle e veneziane con controllo automatico sono solo completamente aperte o completamente chiuse; con il gelo non si muovono.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Tempesta: velocità del vento da",
           "storm_gust_limit": "Tempesta: raffiche da",
@@ -112,7 +112,7 @@
           "storm_dark_release": "Finché il sole è sotto l'orizzonte. Vuoto: come sopra.",
           "storm_dark_wind_limit": "La tempesta non termina finché il vento raggiunge questo valore al buio. Vuoto: il limite di tempesta.",
           "storm_dark_gust_limit": "Lo stesso per le raffiche. Vuoto: il limite di tempesta.",
-          "frost_limit": "Con il gelo le tapparelle non si muovono automaticamente (potrebbero essere ghiacciate).",
+          "frost_limit": "Con il gelo le tapparelle e veneziane non si muovono automaticamente (potrebbero essere ghiacciate).",
           "close_above": "Temperatura esterna; vuoto: disattivato.",
           "close_below": "Temperatura esterna; vuoto: disattivato."
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Veneziana",
+          "data": {
+            "cover": "Veneziana",
+            "name": "Nome",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "L'entità cover esistente che muove la veneziana. Deve supportare una posizione.",
+            "name": "Lascia vuoto per usare il nome della veneziana.",
+            "shutter_type": "Una veneziana ha anche le lamelle. La pagina successiva mostra le impostazioni adatte. Le veneziane sono sperimentali."
+          },
+          "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "Tapparella / veneziana",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "Veneziana",
+          "data": {
+            "azimuth": "Orientamento della finestra",
+            "tilt": "Inclinazione della finestra",
+            "min_elevation": "Elevazione minima del sole",
+            "max_elevation": "Elevazione massima del sole",
+            "room_temperature": "Sensore di temperatura della stanza",
+            "max_position": "Posizione massima",
+            "min_position": "Posizione minima",
+            "reference_moves": "Corsa di riferimento dopo",
+            "heat_protection": "Protezione dal caldo",
+            "shading_position": "Posizione di protezione dal caldo",
+            "heat_closed": "Caldo: chiuso significa",
+            "window_sill": "Parte inferiore della finestra sopra il pavimento",
+            "window_height": "Altezza della finestra",
+            "sun_depth": "Sole nella stanza",
+            "heat_outdoor": "Protezione dal caldo da (esterno)",
+            "heat_room": "Protezione dal caldo da (stanza)",
+            "hot_day": "Giornata calda da (previsione)",
+            "glare_protection": "Protezione antiabbagliamento",
+            "glare_position": "Posizione antiabbagliamento",
+            "glare_from": "Abbagliamento da",
+            "motor_power": "Sensore di potenza del motore",
+            "travel_time": "Tempo di corsa",
+            "light_sensor": "Sensore di luce della facciata",
+            "slats": "Lamelle",
+            "slat_mode": "Controllo delle lamelle",
+            "slat_opening": "Apertura dopo la protezione solare",
+            "slat_seconds": "Durata della salita dopo la protezione solare"
+          },
+          "data_description": {
+            "azimuth": "Gradi: 0 = nord, 90 = est, 180 = sud, 270 = ovest.",
+            "tilt": "90 = finestra verticale; meno per una finestra da tetto.",
+            "min_elevation": "Sotto questa elevazione il sole è bloccato, ad es. da edifici.",
+            "max_elevation": "Sopra questa elevazione il sole è bloccato, ad es. da uno sporto.",
+            "max_position": "Il controllo automatico non apre mai di più la veneziana; a mano si può.",
+            "min_position": "Il controllo automatico non chiude mai di più la veneziana; a mano si può.",
+            "reference_moves": "Dopo questo numero di movimenti senza raggiungere un fine corsa, il movimento successivo va prima a un fine corsa, così la stima della posizione non deriva. 0 = mai.",
+            "shading_position": "Posizione durante la protezione dal caldo: sole sulla finestra, soleggiato e caldo.",
+            "heat_closed": "Dove «Chiudi sopra» e una posizione di protezione dal caldo dello 0 % mandano la veneziana.",
+            "window_sill": "Il bordo inferiore del vetro sopra il pavimento.",
+            "window_height": "L'altezza del vetro. Per impostazione predefinita, l'altezza della finestra della calibrazione.",
+            "sun_depth": "La protezione dal caldo e dall'abbagliamento abbassa la veneziana solo quanto serve per mantenere il sole diretto entro questa profondità, mai più in basso della posizione fissa di protezione dal caldo o antiabbagliamento.",
+            "heat_outdoor": "Lascia vuoto per usare il valore del controller base.",
+            "heat_room": "Lascia vuoto per usare il valore del controller base.",
+            "hot_day": "Sostituisce il valore base. Vuoto: il valore base.",
+            "glare_protection": "Abbassa la veneziana mentre il sole intenso batte su questa finestra, qualunque sia la temperatura (anche in inverno).",
+            "glare_position": "Posizione mentre il sole abbaglia.",
+            "glare_from": "Fattore sole (potenza FV o luce come quota del suo valore a cielo sereno) da cui il sole conta come intenso.",
+            "motor_power": "Facoltativo. Indica quando il motore è in funzione, così la calibrazione sa quando la veneziana si è fermata. Se lasciato vuoto, viene usato un sensore di potenza dello stesso dispositivo della veneziana.",
+            "travel_time": "Secondi da completamente aperta a completamente chiusa. Misurato dall'assistente di calibrazione quando non c'è un sensore di potenza del motore; si può inserire a mano.",
+            "light_sensor": "Facoltativo. Un sensore di luce su questa finestra: decide allora per questa veneziana se c'è il sole.",
+            "slats": "Aprire le lamelle come impostato per ogni situazione: dopo la protezione dal caldo o dall'abbagliamento e, nella pagina successiva, per il resto della giornata.",
+            "slat_mode": "Posizione di inclinazione: la copertura regola le lamelle da sé. Breve salita: la veneziana sale un attimo e le lamelle si aprono.",
+            "slat_opening": "Posizione di inclinazione che apre le lamelle.",
+            "slat_seconds": "Per quanto tempo la veneziana sale per aprire le lamelle."
+          },
+          "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "Aperture delle lamelle",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Veneziana",
+          "menu_options": {
+            "settings": "Impostazioni",
+            "calibrate": "Calibra",
+            "add_point": "Aggiungi un punto di calibrazione",
+            "horizon": "Orizzonte",
+            "schedule": "Sostituzioni del programma",
+            "schedule_reset": "Ripristina il programma base",
+            "contacts": "Contatti di finestre e porte",
+            "daylight": "Luce del giorno (sostituzioni)"
+          },
+          "description": "[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "Orizzonte",
           "description": "Imposta l'elevazione minima del sole per ogni direzione del sole. I valori sono interpolati tra i punti. Premi «Il sole ha lasciato la finestra» quando il sole scompare dietro un ostacolo per registrare un punto.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "Direzione"
           }
         },
+        "add_point_blind": {
+          "title": "Aggiungi un punto di calibrazione",
+          "description": "La veneziana si muove prima in posizione chiusa (↑) o aperta (↓), poi alla posizione del modulo, e chiede l'apertura.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "Posizione del modulo",
+            "direction": "Direzione"
+          }
+        },
         "cal_measure": {
           "title": "Misura",
           "description": "La tapparella è alla posizione del modulo {position} % ({direction}) {reached}. Di quanto è aperta la finestra sotto la barra inferiore ({unit})? 0 se la barra è ancora sul davanzale.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "Apertura"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "Misura",
+          "description": "La veneziana è alla posizione del modulo {position} % ({direction}) {reached}. Di quanto è aperta la finestra sotto la barra inferiore ({unit})? 0 se la barra è ancora sul davanzale.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Apertura"
           }
@@ -495,6 +598,14 @@
             "cal_table": "Modifica tabella"
           }
         },
+        "calibrate_blind": {
+          "title": "Calibra",
+          "description": "Lascia che l'assistente muova la veneziana e chieda le misure, oppure modifica tu stesso i punti misurati.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistente",
+            "cal_table": "Modifica tabella"
+          }
+        },
         "cal_assistant": {
           "title": "Calibra",
           "description": "Prima l'assistente cerca il punto in cui la barra inferiore lascia il davanzale: da chiusa sale a piccoli passi e chiede se la barra si è sollevata. Poi misura quattro punti distribuiti lungo la corsa sopra quel punto, da chiusa e da aperta, e chiede ogni volta di quanto è aperta la finestra sotto la barra inferiore. Nel frattempo il controllo automatico di questa tapparella è in pausa.\n\nInserisci l'altezza della finestra da misurare in cm o pollici, oppure lascia vuoto per stimare in % della finestra.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "Altezza della finestra"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Calibra",
+          "description": "Prima l'assistente cerca il punto in cui la barra inferiore lascia il davanzale: da chiusa sale a piccoli passi e chiede se la barra si è sollevata. Poi misura quattro punti distribuiti lungo la corsa sopra quel punto, da chiusa e da aperta, e chiede ogni volta di quanto è aperta la finestra sotto la barra inferiore. Nel frattempo il controllo automatico di questa veneziana è in pausa.\n\nInserisci l'altezza della finestra da misurare in cm o pollici, oppure lascia vuoto per stimare in % della finestra.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Altezza della finestra"
+          }
+        },
         "cal_table": {
           "title": "Tabella di calibrazione",
           "description": "Una riga per posizione del modulo (la posizione indicata dal modulo, %), con l'apertura misurata sotto la barra inferiore in % della finestra: in salita (la tapparella veniva dal basso) e in discesa (veniva dall'alto). Una cella può restare vuota. Servono almeno due punti in una direzione; una direzione con meno punti usa l'altra.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "Punti misurati",
+            "slit_up": "Fessura in salita",
+            "slit_down": "Fessura in discesa"
+          },
+          "data_description": {
+            "rows": "Aggiungi, modifica o rimuovi righe.",
+            "slit_up": "Posizione del modulo con le fessure delle lamelle aperte e la barra inferiore ancora sul davanzale. Facoltativo.",
+            "slit_down": "Posizione del modulo con le fessure delle lamelle aperte e la barra inferiore ancora sul davanzale. Facoltativo."
+          }
+        },
+        "cal_table_blind": {
+          "title": "Tabella di calibrazione",
+          "description": "Una riga per posizione del modulo (la posizione indicata dal modulo, %), con l'apertura misurata sotto la barra inferiore in % della finestra: in salita (la veneziana veniva dal basso) e in discesa (veniva dall'alto). Una cella può restare vuota. Servono almeno due punti in una direzione; una direzione con meno punti usa l'altra.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Punti misurati",
             "slit_up": "Fessura in salita",
@@ -536,9 +668,35 @@
             "ventilation_position": "Finché è a vasistas, il controllo automatico mantiene la tapparella almeno a questa altezza. Lascia vuoto per la fessura."
           }
         },
+        "contacts_blind": {
+          "title": "Contatti di finestre e porte",
+          "description": "Non chiudere mai la veneziana davanti a una porta aperta, e lasciare una fessura per una finestra a vasistas. Quando il contatto si chiude, la veneziana segue di nuovo le sue regole dopo 1 minuto.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "Contatto aperto",
+            "tilted_contact": "Contatto a vasistas",
+            "lockout_position": "Posizione anti-chiusura fuori",
+            "ventilation_position": "Posizione di ventilazione"
+          },
+          "data_description": {
+            "opened_contact": "Attivo finché la porta o la finestra è aperta. Il controllo automatico alza allora la veneziana alla posizione anti-chiusura fuori e ve la mantiene, anche in caso di tempesta.",
+            "tilted_contact": "Attivo finché la finestra è a vasistas.",
+            "lockout_position": "Finché è aperto, il controllo automatico mantiene la veneziana almeno a questa altezza.",
+            "ventilation_position": "Finché è a vasistas, il controllo automatico mantiene la veneziana almeno a questa altezza. Lascia vuoto per la fessura."
+          }
+        },
         "daylight": {
           "title": "Sensore di luce",
           "description": "Un sensore proprio per questa tapparella, per esempio alla sua finestra. Vuoto: il sensore della base.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "Sensore di luce"
+          },
+          "data_description": {
+            "light_sensor": "Vuoto: il sensore della base."
+          }
+        },
+        "daylight_blind": {
+          "title": "Sensore di luce",
+          "description": "Un sensore proprio per questa veneziana, per esempio alla sua finestra. Vuoto: il sensore della base.\n\n[ⓘ Documentazione]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Sensore di luce"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "La tapparella è stata salvata.",
+        "reconfigure_successful_blind": "La veneziana è stata salvata.",
         "not_loaded": "L'integrazione non è caricata; riprova dopo che si è avviata.",
-        "storm": "Non durante una tempesta: la calibrazione sposta la tapparella in posizioni intermedie."
+        "storm": "Non durante una tempesta: la calibrazione sposta la tapparella in posizioni intermedie.",
+        "storm_blind": "Non durante una tempesta: la calibrazione sposta la veneziana in posizioni intermedie."
       },
       "progress": {
         "moving": "La tapparella si sposta alla posizione del modulo {position} %…",
-        "timing": "Misurazione del tempo di corsa: la tapparella si apre completamente e poi si chiude completamente…"
+        "moving_blind": "La veneziana si sposta alla posizione del modulo {position} %…",
+        "timing": "Misurazione del tempo di corsa: la tapparella si apre completamente e poi si chiude completamente…",
+        "timing_blind": "Misurazione del tempo di corsa: la veneziana si apre completamente e poi si chiude completamente…"
       }
     }
   },

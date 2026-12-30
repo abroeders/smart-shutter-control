@@ -42,3 +42,11 @@ the storm sensor follows the rule that applies at that moment.
   The card accepts both keys.
 - A blind card in the README and on the documentation home page.
 - A storm notification example in the FAQ (built-in notifications stay out of scope).
+
+## 5. The texts of a blind
+
+Home Assistant translates a flow by step, abort reason and progress action. The mixin `BlindSteps` adds the suffix
+`_blind` to those ids for a venetian blind, and `async_step_<step>_blind` runs `async_step_<step>`. The blind's
+texts live in the translation files; a test checks that every language has them. The first page of adding, the
+subentry label and the buttons are shared by both types and name both. Entity names of the base controller stay,
+so new installations get the same entity ids.

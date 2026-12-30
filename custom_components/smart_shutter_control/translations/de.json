@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "Der Basis-Controller enthält die Einstellungen für alle Rollläden. Füge die Rollläden anschließend auf der Integrationsseite hinzu.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+        "description": "Der Basis-Controller enthält die Einstellungen für alle Rollläden und Jalousien. Füge die Rollläden anschließend auf der Integrationsseite hinzu.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
         "data": {
           "name": "Name"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "Sturm und Frost",
-        "description": "Bei Sturm sind Rollläden mit automatischer Steuerung nur ganz offen oder ganz geschlossen; bei Frost bewegen sie sich nicht.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+        "description": "Bei Sturm sind Rollläden und Jalousien mit automatischer Steuerung nur ganz offen oder ganz geschlossen; bei Frost bewegen sie sich nicht.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Sturm: Windgeschwindigkeit ab",
           "storm_gust_limit": "Sturm: Böen ab",
@@ -112,7 +112,7 @@
           "storm_dark_release": "Solange die Sonne unter dem Horizont steht. Leer: wie oben.",
           "storm_dark_wind_limit": "Der Sturm endet nicht, solange der Wind im Dunkeln diesen Wert erreicht. Leer: die Sturmgrenze.",
           "storm_dark_gust_limit": "Dasselbe für Böen. Leer: die Sturmgrenze.",
-          "frost_limit": "Bei Frost bewegen sich die Rollläden nicht automatisch (sie könnten eingefroren sein).",
+          "frost_limit": "Bei Frost bewegen sich die Rollläden und Jalousien nicht automatisch (sie könnten eingefroren sein).",
           "close_above": "Außentemperatur; leer: aus.",
           "close_below": "Außentemperatur; leer: aus."
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Jalousie",
+          "data": {
+            "cover": "Jalousie",
+            "name": "Name",
+            "shutter_type": "Typ"
+          },
+          "data_description": {
+            "cover": "Die vorhandene Cover-Entität, die die Jalousie bewegt. Sie muss eine Position unterstützen.",
+            "name": "Leer lassen, um den Namen der Jalousie zu verwenden.",
+            "shutter_type": "Eine Jalousie hat zusätzlich Lamellen. Die nächste Seite zeigt die passenden Einstellungen. Jalousien sind experimentell."
+          },
+          "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "Rollladen / Jalousie",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "Jalousie",
+          "data": {
+            "azimuth": "Fensterrichtung",
+            "tilt": "Fensterneigung",
+            "min_elevation": "Niedrigster Sonnenstand",
+            "max_elevation": "Höchster Sonnenstand",
+            "room_temperature": "Raumtemperatursensor",
+            "max_position": "Maximale Position",
+            "min_position": "Minimale Position",
+            "reference_moves": "Referenzfahrt nach",
+            "heat_protection": "Hitzeschutz",
+            "shading_position": "Hitzeschutzposition",
+            "heat_closed": "Hitze: geschlossen bedeutet",
+            "window_sill": "Fensterunterkante über dem Boden",
+            "window_height": "Fensterhöhe",
+            "sun_depth": "Sonne in den Raum",
+            "heat_outdoor": "Hitzeschutz ab (außen)",
+            "heat_room": "Hitzeschutz ab (Raum)",
+            "hot_day": "Heißer Tag ab (Vorhersage)",
+            "glare_protection": "Blendschutz",
+            "glare_position": "Blendschutzposition",
+            "glare_from": "Blendschutz ab",
+            "motor_power": "Motorleistungssensor",
+            "travel_time": "Laufzeit",
+            "light_sensor": "Fassaden-Lichtsensor",
+            "slats": "Lamellen",
+            "slat_mode": "Lamellensteuerung",
+            "slat_opening": "Lamellenöffnung nach Sonnenschutz",
+            "slat_seconds": "Kurze Fahrt nach Sonnenschutz"
+          },
+          "data_description": {
+            "azimuth": "Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
+            "tilt": "90 = senkrechtes Fenster; weniger für ein Dachfenster.",
+            "min_elevation": "Unterhalb dieser Höhe ist die Sonne blockiert, z. B. durch Gebäude.",
+            "max_elevation": "Oberhalb dieser Höhe ist die Sonne blockiert, z. B. durch einen Überstand.",
+            "max_position": "Die automatische Steuerung öffnet die Jalousie nie weiter; von Hand geht es.",
+            "min_position": "Die automatische Steuerung schließt die Jalousie nie weiter; von Hand geht es.",
+            "reference_moves": "Nach so vielen Fahrten ohne Endlage fährt die nächste Fahrt zuerst in eine Endlage, damit die Positionsschätzung nicht abdriftet. 0 = nie.",
+            "shading_position": "Position beim Hitzeschutz: Sonne auf dem Fenster, sonnig und warm.",
+            "heat_closed": "Wohin „Schließen über“ und eine Hitzeschutzposition von 0 % die Jalousie fahren.",
+            "window_sill": "Die Unterkante des Glases über dem Boden.",
+            "window_height": "Die Höhe des Glases. Standardmäßig die Fensterhöhe der Kalibrierung.",
+            "sun_depth": "Hitze- und Blendschutz senken die Jalousie nur so weit wie nötig, um direkte Sonne innerhalb dieser Tiefe zu halten, nie tiefer als die feste Hitzeschutz- oder Blendschutzposition.",
+            "heat_outdoor": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "heat_room": "Leer lassen, um den Wert des Basis-Controllers zu verwenden.",
+            "hot_day": "Überschreibt den Basiswert. Leer: der Basiswert.",
+            "glare_protection": "Die Jalousie senken, solange helle Sonne auf dieses Fenster scheint, unabhängig von der Temperatur (auch im Winter).",
+            "glare_position": "Position, solange die Sonne blendet.",
+            "glare_from": "Sonnenfaktor (PV-Leistung oder Licht als Anteil des Werts bei klarem Himmel), ab dem die Sonne als hell gilt.",
+            "motor_power": "Optional. Zeigt, wann der Motor läuft, damit die Kalibrierung weiß, wann die Jalousie angehalten hat. Leer: ein Leistungssensor am selben Gerät wie die Jalousie wird verwendet.",
+            "travel_time": "Sekunden von ganz offen bis ganz geschlossen. Wird vom Kalibrierungsassistenten gemessen, wenn es keinen Motorleistungssensor gibt; kann von Hand eingegeben werden.",
+            "light_sensor": "Optional. Ein Lichtsensor an diesem Fenster: Er entscheidet dann für diese Jalousie, ob die Sonne scheint.",
+            "slats": "Die Lamellen wie je Situation eingestellt öffnen: nach Hitze- oder Blendschutz und, auf der nächsten Seite, für den Rest des Tages.",
+            "slat_mode": "Lamellenposition: Die Abdeckung stellt ihre Lamellen selbst. Kurz hochfahren: Die Jalousie fährt kurz hoch, wodurch sich die Lamellen öffnen.",
+            "slat_opening": "Lamellenposition, bei der die Lamellen offen sind.",
+            "slat_seconds": "Wie lange die Jalousie hochfährt, um die Lamellen zu öffnen."
+          },
+          "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "Lamellenöffnungen",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Jalousie",
+          "menu_options": {
+            "settings": "Einstellungen",
+            "calibrate": "Kalibrieren",
+            "add_point": "Kalibrierungspunkt hinzufügen",
+            "horizon": "Horizont",
+            "schedule": "Zeitplan-Überschreibungen",
+            "schedule_reset": "Auf den Basis-Zeitplan zurücksetzen",
+            "contacts": "Fenster- und Türkontakte",
+            "daylight": "Tageslicht-Überschreibungen"
+          },
+          "description": "[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "Horizont",
           "description": "Lege den niedrigsten Sonnenstand für jede Sonnenrichtung fest. Zwischen den Punkten wird interpoliert. Drücke „Sonne hat das Fenster verlassen“, wenn die Sonne hinter einem Hindernis verschwindet, um einen Punkt aufzuzeichnen.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "Richtung"
           }
         },
+        "add_point_blind": {
+          "title": "Kalibrierungspunkt hinzufügen",
+          "description": "Die Jalousie fährt zuerst ganz zu (↑) oder ganz auf (↓), dann zur Modulposition, und fragt nach der Öffnung.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "Modulposition",
+            "direction": "Richtung"
+          }
+        },
         "cal_measure": {
           "title": "Messen",
           "description": "Der Rollladen steht auf Modulposition {position} % ({direction}) {reached}. Wie weit ist das Fenster unter der Endleiste offen ({unit})? 0, wenn die Leiste noch auf der Fensterbank liegt.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "Öffnung"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "Messen",
+          "description": "Die Jalousie steht auf Modulposition {position} % ({direction}) {reached}. Wie weit ist das Fenster unter der Endleiste offen ({unit})? 0, wenn die Leiste noch auf der Fensterbank liegt.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Öffnung"
           }
@@ -495,6 +598,14 @@
             "cal_table": "Tabelle bearbeiten"
           }
         },
+        "calibrate_blind": {
+          "title": "Kalibrieren",
+          "description": "Lass den Assistenten die Jalousie bewegen und nach Messwerten fragen, oder bearbeite die gemessenen Punkte selbst.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistent",
+            "cal_table": "Tabelle bearbeiten"
+          }
+        },
         "cal_assistant": {
           "title": "Kalibrieren",
           "description": "Zuerst sucht der Assistent den Punkt, an dem sich die Endleiste von der Fensterbank löst: Von geschlossen fährt er in kleinen Schritten nach oben und fragt, ob sich die Leiste gelöst hat. Dann misst er vier Punkte, verteilt über den Verfahrweg oberhalb dieses Punkts, von geschlossen und von offen aus, und fragt jedes Mal, wie weit das Fenster unter der Endleiste offen ist. Die automatische Steuerung dieses Rollladens ist währenddessen pausiert.\n\nGib die zu messende Fensterhöhe in cm oder Zoll ein, oder lass das Feld leer, um in % des Fensters zu schätzen.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "Fensterhöhe"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Kalibrieren",
+          "description": "Zuerst sucht der Assistent den Punkt, an dem sich die Endleiste von der Fensterbank löst: Von geschlossen fährt er in kleinen Schritten nach oben und fragt, ob sich die Leiste gelöst hat. Dann misst er vier Punkte, verteilt über den Verfahrweg oberhalb dieses Punkts, von geschlossen und von offen aus, und fragt jedes Mal, wie weit das Fenster unter der Endleiste offen ist. Die automatische Steuerung dieser Jalousie ist währenddessen pausiert.\n\nGib die zu messende Fensterhöhe in cm oder Zoll ein, oder lass das Feld leer, um in % des Fensters zu schätzen.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Fensterhöhe"
+          }
+        },
         "cal_table": {
           "title": "Kalibrierungstabelle",
           "description": "Eine Zeile pro Modulposition (die vom Modul gemeldete Position, %), mit der gemessenen Öffnung unter der Endleiste in % des Fensters: aufwärts (der Rollladen kam von unten) und abwärts (er kam von oben). Eine Zelle darf leer bleiben. Mindestens zwei Punkte in einer Richtung sind nötig; eine Richtung mit weniger verwendet die andere.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "Gemessene Punkte",
+            "slit_up": "Spalt aufwärts",
+            "slit_down": "Spalt abwärts"
+          },
+          "data_description": {
+            "rows": "Zeilen hinzufügen, ändern oder entfernen.",
+            "slit_up": "Modulposition bei geöffneten Lamellenspalten und noch auf der Fensterbank liegender Endleiste. Optional.",
+            "slit_down": "Modulposition bei geöffneten Lamellenspalten und noch auf der Fensterbank liegender Endleiste. Optional."
+          }
+        },
+        "cal_table_blind": {
+          "title": "Kalibrierungstabelle",
+          "description": "Eine Zeile pro Modulposition (die vom Modul gemeldete Position, %), mit der gemessenen Öffnung unter der Endleiste in % des Fensters: aufwärts (die Jalousie kam von unten) und abwärts (sie kam von oben). Eine Zelle darf leer bleiben. Mindestens zwei Punkte in einer Richtung sind nötig; eine Richtung mit weniger verwendet die andere.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Gemessene Punkte",
             "slit_up": "Spalt aufwärts",
@@ -536,9 +668,35 @@
             "ventilation_position": "Solange gekippt, hält die automatische Steuerung den Rollladen mindestens so hoch. Leer lassen für den Spalt."
           }
         },
+        "contacts_blind": {
+          "title": "Fenster- und Türkontakte",
+          "description": "Die Jalousie nie vor einer offenen Tür schließen und bei einem gekippten Fenster einen Spalt lassen. Wenn der Kontakt schließt, folgt die Jalousie nach 1 Minute wieder seinen Regeln.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "Kontakt „geöffnet“",
+            "tilted_contact": "Kontakt „gekippt“",
+            "lockout_position": "Aussperrschutz-Position",
+            "ventilation_position": "Lüftungsposition"
+          },
+          "data_description": {
+            "opened_contact": "An, solange die Tür oder das Fenster offen ist. Die automatische Steuerung fährt die Jalousie dann auf die Aussperrschutz-Position hoch und hält sie dort, auch bei Sturm.",
+            "tilted_contact": "An, solange das Fenster gekippt ist.",
+            "lockout_position": "Solange geöffnet, hält die automatische Steuerung die Jalousie mindestens so hoch.",
+            "ventilation_position": "Solange gekippt, hält die automatische Steuerung die Jalousie mindestens so hoch. Leer lassen für den Spalt."
+          }
+        },
         "daylight": {
           "title": "Lichtsensor",
           "description": "Ein eigener Lichtsensor für diesen Rollladen, z. B. an seinem Fenster. Leer: der Sensor der Basis.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "Lichtsensor"
+          },
+          "data_description": {
+            "light_sensor": "Leer: der Sensor der Basis."
+          }
+        },
+        "daylight_blind": {
+          "title": "Lichtsensor",
+          "description": "Ein eigener Lichtsensor für diese Jalousie, z. B. an seinem Fenster. Leer: der Sensor der Basis.\n\n[ⓘ Dokumentation]({docs_site}de/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Lichtsensor"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "Der Rollladen wurde gespeichert.",
+        "reconfigure_successful_blind": "Die Jalousie wurde gespeichert.",
         "not_loaded": "Die Integration ist nicht geladen; versuche es erneut, nachdem sie gestartet ist.",
-        "storm": "Nicht bei Sturm: Das Kalibrieren fährt den Rollladen auf Zwischenpositionen."
+        "storm": "Nicht bei Sturm: Das Kalibrieren fährt den Rollladen auf Zwischenpositionen.",
+        "storm_blind": "Nicht bei Sturm: Das Kalibrieren fährt die Jalousie auf Zwischenpositionen."
       },
       "progress": {
         "moving": "Der Rollladen fährt auf Modulposition {position} %…",
-        "timing": "Die Laufzeit wird gemessen: Der Rollladen öffnet ganz und schließt dann ganz…"
+        "moving_blind": "Die Jalousie fährt auf Modulposition {position} %…",
+        "timing": "Die Laufzeit wird gemessen: Der Rollladen öffnet ganz und schließt dann ganz…",
+        "timing_blind": "Die Laufzeit wird gemessen: Die Jalousie öffnet ganz und schließt dann ganz…"
       }
     }
   },

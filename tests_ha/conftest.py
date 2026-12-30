@@ -41,7 +41,7 @@ async def configure_shutter(hass: HomeAssistant, flow_id: str, data: dict):
         **{k: data[k] for k in ("cover", "name", "shutter_type") if k in data},
     }
     result = await hass.config_entries.subentries.async_configure(flow_id, identity)
-    if result.get("step_id") != "details":
+    if result.get("step_id") not in ("details", "details_blind"):
         return result
     openings = {k: v for k, v in data.items() if k.startswith(("slat_opening_", "slat_seconds_"))}
     details = {k: v for k, v in data.items() if k not in ("cover", "name", "shutter_type", *openings)}

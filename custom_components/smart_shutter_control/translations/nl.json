@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "De basiscontroller bevat de instellingen voor alle rolluiken. Voeg daarna de rolluiken toe op de pagina van de integratie.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+        "description": "De basiscontroller bevat de instellingen voor alle rolluiken en jaloezieën. Voeg daarna de rolluiken toe op de pagina van de integratie.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
         "data": {
           "name": "Naam"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "Storm en vorst",
-        "description": "Bij storm staan rolluiken met de automaat aan alleen helemaal open of helemaal dicht; bij vorst bewegen ze niet.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+        "description": "Bij storm staan rolluiken en jaloezieën met de automaat aan alleen helemaal open of helemaal dicht; bij vorst bewegen ze niet.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Storm: windsnelheid vanaf",
           "storm_gust_limit": "Storm: windstoten vanaf",
@@ -112,7 +112,7 @@
           "storm_dark_release": "Als de zon onder de horizon staat. Leeg: zoals hierboven.",
           "storm_dark_wind_limit": "De storm eindigt niet zolang de wind in het donker deze waarde haalt. Leeg: de stormgrens.",
           "storm_dark_gust_limit": "Hetzelfde voor windstoten. Leeg: de stormgrens.",
-          "frost_limit": "Bij vorst bewegen de rolluiken niet automatisch (ze kunnen vastgevroren zijn).",
+          "frost_limit": "Bij vorst bewegen de rolluiken en jaloezieën niet automatisch (ze kunnen vastgevroren zijn).",
           "close_above": "Buitentemperatuur; leeg: uit.",
           "close_below": "Buitentemperatuur; leeg: uit."
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Jaloezie",
+          "data": {
+            "cover": "Jaloezie",
+            "name": "Naam",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "De bestaande cover-entiteit die de jaloezie beweegt. Die moet een stand ondersteunen.",
+            "name": "Leeg laten voor de naam van de jaloezie.",
+            "shutter_type": "Een jaloezie heeft ook lamellen. De volgende pagina toont de instellingen die erbij horen. Jaloezieën zijn experimenteel."
+          },
+          "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "Rolluik / jaloezie",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "Jaloezie",
+          "data": {
+            "azimuth": "Raamrichting",
+            "tilt": "Hellingshoek raam",
+            "min_elevation": "Laagste zonshoogte",
+            "max_elevation": "Hoogste zonshoogte",
+            "room_temperature": "Kamertemperatuursensor",
+            "max_position": "Maximale stand",
+            "min_position": "Minimale stand",
+            "reference_moves": "Referentierit na",
+            "heat_protection": "Hittewering",
+            "shading_position": "Hitteweringsstand",
+            "heat_closed": "Hitte: dicht betekent",
+            "window_sill": "Onderkant raam boven de vloer",
+            "window_height": "Raamhoogte",
+            "sun_depth": "Zon de kamer in",
+            "heat_outdoor": "Hittewering vanaf (buiten)",
+            "heat_room": "Hittewering vanaf (kamer)",
+            "hot_day": "Hete dag vanaf (verwachting)",
+            "glare_protection": "Verblinding",
+            "glare_position": "Verblindingsstand",
+            "glare_from": "Verblinding vanaf",
+            "motor_power": "Motorvermogensensor",
+            "travel_time": "Looptijd",
+            "light_sensor": "Gevel-lichtsensor",
+            "slats": "Lamellen",
+            "slat_mode": "Lamellenbediening",
+            "slat_opening": "Lamellenopening na zonwering",
+            "slat_seconds": "Korte beweging na zonwering"
+          },
+          "data_description": {
+            "azimuth": "Graden: 0 = noord, 90 = oost, 180 = zuid, 270 = west.",
+            "tilt": "90 = verticaal raam; minder voor een dakraam.",
+            "min_elevation": "Onder deze hoogte wordt de zon geblokkeerd, bijv. door gebouwen.",
+            "max_elevation": "Boven deze hoogte wordt de zon geblokkeerd, bijv. door een overstek.",
+            "max_position": "De automaat opent de jaloezie nooit verder; met de hand wel.",
+            "min_position": "De automaat sluit de jaloezie nooit verder; met de hand wel.",
+            "reference_moves": "Na zoveel bewegingen zonder een eindpunt te raken gaat de volgende beweging eerst naar een eindpunt, zodat de positieschatting niet afdrijft. 0 = nooit.",
+            "shading_position": "Stand tijdens hittewering: zon op het raam, zonnig en warm.",
+            "heat_closed": "Waar 'Sluiten boven' en een hitte-standpositie van 0 % de jaloezie naartoe sturen.",
+            "window_sill": "Onderkant van het glas boven de vloer.",
+            "window_height": "Hoogte van het glas. Standaard wordt de hoogte uit de kalibratie gebruikt.",
+            "sun_depth": "Hittewering en verblinding laten de jaloezie alleen zakken voor zover nodig om direct zonlicht binnen deze diepte te houden, nooit lager dan de vaste hitteweringsstand of verblindingsstand.",
+            "heat_outdoor": "Leeg laten voor de waarde van de basiscontroller.",
+            "heat_room": "Leeg laten voor de waarde van de basiscontroller.",
+            "hot_day": "Overschrijft de basiswaarde. Leeg: de basiswaarde.",
+            "glare_protection": "Laat de jaloezie zakken zolang felle zon op dit raam schijnt, ongeacht de temperatuur (ook in de winter).",
+            "glare_position": "Stand terwijl de zon verblindt.",
+            "glare_from": "Zonfactor (pv-vermogen of licht als deel van de waarde bij heldere lucht) vanaf welke de zon als fel telt.",
+            "motor_power": "Optioneel. Geeft aan wanneer de motor draait, zodat de kalibratie weet wanneer de jaloezie stilstaat. Leeg gelaten wordt een vermogenssensor van hetzelfde apparaat als de jaloezie gebruikt.",
+            "travel_time": "Seconden van helemaal open tot helemaal dicht. De kalibratie-assistent meet hem als er geen motorvermogensensor is; je kunt hem ook zelf invullen.",
+            "light_sensor": "Optioneel. Een lichtsensor bij dit raam: die bepaalt dan voor deze jaloezie of het zonnig is.",
+            "slats": "Open de lamellen zoals ingesteld per situatie: na hitte- of verblindingsbeveiliging, en op de volgende pagina voor de rest van de dag.",
+            "slat_mode": "Kantelstand: de cover zet zijn lamellen zelf. Kort omhoog: de jaloezie gaat even omhoog, waardoor de lamellen openen.",
+            "slat_opening": "Kantelstand waarbij de lamellen open zijn.",
+            "slat_seconds": "Hoe lang de jaloezie omhoog gaat om de lamellen te openen."
+          },
+          "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "Lamellenopeningen",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Jaloezie",
+          "menu_options": {
+            "settings": "Instellingen",
+            "calibrate": "Kalibreren",
+            "add_point": "Kalibratiepunt toevoegen",
+            "horizon": "Horizon",
+            "schedule": "Schema-overrides",
+            "schedule_reset": "Terug naar het standaardschema",
+            "contacts": "Raam- en deurcontacten",
+            "daylight": "Daglicht-overrides"
+          },
+          "description": "[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "Horizon",
           "description": "Stel voor elke zonrichting de laagste zonshoogte in. Waarden tussen punten worden geïnterpoleerd. Druk op ‘Zon is weg van het raam’ als de zon achter een obstakel verdwijnt om een punt vast te leggen.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "Richting"
           }
         },
+        "add_point_blind": {
+          "title": "Kalibratiepunt toevoegen",
+          "description": "De jaloezie gaat eerst naar dicht (↑) of open (↓), daarna naar de module-stand, en vraagt dan de opening.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "Module-stand",
+            "direction": "Richting"
+          }
+        },
         "cal_measure": {
           "title": "Meten",
           "description": "Het rolluik staat op module-stand {position} % ({direction}) {reached}. Hoe ver is het raam onder de onderlat open ({unit})? 0 als de onderlat nog op de vensterbank staat.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "Opening"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "Meten",
+          "description": "De jaloezie staat op module-stand {position} % ({direction}) {reached}. Hoe ver is het raam onder de onderlat open ({unit})? 0 als de onderlat nog op de vensterbank staat.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Opening"
           }
@@ -495,6 +598,14 @@
             "cal_table": "Tabel bewerken"
           }
         },
+        "calibrate_blind": {
+          "title": "Kalibreren",
+          "description": "Laat de assistent de jaloezie bewegen en om metingen vragen, of bewerk de gemeten punten zelf.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistent",
+            "cal_table": "Tabel bewerken"
+          }
+        },
         "cal_assistant": {
           "title": "Kalibreren",
           "description": "Eerst zoekt de assistent het punt waarop de onderlat loskomt van de dorpel: vanuit dicht gaat hij in kleine stappen omhoog en vraagt of de onderlat los is. Daarna meet hij vier punten, verdeeld over het stuk boven dat punt, vanuit dicht en vanuit open, en vraagt telkens hoe ver het raam onder de onderlat open is. De automaat voor dit rolluik staat zolang op pauze.\n\nVul de raamhoogte in om in cm of inch te meten, of laat leeg om te schatten in % van het raam.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "Raamhoogte"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Kalibreren",
+          "description": "Eerst zoekt de assistent het punt waarop de onderlat loskomt van de dorpel: vanuit dicht gaat hij in kleine stappen omhoog en vraagt of de onderlat los is. Daarna meet hij vier punten, verdeeld over het stuk boven dat punt, vanuit dicht en vanuit open, en vraagt telkens hoe ver het raam onder de onderlat open is. De automaat voor deze jaloezie staat zolang op pauze.\n\nVul de raamhoogte in om in cm of inch te meten, of laat leeg om te schatten in % van het raam.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Raamhoogte"
+          }
+        },
         "cal_table": {
           "title": "Kalibratietabel",
           "description": "Een rij per modulestand (de stand die de module meldt, %), met de gemeten opening onder de onderlat in % van het raam: omhoog (het rolluik kwam van onder) en omlaag (het kwam van boven). Een cel mag leeg blijven. In één richting zijn minstens twee punten nodig; een richting met minder gebruikt de andere.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "Gemeten punten",
+            "slit_up": "Spleet omhoog",
+            "slit_down": "Spleet omlaag"
+          },
+          "data_description": {
+            "rows": "Rijen toevoegen, aanpassen of verwijderen.",
+            "slit_up": "Modulestand met de spleten tussen de lamellen open en de onderlat nog op de vensterbank. Optioneel.",
+            "slit_down": "Modulestand met de spleten tussen de lamellen open en de onderlat nog op de vensterbank. Optioneel."
+          }
+        },
+        "cal_table_blind": {
+          "title": "Kalibratietabel",
+          "description": "Een rij per modulestand (de stand die de module meldt, %), met de gemeten opening onder de onderlat in % van het raam: omhoog (de jaloezie kwam van onder) en omlaag (ze kwam van boven). Een cel mag leeg blijven. In één richting zijn minstens twee punten nodig; een richting met minder gebruikt de andere.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Gemeten punten",
             "slit_up": "Spleet omhoog",
@@ -536,9 +668,35 @@
             "ventilation_position": "Zolang gekanteld houdt de automaat het rolluik minstens zo hoog. Leeg = de spleetstand."
           }
         },
+        "contacts_blind": {
+          "title": "Raam- en deurcontacten",
+          "description": "Sluit de jaloezie nooit voor een open deur, en laat een kier voor een gekanteld raam. Gaat het contact dicht, dan volgt de jaloezie na 1 minuut weer haar regels.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "Contact geopend",
+            "tilted_contact": "Contact gekanteld",
+            "lockout_position": "Buitensluitstand",
+            "ventilation_position": "Ventilatiestand"
+          },
+          "data_description": {
+            "opened_contact": "Aan zolang de deur of het raam open is. De automaat zet de jaloezie dan op de buitensluitstand en houdt haar daar, ook bij storm.",
+            "tilted_contact": "Aan zolang het raam gekanteld staat.",
+            "lockout_position": "Zolang geopend houdt de automaat de jaloezie minstens zo hoog.",
+            "ventilation_position": "Zolang gekanteld houdt de automaat de jaloezie minstens zo hoog. Leeg = de spleetstand."
+          }
+        },
         "daylight": {
           "title": "Lichtsensor",
           "description": "Een lichtsensor voor dit rolluik, bijvoorbeeld bij zijn eigen raam. Leeg: de sensor van de basiscontroller.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "Lichtsensor"
+          },
+          "data_description": {
+            "light_sensor": "Leeg: de sensor van de basiscontroller."
+          }
+        },
+        "daylight_blind": {
+          "title": "Lichtsensor",
+          "description": "Een lichtsensor voor deze jaloezie, bijvoorbeeld bij haar eigen raam. Leeg: de sensor van de basiscontroller.\n\n[ⓘ Documentatie]({docs_site}nl/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Lichtsensor"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "Het rolluik is opgeslagen.",
+        "reconfigure_successful_blind": "De jaloezie is opgeslagen.",
         "not_loaded": "De integratie is niet geladen; probeer het opnieuw als hij gestart is.",
-        "storm": "Niet tijdens storm: kalibreren zet het rolluik op tussenstanden."
+        "storm": "Niet tijdens storm: kalibreren zet het rolluik op tussenstanden.",
+        "storm_blind": "Niet tijdens storm: kalibreren zet de jaloezie op tussenstanden."
       },
       "progress": {
         "moving": "Het rolluik gaat naar module-stand {position} %…",
-        "timing": "De looptijd wordt gemeten: het rolluik gaat helemaal open en daarna helemaal dicht…"
+        "moving_blind": "De jaloezie gaat naar module-stand {position} %…",
+        "timing": "De looptijd wordt gemeten: het rolluik gaat helemaal open en daarna helemaal dicht…",
+        "timing_blind": "De looptijd wordt gemeten: de jaloezie gaat helemaal open en daarna helemaal dicht…"
       }
     }
   },

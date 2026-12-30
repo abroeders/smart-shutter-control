@@ -1,17 +1,22 @@
 """Venetian blinds in Home Assistant (#131): the form, the slat step and the storm."""
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import pytest
 from homeassistant.core import HomeAssistant, ServiceCall
 
 from custom_components.smart_shutter_control import controller as controller_module
+from custom_components.smart_shutter_control.blind_steps import ABORTS, PROGRESS, STEPS
 from custom_components.smart_shutter_control.core.model import Decision, Reason
 from custom_components.smart_shutter_control.core.rules import RuleChain
 from custom_components.smart_shutter_control.core.schedule import Phase
 from custom_components.smart_shutter_control.core.slats import SlatStatus
 
 from .conftest import LIVING, add_shutter, mock_moves, setup_base
+
+TRANSLATIONS = Path(__file__).parents[1] / "custom_components" / "smart_shutter_control" / "translations"
 
 TILT = 15 | 128  # open, close, set position, stop + set tilt position
 
@@ -184,3 +189,26 @@ async def test_a_blind_cover_is_named_after_its_type(hass: HomeAssistant, covers
     await blind(hass)
     state = hass.states.get("cover.living_room_blind")
     assert state is not None and state.attributes["friendly_name"] == "living room Blind"
+
+
+async def test_a_blind_has_its_own_texts(hass: HomeAssistant, covers) -> None:
+    entry, controller, _ = await blind(hass)
+    flows = hass.config_entries.subentries
+    result = await flows.async_init(
+        (entry.entry_id, "shutter"), context={"source": "reconfigure", "subentry_id": controller.id}
+    )
+    assert result["step_id"] == "reconfigure_blind"
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "contacts"})
+    assert result["step_id"] == "contacts_blind"
+    result = await flows.async_configure(result["flow_id"], {"lockout_position": 100})
+    assert result["reason"] == "reconfigure_successful_blind"
+
+
+@pytest.mark.parametrize("language", ["strings.json", *sorted(p.name for p in TRANSLATIONS.glob("*.json"))])
+def test_the_translations_have_every_blind_text(language: str) -> None:
+    path = TRANSLATIONS.parent / language if language == "strings.json" else TRANSLATIONS / language
+    flow = json.loads(path.read_text())["config_subentries"]["shutter"]
+    for part, names in (("step", STEPS), ("abort", ABORTS), ("progress", PROGRESS)):
+        assert {k.removesuffix("_blind") for k in flow[part] if k.endswith("_blind")} == set(names)
+    for step in STEPS:
+        assert flow["step"][step].keys() == flow["step"][f"{step}_blind"].keys()
