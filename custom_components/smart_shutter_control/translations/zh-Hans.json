@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "基础控制器保存所有卷帘的设置。之后请在集成页面添加卷帘。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "基础控制器保存所有卷帘和百叶帘的设置。之后请在集成页面添加卷帘。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "name": "名称"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "风暴和霜冻",
-        "description": "风暴期间，自动控制的卷帘只会完全打开或完全关闭；霜冻期间卷帘不会移动。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "风暴期间，自动控制的卷帘和百叶帘只会完全打开或完全关闭；霜冻期间卷帘不会移动。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "风暴：风速起点",
           "storm_gust_limit": "风暴：阵风起点",
@@ -112,7 +112,7 @@
           "storm_dark_release": "太阳位于地平线以下时。留空:同上。",
           "storm_dark_wind_limit": "天黑时只要风速达到此值,风暴就不会结束。留空:使用风暴阈值。",
           "storm_dark_gust_limit": "阵风同理。留空:使用风暴阈值。",
-          "frost_limit": "霜冻期间卷帘不会自动移动（可能已被冻住）。",
+          "frost_limit": "霜冻期间卷帘和百叶帘不会自动移动（可能已被冻住）。",
           "close_above": "室外温度；留空：关闭。",
           "close_below": "室外温度；留空：关闭。"
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "百叶帘",
+          "data": {
+            "cover": "百叶帘",
+            "name": "名称",
+            "shutter_type": "类型"
+          },
+          "data_description": {
+            "cover": "用于移动百叶帘的现有窗帘实体。必须支持位置控制。",
+            "name": "留空则使用百叶帘的名称。",
+            "shutter_type": "百叶帘还带有叶片。下一页显示对应的设置。百叶帘支持目前为实验性功能。"
+          },
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "卷帘 / 百叶帘",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "百叶帘",
+          "data": {
+            "azimuth": "窗户朝向",
+            "tilt": "窗户倾角",
+            "min_elevation": "最低太阳高度角",
+            "max_elevation": "最高太阳高度角",
+            "room_temperature": "室温传感器",
+            "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "参考行程间隔",
+            "heat_protection": "防热保护",
+            "shading_position": "防热保护位置",
+            "heat_closed": "高温：关闭是指",
+            "window_sill": "窗台距地面高度",
+            "window_height": "窗户高度",
+            "sun_depth": "阳光入射室内深度",
+            "heat_outdoor": "防热保护起点（室外）",
+            "heat_room": "防热保护起点（室内）",
+            "hot_day": "高温日起点（预报）",
+            "glare_protection": "防眩光保护",
+            "glare_position": "防眩光位置",
+            "glare_from": "防眩光起点",
+            "motor_power": "电机功率传感器",
+            "travel_time": "行程时间",
+            "light_sensor": "外墙光照传感器",
+            "slats": "叶片",
+            "slat_mode": "叶片控制",
+            "slat_opening": "遮阳后的叶片开度",
+            "slat_seconds": "遮阳后的上升时长"
+          },
+          "data_description": {
+            "azimuth": "角度：0 = 北，90 = 东，180 = 南，270 = 西。",
+            "tilt": "90 = 垂直窗；天窗则更小。",
+            "min_elevation": "低于此高度角时太阳被遮挡，例如被建筑物遮挡。",
+            "max_elevation": "高于此高度角时太阳被遮挡，例如被挑檐遮挡。",
+            "max_position": "自动控制绝不会把百叶帘开得更高；手动则可以。",
+            "min_position": "自动控制绝不会把百叶帘关得更低；手动则可以。",
+            "reference_moves": "在没有到达端点的情况下移动这么多次后，下一次移动会先到端点，以免位置估计漂移。0 = 从不。",
+            "shading_position": "防热保护期间的位置：阳光照到窗户，天气晴朗且温暖。",
+            "heat_closed": "“高于时关闭”和 0 % 的遮热位置会把百叶帘送到哪里。",
+            "window_sill": "玻璃下边缘距地面的高度。",
+            "window_height": "玻璃高度。默认使用校准时的窗户高度。",
+            "sun_depth": "防热和防眩光保护只会把百叶帘降到能将直射阳光限制在此深度内所需的程度，且不会低于固定的防热保护位置或防眩光位置。",
+            "heat_outdoor": "留空则使用基础控制器的值。",
+            "heat_room": "留空则使用基础控制器的值。",
+            "hot_day": "覆盖基础值。留空：使用基础值。",
+            "glare_protection": "无论温度如何（冬季也一样），只要强烈阳光照射此窗户就降下百叶帘。",
+            "glare_position": "阳光刺眼时的位置。",
+            "glare_from": "太阳系数（光伏功率或光照占其晴空值的比例），达到后视为阳光强烈。",
+            "motor_power": "可选。告知电机何时运转，使校准知道百叶帘何时停止。留空时，使用与百叶帘位于同一设备上的功率传感器。",
+            "travel_time": "从完全打开到完全关闭的秒数。没有电机功率传感器时由校准助手测量；也可手动输入。",
+            "light_sensor": "可选。安装在此窗户处的光照传感器：此时由它决定该百叶帘是否有阳光。",
+            "slats": "按各情况的设置打开叶片：防热或防眩光之后，以及在下一页设置的一天中其他时段。",
+            "slat_mode": "倾斜位置：设备自行调整叶片。短暂上升：百叶帘短暂上升，从而打开叶片。",
+            "slat_opening": "使叶片打开的倾斜位置。",
+            "slat_seconds": "百叶帘为打开叶片而上升的时间。"
+          },
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "叶片开度",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "百叶帘",
+          "menu_options": {
+            "settings": "设置",
+            "calibrate": "校准",
+            "add_point": "添加校准点",
+            "horizon": "地平线",
+            "schedule": "时间表覆盖",
+            "schedule_reset": "重置为基础时间表",
+            "contacts": "门窗触点",
+            "daylight": "日光覆盖设置"
+          },
+          "description": "[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "地平线",
           "description": "为每个太阳方向设置最低太阳高度角。点之间的值通过插值得出。当太阳消失在障碍物后面时，按“太阳已离开窗户”可记录一个点。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "方向"
           }
         },
+        "add_point_blind": {
+          "title": "添加校准点",
+          "description": "百叶帘先移动到关闭（↑）或打开（↓），再移动到模块位置，然后询问开口大小。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "模块位置",
+            "direction": "方向"
+          }
+        },
         "cal_measure": {
           "title": "测量",
           "description": "卷帘位于模块位置 {position} %（{direction}）{reached}。底杆下方窗户打开了多少（{unit}）？如果底杆仍在窗台上则填 0。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "开口"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "测量",
+          "description": "百叶帘位于模块位置 {position} %（{direction}）{reached}。底杆下方窗户打开了多少（{unit}）？如果底杆仍在窗台上则填 0。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opening": "开口"
           }
@@ -495,6 +598,14 @@
             "cal_table": "编辑表格"
           }
         },
+        "calibrate_blind": {
+          "title": "校准",
+          "description": "让助手移动百叶帘并询问测量值，或自行编辑测得的点。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "助手",
+            "cal_table": "编辑表格"
+          }
+        },
         "cal_assistant": {
           "title": "校准",
           "description": "助手首先寻找底杆离开窗台的点：从关闭位置开始分小步上升，并询问底杆是否已升起。然后在该点以上的行程中均匀选取四个点，分别从关闭和从打开方向测量，每次都询问底杆下方窗户打开了多少。在此期间，该卷帘的自动控制会暂停。\n\n请输入要测量的窗户高度（厘米或英寸），或留空以窗户的百分比（%）估算。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "窗户高度"
           }
         },
+        "cal_assistant_blind": {
+          "title": "校准",
+          "description": "助手首先寻找底杆离开窗台的点：从关闭位置开始分小步上升，并询问底杆是否已升起。然后在该点以上的行程中均匀选取四个点，分别从关闭和从打开方向测量，每次都询问底杆下方窗户打开了多少。在此期间，该百叶帘的自动控制会暂停。\n\n请输入要测量的窗户高度（厘米或英寸），或留空以窗户的百分比（%）估算。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "窗户高度"
+          }
+        },
         "cal_table": {
           "title": "校准表",
           "description": "每个模块位置（模块上报的位置，%）一行，并给出底杆下方测得的开口（占窗户的 %）：上升时（卷帘从下方而来）和下降时（卷帘从上方而来）。单元格可以留空。同一方向至少需要两个点；点数不足的方向会使用另一个方向。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "测量点",
+            "slit_up": "上升时的缝隙",
+            "slit_down": "下降时的缝隙"
+          },
+          "data_description": {
+            "rows": "添加、修改或删除行。",
+            "slit_up": "叶片缝隙张开且底杆仍在窗台上时的模块位置。可选。",
+            "slit_down": "叶片缝隙张开且底杆仍在窗台上时的模块位置。可选。"
+          }
+        },
+        "cal_table_blind": {
+          "title": "校准表",
+          "description": "每个模块位置（模块上报的位置，%）一行，并给出底杆下方测得的开口（占窗户的 %）：上升时（百叶帘从下方而来）和下降时（百叶帘从上方而来）。单元格可以留空。同一方向至少需要两个点；点数不足的方向会使用另一个方向。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "测量点",
             "slit_up": "上升时的缝隙",
@@ -536,9 +668,35 @@
             "ventilation_position": "倾斜期间，自动控制使卷帘至少保持在此高度。留空则使用缝隙位置。"
           }
         },
+        "contacts_blind": {
+          "title": "门窗触点",
+          "description": "切勿把百叶帘关在打开的门前，并为倾斜的窗户留出缝隙。触点关闭后，百叶帘在 1 分钟后恢复遵循其规则。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "打开触点",
+            "tilted_contact": "倾斜触点",
+            "lockout_position": "防锁位置",
+            "ventilation_position": "通风位置"
+          },
+          "data_description": {
+            "opened_contact": "门或窗打开时为开启。此时自动控制会把百叶帘升到防锁位置并保持在那里，风暴时也一样。",
+            "tilted_contact": "窗户倾斜时为开启。",
+            "lockout_position": "打开期间，自动控制使百叶帘至少保持在此高度。",
+            "ventilation_position": "倾斜期间，自动控制使百叶帘至少保持在此高度。留空则使用缝隙位置。"
+          }
+        },
         "daylight": {
           "title": "光照传感器",
           "description": "此卷帘专用的传感器,例如在它的窗边。留空:使用基础控制器的传感器。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "光照传感器"
+          },
+          "data_description": {
+            "light_sensor": "留空:使用基础控制器的传感器。"
+          }
+        },
+        "daylight_blind": {
+          "title": "光照传感器",
+          "description": "此百叶帘专用的传感器,例如在它的窗边。留空:使用基础控制器的传感器。\n\n[ⓘ 文档]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "光照传感器"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "卷帘已保存。",
+        "reconfigure_successful_blind": "百叶帘已保存。",
         "not_loaded": "集成尚未加载；请在其启动后重试。",
-        "storm": "风暴期间不可用：校准会把卷帘移动到中间位置。"
+        "storm": "风暴期间不可用：校准会把卷帘移动到中间位置。",
+        "storm_blind": "风暴期间不可用：校准会把百叶帘移动到中间位置。"
       },
       "progress": {
         "moving": "卷帘正在移动到模块位置 {position} %…",
-        "timing": "正在测量行程时间：卷帘先完全打开，然后完全关闭…"
+        "moving_blind": "百叶帘正在移动到模块位置 {position} %…",
+        "timing": "正在测量行程时间：卷帘先完全打开，然后完全关闭…",
+        "timing_blind": "正在测量行程时间：百叶帘先完全打开，然后完全关闭…"
       }
     }
   },

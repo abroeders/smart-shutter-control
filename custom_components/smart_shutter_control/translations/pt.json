@@ -299,8 +299,82 @@
           },
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Persiana",
+          "data": {
+            "cover": "Estore",
+            "name": "Nome",
+            "shutter_type": "Tipo"
+          },
+          "data_description": {
+            "cover": "A entidade cover existente que move o estore. Tem de suportar uma posição.",
+            "name": "Deixe vazio para usar o nome do estore.",
+            "shutter_type": "Um estore veneziano também tem lâminas. A página seguinte mostra as definições correspondentes. Os estores venezianos são experimentais."
+          },
+          "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "Estore / persiana",
+          "data": {
+            "azimuth": "Orientação da janela",
+            "tilt": "Inclinação da janela",
+            "min_elevation": "Elevação mínima do sol",
+            "max_elevation": "Elevação máxima do sol",
+            "room_temperature": "Sensor de temperatura da divisão",
+            "max_position": "Posição máxima",
+            "min_position": "Posição mínima",
+            "reference_moves": "Percurso de referência após",
+            "heat_protection": "Proteção contra o calor",
+            "shading_position": "Posição de proteção contra o calor",
+            "heat_closed": "Calor: fechado significa",
+            "window_sill": "Parte inferior da janela acima do chão",
+            "window_height": "Altura da janela",
+            "sun_depth": "Sol dentro da divisão",
+            "heat_outdoor": "Proteção contra o calor a partir de (exterior)",
+            "heat_room": "Proteção contra o calor a partir de (divisão)",
+            "hot_day": "Dia quente a partir de (previsão)",
+            "glare_protection": "Proteção contra o ofuscamento",
+            "glare_position": "Posição contra o ofuscamento",
+            "glare_from": "Ofuscamento a partir de",
+            "motor_power": "Sensor de potência do motor",
+            "travel_time": "Tempo de curso",
+            "light_sensor": "Sensor de luz da fachada",
+            "slats": "Lâminas",
+            "slat_mode": "Controlo das lâminas",
+            "slat_opening": "Abertura após a proteção solar",
+            "slat_seconds": "Duração da subida após a proteção solar"
+          },
+          "data_description": {
+            "azimuth": "Graus: 0 = norte, 90 = este, 180 = sul, 270 = oeste.",
+            "tilt": "90 = janela vertical; menos para uma janela de telhado.",
+            "min_elevation": "Abaixo desta elevação o sol fica bloqueado, p. ex. por edifícios.",
+            "max_elevation": "Acima desta elevação o sol fica bloqueado, p. ex. por um beiral.",
+            "max_position": "O controlo automático nunca abre mais o estore; à mão é possível.",
+            "min_position": "O controlo automático nunca fecha mais o estore; à mão é possível.",
+            "reference_moves": "Após este número de movimentos sem chegar a um extremo, o movimento seguinte vai primeiro a um extremo, para que a estimativa de posição não derive. 0 = nunca.",
+            "shading_position": "Posição durante a proteção contra o calor: sol na janela, com sol e calor.",
+            "heat_closed": "Para onde «Fechar acima de» e uma posição de proteção contra o calor de 0 % enviam o estore.",
+            "window_sill": "A margem inferior do vidro acima do chão.",
+            "window_height": "A altura do vidro. Por omissão, a altura da janela da calibração.",
+            "sun_depth": "A proteção contra o calor e o ofuscamento baixa o estore apenas o necessário para manter o sol direto dentro desta profundidade, nunca mais abaixo do que a posição fixa de proteção contra o calor ou contra o ofuscamento.",
+            "heat_outdoor": "Deixe vazio para usar o valor do controlador base.",
+            "heat_room": "Deixe vazio para usar o valor do controlador base.",
+            "hot_day": "Substitui o valor base. Vazio: o valor base.",
+            "glare_protection": "Baixar o estore enquanto o sol forte incide nesta janela, seja qual for a temperatura (também no inverno).",
+            "glare_position": "Posição enquanto o sol ofusca.",
+            "glare_from": "Fator solar (potência FV ou luz como proporção do seu valor com céu limpo) a partir do qual o sol conta como forte.",
+            "motor_power": "Opcional. Indica quando o motor trabalha, para que a calibração saiba quando o estore parou. Se ficar vazio, é usado um sensor de potência do mesmo dispositivo que o estore.",
+            "travel_time": "Segundos de totalmente aberto a totalmente fechado. Medido pelo assistente de calibração quando não há sensor de potência do motor; pode ser introduzido à mão.",
+            "light_sensor": "Opcional. Um sensor de luz nesta janela: passa então a decidir para este estore se está sol.",
+            "slats": "Abrir as lâminas conforme definido para cada situação: após a proteção contra o calor ou o encandeamento e, na página seguinte, para o resto do dia.",
+            "slat_mode": "Posição de inclinação: o estore ajusta as suas lâminas. Subida curta: o estore sobe um instante e as lâminas abrem.",
+            "slat_opening": "Posição de inclinação que abre as lâminas.",
+            "slat_seconds": "Quanto tempo o estore sobe para abrir as lâminas."
+          },
+          "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
+        },
+        "details_blind": {
+          "title": "Persiana",
           "data": {
             "azimuth": "Orientação da janela",
             "tilt": "Inclinação da janela",
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Persiana",
+          "menu_options": {
+            "settings": "Definições",
+            "calibrate": "Calibrar",
+            "add_point": "Adicionar um ponto de calibração",
+            "horizon": "Horizonte",
+            "schedule": "Substituições do horário",
+            "schedule_reset": "Repor o horário base",
+            "contacts": "Contactos de janela e porta",
+            "daylight": "Luz do dia (substituições)"
+          },
+          "description": "[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "Horizonte",
           "description": "Defina a elevação mínima do sol para cada direção do sol. Os valores são interpolados entre pontos. Prima «O sol deixou a janela» quando o sol desaparecer atrás de um obstáculo para registar um ponto.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
@@ -415,7 +503,22 @@
             "direction": "Direção"
           }
         },
+        "add_point_blind": {
+          "title": "Adicionar um ponto de calibração",
+          "description": "O estore move-se primeiro para fechado (↑) ou aberto (↓), depois para a posição do módulo, e pergunta pela abertura.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "Posição do módulo",
+            "direction": "Direção"
+          }
+        },
         "cal_measure": {
+          "title": "Medir",
+          "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "Abertura"
+          }
+        },
+        "cal_measure_blind": {
           "title": "Medir",
           "description": "O estore está na posição do módulo {position} % ({direction}) {reached}. Quanto está a janela aberta abaixo da barra inferior ({unit})? 0 se a barra ainda estiver no peitoril.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
@@ -495,6 +598,14 @@
             "cal_table": "Editar tabela"
           }
         },
+        "calibrate_blind": {
+          "title": "Calibrar",
+          "description": "Deixe o assistente mover o estore e pedir medições, ou edite você mesmo os pontos medidos.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistente",
+            "cal_table": "Editar tabela"
+          }
+        },
         "cal_assistant": {
           "title": "Calibrar",
           "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
@@ -502,7 +613,28 @@
             "window_height_cm": "Altura da janela"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Calibrar",
+          "description": "Primeiro o assistente procura o ponto em que a barra inferior sai do peitoril: a partir de fechado sobe em pequenos passos e pergunta se a barra levantou. Depois mede quatro pontos distribuídos pelo curso acima desse ponto, a partir de fechado e de aberto, e pergunta de cada vez quanto está a janela aberta abaixo da barra inferior. O controlo automático deste estore fica em pausa entretanto.\n\nIntroduza a altura da janela a medir em cm ou polegadas, ou deixe vazio para estimar em % da janela.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Altura da janela"
+          }
+        },
         "cal_table": {
+          "title": "Tabela de calibração",
+          "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "Pontos medidos",
+            "slit_up": "Fresta a subir",
+            "slit_down": "Fresta a descer"
+          },
+          "data_description": {
+            "rows": "Adicione, altere ou remova linhas.",
+            "slit_up": "Posição do módulo com as frestas das lâminas abertas e a barra inferior ainda no peitoril. Opcional.",
+            "slit_down": "Posição do módulo com as frestas das lâminas abertas e a barra inferior ainda no peitoril. Opcional."
+          }
+        },
+        "cal_table_blind": {
           "title": "Tabela de calibração",
           "description": "Uma linha por posição do módulo (a posição indicada pelo módulo, %), com a abertura medida abaixo da barra inferior em % da janela: a subir (o estore veio de baixo) e a descer (veio de cima). Uma célula pode ficar vazia. São necessários pelo menos dois pontos numa direção; uma direção com menos usa a outra.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
@@ -536,7 +668,33 @@
             "ventilation_position": "Enquanto basculante, o controlo automático mantém o estore pelo menos a esta altura. Deixe vazio para a fresta."
           }
         },
+        "contacts_blind": {
+          "title": "Contactos de janela e porta",
+          "description": "Nunca fechar o estore à frente de uma porta aberta, e deixar uma abertura para uma janela basculante. Quando o contacto fecha, o estore volta a seguir as suas regras após 1 minuto.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "Contacto de aberto",
+            "tilted_contact": "Contacto de basculante",
+            "lockout_position": "Posição anti-bloqueio",
+            "ventilation_position": "Posição de ventilação"
+          },
+          "data_description": {
+            "opened_contact": "Ligado enquanto a porta ou a janela está aberta. O controlo automático sobe então o estore para a posição anti-bloqueio e mantém-no aí, também numa tempestade.",
+            "tilted_contact": "Ligado enquanto a janela está basculante.",
+            "lockout_position": "Enquanto aberto, o controlo automático mantém o estore pelo menos a esta altura.",
+            "ventilation_position": "Enquanto basculante, o controlo automático mantém o estore pelo menos a esta altura. Deixe vazio para a fresta."
+          }
+        },
         "daylight": {
+          "title": "Sensor de luz",
+          "description": "Um sensor próprio para este estore, por exemplo na sua janela. Vazio: o sensor da base.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "Sensor de luz"
+          },
+          "data_description": {
+            "light_sensor": "Vazio: o sensor da base."
+          }
+        },
+        "daylight_blind": {
           "title": "Sensor de luz",
           "description": "Um sensor próprio para este estore, por exemplo na sua janela. Vazio: o sensor da base.\n\n[ⓘ Documentação]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "O estore foi guardado.",
+        "reconfigure_successful_blind": "O estore foi guardado.",
         "not_loaded": "A integração não está carregada; tente novamente depois de ter iniciado.",
-        "storm": "Não durante uma tempestade: calibrar move o estore para posições intermédias."
+        "storm": "Não durante uma tempestade: calibrar move o estore para posições intermédias.",
+        "storm_blind": "Não durante uma tempestade: calibrar move o estore para posições intermédias."
       },
       "progress": {
         "moving": "O estore move-se para a posição do módulo {position} %…",
-        "timing": "A medir o tempo de curso: o estore abre totalmente e depois fecha totalmente…"
+        "moving_blind": "O estore move-se para a posição do módulo {position} %…",
+        "timing": "A medir o tempo de curso: o estore abre totalmente e depois fecha totalmente…",
+        "timing_blind": "A medir o tempo de curso: o estore abre totalmente e depois fecha totalmente…"
       }
     }
   },

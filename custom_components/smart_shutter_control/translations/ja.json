@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "ベースコントローラーはすべてのシャッターの設定を保持します。シャッターは後から統合のページで追加してください。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "ベースコントローラーはすべてのシャッターとブラインドの設定を保持します。シャッターは後から統合のページで追加してください。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "name": "名前"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "暴風と霜",
-        "description": "暴風時、自動制御のシャッターは全開か全閉のどちらかになります。霜の間は動きません。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "暴風時、自動制御のシャッターとブラインドは全開か全閉のどちらかになります。霜の間は動きません。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "暴風: 風速の基準",
           "storm_gust_limit": "暴風: 突風の基準",
@@ -112,7 +112,7 @@
           "storm_dark_release": "太陽が地平線の下にある間。空欄:上と同じ。",
           "storm_dark_wind_limit": "暗い間は、風速がこの値に達するかぎり暴風は終了しません。空欄:暴風のしきい値。",
           "storm_dark_gust_limit": "突風についても同じです。空欄:暴風のしきい値。",
-          "frost_limit": "霜の間、シャッターは自動では動きません（凍結している可能性があるため）。",
+          "frost_limit": "霜の間、シャッターとブラインドは自動では動きません（凍結している可能性があるため）。",
           "close_above": "屋外温度。空欄: オフ。",
           "close_below": "屋外温度。空欄: オフ。"
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "ブラインド",
+          "data": {
+            "cover": "ブラインド",
+            "name": "名前",
+            "shutter_type": "種類"
+          },
+          "data_description": {
+            "cover": "ブラインドを動かす既存のカバーエンティティです。位置の設定に対応している必要があります。",
+            "name": "空欄の場合、ブラインドの名前を使います。",
+            "shutter_type": "ベネシャンブラインドにはスラットもあります。次のページに対応する設定が表示されます。ベネシャンブラインドは実験的な機能です。"
+          },
+          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "シャッター/ブラインド",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "ブラインド",
+          "data": {
+            "azimuth": "窓の向き",
+            "tilt": "窓の傾斜",
+            "min_elevation": "最低太陽高度",
+            "max_elevation": "最高太陽高度",
+            "room_temperature": "室温センサー",
+            "max_position": "最大位置",
+            "min_position": "最小位置",
+            "reference_moves": "基準動作の間隔",
+            "heat_protection": "暑さ対策",
+            "shading_position": "暑さ対策の位置",
+            "heat_closed": "暑さ：閉じるとは",
+            "window_sill": "床から窓下端までの高さ",
+            "window_height": "窓の高さ",
+            "sun_depth": "室内への日差しの深さ",
+            "heat_outdoor": "暑さ対策の開始温度（屋外）",
+            "heat_room": "暑さ対策の開始温度（室内）",
+            "hot_day": "猛暑日の基準（予報）",
+            "glare_protection": "まぶしさ対策",
+            "glare_position": "まぶしさ対策の位置",
+            "glare_from": "まぶしさの基準",
+            "motor_power": "モーター電力センサー",
+            "travel_time": "動作時間",
+            "light_sensor": "ファサード照度センサー",
+            "slats": "スラット",
+            "slat_mode": "スラットの制御",
+            "slat_opening": "日よけ後のスラットの開き",
+            "slat_seconds": "日よけ後に上げる時間"
+          },
+          "data_description": {
+            "azimuth": "角度: 0 = 北、90 = 東、180 = 南、270 = 西。",
+            "tilt": "90 = 垂直な窓。天窓はそれより小さい値です。",
+            "min_elevation": "この高度より低いと、建物などによって太陽が遮られます。",
+            "max_elevation": "この高度より高いと、庇などによって太陽が遮られます。",
+            "max_position": "自動制御ではブラインドをこれ以上開けません。手動なら開けられます。",
+            "min_position": "自動制御ではブラインドをこれ以上閉じません。手動なら閉じられます。",
+            "reference_moves": "端に達しない移動がこの回数続くと、次の移動はまず端まで動き、位置の推定がずれないようにします。0 = なし。",
+            "shading_position": "暑さ対策中の位置: 窓に日が当たり、晴れて暖かいとき。",
+            "heat_closed": "「次を超えたら閉じる」と遮熱位置 0 % がブラインドを動かす先です。",
+            "window_sill": "ガラスの下端の床からの高さです。",
+            "window_height": "ガラスの高さです。デフォルトはキャリブレーションの窓の高さです。",
+            "sun_depth": "暑さ対策とまぶしさ対策は、直射日光をこの深さ以内に収めるのに必要な分だけブラインドを下げ、固定の暑さ対策位置やまぶしさ対策位置より下げることはありません。",
+            "heat_outdoor": "空欄の場合、ベースコントローラーの値を使います。",
+            "heat_room": "空欄の場合、ベースコントローラーの値を使います。",
+            "hot_day": "ベース値の上書きです。空欄: ベース値を使います。",
+            "glare_protection": "気温に関係なく（冬も含む）、強い日差しがこの窓に当たっている間、ブラインドを下げます。",
+            "glare_position": "日差しがまぶしいときの位置です。",
+            "glare_from": "日差しが強いとみなす太陽係数（快晴時の値に対する PV 発電量または照度の割合）です。",
+            "motor_power": "任意。モーターがいつ動くかを伝え、キャリブレーションがブラインドの停止を判断できるようにします。空欄の場合、ブラインドと同じデバイスにある電力センサーを使います。",
+            "travel_time": "全開から全閉までの秒数です。モーター電力センサーがない場合はキャリブレーションアシスタントが測定し、手動で入力することもできます。",
+            "light_sensor": "任意。この窓にある照度センサーです。設定すると、このブラインドが晴れかどうかをこのセンサーで判断します。",
+            "slats": "状況ごとの設定に従ってスラットを開きます。暑さ対策やまぶしさ対策の後、および次のページで設定する一日のその他の時間です。",
+            "slat_mode": "チルト位置：カバーがスラットを調整します。少し上げる：ブラインドを少し上げてスラットを開きます。",
+            "slat_opening": "スラットが開くチルト位置です。",
+            "slat_seconds": "スラットを開くためにブラインドを上げる時間です。"
+          },
+          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "スラットの開き",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "ブラインド",
+          "menu_options": {
+            "settings": "設定",
+            "calibrate": "キャリブレーション",
+            "add_point": "キャリブレーションポイントを追加",
+            "horizon": "地平線",
+            "schedule": "スケジュールの上書き",
+            "schedule_reset": "ベーススケジュールにリセット",
+            "contacts": "窓とドアの接点",
+            "daylight": "日光の上書き"
+          },
+          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "地平線",
           "description": "太陽の方向ごとに最低太陽高度を設定します。ポイントの間の値は補間されます。太陽が障害物の陰に隠れたときに「太陽が窓から外れた」を押すと、ポイントが記録されます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "方向"
           }
         },
+        "add_point_blind": {
+          "title": "キャリブレーションポイントを追加",
+          "description": "ブラインドはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "モジュール位置",
+            "direction": "方向"
+          }
+        },
         "cal_measure": {
           "title": "測定",
           "description": "シャッターはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "開き具合"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "測定",
+          "description": "ブラインドはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "opening": "開き具合"
           }
@@ -495,6 +598,14 @@
             "cal_table": "表を編集"
           }
         },
+        "calibrate_blind": {
+          "title": "キャリブレーション",
+          "description": "アシスタントにブラインドを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "アシスタント",
+            "cal_table": "表を編集"
+          }
+        },
         "cal_assistant": {
           "title": "キャリブレーション",
           "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このシャッターの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "窓の高さ"
           }
         },
+        "cal_assistant_blind": {
+          "title": "キャリブレーション",
+          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このブラインドの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "窓の高さ"
+          }
+        },
         "cal_table": {
           "title": "キャリブレーション表",
           "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（シャッターが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "測定ポイント",
+            "slit_up": "上昇時のスリット",
+            "slit_down": "下降時のスリット"
+          },
+          "data_description": {
+            "rows": "行を追加、変更、削除します。",
+            "slit_up": "スラットの隙間が開き、下桟がまだ窓台にあるときのモジュール位置です。任意。",
+            "slit_down": "スラットの隙間が開き、下桟がまだ窓台にあるときのモジュール位置です。任意。"
+          }
+        },
+        "cal_table_blind": {
+          "title": "キャリブレーション表",
+          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（ブラインドが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "rows": "測定ポイント",
             "slit_up": "上昇時のスリット",
@@ -536,9 +668,35 @@
             "ventilation_position": "傾いている間、自動制御はシャッターを少なくともこの高さに保ちます。空欄の場合はスリット位置になります。"
           }
         },
+        "contacts_blind": {
+          "title": "窓とドアの接点",
+          "description": "開いているドアの前ではブラインドを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にブラインドは再びルールに従います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "開放接点",
+            "tilted_contact": "傾斜接点",
+            "lockout_position": "締め出し防止位置",
+            "ventilation_position": "換気位置"
+          },
+          "data_description": {
+            "opened_contact": "ドアまたは窓が開いている間オンになります。このとき自動制御はブラインドを締め出し防止位置まで上げてそのまま保ち、暴風時も同様です。",
+            "tilted_contact": "窓が傾いている間オンになります。",
+            "lockout_position": "開いている間、自動制御はブラインドを少なくともこの高さに保ちます。",
+            "ventilation_position": "傾いている間、自動制御はブラインドを少なくともこの高さに保ちます。空欄の場合はスリット位置になります。"
+          }
+        },
         "daylight": {
           "title": "照度センサー",
           "description": "このシャッター専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "照度センサー"
+          },
+          "data_description": {
+            "light_sensor": "空欄: ベースのセンサー。"
+          }
+        },
+        "daylight_blind": {
+          "title": "照度センサー",
+          "description": "このブラインド専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "照度センサー"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "シャッターを保存しました。",
+        "reconfigure_successful_blind": "ブラインドを保存しました。",
         "not_loaded": "統合が読み込まれていません。起動してからもう一度お試しください。",
-        "storm": "暴風中は実行できません。キャリブレーションではシャッターを中間位置に動かします。"
+        "storm": "暴風中は実行できません。キャリブレーションではシャッターを中間位置に動かします。",
+        "storm_blind": "暴風中は実行できません。キャリブレーションではブラインドを中間位置に動かします。"
       },
       "progress": {
         "moving": "シャッターがモジュール位置 {position} % に移動しています…",
-        "timing": "動作時間を測定しています。シャッターは全開になってから全閉になります…"
+        "moving_blind": "ブラインドがモジュール位置 {position} % に移動しています…",
+        "timing": "動作時間を測定しています。シャッターは全開になってから全閉になります…",
+        "timing_blind": "動作時間を測定しています。ブラインドは全開になってから全閉になります…"
       }
     }
   },

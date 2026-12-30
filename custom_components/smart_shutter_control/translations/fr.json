@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "Le contrôleur de base contient les réglages de tous les volets roulants. Ajoutez ensuite les volets roulants sur la page de l'intégration.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+        "description": "Le contrôleur de base contient les réglages de tous les volets et stores. Ajoutez ensuite les volets roulants sur la page de l'intégration.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
         "data": {
           "name": "Nom"
         }
@@ -92,7 +92,7 @@
       },
       "storm": {
         "title": "Tempête et gel",
-        "description": "En cas de tempête, les volets roulants en commande automatique sont soit complètement ouverts, soit complètement fermés ; en cas de gel, ils ne bougent pas.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+        "description": "En cas de tempête, les volets et stores en commande automatique sont soit complètement ouverts, soit complètement fermés ; en cas de gel, ils ne bougent pas.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "Tempête : vitesse du vent à partir de",
           "storm_gust_limit": "Tempête : rafales à partir de",
@@ -112,7 +112,7 @@
           "storm_dark_release": "Tant que le soleil est sous l'horizon. Vide : comme ci-dessus.",
           "storm_dark_wind_limit": "La tempête ne se termine pas tant que le vent atteint cette valeur dans l'obscurité. Vide : le seuil de tempête.",
           "storm_dark_gust_limit": "De même pour les rafales. Vide : le seuil de tempête.",
-          "frost_limit": "En cas de gel, les volets roulants ne bougent pas automatiquement (ils peuvent être pris par le gel).",
+          "frost_limit": "En cas de gel, les volets et stores ne bougent pas automatiquement (ils peuvent être pris par le gel).",
           "close_above": "Température extérieure ; vide : désactivé.",
           "close_below": "Température extérieure ; vide : désactivé."
         }
@@ -299,6 +299,20 @@
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
+        "settings_blind": {
+          "title": "Store vénitien",
+          "data": {
+            "cover": "Store",
+            "name": "Nom",
+            "shutter_type": "Type"
+          },
+          "data_description": {
+            "cover": "L'entité cover existante qui actionne le store. Elle doit prendre en charge une position.",
+            "name": "Laissez vide pour utiliser le nom du store.",
+            "shutter_type": "Un store vénitien a aussi des lamelles. La page suivante affiche les réglages correspondants. Les stores vénitiens sont expérimentaux."
+          },
+          "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
+        },
         "details": {
           "title": "Volet / store",
           "data": {
@@ -359,6 +373,66 @@
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
+        "details_blind": {
+          "title": "Store vénitien",
+          "data": {
+            "azimuth": "Orientation de la fenêtre",
+            "tilt": "Inclinaison de la fenêtre",
+            "min_elevation": "Hauteur minimale du soleil",
+            "max_elevation": "Hauteur maximale du soleil",
+            "room_temperature": "Capteur de température de la pièce",
+            "max_position": "Position maximale",
+            "min_position": "Position minimale",
+            "reference_moves": "Course de référence après",
+            "heat_protection": "Protection contre la chaleur",
+            "shading_position": "Position de protection contre la chaleur",
+            "heat_closed": "Chaleur : fermé signifie",
+            "window_sill": "Bas de la fenêtre au-dessus du sol",
+            "window_height": "Hauteur de la fenêtre",
+            "sun_depth": "Soleil dans la pièce",
+            "heat_outdoor": "Protection contre la chaleur à partir de (extérieur)",
+            "heat_room": "Protection contre la chaleur à partir de (pièce)",
+            "hot_day": "Jour chaud à partir de (prévision)",
+            "glare_protection": "Protection anti-éblouissement",
+            "glare_position": "Position anti-éblouissement",
+            "glare_from": "Éblouissement à partir de",
+            "motor_power": "Capteur de puissance du moteur",
+            "travel_time": "Temps de course",
+            "light_sensor": "Capteur de lumière de façade",
+            "slats": "Lamelles",
+            "slat_mode": "Commande des lamelles",
+            "slat_opening": "Ouverture après protection solaire",
+            "slat_seconds": "Durée de la montée après protection solaire"
+          },
+          "data_description": {
+            "azimuth": "Degrés : 0 = nord, 90 = est, 180 = sud, 270 = ouest.",
+            "tilt": "90 = fenêtre verticale ; moins pour une fenêtre de toit.",
+            "min_elevation": "En dessous de cette hauteur, le soleil est bloqué, par ex. par des bâtiments.",
+            "max_elevation": "Au-dessus de cette hauteur, le soleil est bloqué, par ex. par un débord de toit.",
+            "max_position": "La commande automatique n'ouvre jamais le store davantage ; à la main, c'est possible.",
+            "min_position": "La commande automatique ne ferme jamais le store davantage ; à la main, c'est possible.",
+            "reference_moves": "Après ce nombre de mouvements sans atteindre une fin de course, le mouvement suivant va d'abord à une fin de course, pour que l'estimation de position ne dérive pas. 0 = jamais.",
+            "shading_position": "Position pendant la protection contre la chaleur : soleil sur la fenêtre, ensoleillé et chaud.",
+            "heat_closed": "Où « Fermer au-dessus de » et une position de protection contre la chaleur de 0 % envoient le store.",
+            "window_sill": "Le bord inférieur du verre au-dessus du sol.",
+            "window_height": "La hauteur du verre. Par défaut, la hauteur de fenêtre de l'étalonnage.",
+            "sun_depth": "La protection contre la chaleur et l'éblouissement abaisse le store seulement autant que nécessaire pour maintenir le soleil direct dans cette profondeur, jamais plus bas que la position fixe de protection contre la chaleur ou d'éblouissement.",
+            "heat_outdoor": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "heat_room": "Laissez vide pour utiliser la valeur du contrôleur de base.",
+            "hot_day": "Remplace la valeur de base. Vide : la valeur de base.",
+            "glare_protection": "Abaisser le store tant qu'un soleil vif brille sur cette fenêtre, quelle que soit la température (aussi en hiver).",
+            "glare_position": "Position tant que le soleil éblouit.",
+            "glare_from": "Facteur solaire (puissance PV ou lumière en proportion de sa valeur par ciel dégagé) à partir duquel le soleil est considéré comme vif.",
+            "motor_power": "Facultatif. Indique quand le moteur tourne, pour que l'étalonnage sache quand le store s'est arrêté. Laissé vide, un capteur de puissance du même appareil que le store est utilisé.",
+            "travel_time": "Secondes de la pleine ouverture à la pleine fermeture. Mesuré par l'assistant d'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur ; peut être saisi à la main.",
+            "light_sensor": "Facultatif. Un capteur de lumière à cette fenêtre : il décide alors pour ce store s'il y a du soleil.",
+            "slats": "Ouvrir les lamelles selon le réglage de chaque situation : après la protection contre la chaleur ou l'éblouissement, et à la page suivante pour le reste de la journée.",
+            "slat_mode": "Position d'inclinaison : le store règle lui-même ses lamelles. Brève montée : le store monte un instant, ce qui ouvre les lamelles.",
+            "slat_opening": "Position d'inclinaison qui ouvre les lamelles.",
+            "slat_seconds": "Durée de la montée du store pour ouvrir les lamelles."
+          },
+          "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
+        },
         "slat_openings": {
           "title": "Ouvertures des lamelles",
           "data": {
@@ -397,6 +471,20 @@
           },
           "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
         },
+        "reconfigure_blind": {
+          "title": "Store vénitien",
+          "menu_options": {
+            "settings": "Réglages",
+            "calibrate": "Étalonner",
+            "add_point": "Ajouter un point d'étalonnage",
+            "horizon": "Horizon",
+            "schedule": "Remplacements du programme",
+            "schedule_reset": "Rétablir le programme de base",
+            "contacts": "Contacts de fenêtre et de porte",
+            "daylight": "Lumière du jour (surcharges)"
+          },
+          "description": "[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})"
+        },
         "horizon": {
           "title": "Horizon",
           "description": "Définissez la hauteur minimale du soleil pour chaque direction du soleil. Les valeurs sont interpolées entre les points. Appuyez sur « Le soleil a quitté la fenêtre » lorsque le soleil disparaît derrière un obstacle pour enregistrer un point.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
@@ -415,9 +503,24 @@
             "direction": "Sens"
           }
         },
+        "add_point_blind": {
+          "title": "Ajouter un point d'étalonnage",
+          "description": "Le store se déplace d'abord en position fermée (↑) ou ouverte (↓), puis à la position du module, et demande l'ouverture.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "module": "Position du module",
+            "direction": "Sens"
+          }
+        },
         "cal_measure": {
           "title": "Mesurer",
           "description": "Le volet roulant est à la position du module {position} % ({direction}) {reached}. De combien la fenêtre est-elle ouverte sous la lame finale ({unit}) ? 0 si la lame est encore sur l'appui.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "opening": "Ouverture"
+          }
+        },
+        "cal_measure_blind": {
+          "title": "Mesurer",
+          "description": "Le store est à la position du module {position} % ({direction}) {reached}. De combien la fenêtre est-elle ouverte sous la lame finale ({unit}) ? 0 si la lame est encore sur l'appui.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "Ouverture"
           }
@@ -495,6 +598,14 @@
             "cal_table": "Modifier le tableau"
           }
         },
+        "calibrate_blind": {
+          "title": "Étalonner",
+          "description": "Laissez l'assistant déplacer le store et demander des mesures, ou modifiez vous-même les points mesurés.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "menu_options": {
+            "cal_assistant": "Assistant",
+            "cal_table": "Modifier le tableau"
+          }
+        },
         "cal_assistant": {
           "title": "Étalonner",
           "description": "L'assistant cherche d'abord le point où la lame finale quitte l'appui : depuis la fermeture, il monte par petits pas et demande si la lame s'est soulevée. Il mesure ensuite quatre points répartis sur la course au-dessus de ce point, depuis la fermeture et depuis l'ouverture, et demande à chaque fois de combien la fenêtre est ouverte sous la lame finale. La commande automatique de ce volet roulant est suspendue pendant ce temps.\n\nSaisissez la hauteur de fenêtre à mesurer en cm ou en pouces, ou laissez vide pour estimer en % de la fenêtre.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
@@ -502,9 +613,30 @@
             "window_height_cm": "Hauteur de la fenêtre"
           }
         },
+        "cal_assistant_blind": {
+          "title": "Étalonner",
+          "description": "L'assistant cherche d'abord le point où la lame finale quitte l'appui : depuis la fermeture, il monte par petits pas et demande si la lame s'est soulevée. Il mesure ensuite quatre points répartis sur la course au-dessus de ce point, depuis la fermeture et depuis l'ouverture, et demande à chaque fois de combien la fenêtre est ouverte sous la lame finale. La commande automatique de ce store est suspendue pendant ce temps.\n\nSaisissez la hauteur de fenêtre à mesurer en cm ou en pouces, ou laissez vide pour estimer en % de la fenêtre.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "window_height_cm": "Hauteur de la fenêtre"
+          }
+        },
         "cal_table": {
           "title": "Tableau d'étalonnage",
           "description": "Une ligne par position du module (la position indiquée par le module, en %), avec l'ouverture mesurée sous la lame finale en % de la fenêtre : à la montée (le volet roulant venait du bas) et à la descente (il venait du haut). Une cellule peut rester vide. Au moins deux points dans un sens sont nécessaires ; un sens qui en a moins utilise l'autre.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "rows": "Points mesurés",
+            "slit_up": "Fente à la montée",
+            "slit_down": "Fente à la descente"
+          },
+          "data_description": {
+            "rows": "Ajoutez, modifiez ou supprimez des lignes.",
+            "slit_up": "Position du module avec les espaces entre les lames ouverts et la lame finale encore sur l'appui. Facultatif.",
+            "slit_down": "Position du module avec les espaces entre les lames ouverts et la lame finale encore sur l'appui. Facultatif."
+          }
+        },
+        "cal_table_blind": {
+          "title": "Tableau d'étalonnage",
+          "description": "Une ligne par position du module (la position indiquée par le module, en %), avec l'ouverture mesurée sous la lame finale en % de la fenêtre : à la montée (le store venait du bas) et à la descente (il venait du haut). Une cellule peut rester vide. Au moins deux points dans un sens sont nécessaires ; un sens qui en a moins utilise l'autre.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "Points mesurés",
             "slit_up": "Fente à la montée",
@@ -536,9 +668,35 @@
             "ventilation_position": "Tant que la fenêtre est basculée, la commande automatique maintient le volet roulant au moins à cette hauteur. Laissez vide pour la fente."
           }
         },
+        "contacts_blind": {
+          "title": "Contacts de fenêtre et de porte",
+          "description": "Ne jamais fermer le store devant une porte ouverte, et laisser un passage pour une fenêtre en oscillo-battant. Lorsque le contact se ferme, le store suit de nouveau ses règles après 1 minute.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "opened_contact": "Contact ouvert",
+            "tilted_contact": "Contact basculé",
+            "lockout_position": "Position anti-enfermement",
+            "ventilation_position": "Position d'aération"
+          },
+          "data_description": {
+            "opened_contact": "Actif tant que la porte ou la fenêtre est ouverte. La commande automatique relève alors le store à la position anti-enfermement et l'y maintient, même en cas de tempête.",
+            "tilted_contact": "Actif tant que la fenêtre est basculée.",
+            "lockout_position": "Tant que le contact est ouvert, la commande automatique maintient le store au moins à cette hauteur.",
+            "ventilation_position": "Tant que la fenêtre est basculée, la commande automatique maintient le store au moins à cette hauteur. Laissez vide pour la fente."
+          }
+        },
         "daylight": {
           "title": "Capteur de lumière",
           "description": "Un capteur propre à ce volet, par exemple à sa fenêtre. Vide : le capteur de la base.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
+          "data": {
+            "light_sensor": "Capteur de lumière"
+          },
+          "data_description": {
+            "light_sensor": "Vide : le capteur de la base."
+          }
+        },
+        "daylight_blind": {
+          "title": "Capteur de lumière",
+          "description": "Un capteur propre à ce store, par exemple à sa fenêtre. Vide : le capteur de la base.\n\n[ⓘ Documentation]({docs_site}fr/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "Capteur de lumière"
           },
@@ -583,12 +741,16 @@
       },
       "abort": {
         "reconfigure_successful": "Le volet roulant a été enregistré.",
+        "reconfigure_successful_blind": "Le store a été enregistré.",
         "not_loaded": "L'intégration n'est pas chargée ; réessayez après son démarrage.",
-        "storm": "Pas pendant une tempête : l'étalonnage déplace le volet roulant vers des positions intermédiaires."
+        "storm": "Pas pendant une tempête : l'étalonnage déplace le volet roulant vers des positions intermédiaires.",
+        "storm_blind": "Pas pendant une tempête : l'étalonnage déplace le store vers des positions intermédiaires."
       },
       "progress": {
         "moving": "Le volet roulant se déplace à la position du module {position} %…",
-        "timing": "Mesure du temps de course : le volet roulant s'ouvre complètement, puis se ferme complètement…"
+        "moving_blind": "Le store se déplace à la position du module {position} %…",
+        "timing": "Mesure du temps de course : le volet roulant s'ouvre complètement, puis se ferme complètement…",
+        "timing_blind": "Mesure du temps de course : le store s'ouvre complètement, puis se ferme complètement…"
       }
     }
   },
