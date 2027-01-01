@@ -1,4 +1,4 @@
-<!-- source: cd4496938a6e -->
+<!-- source: d6cc6f77f60b -->
 # Acciones {#actions}
 
 ## `smart_shutter_control.set_lock` {#smart_shutter_controlset_lock}
@@ -15,7 +15,7 @@ sin duración.
 | Campo | Obligatorio | Significado |
 |---|---|---|
 | target | sí | uno o más dispositivos de persiana de la integración (los dispositivos de las persianas, no el controlador base) |
-| `mode` | sí | `none` termina el bloqueo; `hold`: el controlador no mueve la persiana; `force_open`: totalmente abierta (100 %, también por encima de la *Posición máxima*); `force_closed`: totalmente cerrada (0 %) |
+| `mode` | sí | `none` termina el bloqueo; `hold`: el controlador no mueve la persiana; `force_open`: totalmente abierta (100 %, también por encima de la *Posición máxima*); `force_closed`: totalmente cerrada (0 %, también por debajo de la *Posición mínima*) |
 | `duration` | no | cuánto dura el bloqueo. Sin ella, el bloqueo dura hasta que se termine |
 
 Un nuevo bloqueo en una persiana bloqueada sustituye al anterior. Un dispositivo que no sea una persiana de la integración produce

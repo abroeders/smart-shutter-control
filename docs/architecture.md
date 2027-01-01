@@ -2030,6 +2030,8 @@ translation file by the user's profile, so each translation file builds the link
 | a published site language (`nl`) | `{docs_site}nl/{docs_page}#{docs_anchor}` |
 | any other | `{docs_site}{docs_page}#{docs_anchor}`, the browser decides |
 
+`zh-Hans` links to the site's `zh`.
+
 `tests/test_docs_links.py` checks every translation file, and every page and anchor in every published language.
 
 ## 30. Minimum position, night position, heat slit and reference run (#127)

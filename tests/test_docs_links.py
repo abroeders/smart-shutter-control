@@ -64,11 +64,15 @@ def _walk(data: dict, path: tuple[str, ...]) -> dict:
     return data["step"]
 
 
+SITE_CODES = {"zh-Hans": "zh"}  # where the site's code differs (the theme has no zh-Hans)
+
+
 def link(language: str) -> str:
     """The link of a translation file: to its own language when published, else the browser decides."""
     if language == "en":
         return "({docs_site}{docs_page}?lang=en#{docs_anchor})"
-    prefix = f"{language}/" if language in PUBLISHED else ""
+    site = SITE_CODES.get(language, language)
+    prefix = f"{site}/" if site in PUBLISHED else ""
     return f"({{docs_site}}{prefix}{{docs_page}}#{{docs_anchor}})"
 
 

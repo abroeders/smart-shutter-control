@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # Preguntas frecuentes y problemas {#faq-and-troubleshooting}
 
 ## Preguntas frecuentes {#faq}
@@ -45,6 +45,18 @@ El interruptor *Dormir hasta tarde* mantiene la persiana cerrada en las próxima
 **¿Por qué no se abre la persiana por completo?**
 Comprueba la *Posición máxima* y la *Posición abierta* del horario. El control automático nunca supera la posición máxima; manualmente sí se puede.
 
+<a id="why-does-the-shutter-never-show-closed"></a>
+**¿Por qué la persiana nunca aparece como *cerrada*?**
+Con una *Posición mínima* (o una *Posición nocturna* superior al 0 %, o *Rendija nocturna*) la persiana se queda corta del 0 %, y
+Home Assistant muestra un cover como *cerrado* solo al 0 %. Una automatización que espera a *cerrado* nunca se dispara; usa en su lugar la
+posición, por ejemplo *la posición actual es como mucho 25*.
+
+**¿Por qué la persiana primero baja del todo y luego sube un poco?**
+Eso es *primero cerrada*: cuando la fase de noche lleva una persiana a una posición superior al 0 %, primero la cierra por completo para que el
+módulo corrija su estimación de posición y luego va a la posición. Tras *Recorrido de referencia tras* movimientos sin llegar a un extremo
+ocurre lo mismo con cualquier movimiento. Pon *Recorrido de referencia tras* a 0 para desactivar el recuento (la noche sigue cerrando
+primero). Consulta [Persianas que nunca llegan a un extremo](calibration.md#shutters-that-never-reach-an-end).
+
 **Mis persianas bajaron por deslumbramiento en una mañana gris. ¿Por qué?**
 En las primeras semanas la integración aún no ha aprendido la potencia FV con cielo despejado para cada posición del sol (atributo `learned_days` del factor solar por debajo de `learned_days_needed`) y utiliza una curva aproximada a partir de la potencia pico FV. Configura la *Inclinación de los paneles* y la *Orientación de los paneles* de tus paneles (vuelve a configurar el controlador base) para que esa curva se ajuste; al principio, una entidad meteorológica que informe de un cielo nublado también evita que se considere sol brillante. Si no tienes una entidad meteorológica, añade una o aumenta *Deslumbramiento desde* durante las primeras semanas.
 
@@ -78,7 +90,19 @@ Con el [control por luz del día](configuration.md#daylight-gate) activado, un c
 **¿Puedo utilizar el control por luz del día sin un sensor de luz?**
 No. Las páginas de luz del día solo ofrecen sus ajustes con un sensor de luz, ya sea el del controlador base o uno de la persiana. Sin él, el horario funciona con el reloj y el sol.
 
-### ¿Puedo recibir una notificación con tormenta? {#storm-notification}
+### La veneciana sube un poco tras la protección solar {#the-blind-goes-up-a-little-after-sun-protection}
+
+Es la *Subida corta* que abre las lamas de una persiana veneciana. Desactiva *Lamas* si quieres que se queden
+cerradas, pon a 0 el tiempo de esa situación o elige uno más corto. Consulta
+[Persianas venecianas](configuration.md#venetian-blinds).
+
+### Las lamas no se abren en una mañana oscura {#the-slats-do-not-open-on-a-dark-morning}
+
+*Mañana oscura* necesita la luz del día con un sensor de luz, un valor superior a 0 y la veneciana en la posición de
+la noche. Tras una acción manual, el control automático se pausa primero. Una subida corta no da ningún paso después de que la veneciana
+haya subido.
+
+### ¿Puedo recibir una notificación con tormenta? {#can-i-get-a-notification-in-a-storm}
 
 La integración no envía mensajes. Usa el sensor de tormenta del controlador base en una automatización (tu
 entidad y tu acción de notificación pueden llamarse de otra forma):
@@ -98,7 +122,7 @@ triggers:
 actions:
   - action: notify.mobile_app_my_phone
     data:
-      message: "{{ 'Tormenta: las persianas suben' if trigger.id == 'storm' else 'La tormenta ha terminado' }}"
+      message: "{{ 'Tormenta: las persianas y venecianas suben' if trigger.id == 'storm' else 'La tormenta ha terminado' }}"
 ```
 
 ## Solución de problemas {#troubleshooting}

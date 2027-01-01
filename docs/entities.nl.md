@@ -1,4 +1,4 @@
-<!-- source: 749e4590359d -->
+<!-- source: 6a158f7affca -->
 # Entiteiten {#entities}
 
 Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home Assistant).
@@ -29,7 +29,7 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 
 | Entiteit | Toont of doet |
 |---|---|
-| cover *Rolluik* (bij een jaloezie: *Jaloezie*) | de werkelijke (gekalibreerde) stand; openen, sluiten, stoppen en stand instellen werken als een handbediening. *Openen*/*sluiten* terwijl het beweegt. Attributen `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (het entiteit-id van de cover die het beweegt) |
+| cover *Rolluik* (bij een jaloezie: *Jaloezie*) | de werkelijke (gekalibreerde) stand; openen, sluiten, stoppen en stand instellen werken als een handbediening. *Openen*/*sluiten* terwijl het beweegt. Attributen `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (het entiteit-id van de cover die het beweegt). Een jaloezie heeft de apparaatklasse *blind* en toont de kantelstand als de cover er een meldt |
 | number *Opening raam* | de werkelijke opening in %; instellen beweegt het rolluik daarnaartoe (handmatig, negeert de maximale stand) |
 | number *Maximale stand* | de automaat opent het rolluik nooit verder |
 | number *Minimale stand* | de automaat sluit het rolluik nooit verder |
@@ -44,7 +44,7 @@ Namen volgen de instelling *Taal* van de integratie (of de systeemtaal van Home 
 | select *Vergrendeling* | *Geen*, *Vasthouden*, *Geforceerd open* of *Geforceerd dicht*: toont de vergrendeling van het rolluik en stelt er een in zonder eindtijd; attribuut `until` (de eindtijd van een vergrendeling met een duur, anders leeg). Zie [Vergrendeling](how-it-works.md#locks) en de [actie](actions.md) |
 | button *Automaat hervatten* | beëindigt een handmatige pauze en een vergrendeling, en beweegt het rolluik naar de gewenste stand |
 | button *Zon is weg van het raam* | legt vast waar de zon nu het raam verlaat als een punt van zijn [horizon](how-it-works.md#sun-on-the-window) |
-| sensor *Reden* | waarom het rolluik staat waar het staat: geen actie, automatisch uit, automatische sturing gepauzeerd (alle rolluiken), handmatig, kalibreren, zon, schema, uitslapen, storm, vorst, hittegrens, koudegrens, winter, verblinding, vergrendeld, buitensluitbeveiliging, ventilatie. Attributen `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (een referentierit loopt), `language`, `decision` (wat elke regel voorstelde, zie [Hoe het werkt](how-it-works.md#rules-and-priorities)) |
+| sensor *Reden* | waarom het rolluik staat waar het staat: geen actie, automatisch uit, automatische sturing gepauzeerd (alle rolluiken), handmatig, kalibreren, zon, schema, uitslapen, storm, vorst, hittegrens, koudegrens, winter, verblinding, vergrendeld, buitensluitbeveiliging, ventilatie. Attributen `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (een referentierit loopt), `slat_step` (jaloezie: `pending`, `done` of `none`), `language`, `decision` (wat elke regel voorstelde, zie [Hoe het werkt](how-it-works.md#rules-and-priorities)) |
 | sensor *Volgende actie* | tijdstip van de volgende faseverandering; attributen `phase`, `position`, `following` (de twee erna), `overrides`, en met een lichtsensor `light_gate` (`off`, `waiting`, `passed`, `fallback`), `light_level` en `light_released` (de [daglichtgrens](configuration.md#daylight-gate)) |
 | sensor *Fase* | nacht, spleetstand, dag of schemer |
 | sensor *Stand* | dicht, spleetstand (spleten open, onderlat op de dorpel), deels open, open; attributen `opening`, `module_position` |

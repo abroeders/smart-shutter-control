@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # FAQ et dépannage {#faq-and-troubleshooting}
 
 ## Questions fréquentes {#faq}
@@ -45,6 +45,18 @@ L'interrupteur *Grasse matinée* maintient le volet roulant fermé lors des proc
 **Pourquoi le volet roulant ne s'ouvre-t-il pas complètement ?**
 Vérifiez la *Position maximale* et la *Position ouverte* du programme. La commande automatique ne dépasse jamais la position maximale ; à la main, c'est possible.
 
+<a id="why-does-the-shutter-never-show-closed"></a>
+**Pourquoi le volet roulant n'apparaît-il jamais *fermé* ?**
+Avec une *Position minimale* (ou une *Position de nuit* supérieure à 0 %, ou *Fente de nuit*), le volet roulant s'arrête avant 0 %, et
+Home Assistant n'affiche un cover comme *fermé* qu'à 0 %. Une automatisation qui attend *fermé* ne se déclenche jamais ; utilisez plutôt la
+position, par exemple *la position actuelle est au plus 25*.
+
+**Pourquoi le volet roulant descend-il d'abord complètement, puis remonte-t-il un peu ?**
+C'est *d'abord fermé* : quand la phase de nuit amène un volet roulant à une position supérieure à 0 %, il se ferme d'abord complètement pour que le
+module corrige son estimation de position, puis va à la position. Après *Course de référence après* mouvements sans atteindre une extrémité,
+il en va de même pour tout mouvement. Mettez *Course de référence après* à 0 pour désactiver le comptage (la nuit continue de fermer
+d'abord). Voir [Volets roulants qui n'atteignent jamais une extrémité](calibration.md#shutters-that-never-reach-an-end).
+
 **Mes volets roulants sont descendus pour éblouissement par un matin gris. Pourquoi ?**
 Au cours des premières semaines, l'intégration n'a pas encore appris la puissance PV par ciel dégagé pour chaque position du soleil (attribut `learned_days` du facteur solaire inférieur à `learned_days_needed`) et utilise une courbe approximative à partir de la puissance crête PV. Définissez l'*Inclinaison des panneaux* et l'*Orientation des panneaux* (reconfigurez le contrôleur de base) afin que cette courbe corresponde ; tant qu'elle est récente, une entité météo signalant un ciel nuageux empêche également de considérer le soleil comme vif. Sans entité météo, ajoutez-en une ou augmentez *Éblouissement à partir de* pour les premières semaines.
 
@@ -78,7 +90,19 @@ Lorsque la [lumière du jour](configuration.md#daylight-gate) est activée, un c
 **Puis-je utiliser la lumière du jour sans capteur de lumière ?**
 Non. Les pages de lumière du jour ne proposent leurs réglages qu'avec un capteur de lumière, soit celui du contrôleur de base, soit celui du volet roulant. Sans capteur, le programme fonctionne selon l'horloge et le soleil.
 
-### Puis-je recevoir une notification en cas de tempête ? {#storm-notification}
+### Le store remonte un peu après la protection solaire {#the-blind-goes-up-a-little-after-sun-protection}
+
+C'est la *Brève montée* qui ouvre les lamelles d'un store vénitien. Désactivez *Lamelles* si vous voulez qu'elles restent
+fermées, mettez à 0 la durée de cette situation, ou choisissez-en une plus courte. Voir
+[Stores vénitiens](configuration.md#venetian-blinds).
+
+### Les lamelles ne s'ouvrent pas un matin sombre {#the-slats-do-not-open-on-a-dark-morning}
+
+*Matin sombre* nécessite la lumière du jour avec un capteur de lumière, une valeur supérieure à 0 et le store à la position de
+la nuit. Après une action manuelle, la commande automatique se met d'abord en pause. Une brève montée ne donne aucun pas une fois que le store
+est monté.
+
+### Puis-je recevoir une notification en cas de tempête ? {#can-i-get-a-notification-in-a-storm}
 
 L'intégration n'envoie pas de messages elle-même. Utilisez le capteur de tempête du contrôleur de base dans une
 automatisation (votre entité et votre action de notification peuvent porter d'autres noms) :

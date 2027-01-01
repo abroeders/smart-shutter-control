@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Smart Shutter Control",
-        "description": "ベースコントローラーはすべてのシャッターとブラインドの設定を保持します。シャッターは後から統合のページで追加してください。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "ベースコントローラーはすべてのシャッターとブラインドの設定を保持します。シャッターは後から統合のページで追加してください。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "name": "名前"
         }
@@ -21,7 +21,7 @@
           "wind_gust": "任意。暴風の上限は風速と突風の両方に適用されます。",
           "sun_source": "晴れていますか？ PV 発電量または照度センサーから判断し、両方を同時に使うことはできません。なし: 天気エンティティを使い、なければ太陽の位置のみを使います。"
         },
-        "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
       },
       "reconfigure": {
         "title": "ソース",
@@ -36,11 +36,11 @@
           "wind_gust": "任意。暴風の上限は風速と突風の両方に適用されます。",
           "sun_source": "晴れていますか？ PV 発電量または照度センサーから判断し、両方を同時に使うことはできません。なし: 天気エンティティを使い、なければ太陽の位置のみを使います。"
         },
-        "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
       },
       "pv": {
         "title": "PV 発電量",
-        "description": "PV 発電量は日射の強さを示します。統合は太陽の各位置における快晴時の発電量を学習します。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "PV 発電量は日射の強さを示します。統合は太陽の各位置における快晴時の発電量を学習します。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "pv_power": "PV 発電量センサー",
           "pv_peak": "PV ピーク出力",
@@ -56,7 +56,7 @@
       },
       "light": {
         "title": "照度センサー",
-        "description": "最も高い照度センサーの値が使われます。統合は太陽の各位置における快晴時の値を学習し、それまでは下の上限以上で晴れとみなします。\n\n過去 30 日間の最大値:\n{maxima}\n\n直射日光は 50 000～100 000 lx です。約 10 000 lx を超えないセンサーは飽和している可能性が高く、日光と明るい雲を区別できません。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "最も高い照度センサーの値が使われます。統合は太陽の各位置における快晴時の値を学習し、それまでは下の上限以上で晴れとみなします。\n\n過去 30 日間の最大値:\n{maxima}\n\n直射日光は 50 000～100 000 lx です。約 10 000 lx を超えないセンサーは飽和している可能性が高く、日光と明るい雲を区別できません。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "light_sensors": "照度センサー",
           "lux_limit": "晴れの基準（学習完了まで）"
@@ -88,11 +88,11 @@
           "away": "外出と休暇",
           "daylight": "日光"
         },
-        "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
       },
       "storm": {
         "title": "暴風と霜",
-        "description": "暴風時、自動制御のシャッターとブラインドは全開か全閉のどちらかになります。霜の間は動きません。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "暴風時、自動制御のシャッターとブラインドは全開か全閉のどちらかになります。霜の間は動きません。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "storm_wind_limit": "暴風: 風速の基準",
           "storm_gust_limit": "暴風: 突風の基準",
@@ -136,11 +136,11 @@
           "close_delay": "シャッターが下がるまでに窓に日が当たっている分数です。",
           "open_delay": "シャッターが再び上がるまでに日が当たっていない分数です。"
         },
-        "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+        "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
       },
       "schedule": {
         "title": "ベーススケジュール",
-        "description": "シャッター独自のスケジュールページで設定を上書きしない限り、すべてのシャッターが従うスケジュールです。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "シャッター独自のスケジュールページで設定を上書きしない限り、すべてのシャッターが従うスケジュールです。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "weekday_slit": "平日のスリット",
           "weekday_open": "平日の開放",
@@ -175,7 +175,7 @@
       },
       "holidays": {
         "title": "祝日",
-        "description": "週末や祝日には、スケジュールは週末の時刻を使います。祝日のカレンダーを選択してください。その祝日は次のページに表示されます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "週末や祝日には、スケジュールは週末の時刻を使います。祝日のカレンダーを選択してください。その祝日は次のページに表示されます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "holiday_calendar": "祝日カレンダー",
           "weekend_days": "週末の曜日"
@@ -186,7 +186,7 @@
       },
       "holiday_days": {
         "title": "カレンダーの祝日",
-        "description": "カレンダーから {count} 日を読み込みました。通常の日として扱う日付にチェックを入れてください（毎年）。\n\n今年の祝日:\n{list}\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "カレンダーから {count} 日を読み込みました。通常の日として扱う日付にチェックを入れてください（毎年）。\n\n今年の祝日:\n{list}\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "holidays_disabled": "無視するカレンダーの祝日",
           "holidays_extra": "追加の祝日",
@@ -200,21 +200,21 @@
       },
       "winter": {
         "title": "冬",
-        "description": "過去 24 時間の屋外平均温度が上限を下回っている間、冬モードがオンになります（選択項目「冬モード」が自動の場合）。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "過去 24 時間の屋外平均温度が上限を下回っている間、冬モードがオンになります（選択項目「冬モード」が自動の場合）。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "winter_limit": "冬の基準（24 時間平均、未満）"
         }
       },
       "language": {
         "title": "言語",
-        "description": "カードとエンティティ名の言語です。設定画面と、Home Assistant 標準カードの状態値はプロフィールの言語に従います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "カードとエンティティ名の言語です。設定画面と、Home Assistant 標準カードの状態値はプロフィールの言語に従います。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "language": "言語"
         }
       },
       "away": {
         "title": "外出と休暇",
-        "description": "誰も在宅していないと、暑さ対策はより低い温度で始まり、まぶしさ対策は行われません。休暇中は家も外出中とみなされ、スケジュールの時刻が日ごと・シャッターごとにランダムにずれるため、家に人がいるように見えます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "誰も在宅していないと、暑さ対策はより低い温度で始まり、まぶしさ対策は行われません。休暇中は家も外出中とみなされ、スケジュールの時刻が日ごと・シャッターごとにランダムにずれるため、家に人がいるように見えます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "presence": "在宅エンティティ",
           "away_delay": "外出と判定するまで",
@@ -230,7 +230,7 @@
       },
       "daylight": {
         "title": "照度センサー",
-        "description": "屋外の照度センサー(lux)を選びます。空欄: 太陽ソースの照度センサー。照度センサーがない場合、日光の設定は使えません。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "屋外の照度センサー(lux)を選びます。空欄: 太陽ソースの照度センサー。照度センサーがない場合、日光の設定は使えません。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "light_sensor": "照度センサー"
         },
@@ -240,7 +240,7 @@
       },
       "daylight_levels": {
         "title": "日光",
-        "description": "明るさに応じて朝に開け、夕方に閉めます。スケジュールの時刻は最も早い時刻のままで、「この時刻までに開く」「この時刻までに閉じる」が最も遅い時刻です。それまでに明るさに達しなくても、シャッターは動きます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+        "description": "明るさに応じて朝に開け、夕方に閉めます。スケジュールの時刻は最も早い時刻のままで、「この時刻までに開く」「この時刻までに閉じる」が最も遅い時刻です。それまでに明るさに達しなくても、シャッターは動きます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
         "data": {
           "light_gate": "日光を使う",
           "morning_lux": "開ける明るさ",
@@ -283,7 +283,7 @@
             "name": "空欄の場合、シャッターの名前を使います。",
             "shutter_type": "ベネシャンブラインドにはスラットもあります。次のページに対応する設定が表示されます。ベネシャンブラインドは実験的な機能です。"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "settings": {
           "title": "シャッター/ブラインド",
@@ -297,7 +297,7 @@
             "name": "空欄の場合、シャッターの名前を使います。",
             "shutter_type": "ベネシャンブラインドにはスラットもあります。次のページに対応する設定が表示されます。ベネシャンブラインドは実験的な機能です。"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "settings_blind": {
           "title": "ブラインド",
@@ -311,7 +311,7 @@
             "name": "空欄の場合、ブラインドの名前を使います。",
             "shutter_type": "ベネシャンブラインドにはスラットもあります。次のページに対応する設定が表示されます。ベネシャンブラインドは実験的な機能です。"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "details": {
           "title": "シャッター/ブラインド",
@@ -371,7 +371,7 @@
             "slat_opening": "スラットが開くチルト位置です。",
             "slat_seconds": "スラットを開くためにブラインドを上げる時間です。"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "details_blind": {
           "title": "ブラインド",
@@ -431,7 +431,7 @@
             "slat_opening": "スラットが開くチルト位置です。",
             "slat_seconds": "スラットを開くためにブラインドを上げる時間です。"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "slat_openings": {
           "title": "スラットの開き",
@@ -455,7 +455,7 @@
             "slat_seconds_dusk": "夕暮れの時間帯。",
             "slat_seconds_night": "夜間。冬季の閉鎖や「下回ると閉じる」で閉じた場合も含みます。"
           },
-          "description": "その他の各状況でのスラットの開きです。0 = 閉じる。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "その他の各状況でのスラットの開きです。0 = 閉じる。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "reconfigure": {
           "title": "シャッター/ブラインド",
@@ -469,7 +469,7 @@
             "contacts": "窓とドアの接点",
             "daylight": "日光の上書き"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "reconfigure_blind": {
           "title": "ブラインド",
@@ -483,11 +483,11 @@
             "contacts": "窓とドアの接点",
             "daylight": "日光の上書き"
           },
-          "description": "[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "horizon": {
           "title": "地平線",
-          "description": "太陽の方向ごとに最低太陽高度を設定します。ポイントの間の値は補間されます。太陽が障害物の陰に隠れたときに「太陽が窓から外れた」を押すと、ポイントが記録されます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "太陽の方向ごとに最低太陽高度を設定します。ポイントの間の値は補間されます。太陽が障害物の陰に隠れたときに「太陽が窓から外れた」を押すと、ポイントが記録されます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "地平線のポイント"
           },
@@ -497,7 +497,7 @@
         },
         "add_point": {
           "title": "キャリブレーションポイントを追加",
-          "description": "シャッターはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "シャッターはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "module": "モジュール位置",
             "direction": "方向"
@@ -505,7 +505,7 @@
         },
         "add_point_blind": {
           "title": "キャリブレーションポイントを追加",
-          "description": "ブラインドはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "ブラインドはまず全閉（↑）または全開（↓）に移動し、次にモジュール位置へ移動して、開き具合を尋ねます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "module": "モジュール位置",
             "direction": "方向"
@@ -513,32 +513,32 @@
         },
         "cal_measure": {
           "title": "測定",
-          "description": "シャッターはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "シャッターはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "開き具合"
           }
         },
         "cal_measure_blind": {
           "title": "測定",
-          "description": "ブラインドはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "ブラインドはモジュール位置 {position} %（{direction}）{reached}にあります。下桟の下で窓はどれだけ開いていますか（{unit}）？ 下桟がまだ窓台にある場合は 0 です。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "opening": "開き具合"
           }
         },
         "cal_lift": {
           "title": "下桟",
-          "description": "全閉からのモジュール位置 {position} %。下桟は窓台から離れましたか？\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "全閉からのモジュール位置 {position} %。下桟は窓台から離れましたか？\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "lifted": "下桟が持ち上がった"
           }
         },
         "cal_review": {
           "title": "結果",
-          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。約 2 % までならモーターは上下で同じ速さです。5 % を超えると通常は一方向の方が遅く、キャリブレーションがそれを補正します。\n\nキャリブレーションを保存しますか？\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。約 2 % までならモーターは上下で同じ速さです。5 % を超えると通常は一方向の方が遅く、キャリブレーションがそれを補正します。\n\nキャリブレーションを保存しますか？\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "schedule": {
           "title": "スケジュールの上書き",
-          "description": "ベーススケジュールに従う場合は、項目を空欄（または「継承」）にします。ベースの値は各項目の下に表示されます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "ベーススケジュールに従う場合は、項目を空欄（または「継承」）にします。ベースの値は各項目の下に表示されます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "weekday_slit": "平日のスリット",
             "weekday_open": "平日の開放",
@@ -592,7 +592,7 @@
         },
         "calibrate": {
           "title": "キャリブレーション",
-          "description": "アシスタントにシャッターを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "アシスタントにシャッターを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "アシスタント",
             "cal_table": "表を編集"
@@ -600,7 +600,7 @@
         },
         "calibrate_blind": {
           "title": "キャリブレーション",
-          "description": "アシスタントにブラインドを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "アシスタントにブラインドを動かして測定値を尋ねさせるか、測定したポイントを自分で編集します。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "menu_options": {
             "cal_assistant": "アシスタント",
             "cal_table": "表を編集"
@@ -608,21 +608,21 @@
         },
         "cal_assistant": {
           "title": "キャリブレーション",
-          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このシャッターの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このシャッターの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "window_height_cm": "窓の高さ"
           }
         },
         "cal_assistant_blind": {
           "title": "キャリブレーション",
-          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このブラインドの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "アシスタントはまず、下桟が窓台から離れるポイントを探します。全閉から小さなステップで上げ、下桟が持ち上がったかを尋ねます。次に、そのポイントより上の移動範囲に均等に配置した 4 つのポイントを全閉側と全開側から測定し、そのたびに下桟の下で窓がどれだけ開いているかを尋ねます。その間、このブラインドの自動制御は一時停止します。\n\n測定する窓の高さを cm またはインチで入力するか、空欄にして窓の % で見積もります。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "window_height_cm": "窓の高さ"
           }
         },
         "cal_table": {
           "title": "キャリブレーション表",
-          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（シャッターが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（シャッターが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "測定ポイント",
             "slit_up": "上昇時のスリット",
@@ -636,7 +636,7 @@
         },
         "cal_table_blind": {
           "title": "キャリブレーション表",
-          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（ブラインドが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "モジュール位置（モジュールが報告する位置、%）ごとに 1 行あり、下桟の下の測定された開き具合を窓の % で示します。上昇時（ブラインドが下から来た）と下降時（上から来た）です。セルは空のままでも構いません。一方向につき少なくとも 2 つのポイントが必要で、ポイントが足りない方向はもう一方を使います。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "rows": "測定ポイント",
             "slit_up": "上昇時のスリット",
@@ -650,11 +650,11 @@
         },
         "cal_table_review": {
           "title": "結果",
-          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。\n\nこのキャリブレーションを保存しますか？\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})"
+          "description": "50 % 開放時のモジュール位置: {summary}\n\n方向間の差: {difference} %。\n\nこのキャリブレーションを保存しますか？\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})"
         },
         "contacts": {
           "title": "窓とドアの接点",
-          "description": "開いているドアの前ではシャッターを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にシャッターは再びルールに従います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "開いているドアの前ではシャッターを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にシャッターは再びルールに従います。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "opened_contact": "開放接点",
             "tilted_contact": "傾斜接点",
@@ -670,7 +670,7 @@
         },
         "contacts_blind": {
           "title": "窓とドアの接点",
-          "description": "開いているドアの前ではブラインドを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にブラインドは再びルールに従います。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "開いているドアの前ではブラインドを閉じず、傾けた窓には隙間を残します。接点が閉じると、1 分後にブラインドは再びルールに従います。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "opened_contact": "開放接点",
             "tilted_contact": "傾斜接点",
@@ -686,7 +686,7 @@
         },
         "daylight": {
           "title": "照度センサー",
-          "description": "このシャッター専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "このシャッター専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "照度センサー"
           },
@@ -696,7 +696,7 @@
         },
         "daylight_blind": {
           "title": "照度センサー",
-          "description": "このブラインド専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "このブラインド専用のセンサー(例: その窓のそば)。空欄: ベースのセンサー。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "light_sensor": "照度センサー"
           },
@@ -706,7 +706,7 @@
         },
         "daylight_levels": {
           "title": "日光の上書き",
-          "description": "空欄(または「継承」)はベース設定に従います。ベースの値は各項目の下に表示されます。\n\n[ⓘ ドキュメント]({docs_site}{docs_page}#{docs_anchor})",
+          "description": "空欄(または「継承」)はベース設定に従います。ベースの値は各項目の下に表示されます。\n\n[ⓘ ドキュメント]({docs_site}ja/{docs_page}#{docs_anchor})",
           "data": {
             "light_gate": "日光を使う",
             "morning_lux": "開ける明るさ",

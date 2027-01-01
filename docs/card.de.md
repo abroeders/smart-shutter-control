@@ -1,4 +1,4 @@
-<!-- source: 41f8077f851d -->
+<!-- source: 6161fc708e6a -->
 # Lovelace-Karte {#lovelace-card}
 
 Die Integration bringt eine Karte mit und fügt sie jedem Dashboard hinzu: Es muss keine Ressource hinzugefügt werden. Wähle **Smart Shutter** in der Kartenauswahl oder füge sie in YAML hinzu.
@@ -40,6 +40,16 @@ Um die Karte in YAML zu verwenden, kopiere das *Gerät* des Rollladens aus der A
 Unter 360 px Breite wandert der Status unter die Zeichnung.
 
 ![Ziehen](images/card-drag.png) ![Schmal, auf Niederländisch](images/card-narrow.png)
+
+## Jalousien {#venetian-blinds}
+
+Eine Jalousie (experimentell) wird mit einzelnen Lamellen gezeichnet, offen oder geschlossen: aus der Lamellenposition,
+wenn die Abdeckung eine hat, sonst offen nach der kurzen Fahrt, die sie öffnet. Die Karte zeigt die Lamellen; sie bedient
+sie nicht.
+
+| Lamellen offen | Lamellen geschlossen |
+|---|---|
+| ![Offene Lamellen](images/card-blind-open.png) | ![Geschlossene Lamellen](images/card-blind-closed.png) |
 
 ## Alle Rollläden {#all-shutters}
 

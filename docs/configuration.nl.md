@@ -67,7 +67,7 @@ Het standaardschema: elk rolluik volgt dit, tenzij het een instelling overrulet 
 | Dicht niet vóór | – | de nacht begint nooit eerder dan dit tijdstip |
 | Dicht niet na | – | de nacht begint nooit later dan dit tijdstip. Wordt ook gebruikt in plaats van zonsondergang waar de zon niet ondergaat (pooldag of poolnacht); zonder deze instelling 21:00 |
 | Open-stand | 100 % | stand overdag (nooit hoger dan de maximale stand van het rolluik) |
-| Nachtstand | 0 % | stand tijdens de nachtfase; 0 = dicht. Is die boven 0 % (of de *Minimale stand*), dan sluit het rolluik eerst helemaal en gaat daarna naar die stand (zie [voorbeelden](#minimum-position)) |
+| Nachtstand | 0 % | stand tijdens de nachtfase; 0 = dicht. Is die boven 0 % (of de *Minimale stand*), dan sluit het rolluik eerst helemaal en gaat daarna naar die stand (zie [voorbeelden](#minimum-position-night-position-and-the-slit-in-the-heat)) |
 | Nacht-spleet | uit | aan: de nacht gaat naar de spleetstand in plaats van de *Nachtstand* |
 | Spleetstand (module-stand, niet gekalibreerd) | 20 % | de spleetstand voor rolluiken die niet gekalibreerd zijn; een gekalibreerd rolluik gebruikt zijn gemeten punt van loskomen (zie [Kalibreren](calibration.md#the-assistant)) |
 | Uitslapen tot | 12:00 | uitslapen eindigt uiterlijk op dit tijdstip. Uitslapen dat vandaag na dit tijdstip wordt ingeschakeld, geldt voor morgenochtend |
@@ -233,10 +233,14 @@ taal toont Engels.
 
 ### Instellingen {#settings}
 
+Een rolluik toevoegen en *Instellingen* hebben twee pagina's. De eerste vraagt welke cover het is en het **type**; de tweede
+toont de instellingen die bij dat type horen.
+
 ![A shutter's Settings](images/ha-config-shutter.png)
 
 | Instelling | Standaard | Werking |
 |---|---|---|
+| Type | Rolluik | *Rolluik* of *Jaloezie* (experimenteel, zie [Jaloezieën](#venetian-blinds)) |
 | Rolluik | verplicht | de cover-entiteit die het rolluik beweegt; deze moet een stand ondersteunen |
 | Naam | naam van de cover | de naam van het apparaat van het rolluik |
 | Raamrichting | verplicht | graden: 0 = noord, 90 = oost, 180 = zuid, 270 = west: de richting waarin het glas kijkt (zie [voorbeelden](#window-direction-tilt-and-sun-elevations)) |
@@ -247,8 +251,8 @@ taal toont Engels.
 | Motorvermogensensor | gevonden op het apparaat van de cover | geeft aan wanneer de motor draait: gebruikt bij de kalibratie en om handmatige bewegingen direct te herkennen |
 | Looptijd | – | seconden van helemaal open tot helemaal dicht; gemeten door de kalibratie wanneer er geen motorvermogensensor is |
 | Maximale stand | 100 % | de automaat opent het rolluik nooit verder; met de hand kan dit wel. Onder 100 % sluit het rolluik bij storm (zie [voorbeelden](#maximum-position)) |
-| Minimale stand | 0 % | de automaat sluit het rolluik nooit verder; met de hand kan dit wel. Hoogstens de *Maximale stand* (zie [voorbeelden](#minimum-position)) |
-| Referentierit na | 4 bewegingen | na zoveel bewegingen zonder een eindpunt te raken gaat de volgende beweging eerst naar een eindpunt, zodat de positieschatting van de module niet afdrijft; 0 = nooit (zie [Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end)) |
+| Minimale stand | 0 % | de automaat sluit het rolluik nooit verder; met de hand kan dit wel. Hoogstens de *Maximale stand* (zie [voorbeelden](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Referentierit na | 4 bewegingen | na zoveel bewegingen zonder een eindpunt te raken gaat de volgende beweging eerst naar een eindpunt, zodat de positieschatting van de module niet afdrijft; 0 = nooit (zie [Rolluiken die nooit een eindpunt halen](calibration.md#shutters-that-never-reach-an-end)) |
 | Hittewering | aan | laat het rolluik zakken wanneer de zon op het raam schijnt en het warm is |
 | Hitteweringsstand | 30 % | stand tijdens hittewering; met de drie onderstaande kamervelden de laagste stand die wordt gebruikt |
 | Hitte: dicht betekent | Dicht | *Dicht* of *Spleet*: waar *Sluiten boven* en een *Hitteweringsstand* van 0 % het rolluik naartoe sturen |
@@ -339,6 +343,9 @@ Alle velden zijn optioneel. De contacten houden het rolluik vrij van een open de
 | Buitensluitstand | 100 % | zolang geopend houdt de automatische sturing het rolluik minstens zo hoog |
 | Ventilatiestand | de spleetstand | zolang gekanteld houdt de automatische sturing het rolluik minstens zo hoog (%) |
 
+Stel bij een jaloezie de *Ventilatiestand* zelf in: leeg gebruikt die de spleetstand, en die heeft een jaloezie
+niet.
+
 Hoe de standen zich gedragen, met een tijdlijn, staat onder [Buitensluitbeveiliging en ventilatie](how-it-works.md#lockout-and-ventilation).
 
 ### Horizon {#horizon}
@@ -423,10 +430,10 @@ door een plant op de vensterbank. Dan geldt:
 | een gekanteld raamcontact met *Ventilatiestand* 90 % | 80 %: comfort blijft binnen het maximum |
 | storm | 0 %: onder 100 % sluit het rolluik bij storm, omdat er geen veilig open eindpunt is |
 
-### Minimale stand, nachtstand en spleet in de hitte {#minimum-position}
+### Minimale stand, nachtstand en spleet in de hitte {#minimum-position-night-position-and-the-slit-in-the-heat}
 
 Drie manieren om te voorkomen dat een rolluik helemaal sluit. Home Assistant toont een cover alleen bij 0 % als
-*dicht*; een rolluik met een minimum is dus nooit *dicht* (zie de [FAQ](faq.md#never-closed)).
+*dicht*; een rolluik met een minimum is dus nooit *dicht* (zie de [FAQ](faq.md#why-does-the-shutter-never-show-closed)).
 
 **Minimale stand.** `cover.bedroom` heeft een *Minimale stand* van 25 %: er blijft een kier open voor wat licht en
 voor de kat op de vensterbank.

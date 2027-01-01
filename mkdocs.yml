@@ -93,6 +93,108 @@ plugins:
             FAQ and troubleshooting: Preguntas frecuentes y solución de problemas
             Developers: Desarrolladores
             Architecture: Arquitectura
+        - locale: pt
+          name: Português
+          build: true
+          nav_translations:
+            Home: Início
+            Getting started: Primeiros passos
+            Installation: Instalação
+            Configuration: Configuração
+            Calibration: Calibração
+            Using it: Utilização
+            Entities: Entidades
+            The card: O cartão
+            How it works: Como funciona
+            Actions: Ações
+            FAQ and troubleshooting: Perguntas frequentes e resolução de problemas
+            Developers: Programadores
+            Architecture: Arquitetura
+        - locale: it
+          name: Italiano
+          build: true
+          nav_translations:
+            Home: Home
+            Getting started: Per iniziare
+            Installation: Installazione
+            Configuration: Configurazione
+            Calibration: Calibrazione
+            Using it: Utilizzo
+            Entities: Entità
+            The card: La scheda
+            How it works: Come funziona
+            Actions: Azioni
+            FAQ and troubleshooting: FAQ e risoluzione dei problemi
+            Developers: Sviluppatori
+            Architecture: Architettura
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Getting started: 入门
+            Installation: 安装
+            Configuration: 配置
+            Calibration: 校准
+            Using it: 使用
+            Entities: 实体
+            The card: 卡片
+            How it works: 工作原理
+            Actions: 动作
+            FAQ and troubleshooting: 常见问题与故障排除
+            Developers: 开发者
+            Architecture: 架构
+        - locale: ko
+          name: 한국어
+          build: true
+          nav_translations:
+            Home: 홈
+            Getting started: 시작하기
+            Installation: 설치
+            Configuration: 구성
+            Calibration: 보정
+            Using it: 사용하기
+            Entities: 엔티티
+            The card: 카드
+            How it works: 작동 방식
+            Actions: 동작
+            FAQ and troubleshooting: FAQ 및 문제 해결
+            Developers: 개발자
+            Architecture: 아키텍처
+        - locale: ja
+          name: 日本語
+          build: true
+          nav_translations:
+            Home: ホーム
+            Getting started: はじめに
+            Installation: インストール
+            Configuration: 設定
+            Calibration: キャリブレーション
+            Using it: 使い方
+            Entities: エンティティ
+            The card: カード
+            How it works: 仕組み
+            Actions: アクション
+            FAQ and troubleshooting: FAQ とトラブルシューティング
+            Developers: 開発者
+            Architecture: アーキテクチャ
+        - locale: th
+          name: ไทย
+          build: true
+          nav_translations:
+            Home: หน้าแรก
+            Getting started: เริ่มต้นใช้งาน
+            Installation: การติดตั้ง
+            Configuration: การกำหนดค่า
+            Calibration: การปรับเทียบ
+            Using it: การใช้งาน
+            Entities: เอนทิตี
+            The card: การ์ด
+            How it works: หลักการทำงาน
+            Actions: การดำเนินการ
+            FAQ and troubleshooting: คำถามที่พบบ่อยและการแก้ปัญหา
+            Developers: นักพัฒนา
+            Architecture: สถาปัตยกรรม
 
 nav:
   - Home: README.md

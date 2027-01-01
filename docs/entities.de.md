@@ -1,4 +1,4 @@
-<!-- source: 951f0b829b17 -->
+<!-- source: 6a158f7affca -->
 # Entitäten {#entities}
 
 Die Namen folgen der Einstellung *Sprache* der Integration (oder der Systemsprache von Home Assistant).
@@ -29,7 +29,7 @@ Die Namen folgen der Einstellung *Sprache* der Integration (oder der Systemsprac
 
 | Entität | Zeigt oder tut |
 |---|---|
-| Cover *Rollladen* (bei einer Jalousie: *Jalousie*) | die reale (kalibrierte) Position; Öffnen, Schließen, Stoppen und Position einstellen wirken als manuelle Aktion. *Öffnet*/*Schließt*, während er fährt. Attribute `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (die Entitäts-ID des Covers, das er bewegt) |
+| Cover *Rollladen* (bei einer Jalousie: *Jalousie*) | die reale (kalibrierte) Position; Öffnen, Schließen, Stoppen und Position einstellen wirken als manuelle Aktion. *Öffnet*/*Schließt*, während er fährt. Attribute `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (die Entitäts-ID des Covers, das er bewegt). Eine Jalousie hat die Geräteklasse *blind* und zeigt die Lamellenposition, wenn ihr Cover eine meldet |
 | Nummer *Öffnung* | die reale Öffnung in %; Einstellen fährt den Rollladen dorthin (manuell, ignoriert die maximale Position) |
 | Nummer *Maximale Position* | die automatische Steuerung öffnet den Rollladen nie weiter |
 | Nummer *Minimale Position* | die automatische Steuerung schließt den Rollladen nie weiter |
@@ -44,7 +44,7 @@ Die Namen folgen der Einstellung *Sprache* der Integration (oder der Systemsprac
 | Auswahl *Sperre* | *Keine*, *Halten*, *Öffnen erzwingen* oder *Schließen erzwingen*: zeigt die Sperre des Rollladens an und setzt eine Sperre ohne Endzeit; Attribut `until` (die Endzeit einer Sperre mit Dauer, sonst leer). Siehe [Sperren](how-it-works.md#locks) und die [Aktion](actions.md) |
 | Taste *Automatische Steuerung fortsetzen* | beendet eine manuelle Pause sowie eine Sperre und fährt den Rollladen auf die Wunschposition |
 | Taste *Sonne hat das Fenster verlassen* | erfasst den aktuellen Sonnenstand beim Verlassen des Fensters als Punkt seines [Horizonts](how-it-works.md#sun-on-the-window) |
-| Sensor *Grund* | warum der Rollladen dort steht, wo er steht: Leerlauf, Automatische Steuerung aus, Automatische Steuerung pausiert (alle Rollläden), Manuell, Kalibrierung läuft, Sonne, Zeitplan, Ausschlafen, Sturm, Frost, Hitzegrenze, Kältegrenze, Winter, Blendung, Gesperrt, Aussperrschutz, Lüftung. Attribute `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (eine Referenzfahrt läuft), `language`, `decision` (was jede Regel besagte, siehe [Funktionsweise](how-it-works.md#rules-and-priorities)) |
+| Sensor *Grund* | warum der Rollladen dort steht, wo er steht: Leerlauf, Automatische Steuerung aus, Automatische Steuerung pausiert (alle Rollläden), Manuell, Kalibrierung läuft, Sonne, Zeitplan, Ausschlafen, Sturm, Frost, Hitzegrenze, Kältegrenze, Winter, Blendung, Gesperrt, Aussperrschutz, Lüftung. Attribute `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (eine Referenzfahrt läuft), `slat_step` (Jalousie: `pending`, `done` oder `none`), `language`, `decision` (was jede Regel besagte, siehe [Funktionsweise](how-it-works.md#rules-and-priorities)) |
 | Sensor *Nächste Aktion* | Zeitpunkt des nächsten Phasenwechsels; Attribute `phase`, `position`, `following` (die beiden danach), `overrides`, und mit einem Lichtsensor `light_gate` (`off`, `waiting`, `passed`, `fallback`), `light_level` und `light_released` (die [Helligkeitsgrenze](configuration.md#daylight-gate)) |
 | Sensor *Phase* | Nacht, Spalt, Tag oder Dämmerung |
 | Sensor *Zustand* | Geschlossen, Spalt (Spalte offen, Endleiste auf der Fensterbank), Teilweise offen, Offen; Attribute `opening`, `module_position` |

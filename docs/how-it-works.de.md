@@ -431,7 +431,15 @@ dazwischen (halb geöffnete Lamellen bieten Angriffsfläche für den Wind):
 Eine manuelle Fahrt auf eine Zwischenposition wird innerhalb weniger Sekunden wieder auf ein Ende zurückgesetzt; das Ziehen auf der Karte
 rastet direkt an einem Ende ein.
 
-### Längere Ruhe im Dunkeln {#calm-in-the-dark}
+Eine Jalousie ignoriert *Sturmposition* und die maximale Position: Bei Sturm fährt sie immer ganz hoch.
+
+| Situation | Rollladen | Jalousie |
+|---|---|---|
+| Sturm, *Nächstes Ende*, Maximum 100 % | nächstes Ende | 100 % |
+| Sturm, Maximum 80 % | 0 % | 100 % |
+| Sturm, *Ganz geschlossen* | 0 % | 100 % |
+
+### Längere Ruhe im Dunkeln {#longer-calm-in-the-dark}
 
 Ein Rollladen oder eine Jalousie, die nachts wieder herunterfährt, ist laut. Deshalb kann die Freigabe strenger
 sein, solange die Sonne unter dem Horizont steht. Die Grenzen für das Dunkle lösen nie einen Sturm aus, sie
@@ -458,8 +466,6 @@ mit einer kurzen Fahrt nach oben. Sturm, Frost, eine Sperre, die Fensterkontakte
 keinen Lamellenschritt aus. Nach einer kurzen Fahrt steht die Jalousie einige Prozent höher als ihr Ziel; die
 Steuerung merkt sich das und fährt sie nicht erneut nach unten, was die Lamellen schließen würde. Meldungen
 während dieser Fahrt gelten nicht als manuelle Bedienung; eine Fahrt nach unten während des Schritts schon.
-
-Eine Jalousie ignoriert *Sturmposition* und die maximale Position: Bei Sturm fährt sie immer ganz hoch.
 
 ## Frost {#frost}
 

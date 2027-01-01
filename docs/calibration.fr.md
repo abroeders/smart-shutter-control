@@ -1,4 +1,4 @@
-<!-- source: 7494155d7d7f -->
+<!-- source: 45b718bea4ad -->
 # Étalonnage {#calibration}
 
 ## Pourquoi {#why}
@@ -21,6 +21,9 @@ Après l'étalonnage, l'entité cover et la carte de l'intégration indiquent la
 ![Menu Étalonner avec Assistant et Modifier le tableau](images/ha-cal-menu.png)
 
 ## L'assistant {#the-assistant}
+
+Pour un [store vénitien](configuration.md#venetian-blinds), l'assistant saute l'étape 3 : il n'y a ni point de décollage
+ni fente, et le tableau n'a pas de champs de fente.
 
 *Reconfigurer → Étalonner → Assistant* au niveau du volet roulant. Munissez-vous d'un mètre ruban. La commande automatique de ce volet roulant est mise en pause pendant l'exécution de l'assistant. Il ne fonctionne pas en cas de tempête.
 
@@ -76,6 +79,29 @@ Les valeurs sont vérifiées lors de la validation (*Valider*) :
 | l'ouverture diminue | dans un sens, l'ouverture ne peut pas diminuer lorsque la position du module augmente |
 
 Au moins deux points dans un sens sont nécessaires ; un sens qui en compte moins utilise l'autre. Dans un même sens, l'ouverture ne peut pas diminuer lorsque la position du module augmente. Après *Valider*, vous voyez le résultat (la position du module pour 50 % et l'ajustement par sens) ; un nouveau clic sur *Valider* l'enregistre.
+
+## Volets roulants qui n'atteignent jamais une extrémité {#shutters-that-never-reach-an-end}
+
+Le module ne corrige son estimation de position qu'à une fin de course, et l'étalonnage associe des positions réelles
+à des positions du module : une erreur d'estimation déplace le volet roulant du même écart. Un volet roulant qui
+visite chaque jour une extrémité (fermé la nuit, ouvert le jour) reste précis. Une *Position minimale* et une
+*Position maximale* ensemble peuvent supprimer les deux visites, par exemple 25 % et 80 %. La vitesse de dérive
+dépend du module ; elle n'est pas mesurée ici.
+
+L'intégration compte donc par volet roulant les mouvements sans extrémité (`moves_since_end` dans les attributs du
+capteur *Raison*). Après *Course de référence après* mouvements (4 par défaut, 0 = jamais), le mouvement suivant va
+d'abord à une extrémité, puis à sa position :
+
+| Réglages | Ce qui se passe |
+|---|---|
+| minimum 0 %, maximum 100 % | rien : la nuit ferme complètement chaque jour, le compteur repart chaque jour |
+| minimum 25 %, maximum 100 % | nuit : fermé d'abord, matin : complètement ouvert ; les deux extrémités chaque jour. Un jour avec beaucoup de mouvements de protection contre la chaleur, le cinquième mouvement passe d'abord par l'extrémité la plus proche |
+| minimum 25 %, maximum 80 % | chaque nuit 80 → 0 → 25 % (fermé d'abord), donc le compteur repart chaque jour ; l'extrémité ouverte n'est jamais utilisée |
+| minimum 25 %, maximum 80 %, contact de porte ouvert | l'extrémité fermée n'est pas autorisée et l'extrémité ouverte est exclue : pas de détour tant que la porte n'est pas fermée |
+
+Un cover sans prise en charge d'ouverture et de fermeture fait le même détour avec `set_cover_position` 0 ou 100 ; cela
+ne peut pas prouver que la fin de course a été atteinte. Un cover qui indique déjà l'extrémité à visiter n'y est pas
+renvoyé.
 
 ## Le modèle {#the-model}
 

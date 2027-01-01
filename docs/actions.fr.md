@@ -1,4 +1,4 @@
-<!-- source: cd4496938a6e -->
+<!-- source: d6cc6f77f60b -->
 # Actions {#actions}
 
 ## `smart_shutter_control.set_lock` {#smart_shutter_controlset_lock}
@@ -15,7 +15,7 @@ sans durée.
 | Champ | Requis | Signification |
 |---|---|---|
 | target | oui | un ou plusieurs appareils de volet roulant de l'intégration (les appareils des volets roulants, pas le contrôleur de base) |
-| `mode` | oui | `none` met fin au verrouillage ; `hold` : le contrôleur ne déplace pas le volet roulant ; `force_open` : complètement ouvert (100 %, y compris au-dessus de la *Position maximale*) ; `force_closed` : complètement fermé (0 %) |
+| `mode` | oui | `none` met fin au verrouillage ; `hold` : le contrôleur ne déplace pas le volet roulant ; `force_open` : complètement ouvert (100 %, y compris au-dessus de la *Position maximale*) ; `force_closed` : complètement fermé (0 %, y compris en dessous de la *Position minimale*) |
 | `duration` | non | durée du verrouillage. Sans elle, le verrouillage dure jusqu'à ce qu'on y mette fin |
 
 Un nouveau verrouillage sur un volet roulant déjà verrouillé remplace le précédent. Un appareil qui n'est pas un volet roulant de l'intégration renvoie
