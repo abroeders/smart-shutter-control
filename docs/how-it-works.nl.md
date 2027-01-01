@@ -117,7 +117,7 @@ stateDiagram-v2
 Eenmaal vrijgegeven blijft een wijziging voor die dag vrijgegeven: er wordt niet meer naar het lichtniveau gekeken. Zonder lichtsensor,
 bij een onleesbare sensor op het uiterste tijdstip of met de daglichtgrens uit loopt het schema zoals altijd.
 
-### Nachtstand en referentierit {#reference-run}
+### Nachtstand en referentierit {#night-position-and-reference-run}
 
 De nachtfase gaat naar de *Nachtstand* (0 % = dicht), naar de spleet met *Nacht-spleet*, of naar de *Minimale stand* als
 die hoger is. Boven 0 % sluit het rolluik eerst helemaal (*eerst dicht*), zodat de module elke nacht haar
@@ -130,7 +130,7 @@ naar een eindpunt en dan naar de stand. Het eindpunt met de kortste route wordt 
 onder een *Maximale stand* van 100 % (er kan iets het rolluik blokkeren), het dichte eindpunt zolang een deur- of
 kantelraamcontact het omhoog houdt. Niet bij vorst, een handmatige pauze, een vergrendeling `hold` of de kalibratie;
 een storm gaat sowieso naar een eindpunt. De sensor *Reden* toont `reference_run` zolang er een loopt. Zie
-[Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end).
+[Rolluiken die nooit een eindpunt halen](calibration.md#shutters-that-never-reach-an-end).
 
 ## Zon op het raam {#sun-on-the-window}
 
@@ -431,7 +431,15 @@ ertussenin (halfopen lamellen vangen wind):
 Een handmatige beweging naar een tussenstand wordt binnen enkele seconden teruggestuurd naar een uiteinde; slepen op de kaart
 springt direct naar een uiteinde.
 
-### Langer rust in het donker {#calm-in-the-dark}
+Een jaloezie negeert *Stand bij storm* en de maximale stand: bij storm gaat ze altijd helemaal omhoog.
+
+| Situatie | Rolluik | Jaloezie |
+|---|---|---|
+| storm, *Dichtstbijzijnde eind*, maximum 100 % | dichtstbijzijnd eind | 100 % |
+| storm, maximum 80 % | 0 % | 100 % |
+| storm, *Helemaal dicht* | 0 % | 100 % |
+
+### Langer rust in het donker {#longer-calm-in-the-dark}
 
 Een rolluik of jaloezie die 's nachts weer zakt maakt lawaai, daarom kan de vrijgave strenger zijn zolang de zon
 onder de horizon staat. De grenzen voor het donker starten nooit een storm, ze houden alleen een lopende storm
@@ -457,8 +465,6 @@ sturing die in: met de kantelstand of met een korte beweging omhoog. Storm, vors
 een handmatige pauze geven geen lamellenstap. Na een korte beweging staat de jaloezie een paar procent hoger dan
 het doel; de sturing onthoudt dat en stuurt haar niet opnieuw omlaag, want dat zou de lamellen sluiten.
 Meldingen tijdens die beweging gelden niet als handbediening; een beweging omlaag tijdens de stap wel.
-
-Een jaloezie negeert *Stand bij storm* en de maximale stand: bij storm gaat ze altijd helemaal omhoog.
 
 ## Vorst {#frost}
 

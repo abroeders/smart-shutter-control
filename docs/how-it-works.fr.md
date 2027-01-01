@@ -67,6 +67,8 @@ a une *Position maximale* de 100 %, une *Position de protection contre la chaleu
 | Jour, pas de soleil, 15 °C, grasse matinée active | grasse matinée 0 % | 0 % jusqu'à l'heure de fin de grasse matinée | grasse matinée |
 | Jour, plafond chaleur 30 %, *Position maximale* 80 % | plafond chaleur 30 % ; le maximum ne limite que vers le haut | 30 % | protection contre la chaleur |
 | Le jour demande 100 %, *Position maximale* 80 % | programme 100 % | 80 % | programme |
+| Nuit, *Position minimale* 25 % | programme 0 % | 25 %, après fermeture complète d'abord | programme |
+| *Fermer au-dessus de* atteint, *Chaleur : fermé signifie* = *Fente* | limite de température (définitif), fente | la fente | limite de chaleur |
 | Porte ouverte, *Position anti-enfermement* 100 %, plafond chaleur 30 % | plancher après les règles | 100 % | protection anti-enfermement |
 | Fenêtre basculée, *Position d'aération* 50 %, plafond chaleur 30 % | le plancher après les règles relève de 30 → 50 | 50 % | aération |
 
@@ -76,7 +78,7 @@ ne bouge. Un plafond ne fait que baisser : un volet roulant déjà à 20 % n'est
 ```mermaid
 flowchart LR
   I["entrées : heure, soleil, PV ou lux, températures, vent"] --> R["règles par priorité"]
-  R --> L["position maximale"]
+  R --> L["position minimale et maximale"]
   L --> C["étalonnage : réelle → position du module"]
   C --> M["cover.set_cover_position, uniquement lorsque la consigne change ;<br/>pleine ouverture/fermeture par cover.open_cover / close_cover"]
 ```
@@ -114,6 +116,21 @@ stateDiagram-v2
 
 Une fois déclenché, un changement reste validé pour cette journée : le niveau de lumière n'est plus pris en compte. Sans capteur de lumière,
 en cas de capteur illisible à l'heure limite, ou lorsque le seuil est désactivé, le programme se déroule comme d'habitude.
+
+### Position de nuit et course de référence {#night-position-and-reference-run}
+
+La phase de nuit va à la *Position de nuit* (0 % = fermé), à la fente avec *Fente de nuit*, ou à la *Position minimale* quand
+celle-ci est plus haute. Au-dessus de 0 %, le volet roulant se ferme d'abord complètement (*d'abord fermé*), de sorte que le module corrige son estimation de
+position chaque nuit.
+
+Un module exécute les positions intermédiaires avec sa propre estimation du temps de course et ne la corrige qu'à une extrémité.
+L'intégration compte les commandes de position depuis que le volet roulant a atteint une extrémité pour la dernière fois (y compris à la main, ou par les
+boutons du module). Après *Course de référence après* mouvements (4 par défaut), le mouvement automatique suivant va d'abord à
+une extrémité puis à sa position. L'extrémité est celle du trajet le plus court ; l'extrémité ouverte est écartée sous une
+*Position maximale* de 100 % (quelque chose peut bloquer le volet roulant), l'extrémité fermée tant qu'un contact de porte ou de fenêtre basculée
+le maintient en haut. Pas pendant le gel, une pause manuelle, un verrouillage `hold` ou l'étalonnage ; une tempête va de toute façon à une
+extrémité. Le capteur *Motif* de la carte affiche `reference_run` tant qu'une course est en cours. Voir
+[Volets roulants qui n'atteignent jamais une extrémité](calibration.md#shutters-that-never-reach-an-end).
 
 ## Soleil sur la fenêtre {#sun-on-the-window}
 
@@ -413,12 +430,20 @@ intermédiaire (les lames entrouvertes prennent le vent) :
 Un déplacement manuel vers une position intermédiaire est ramené à une extrémité en quelques secondes ; glisser sur la carte s'aimante
 sur une extrémité.
 
-### Calme plus long dans l'obscurité {#calm-in-the-dark}
+Un store vénitien ignore *Position de tempête* et la position maximale : il remonte toujours complètement.
+
+| Situation | Volet roulant | Store vénitien |
+|---|---|---|
+| tempête, *Extrémité la plus proche*, maximum 100 % | extrémité la plus proche | 100 % |
+| tempête, maximum 80 % | 0 % | 100 % |
+| tempête, *Complètement fermé* | 0 % | 100 % |
+
+### Calme plus long dans l'obscurité {#longer-calm-in-the-dark}
 
 Un volet ou un store qui redescend la nuit est bruyant : la levée de la tempête peut donc être plus stricte tant
 que le soleil est sous l'horizon. Les seuils d'obscurité ne déclenchent jamais une tempête, ils maintiennent
-seulement une tempête en cours. Exemple avec un seuil de vent de 22 km/h, une fin après 10 min, 70 min dans
-l'obscurité et un calme sous 14 km/h :
+seulement une tempête en cours. Exemple avec *Tempête : vitesse du vent à partir de* 22 km/h, *La tempête prend fin après* 10 min,
+*Dans l'obscurité : la tempête se termine après* 70 min et *Dans l'obscurité : calme sous (vent)* 14 km/h :
 
 | Heure | Vent | Résultat |
 |---|---|---|
@@ -429,6 +454,16 @@ l'obscurité et un calme sous 14 km/h :
 
 De jour, ces mêmes 18 km/h ne retardent rien : la tempête se termine 10 minutes après la dernière valeur de
 22 km/h ou plus. L'attribut `until` du capteur de tempête indique la fin prévue.
+
+## Stores vénitiens : les lamelles {#venetian-blinds-the-slats}
+
+(Expérimental.) Chaque situation a sa propre ouverture des lamelles : après la protection solaire, un matin sombre (le seuil
+de lumière du jour attend), la journée, le crépuscule et la nuit (voir [Stores vénitiens](configuration.md#venetian-blinds)). Une fois
+que le store est là où il doit être et que la situation demande une ouverture différente de celle des lamelles, la commande
+la règle : avec la position d'inclinaison ou avec une brève montée. Une tempête, le gel, un verrouillage, les contacts de fenêtre et une
+pause manuelle ne donnent aucun pas de lamelles. Après une brève montée, le store se trouve quelques pour cent plus haut que sa cible ; la
+commande s'en souvient et ne le renvoie pas vers le bas, ce qui fermerait les lamelles. Les signalements pendant le mouvement
+ne sont pas pris pour une commande manuelle ; un mouvement vers le bas pendant le pas, si.
 
 ## Gel {#frost}
 

@@ -78,6 +78,8 @@ El horario base: cada persiana lo sigue a menos que sustituya un ajuste (consult
 | Cerrar no antes de | – | la noche nunca empieza antes de esta hora |
 | Cerrar no después de | – | la noche nunca empieza después de esta hora. También se usa en lugar del atardecer donde el sol no se pone (día o noche polar); sin ello, 21:00 |
 | Posición abierta | 100 % | posición durante el día (nunca por encima de la posición máxima de la persiana) |
+| Posición nocturna | 0 % | posición durante la fase de noche; 0 = cerrada. Si es superior a 0 % (o lo es la *Posición mínima*), la persiana primero se cierra por completo y luego va a esa posición (consulta [ejemplos](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Rendija nocturna | desactivado | activado: la noche va a la rendija en lugar de a la *Posición nocturna* |
 | Rendija (posición del módulo, sin calibrar) | 20 % | la rendija para persianas que no están calibradas; una persiana calibrada usa su punto de despegue medido (consulta [Calibración](calibration.md#the-assistant)) |
 | Dormir hasta tarde hasta | 12:00 | dormir hasta tarde termina como muy tarde a esta hora. Si se activa hoy después de esta hora, se aplica a mañana por la mañana |
 | Tras una acción manual | pausa hasta la siguiente fase | *pausa hasta la siguiente fase*, *pausa durante un tiempo* o *ignorar* (consulta [control manual](how-it-works.md#manual-operation)) |
@@ -242,10 +244,14 @@ idioma muestra inglés.
 
 ### Ajustes {#settings}
 
+Añadir una persiana y *Ajustes* tienen dos páginas. La primera pregunta qué cover es y su **tipo**; la segunda
+muestra los ajustes que corresponden a ese tipo.
+
 ![A shutter's Settings](images/ha-config-shutter.png)
 
 | Ajuste | Por defecto | Efecto |
 |---|---|---|
+| Tipo | Persiana enrollable | *Persiana enrollable* o *Persiana veneciana* (experimental, consulta [Persianas venecianas](#venetian-blinds)) |
 | Persiana | obligatorio | la entidad cover que mueve la persiana; debe admitir una posición |
 | Nombre | el nombre de la persiana | el nombre del dispositivo de la persiana |
 | Orientación de la ventana | obligatorio | grados: 0 = norte, 90 = este, 180 = sur, 270 = oeste: la dirección hacia la que mira el cristal (consulta los [ejemplos](#window-direction-tilt-and-sun-elevations)) |
@@ -256,8 +262,11 @@ idioma muestra inglés.
 | Sensor de potencia del motor | encontrado en el dispositivo de la persiana | indica cuándo funciona el motor: se usa en la calibración y para reconocer movimientos manuales de inmediato |
 | Tiempo de recorrido | – | segundos de totalmente abierta a totalmente cerrada; medido por la calibración cuando no hay sensor de potencia del motor |
 | Posición máxima | 100 % | el control automático nunca abre más la persiana; de forma manual sí se puede. Por debajo del 100 % la persiana se cierra en una tormenta (consulta los [ejemplos](#maximum-position)) |
+| Posición mínima | 0 % | el control automático nunca cierra más la persiana; de forma manual sí se puede. Como mucho la *Posición máxima* (consulta los [ejemplos](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Recorrido de referencia tras | 4 movimientos | tras tantos movimientos sin llegar a un extremo, el siguiente movimiento va primero a un extremo, para que la estimación de posición del módulo no se desvíe; 0 = nunca (consulta [Persianas que nunca llegan a un extremo](calibration.md#shutters-that-never-reach-an-end)) |
 | Protección contra el calor | activado | baja la persiana cuando el sol incide en la ventana y hace calor |
 | Posición de protección contra el calor | 30 % | posición durante la protección contra el calor; con los tres campos de habitación siguientes es la más baja que se usa |
+| Calor: cerrado significa | Cerrada | *Cerrada* o *Rendija*: adónde envían la persiana *Cerrar por encima de* y una *Posición de protección contra el calor* de 0 % |
 | Parte inferior de la ventana sobre el suelo | – | cm (pulgadas con el sistema tradicional de EE. UU.); con *Altura de la ventana* y *Sol dentro de la habitación*: la [posición de protección contra el calor sigue al sol](how-it-works.md#heat-protection) |
 | Altura de la ventana | la de la calibración | cm (pulgadas con el sistema tradicional de EE. UU.); la altura del cristal |
 | Sol dentro de la habitación | – | m (pies con el sistema tradicional de EE. UU.); distancia máxima que el sol directo puede penetrar en el suelo |
@@ -269,10 +278,11 @@ idioma muestra inglés.
 | Deslumbramiento desde | 70 % | factor solar a partir del cual el sol se considera brillante |
 | Sensor de luz de fachada | – | solo con la fuente de sol *Sensores de luz*: un sensor de luz en esta ventana que decide para esta persiana si hay sol |
 
-El formulario rechaza una persiana que no se pueda ajustar a una posición, una persiana que ya tenga un controlador de persiana y
-una *Elevación mínima del sol* que no esté por debajo de la *Elevación máxima del sol*.
+El formulario rechaza una persiana que no se pueda ajustar a una posición, una persiana que ya tenga un controlador de persiana,
+una *Elevación mínima del sol* que no esté por debajo de la *Elevación máxima del sol* y una *Posición mínima* por encima de la
+*Posición máxima*.
 
-**Ajustes que también son entidades.** *Posición máxima*, *Protección contra el calor*, *Posición de
+**Ajustes que también son entidades.** *Posición máxima*, *Posición mínima*, *Protección contra el calor*, *Posición de
 protección contra el calor*, *Protección antideslumbramiento*, *Posición antideslumbramiento* y *Deslumbramiento desde* también son entidades de la persiana
 (consulta [Entidades](entities.md#each-shutter)). El valor en *Ajustes* es el valor inicial de la entidad. Una vez que modificas
 la entidad (en un panel de control, una automatización), se conserva el valor de la entidad y el formulario ya no lo modifica: cámbialo
@@ -280,24 +290,53 @@ a través de la entidad a partir de ese momento.
 
 ### Persianas venecianas {#venetian-blinds}
 
-**Experimental.** La compatibilidad con venecianas es nueva y apenas se ha probado. Se irá ampliando; los
+**Experimental.** La compatibilidad con persianas venecianas es nueva y se ha probado en pocas. Se irá integrando más; los
 [comentarios](https://github.com/abroeders/smart-shutter-control/issues) son bienvenidos.
 
-Elija por dispositivo el **tipo** (*Persiana enrollable* o *Persiana veneciana*) en la primera página; la segunda sigue el tipo.
-
-![Persianas venecianas](images/ha-config-blind.png)
+![La segunda página de una persiana veneciana](images/ha-config-blind.png)
 
 | Ajuste | Por defecto | Efecto |
 |---|---|---|
-| Lamas tras la protección solar | activado | abrir las lamas tras la protección contra el calor o el deslumbramiento |
-| Control de las lamas | según la persiana | *Posición de inclinación* o *Subida corta* (requiere abrir y parar) |
-| Apertura de las lamas | 50 % | con *Posición de inclinación*: la posición con las lamas abiertas |
-| Duración de la subida | 2,5 s | con *Subida corta*: cuánto sube, 1–10 s |
+| Lamas | activado | abrir las lamas según lo ajustado para cada situación |
+| Control de las lamas | lo que puede hacer el cover | *Posición de inclinación* (el cover ajusta él mismo sus lamas; el valor por defecto cuando puede) o *Subida corta* (requiere abrir y parar) |
+| Apertura tras la protección solar | 50 % | con *Posición de inclinación*: tras la protección contra el calor o el deslumbramiento y *Cerrar por encima de* |
+| Duración de la subida tras la protección solar | 2,5 s | con *Subida corta*: lo mismo, como el tiempo que sube la persiana, 1–10 s |
 
-*Ejemplo:* la persiana baja al 30 % por el sol, sube 2,5 s y queda en un 33 % con las lamas abiertas. No cuenta
-como uso manual y no se vuelve a bajar. Con temporal una veneciana siempre sube del todo; la rendija, el
-significado de «cerrado» con calor y la posición de temporal no se aplican. La tarjeta dibuja las lamas
-abiertas o cerradas.
+Una veneciana no tiene *Calor: cerrado significa*, rendija ni *Posición de tormenta*: en una tormenta siempre sube del todo.
+
+Con *Lamas* activado, otra página pregunta la apertura en las demás situaciones, en % de posición de inclinación o en segundos
+(0–10) de la subida corta, según lo elegido en *Control de las lamas*. 0 significa cerradas: sin paso de lamas.
+
+![La página con las aperturas de las lamas](images/ha-config-blind-slats.png)
+
+| Ajuste | Por defecto | Cuándo |
+|---|---|---|
+| Mañana oscura | 0 | desde la hora de la mañana hasta que la [luz del día](#daylight-gate) alcanza *Abrir desde* (o la hora de apertura más tardía) |
+| Abierto | 0 | durante el día |
+| Crepúsculo | 0 | durante la fase de crepúsculo |
+| Noche | 0 | por la noche, el cierre nocturno en invierno y *Cerrar por debajo de* |
+
+*Mañana oscura* necesita la luz del día y un sensor de luz; sin ellos no hace nada. El control manual, un
+bloqueo, una tormenta, la helada y los contactos de ventana nunca dan un paso de lamas.
+
+*Ejemplo con una subida corta:* posición de protección contra el calor 30 %, *Duración de la subida tras la protección solar* 2,5 s. El sol
+incide en la ventana: la persiana baja al 30 %, sube durante 2,5 s y se detiene, en torno al 33 %. Las lamas están
+abiertas. Esto no cuenta como control manual, y la persiana no se vuelve a enviar al 30 %. Si las lamas no se abren
+lo suficiente, alarga el tiempo; si la persiana sube demasiado, acórtalo.
+
+*Ejemplo de una mañana oscura:* hora de la mañana 07:00, *Abrir desde* 400 lx, *Mañana oscura* 1,5 s. A las 07:00
+sigue oscuro: la persiana se queda abajo y sube durante 1,5 s, así que las lamas quedan un poco abiertas. A las 07:45 se
+alcanza el nivel y la persiana sube como de costumbre.
+
+Con una subida corta:
+
+- después de que la persiana haya subido, el propio movimiento ha abierto las lamas: no sigue ningún paso;
+- cuando una situación quiere una apertura **mayor** en la misma posición, la persiana sube la diferencia;
+- cuando quiere una **menor**, se vuelve a enviar la posición, lo que cierra las lamas, y después
+  sigue el paso.
+
+Los valores por defecto son un punto de partida: pruébalos en tu persiana. Una calibración mide todo el recorrido
+(no hay punto de despegue ni rendija que encontrar).
 
 ### Contactos de ventana y puerta {#window-and-door-contacts}
 
@@ -311,6 +350,9 @@ Todos los campos son opcionales. Los contactos evitan que la persiana se cierre 
 | Contacto de oscilante | – | sensor binario; activo significa que la ventana está oscilante |
 | Posición antiencierro | 100 % | mientras está abierta, el control automático mantiene la persiana al menos a esta altura |
 | Posición de ventilación | la rendija | mientras está oscilante, el control automático mantiene la persiana al menos a esta altura (%) |
+
+Para una persiana veneciana, ajusta tú mismo la *Posición de ventilación*: si se deja vacía usa la posición de rendija, que una veneciana
+no tiene.
 
 El comportamiento de los niveles, junto con una línea temporal, se explica en [Protección antiencierro y ventilación](how-it-works.md#lockout-and-ventilation).
 
@@ -395,6 +437,52 @@ por una planta en el alféizar. Entonces:
 | un contacto de puerta abierta con *Posición antiencierro* 100 % | 100 %: la seguridad es lo primero |
 | un contacto de ventana oscilante con *Posición de ventilación* 90 % | 80 %: el confort se mantiene dentro del máximo |
 | tormenta | 0 %: por debajo del 100 % la persiana se cierra en una tormenta, porque no hay un tope abierto seguro |
+
+### Posición mínima, posición nocturna y rendija con calor {#minimum-position-night-position-and-the-slit-in-the-heat}
+
+Tres formas de evitar que una persiana se cierre por completo. Home Assistant muestra un cover como *cerrado* solo al 0 %,
+así que una persiana con mínimo nunca está *cerrada* (consulta las [preguntas frecuentes](faq.md#why-does-the-shutter-never-show-closed)).
+
+**Posición mínima.** `cover.bedroom` tiene una *Posición mínima* del 25 %: queda un hueco abierto para algo de luz y
+para el gato en el alféizar.
+
+| Qué pide una posición | Resultado |
+|---|---|
+| el horario, noche (0 %) | 25 % |
+| se alcanza *Cerrar por encima de*, o protección contra el calor con 0 % | 25 % |
+| la rendija de la mañana | 25 %: el mínimo es el hueco real, en lugar de la rendija del módulo |
+| protección contra el calor, *Posición de protección contra el calor* 30 % | 30 %: el mínimo solo limita hacia abajo |
+| un contacto de puerta con *Posición antiencierro* 100 % | 100 %: la seguridad va primero |
+| arrastras la tarjeta o pulsas cerrar en el cover | 0 %: a mano puede ir más lejos |
+| la acción `set_lock` con `force_closed` | 0 %: una orden explícita |
+| tormenta | 0 % o 100 %: en una tormenta solo los extremos son seguros, el mínimo no se aplica |
+| helada | no se mueve |
+
+Con una *Posición máxima* del 20 % y una *Posición mínima* del 25 %, gana el máximo (20 %). El formulario rechaza
+esa combinación; bajar el máximo por debajo del mínimo a través de su entidad se acepta y da el mismo resultado.
+
+**Posición nocturna.** El horario va por la noche a una posición en lugar de cerrar: *Posición nocturna* 25 % (o
+*Rendija nocturna* activada, que va a la rendija; el porcentaje se ignora entonces). La protección contra el calor
+durante el día aún puede cerrar la persiana por completo. El modo invierno (*cerrada todo el día*) y *Cerrar por debajo de*
+siguen cerrando. Con una *Posición mínima*, la noche va a la más alta de las dos.
+
+| Ajustes | Noche | Protección contra el calor de día |
+|---|---|---|
+| por defecto | cerrada | según lo ajustado |
+| *Posición nocturna* 25 % | primero cerrada, luego 25 % | según lo ajustado, puede cerrar por completo |
+| *Rendija nocturna* activada | primero cerrada, luego la rendija | según lo ajustado |
+| *Posición mínima* 25 % | primero cerrada, luego 25 % | tampoco por debajo de 25 % |
+
+*Primero cerrada:* cuando la fase de noche lleva una persiana a una posición superior al 0 %, primero la cierra por
+completo, espera a que el cover haya llegado y después va a su posición. Así el módulo corrige su estimación de posición en el extremo
+cerrado cada noche, por lo que la posición nocturna no puede hacer que la calibración se desvíe. Solo añade la distancia
+desde la posición hasta el extremo y de vuelta. La persiana va directamente a su posición cuando un contacto de puerta o ventana
+la mantiene arriba (antiencierro, ventilación), cuando ya está allí, y durante la helada, una pausa manual o un bloqueo.
+
+**Rendija con calor.** *Calor: cerrado significa* = *Rendija* envía *Cerrar por encima de* y una *Posición de protección contra el calor* de
+0 % a la rendija (el listón inferior sobre el alféizar, las lamas separadas) en lugar de totalmente cerrada. Una *Posición de protección contra el calor* superior a 0 %,
+el límite de frío, el modo invierno, la noche y la protección antideslumbramiento no cambian. Con una *Posición mínima* superior a
+0, la rendija pasa a ser el mínimo.
 
 ### Profundidad de sombreado y geometría de la habitación {#shading-depth-and-room-geometry}
 

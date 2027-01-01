@@ -45,7 +45,7 @@ De schakelaar *Uitslapen* houdt het rolluik dicht in de komende spleet- en dagfa
 **Waarom opent het rolluik niet helemaal?**
 Controleer de *Maximale stand* en de *Open-stand* van het schema. De automaat gaat nooit boven de maximale stand; met de hand kan dat wel.
 
-**Waarom toont het rolluik nooit *dicht*?** {#never-closed}
+**Waarom toont het rolluik nooit *dicht*?** {#why-does-the-shutter-never-show-closed}
 Met een *Minimale stand* (of een *Nachtstand* boven 0 %, of *Nacht-spleet*) stopt het rolluik voor 0 %, en Home
 Assistant toont een cover alleen bij 0 % als *dicht*. Een automatisering die op *dicht* wacht, gaat nooit af; gebruik
 de stand, bijvoorbeeld *huidige stand is hoogstens 25*.
@@ -54,7 +54,7 @@ de stand, bijvoorbeeld *huidige stand is hoogstens 25*.
 Dat is *eerst dicht*: als de nachtfase een rolluik naar een stand boven 0 % stuurt, sluit het eerst helemaal zodat de
 module haar positieschatting corrigeert, en gaat dan naar de stand. Na *Referentierit na* bewegingen zonder eindpunt
 gebeurt hetzelfde bij elke beweging. Zet *Referentierit na* op 0 om het tellen uit te zetten (de nacht blijft eerst
-sluiten). Zie [Rolluiken die nooit een eindpunt halen](calibration.md#never-reach-an-end).
+sluiten). Zie [Rolluiken die nooit een eindpunt halen](calibration.md#shutters-that-never-reach-an-end).
 
 **Mijn rolluiken gingen op een grijze ochtend omlaag voor verblinding. Waarom?**
 In de eerste weken heeft de integratie het pv-vermogen bij heldere hemel nog niet voor elke stand van de zon geleerd (attribuut `learned_days` van de zonfactor ligt onder `learned_days_needed`) en gebruikt hij een globale curve op basis van het piekvermogen pv. Stel *Helling panelen* en *Richting panelen* van je panelen in (configureer de basiscontroller opnieuw) zodat die curve klopt; in het begin voorkomt een weerentiteit die bewolking meldt ook dat zon als fel wordt gezien. Heb je geen weerentiteit, voeg er dan een toe of verhoog *Verblinding vanaf* voor de eerste weken.
@@ -89,19 +89,19 @@ Met de [daglichtgrens](configuration.md#daylight-gate) aan wacht een verandering
 **Kan ik de daglichtgrens gebruiken zonder lichtsensor?**
 Nee. De daglichtpagina's bieden hun instellingen alleen aan met een lichtsensor, hetzij die van de basiscontroller of een van het rolluik. Zonder lichtsensor werkt het schema op basis van de klok en de zon.
 
-### De jaloezie gaat na de zonwering een stukje omhoog
+### De jaloezie gaat na de zonwering een stukje omhoog {#the-blind-goes-up-a-little-after-sun-protection}
 
 Dat is *Kort omhoog*, waarmee de lamellen van een jaloezie openen. Zet *Lamellen* uit als ze dicht moeten
 blijven, zet de tijd van die situatie op 0 of kies een kortere. Zie
 [Jaloezieën](configuration.md#venetian-blinds).
 
-### De lamellen gaan niet open op een donkere ochtend
+### De lamellen gaan niet open op een donkere ochtend {#the-slats-do-not-open-on-a-dark-morning}
 
 *Donkere ochtend* vraagt de daglichtgrens met een lichtsensor, een waarde boven 0 en de jaloezie op de stand van
 de nacht. Na een handbediening pauzeert de automatische sturing eerst. Een korte beweging geeft geen stap nadat
 de jaloezie omhoog is gegaan.
 
-### Kan ik een melding krijgen bij storm? {#storm-notification}
+### Kan ik een melding krijgen bij storm? {#can-i-get-a-notification-in-a-storm}
 
 De integratie stuurt zelf geen berichten. Gebruik de stormsensor van de basiscontroller in een automatisering
 (jouw entiteit en meldactie kunnen anders heten):

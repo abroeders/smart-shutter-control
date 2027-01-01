@@ -67,6 +67,8 @@ Le programme de base : chaque volet roulant le suit, sauf s'il remplace un régl
 | Fermer pas avant | – | la nuit ne commence jamais plus tôt que cette heure |
 | Fermer pas après | – | la nuit ne commence jamais plus tard que cette heure. Utilisé également à la place du coucher du soleil là où le soleil ne se couche pas (jour ou nuit polaire) ; sans réglage : 21:00 |
 | Position ouverte | 100 % | position pendant la journée (jamais au-dessus de la position maximale du volet roulant) |
+| Position de nuit | 0 % | position pendant la phase de nuit ; 0 = fermé. Si elle est supérieure à 0 % (ou si la *Position minimale* l'est), le volet roulant se ferme d'abord complètement puis va à cette position (voir [exemples](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Fente de nuit | désactivé | activé : la nuit va à la fente au lieu de la *Position de nuit* |
 | Fente (position du module, non étalonné) | 20 % | la fente pour les volets roulants qui ne sont pas étalonnés ; un volet roulant étalonné utilise son point de décollage mesuré (voir [Étalonnage](calibration.md#the-assistant)) |
 | Grasse matinée jusqu'à | 12:00 | la grasse matinée prend fin au plus tard à cette heure. Une grasse matinée activée aujourd'hui après cette heure s'applique pour demain matin |
 | Après une action manuelle | Pause jusqu'à la phase suivante | *Pause jusqu'à la phase suivante*, *Pause pendant un moment* ou *Ignorer* (voir [commande manuelle](how-it-works.md#manual-operation)) |
@@ -232,10 +234,14 @@ langue s'affiche en anglais.
 
 ### Réglages {#settings}
 
+Ajouter un volet roulant et *Réglages* comportent deux pages. La première demande de quelle entité cover il s'agit et son **type** ; la seconde
+affiche les réglages qui correspondent à ce type.
+
 ![A shutter's Settings](images/ha-config-shutter.png)
 
 | Réglage | Par défaut | Effet |
 |---|---|---|
+| Type | Volet roulant | *Volet roulant* ou *Store vénitien* (expérimental, voir [Stores vénitiens](#venetian-blinds)) |
 | Volet roulant | requis | l'entité cover qui actionne le volet roulant ; elle doit prendre en charge une position |
 | Nom | nom du volet roulant | le nom de l'appareil du volet roulant |
 | Orientation de la fenêtre | requis | degrés, 0 = nord, 90 = est, 180 = sud, 270 = ouest : la direction vers laquelle le verre est orienté (voir [exemples](#window-direction-tilt-and-sun-elevations)) |
@@ -246,8 +252,11 @@ langue s'affiche en anglais.
 | Capteur de puissance du moteur | trouvé sur l'appareil du volet roulant | indique quand le moteur tourne : utilisé par l'étalonnage et pour reconnaître immédiatement les manœuvres manuelles |
 | Temps de course | – | secondes de la pleine ouverture à la fermeture complète ; mesuré par l'étalonnage lorsqu'il n'y a pas de capteur de puissance du moteur |
 | Position maximale | 100 % | la commande automatique n'ouvre jamais le volet roulant davantage ; manuellement, c'est possible. En dessous de 100 %, le volet roulant se ferme en cas de tempête (voir [exemples](#maximum-position)) |
+| Position minimale | 0 % | la commande automatique ne ferme jamais le volet roulant davantage ; manuellement, c'est possible. Au plus la *Position maximale* (voir [exemples](#minimum-position-night-position-and-the-slit-in-the-heat)) |
+| Course de référence après | 4 mouvements | après ce nombre de mouvements sans atteindre une extrémité, le mouvement suivant va d'abord à une extrémité, afin que l'estimation de position du module ne dérive pas ; 0 = jamais (voir [Volets roulants qui n'atteignent jamais une extrémité](calibration.md#shutters-that-never-reach-an-end)) |
 | Protection contre la chaleur | activé | abaisse le volet roulant lorsque le soleil brille sur la fenêtre et qu'il fait chaud |
 | Position de protection contre la chaleur | 30 % | position pendant la protection contre la chaleur ; avec les trois champs de pièce ci-dessous, la plus basse qu'elle utilise |
+| Chaleur : fermé signifie | Fermé | *Fermé* ou *Fente* : où *Fermer au-dessus de* et une *Position de protection contre la chaleur* de 0 % envoient le volet roulant |
 | Bas de la fenêtre au-dessus du sol | – | cm (pouces avec les unités de mesure américaines) ; avec *Hauteur de la fenêtre* et *Soleil dans la pièce* : la [position d'ombrage suit le soleil](how-it-works.md#heat-protection) |
 | Hauteur de la fenêtre | celle de l'étalonnage | cm (pouces avec les unités de mesure américaines) ; la hauteur du verre |
 | Soleil dans la pièce | – | m (pieds avec les unités de mesure américaines) ; distance jusqu'à laquelle le soleil direct peut pénétrer sur le sol |
@@ -259,10 +268,11 @@ langue s'affiche en anglais.
 | Éblouissement à partir de | 70 % | facteur solaire à partir duquel le soleil est considéré comme vif |
 | Capteur de lumière de façade | – | uniquement avec la source d'ensoleillement *Capteurs de lumière* : un capteur de lumière à cette fenêtre qui détermine pour ce volet roulant s'il fait beau |
 
-Le formulaire refuse une entité cover qui ne peut pas être réglée sur une position, une entité qui dispose déjà d'un contrôleur de volet roulant, ainsi qu'une
-*Hauteur minimale du soleil* qui ne serait pas inférieure à la *Hauteur maximale du soleil*.
+Le formulaire refuse une entité cover qui ne peut pas être réglée sur une position, une entité qui dispose déjà d'un contrôleur de volet roulant,
+une *Hauteur minimale du soleil* qui ne serait pas inférieure à la *Hauteur maximale du soleil*, et une *Position minimale* supérieure à la
+*Position maximale*.
 
-**Réglages qui sont aussi des entités.** *Position maximale*, *Protection contre la chaleur*, *Position de
+**Réglages qui sont aussi des entités.** *Position maximale*, *Position minimale*, *Protection contre la chaleur*, *Position de
 protection contre la chaleur*, *Protection anti-éblouissement*, *Position anti-éblouissement* et *Éblouissement à partir de* sont également des entités du volet roulant
 (voir [Entités](entities.md#each-shutter)). La valeur dans *Réglages* constitue la valeur initiale de l'entité. Dès que vous modifiez
 l'entité (tableau de bord, automatisation), la valeur de l'entité est conservée et le formulaire ne la modifie plus : modifiez-la
@@ -270,24 +280,53 @@ désormais par l'intermédiaire de l'entité.
 
 ### Stores vénitiens {#venetian-blinds}
 
-**Expérimental.** La prise en charge des stores vénitiens est nouvelle et peu éprouvée. Elle sera développée ;
-les [retours](https://github.com/abroeders/smart-shutter-control/issues) sont bienvenus.
+**Expérimental.** La prise en charge des stores vénitiens est nouvelle et n'a été essayée que sur peu de stores. Elle sera
+intégrée davantage ; les [retours](https://github.com/abroeders/smart-shutter-control/issues) sont bienvenus.
 
-Choisissez par appareil le **type** (*Volet roulant* ou *Store vénitien*) à la première page ; la seconde suit le type.
-
-![Stores vénitiens](images/ha-config-blind.png)
+![La seconde page d'un store vénitien](images/ha-config-blind.png)
 
 | Réglage | Par défaut | Effet |
 |---|---|---|
-| Lamelles après la protection solaire | activé | ouvrir les lamelles après la protection contre la chaleur ou l’éblouissement |
-| Commande des lamelles | selon le volet | *Position d’inclinaison* ou *Brève montée* (ouverture et arrêt requis) |
-| Ouverture des lamelles | 50 % | avec *Position d’inclinaison* : la position lamelles ouvertes |
-| Durée de la montée | 2,5 s | avec *Brève montée* : durée de la montée, 1–10 s |
+| Lamelles | activé | ouvrir les lamelles selon le réglage de chaque situation |
+| Commande des lamelles | ce que sait faire le cover | *Position d'inclinaison* (le cover règle lui-même ses lamelles ; la valeur par défaut quand il le peut) ou *Brève montée* (ouverture et arrêt requis) |
+| Ouverture après protection solaire | 50 % | avec *Position d'inclinaison* : après la protection contre la chaleur ou l'éblouissement et *Fermer au-dessus de* |
+| Durée de la montée après protection solaire | 2,5 s | avec *Brève montée* : pareil, sous forme de durée de montée du store, 1–10 s |
 
-*Exemple :* le store descend à 30 % à cause du soleil, remonte 2,5 s et s’arrête vers 33 %, lamelles ouvertes.
-Ce n’est pas une commande manuelle et le store n’est pas renvoyé à 30 %. En cas de tempête, un store vénitien
-remonte toujours complètement ; la fente, la signification de « fermé » par forte chaleur et la position de
-tempête ne s’appliquent pas. La carte dessine le store lamelles ouvertes ou fermées.
+Un store vénitien n'a ni *Chaleur : fermé signifie*, ni fente, ni *Position de tempête* : en cas de tempête, il remonte toujours complètement.
+
+Avec *Lamelles* activé, une page supplémentaire demande l'ouverture dans les autres situations, en % de position d'inclinaison ou en secondes
+(0–10) de la brève montée, selon le choix fait dans *Commande des lamelles*. 0 signifie fermé : pas de pas de lamelles.
+
+![La page des ouvertures des lamelles](images/ha-config-blind-slats.png)
+
+| Réglage | Par défaut | Quand |
+|---|---|---|
+| Matin sombre | 0 | de l'heure du matin jusqu'à ce que la [lumière du jour](#daylight-gate) atteigne *Ouvrir à partir de* (ou l'heure d'ouverture la plus tardive) |
+| Ouvert | 0 | pendant la journée |
+| Crépuscule | 0 | pendant la phase de crépuscule |
+| Nuit | 0 | la nuit, la fermeture de nuit en hiver et *Fermer en dessous de* |
+
+*Matin sombre* nécessite la lumière du jour et un capteur de lumière ; sans eux, il ne fait rien. La commande manuelle, un
+verrouillage, une tempête, le gel et les contacts de fenêtre ne donnent jamais de pas de lamelles.
+
+*Exemple avec une brève montée :* position de protection contre la chaleur 30 %, *Durée de la montée après protection solaire* 2,5 s. Le soleil
+arrive sur la fenêtre : le store descend à 30 %, remonte pendant 2,5 s et s'arrête, vers 33 %. Les lamelles sont
+ouvertes. Cela ne compte pas comme une commande manuelle, et le store n'est pas renvoyé à 30 %. Si les lamelles ne s'ouvrent pas
+assez, allongez la durée ; si le store monte trop haut, raccourcissez-la.
+
+*Exemple d'un matin sombre :* heure du matin 07:00, *Ouvrir à partir de* 400 lx, *Matin sombre* 1,5 s. À 07:00
+il fait encore nuit : le store reste baissé et remonte pendant 1,5 s, si bien que les lamelles sont un peu ouvertes. À 07:45, le
+niveau est atteint et le store remonte comme d'habitude.
+
+Avec une brève montée :
+
+- une fois que le store est **monté**, le mouvement lui-même a ouvert les lamelles : aucun pas ne suit ;
+- quand une situation veut une ouverture **plus grande** à la même position, le store remonte de la différence ;
+- quand elle en veut une **plus petite**, la position est renvoyée, ce qui ferme les lamelles, puis le pas
+  suit.
+
+Les valeurs par défaut sont un point de départ : essayez-les sur votre store. Un étalonnage mesure toute la course
+(il n'y a ni point de décollage ni fente à trouver).
 
 ### Contacts de fenêtre et de porte {#window-and-door-contacts}
 
@@ -301,6 +340,9 @@ Tous les champs sont facultatifs. Les contacts évitent de fermer le volet roula
 | Contact basculé | – | capteur binaire ; activé signifie que la fenêtre est en oscillo-battant |
 | Position anti-enfermement | 100 % | tant qu'elle est ouverte, la commande automatique maintient le volet roulant au moins à cette hauteur |
 | Position d'aération | la fente | tant qu'elle est basculée, la commande automatique maintient le volet roulant au moins à cette hauteur (%) |
+
+Pour un store vénitien, réglez vous-même la *Position d'aération* : laissée vide, elle utilise la position de fente, qu'un store
+n'a pas.
 
 Le comportement de ces positions, accompagné d'une chronologie, est décrit dans [Protection anti-enfermement et aération](how-it-works.md#lockout-and-ventilation).
 
@@ -385,6 +427,52 @@ lors de sa pleine ouverture. Dans ce cas :
 | un contact de porte ouvert avec *Position anti-enfermement* 100 % | 100 % : la sécurité passe en premier |
 | un contact de fenêtre basculée avec *Position d'aération* 90 % | 80 % : le confort reste limité par le maximum |
 | tempête | 0 % : en dessous de 100 %, le volet roulant se ferme en cas de tempête car il n'y a pas d'extrémité ouverte sûre |
+
+### Position minimale, position de nuit et fente par forte chaleur {#minimum-position-night-position-and-the-slit-in-the-heat}
+
+Trois façons d'empêcher un volet roulant de se fermer complètement. Home Assistant n'affiche un cover comme *fermé* qu'à 0 %,
+donc un volet roulant avec un minimum n'est jamais *fermé* (voir la [FAQ](faq.md#why-does-the-shutter-never-show-closed)).
+
+**Position minimale.** `cover.bedroom` a une *Position minimale* de 25 % : un interstice reste ouvert pour un peu de lumière et
+pour le chat sur l'appui.
+
+| Ce qui demande une position | Résultat |
+|---|---|
+| le programme, nuit (0 %) | 25 % |
+| *Fermer au-dessus de* atteint, ou protection contre la chaleur avec 0 % | 25 % |
+| la fente du matin | 25 % : le minimum est l'interstice réel, à la place de la fente du module |
+| protection contre la chaleur, *Position de protection contre la chaleur* 30 % | 30 % : le minimum ne limite que vers le bas |
+| un contact de porte avec *Position anti-enfermement* 100 % | 100 % : la sécurité passe en premier |
+| vous faites glisser la carte ou appuyez sur fermer sur le cover | 0 % : à la main, il peut aller plus loin |
+| l'action `set_lock` avec `force_closed` | 0 % : un ordre explicite |
+| tempête | 0 % ou 100 % : en cas de tempête, seules les extrémités sont sûres, le minimum ne s'applique pas |
+| gel | pas de mouvement |
+
+Avec une *Position maximale* de 20 % et une *Position minimale* de 25 %, le maximum l'emporte (20 %). Le formulaire refuse
+cette combinaison ; abaisser le maximum sous le minimum via son entité est accepté et donne le même résultat.
+
+**Position de nuit.** Le programme va la nuit à une position au lieu de fermer : *Position de nuit* 25 % (ou
+*Fente de nuit* activé, qui va à la fente ; le pourcentage est alors ignoré). La protection contre la chaleur
+de jour peut encore fermer complètement le volet roulant. Le mode hiver (*fermé toute la journée*) et *Fermer en dessous de*
+restent fermés. Avec une *Position minimale*, la nuit va à la plus haute des deux.
+
+| Réglages | Nuit | Protection contre la chaleur de jour |
+|---|---|---|
+| par défaut | fermé | comme réglé |
+| *Position de nuit* 25 % | d'abord fermé, puis 25 % | comme réglé, peut fermer complètement |
+| *Fente de nuit* activé | d'abord fermé, puis la fente | comme réglé |
+| *Position minimale* 25 % | d'abord fermé, puis 25 % | pas en dessous de 25 % non plus |
+
+*D'abord fermé :* quand la phase de nuit amène un volet roulant à une position supérieure à 0 %, il se ferme d'abord
+complètement, attend que le cover soit arrivé, puis va à sa position. Le module corrige ainsi son estimation de position à l'extrémité
+fermée chaque nuit, de sorte que la position de nuit ne peut pas faire dériver l'étalonnage. Cela n'ajoute que la distance
+de la position à l'extrémité et retour. Le volet roulant va directement à sa position quand un contact de porte ou de fenêtre
+le maintient en haut (anti-enfermement, aération), quand il y est déjà, et pendant le gel, une pause manuelle ou un verrouillage.
+
+**Fente par forte chaleur.** *Chaleur : fermé signifie* = *Fente* envoie *Fermer au-dessus de* et une *Position de protection contre la chaleur* de
+0 % à la fente (lame finale sur l'appui, lames écartées) au lieu de complètement fermé. Une *Position de protection contre la chaleur* supérieure à 0 %,
+la limite de froid, le mode hiver, la nuit et la protection anti-éblouissement ne changent pas. Avec une *Position minimale* supérieure à
+0, la fente devient le minimum.
 
 ### Profondeur d'ombrage et géométrie de la pièce {#shading-depth-and-room-geometry}
 
