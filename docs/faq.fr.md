@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # FAQ et dépannage {#faq-and-troubleshooting}
 
 ## Questions fréquentes {#faq}
@@ -45,7 +45,8 @@ L'interrupteur *Grasse matinée* maintient le volet roulant fermé lors des proc
 **Pourquoi le volet roulant ne s'ouvre-t-il pas complètement ?**
 Vérifiez la *Position maximale* et la *Position ouverte* du programme. La commande automatique ne dépasse jamais la position maximale ; à la main, c'est possible.
 
-**Pourquoi le volet roulant n'apparaît-il jamais *fermé* ?** {#why-does-the-shutter-never-show-closed}
+<a id="why-does-the-shutter-never-show-closed"></a>
+**Pourquoi le volet roulant n'apparaît-il jamais *fermé* ?**
 Avec une *Position minimale* (ou une *Position de nuit* supérieure à 0 %, ou *Fente de nuit*), le volet roulant s'arrête avant 0 %, et
 Home Assistant n'affiche un cover comme *fermé* qu'à 0 %. Une automatisation qui attend *fermé* ne se déclenche jamais ; utilisez plutôt la
 position, par exemple *la position actuelle est au plus 25*.

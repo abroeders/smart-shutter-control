@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # Veelgestelde vragen en problemen {#faq-and-troubleshooting}
 
 ## Veelgestelde vragen {#faq}
@@ -45,7 +45,8 @@ De schakelaar *Uitslapen* houdt het rolluik dicht in de komende spleet- en dagfa
 **Waarom opent het rolluik niet helemaal?**
 Controleer de *Maximale stand* en de *Open-stand* van het schema. De automaat gaat nooit boven de maximale stand; met de hand kan dat wel.
 
-**Waarom toont het rolluik nooit *dicht*?** {#why-does-the-shutter-never-show-closed}
+<a id="why-does-the-shutter-never-show-closed"></a>
+**Waarom toont het rolluik nooit *dicht*?**
 Met een *Minimale stand* (of een *Nachtstand* boven 0 %, of *Nacht-spleet*) stopt het rolluik voor 0 %, en Home
 Assistant toont een cover alleen bij 0 % als *dicht*. Een automatisering die op *dicht* wacht, gaat nooit af; gebruik
 de stand, bijvoorbeeld *huidige stand is hoogstens 25*.

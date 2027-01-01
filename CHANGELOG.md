@@ -6,6 +6,13 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+### Added
+- Documentation site in Portuguese, Italian, Simplified Chinese, Korean, Japanese and Thai, so it is now available
+  in all eleven languages of the integration (#128).
+
+### Fixed
+- Translated documentation pages that lacked sections of the English text are complete again (#128).
+
 ## [2026.12.4] - 2026-12-30
 
 ### Fixed

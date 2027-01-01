@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # Häufige Fragen und Fehlerbehebung {#faq-and-troubleshooting}
 
 ## Häufig gestellte Fragen {#faq}
@@ -45,7 +45,8 @@ Der Schalter *Ausschlafen* hält den Rollladen in den kommenden Phasen Spalt und
 **Warum öffnet der Rollladen nicht ganz?**
 Überprüfe die *Maximale Position* und die *Offen-Position* des Zeitplans. Die automatische Steuerung fährt nie über die maximale Position hinaus; von Hand ist das möglich.
 
-**Warum zeigt der Rollladen nie *geschlossen* an?** {#why-does-the-shutter-never-show-closed}
+<a id="why-does-the-shutter-never-show-closed"></a>
+**Warum zeigt der Rollladen nie *geschlossen* an?**
 Mit einer *Minimalen Position* (oder einer *Nachtposition* über 0 % oder *Nacht-Spalt*) hält der Rollladen vor 0 %,
 und Home Assistant zeigt eine Abdeckung nur bei 0 % als *geschlossen* an. Eine Automation, die auf *geschlossen*
 wartet, löst nie aus; nutzen Sie stattdessen die Position, zum Beispiel *aktuelle Position höchstens 25*.

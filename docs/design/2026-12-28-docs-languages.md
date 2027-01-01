@@ -26,7 +26,7 @@ picks one for the reader, and the documentation links of the configuration pages
 - Navigation titles are translated per language (`nav_translations`).
 - Site codes are those of the integration, except `zh-Hans`, which is `zh` on the site (the theme has no
   `zh-Hans`).
-- Only published languages are listed in `mkdocs.yml`: first `en` and `nl`, then `de`, `fr` and `es`, then one per step. A language is published when all its pages
+- Only published languages are listed in `mkdocs.yml`: first `en` and `nl`, then `de`, `fr` and `es`, then `pt`, `it`, `zh`, `ko`, `ja` and `th`: all eleven. A language is published when all its pages
   are translated.
 - Translated: the home page and the user pages. `architecture.md`, the designs and the changelog stay English.
 - Screenshots stay English.

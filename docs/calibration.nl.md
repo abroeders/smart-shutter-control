@@ -80,7 +80,7 @@ Waarden worden gecontroleerd bij *Opslaan*:
 
 In minstens één richting zijn twee punten nodig; een richting met minder punten gebruikt de andere. Per richting mag de opening niet afnemen terwijl de modulestand stijgt. Na *Opslaan* zie je het resultaat (de modulestand voor 50 % en de aansluiting per richting); nogmaals *Opslaan* slaat het op.
 
-## Rolluiken die nooit een eindpunt halen {#never-reach-an-end}
+## Rolluiken die nooit een eindpunt halen {#shutters-that-never-reach-an-end}
 
 De module corrigeert haar positieschatting alleen aan een eindschakelaar, en de kalibratie koppelt echte standen aan
 module-standen: een fout in de schatting verplaatst het rolluik evenveel. Een rolluik dat elke dag een eindpunt bezoekt

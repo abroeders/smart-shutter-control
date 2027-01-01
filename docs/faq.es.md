@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # Preguntas frecuentes y problemas {#faq-and-troubleshooting}
 
 ## Preguntas frecuentes {#faq}
@@ -45,7 +45,8 @@ El interruptor *Dormir hasta tarde* mantiene la persiana cerrada en las próxima
 **¿Por qué no se abre la persiana por completo?**
 Comprueba la *Posición máxima* y la *Posición abierta* del horario. El control automático nunca supera la posición máxima; manualmente sí se puede.
 
-**¿Por qué la persiana nunca aparece como *cerrada*?** {#why-does-the-shutter-never-show-closed}
+<a id="why-does-the-shutter-never-show-closed"></a>
+**¿Por qué la persiana nunca aparece como *cerrada*?**
 Con una *Posición mínima* (o una *Posición nocturna* superior al 0 %, o *Rendija nocturna*) la persiana se queda corta del 0 %, y
 Home Assistant muestra un cover como *cerrado* solo al 0 %. Una automatización que espera a *cerrado* nunca se dispara; usa en su lugar la
 posición, por ejemplo *la posición actual es como mucho 25*.
