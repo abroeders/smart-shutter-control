@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Hoe het werkt {#how-it-works}
 
 Elke minuut, en telkens wanneer een invoer verandert, bepaalt de integratie voor elk rolluik waar het moet staan,
@@ -414,7 +414,7 @@ commando dat de motor nooit heeft gestart ook wordt opgemerkt), zonder sensor na
 (180 s wanneer de looptijd niet bekend is). De integratie vraagt de module om zijn stand en accepteert ±2 %. Als het
 rolluik daar niet staat, wordt hetzelfde commando **nog één keer** gestuurd. Komt ook dat niet aan, dan schakelt de binaire
 sensor *Vastgelopen* in en verschijnt er een reparatiemelding onder *Instellingen → Reparaties*; beide verdwijnen bij de volgende beweging
-die wel aankomt. Een handmatige beweging tussendoor (wandschakelaar, afstandsbediening) annuleert de controle. De automaat gaat gewoon door
+die wel aankomt. Een handmatige beweging tussendoor (wandschakelaar, afstandsbediening) annuleert de controle. Ook **Stop** op de eigen cover-entiteit van de integratie annuleert de controle: een beweging die je hebt gestopt wordt niet opnieuw gestuurd. De automaat gaat gewoon door
 als altijd: vastgelopen zijn blokkeert de volgende beslissing niet.
 
 ## Storm {#storm}

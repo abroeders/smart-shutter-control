@@ -11,6 +11,7 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   in all eleven languages of the integration (#128).
 
 ### Fixed
+- A move stopped with **Stop** is no longer sent again by the arrival check a few minutes later (#140).
 - Translated documentation pages that lacked sections of the English text are complete again (#128).
 
 ## [2026.12.4] - 2026-12-30

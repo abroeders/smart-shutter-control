@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Cómo funciona {#how-it-works}
 
 Cada minuto, y cada vez que cambia una entrada, la integración determina para cada persiana dónde debe estar,
@@ -414,7 +414,7 @@ orden que nunca arrancó el motor también se detecte), sin él tras 1,5 × el t
 (180 s cuando no se conoce el tiempo de recorrido). Consulta al módulo su posición y acepta un margen de ±2 %. Si la
 persiana no está allí, la misma orden se envía **una vez más**. Si tampoco llega, el sensor binario
 *Atascada* se activa y aparece un aviso de reparación en *Ajustes → Reparaciones*; ambos desaparecen con el siguiente movimiento
-que llegue. Un movimiento manual intermedio (interruptor de pared, mando a distancia) cancela la comprobación. El control automático continúa como
+que llegue. Un movimiento manual intermedio (interruptor de pared, mando a distancia) cancela la comprobación. También la cancela **Parar** en la entidad cover propia de la integración: un movimiento que detuviste no se vuelve a enviar. El control automático continúa como
 de costumbre: estar atascada no bloquea la siguiente decisión.
 
 ## Tormenta {#storm}
