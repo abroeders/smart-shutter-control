@@ -86,6 +86,7 @@ The switch *Sleep in* keeps the shutter closed in the coming slit and day phases
 Check the *Maximum position* and the *Open position* of the schedule. Automatic control never goes above the
 maximum position; by hand it can.
 
+<a id="why-does-the-shutter-never-show-closed"></a>
 **Why does the shutter never show *closed*?**
 With a *Minimum position* (or a *Night position* above 0 %, or *Night slit*) the shutter stops short of 0 %, and
 Home Assistant shows a cover as *closed* only at 0 %. An automation that waits for *closed* never fires; use the

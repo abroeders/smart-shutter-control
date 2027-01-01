@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Cómo funciona {#how-it-works}
 
 Cada minuto, y cada vez que cambia una entrada, la integración determina para cada persiana dónde debe estar,
@@ -67,6 +67,8 @@ tiene *Posición máxima* 100 %, *Posición de protección contra el calor* 30 %
 | Día, sin sol, 15 °C, dormir hasta tarde activo | dormir hasta tarde 0 % | 0 % hasta la hora de dormir hasta tarde | dormir hasta tarde |
 | Día, cap de calor 30 %, *Posición máxima* 80 % | cap de calor 30 %; el máximo solo limita hacia arriba | 30 % | protección contra el calor |
 | El día quiere 100 %, *Posición máxima* 80 % | horario 100 % | 80 % | horario |
+| Noche, *Posición mínima* 25 % | horario 0 % | 25 %, tras cerrar primero por completo | horario |
+| Se alcanza *Cerrar por encima de*, *Calor: cerrado significa* = *Rendija* | límite de temperatura (definitiva), rendija | la rendija | límite de calor |
 | Puerta abierta, *Posición antiencierro* 100 %, cap de calor 30 % | límite inferior tras las reglas | 100 % | protección antiencierro |
 | Ventana oscilante, *Posición de ventilación* 50 %, cap de calor 30 % | el límite inferior tras las reglas sube 30 → 50 | 50 % | ventilación |
 
@@ -76,7 +78,7 @@ se mueve. Un límite superior (cap) solo baja: la protección contra el calor no
 ```mermaid
 flowchart LR
   I["entradas: hora, sol, FV o lux, temperaturas, viento"] --> R["reglas por prioridad"]
-  R --> L["posición máxima"]
+  R --> L["posición mínima y máxima"]
   L --> C["calibración: posición real → del módulo"]
   C --> M["cover.set_cover_position, solo cuando cambia el objetivo;<br/>totalmente abierta/cerrada mediante cover.open_cover / close_cover"]
 ```
@@ -114,6 +116,21 @@ stateDiagram-v2
 
 Una vez liberado, un cambio permanece liberado para ese día: ya no se consulta el nivel de luz. Sin sensor de luz,
 con un sensor no legible a la hora límite o con el control por luz del día desactivado, el horario funciona como siempre.
+
+### Posición nocturna y recorrido de referencia {#night-position-and-reference-run}
+
+La fase de noche va a la *Posición nocturna* (0 % = cerrada), a la rendija con *Rendija nocturna*, o a la *Posición mínima* cuando
+esta es más alta. Por encima del 0 % la persiana primero se cierra por completo (*primero cerrada*), de modo que el módulo corrige su estimación de
+posición cada noche.
+
+Un módulo ejecuta las posiciones intermedias con su propia estimación del tiempo de recorrido y solo la corrige en un extremo. La
+integración cuenta los comandos de posición desde que la persiana llegó por última vez a un extremo (también a mano, o con los
+botones del propio módulo). Tras *Recorrido de referencia tras* movimientos (4 por defecto), el siguiente movimiento automático va primero a
+un extremo y luego a su posición. El extremo es el de la ruta más corta; el extremo abierto se omite por debajo de una
+*Posición máxima* del 100 % (algo puede bloquear la persiana), el extremo cerrado mientras un contacto de puerta o de ventana oscilante
+la mantiene arriba. No durante la helada, una pausa manual, un bloqueo `hold` o la calibración; una tormenta va a un extremo
+de todos modos. El sensor *Motivo* de la tarjeta muestra `reference_run` mientras hay uno en curso. Consulta
+[Persianas que nunca llegan a un extremo](calibration.md#shutters-that-never-reach-an-end).
 
 ## Sol en la ventana {#sun-on-the-window}
 
@@ -397,7 +414,7 @@ orden que nunca arrancó el motor también se detecte), sin él tras 1,5 × el t
 (180 s cuando no se conoce el tiempo de recorrido). Consulta al módulo su posición y acepta un margen de ±2 %. Si la
 persiana no está allí, la misma orden se envía **una vez más**. Si tampoco llega, el sensor binario
 *Atascada* se activa y aparece un aviso de reparación en *Ajustes → Reparaciones*; ambos desaparecen con el siguiente movimiento
-que llegue. Un movimiento manual intermedio (interruptor de pared, mando a distancia) cancela la comprobación. El control automático continúa como
+que llegue. Un movimiento manual intermedio (interruptor de pared, mando a distancia) cancela la comprobación. También la cancela **Parar** en la entidad cover propia de la integración: un movimiento que detuviste no se vuelve a enviar. El control automático continúa como
 de costumbre: estar atascada no bloquea la siguiente decisión.
 
 ## Tormenta {#storm}
@@ -414,12 +431,20 @@ en una posición intermedia (las lamas semiabiertas ofrecen resistencia al vient
 Un movimiento manual a una posición intermedia se devuelve a un extremo en cuestión de segundos; arrastrar en la tarjeta se ajusta
 a un extremo.
 
-### Más calma de noche {#calm-in-the-dark}
+Una veneciana ignora *Posición de tormenta* y la posición máxima: siempre sube del todo.
+
+| Situación | Persiana enrollable | Persiana veneciana |
+|---|---|---|
+| tormenta, *extremo más cercano*, máximo 100 % | extremo más cercano | 100 % |
+| tormenta, máximo 80 % | 0 % | 100 % |
+| tormenta, *totalmente cerrada* | 0 % | 100 % |
+
+### Más calma de noche {#longer-calm-in-the-dark}
 
 Una persiana o veneciana que vuelve a bajar de noche hace ruido, por eso el fin de la tormenta puede ser más
 estricto mientras el sol está bajo el horizonte. Los límites nocturnos nunca inician una tormenta, solo mantienen
-una en curso. Un ejemplo con un límite de viento de 22 km/h, fin tras 10 min, 70 min de noche y calma por debajo
-de 14 km/h:
+una en curso. Un ejemplo con *Tormenta: velocidad del viento desde* 22 km/h, *La tormenta termina tras* 10 min,
+*De noche: la tormenta termina tras* 70 min y *De noche: calma por debajo de (viento)* 14 km/h:
 
 | Hora | Viento | Resultado |
 |---|---|---|
@@ -430,6 +455,16 @@ de 14 km/h:
 
 De día, esos mismos 18 km/h no retrasan nada: la tormenta termina 10 minutos después del último valor de 22 km/h
 o más. El atributo `until` del sensor de tormenta muestra el fin previsto.
+
+## Persianas venecianas: las lamas {#venetian-blinds-the-slats}
+
+(Experimental.) Cada situación tiene su propia apertura de lamas: tras la protección solar, una mañana oscura (el control
+por luz del día espera), el día, el anochecer y la noche (consulta [Persianas venecianas](configuration.md#venetian-blinds)). Una vez
+que la veneciana está donde debe y la situación quiere una apertura distinta de la que tienen las lamas, el control
+la ajusta: con la posición de inclinación o con una subida corta. Una tormenta, la helada, un bloqueo, los contactos de ventana y una
+pausa manual no dan ningún paso de lamas. Tras una subida corta, la veneciana queda unos puntos porcentuales más alta que su objetivo; el
+control lo recuerda y no la vuelve a bajar, lo que cerraría las lamas. Los avisos durante el movimiento
+no se toman por control manual; un movimiento hacia abajo durante el paso sí.
 
 ## Helada {#frost}
 

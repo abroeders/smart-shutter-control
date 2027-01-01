@@ -1238,8 +1238,8 @@ sequenceDiagram
 ## 19. Checking that a move arrives (#48)
 
 `ArrivalCheck` (`core/arrival.py`, pure) per shutter: every command the adapter sends (except during the
-calibration assistant) starts a check; a manual move by someone else, the calibration and pausing everything
-cancel it. `ShutterController.async_check_arrival` runs on every tick and when the cover or its power sensor
+calibration assistant) starts a check; a manual move by someone else, **Stop** through the integration
+(`ShutterController.async_stop`, #140), the calibration and pausing everything cancel it. `ShutterController.async_check_arrival` runs on every tick and when the cover or its power sensor
 reports; when due it refreshes the module's position, judges it (±2 %) and retries once or reports the
 shutter stuck: the binary sensor *Stuck* and a repair issue `stuck_<shutter>` (`issue_registry`), deleted at
 the next arrival.
@@ -1253,8 +1253,8 @@ stateDiagram-v2
     Retrying --> Idle: arrived (issue deleted)
     Retrying --> Stuck: not arrived (issue created)
     Stuck --> Waiting: sent(target)
-    Waiting --> Idle: manual move / calibration / paused
-    Retrying --> Idle: manual move / calibration / paused
+    Waiting --> Idle: manual move / stop / calibration / paused
+    Retrying --> Idle: manual move / stop / calibration / paused
 ```
 
 ```mermaid
@@ -2029,6 +2029,8 @@ translation file by the user's profile, so each translation file builds the link
 | `en` | `{docs_site}{docs_page}?lang=en#{docs_anchor}` |
 | a published site language (`nl`) | `{docs_site}nl/{docs_page}#{docs_anchor}` |
 | any other | `{docs_site}{docs_page}#{docs_anchor}`, the browser decides |
+
+`zh-Hans` links to the site's `zh`.
 
 `tests/test_docs_links.py` checks every translation file, and every page and anchor in every published language.
 

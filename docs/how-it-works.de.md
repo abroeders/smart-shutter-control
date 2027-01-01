@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Funktionsweise {#how-it-works}
 
 Jede Minute und immer dann, wenn sich eine Eingabe ändert, bestimmt die Integration für jeden Rollladen, wo er stehen soll,
@@ -414,7 +414,7 @@ ein Befehl bemerkt wird, der den Motor gar nicht erst gestartet hat), ohne Senso
 (180 s, wenn die Laufzeit nicht bekannt ist). Sie fragt das Modul nach seiner Position und akzeptiert ±2 %. Steht der
 Rollladen nicht dort, wird derselbe Befehl **noch einmal** gesendet. Kommt auch dieser nicht an, schaltet der Binärsensor
 *Blockiert* ein und eine Reparaturmeldung erscheint unter *Einstellungen → Reparaturen*; beide verschwinden bei der nächsten Fahrt,
-die ankommt. Eine manuelle Bewegung dazwischen (Wandschalter, Fernbedienung) bricht die Prüfung ab. Die automatische Steuerung läuft ganz normal
+die ankommt. Eine manuelle Bewegung dazwischen (Wandschalter, Fernbedienung) bricht die Prüfung ab. Auch **Stopp** auf der eigenen Cover-Entität der Integration bricht sie ab: Eine gestoppte Fahrt wird nicht erneut gesendet. Die automatische Steuerung läuft ganz normal
 weiter: Blockiert zu sein verhindert die nächste Entscheidung nicht.
 
 ## Sturm {#storm}
@@ -431,7 +431,15 @@ dazwischen (halb geöffnete Lamellen bieten Angriffsfläche für den Wind):
 Eine manuelle Fahrt auf eine Zwischenposition wird innerhalb weniger Sekunden wieder auf ein Ende zurückgesetzt; das Ziehen auf der Karte
 rastet direkt an einem Ende ein.
 
-### Längere Ruhe im Dunkeln {#calm-in-the-dark}
+Eine Jalousie ignoriert *Sturmposition* und die maximale Position: Bei Sturm fährt sie immer ganz hoch.
+
+| Situation | Rollladen | Jalousie |
+|---|---|---|
+| Sturm, *Nächstes Ende*, Maximum 100 % | nächstes Ende | 100 % |
+| Sturm, Maximum 80 % | 0 % | 100 % |
+| Sturm, *Ganz geschlossen* | 0 % | 100 % |
+
+### Längere Ruhe im Dunkeln {#longer-calm-in-the-dark}
 
 Ein Rollladen oder eine Jalousie, die nachts wieder herunterfährt, ist laut. Deshalb kann die Freigabe strenger
 sein, solange die Sonne unter dem Horizont steht. Die Grenzen für das Dunkle lösen nie einen Sturm aus, sie
@@ -458,8 +466,6 @@ mit einer kurzen Fahrt nach oben. Sturm, Frost, eine Sperre, die Fensterkontakte
 keinen Lamellenschritt aus. Nach einer kurzen Fahrt steht die Jalousie einige Prozent höher als ihr Ziel; die
 Steuerung merkt sich das und fährt sie nicht erneut nach unten, was die Lamellen schließen würde. Meldungen
 während dieser Fahrt gelten nicht als manuelle Bedienung; eine Fahrt nach unten während des Schritts schon.
-
-Eine Jalousie ignoriert *Sturmposition* und die maximale Position: Bei Sturm fährt sie immer ganz hoch.
 
 ## Frost {#frost}
 

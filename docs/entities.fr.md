@@ -1,4 +1,4 @@
-<!-- source: 951f0b829b17 -->
+<!-- source: 6a158f7affca -->
 # Entités {#entities}
 
 Les noms suivent le réglage *Langue* de l'intégration (ou la langue du système de Home Assistant).
@@ -29,9 +29,10 @@ Les noms suivent le réglage *Langue* de l'intégration (ou la langue du systèm
 
 | Entité | Affiche ou fait |
 |---|---|
-| cover *Volet roulant* (pour un store vénitien : *Store vénitien*) | la position réelle (étalonnée) ; ouvrir, fermer, arrêter et définir la position agissent comme une action manuelle. *En cours d'ouverture*/*en cours de fermeture* pendant le déplacement. Attributs `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (l'identifiant d'entité du cover qu'il déplace) |
+| cover *Volet roulant* (pour un store vénitien : *Store vénitien*) | la position réelle (étalonnée) ; ouvrir, fermer, arrêter et définir la position agissent comme une action manuelle. *En cours d'ouverture*/*en cours de fermeture* pendant le déplacement. Attributs `module_position`, `direction`, `calibrated`, `slit`, `physical_cover` (l'identifiant d'entité du cover qu'il déplace). Un store vénitien a la classe d'appareil *blind* et affiche la position d'inclinaison lorsque son cover en indique une |
 | number *Ouverture* | l'ouverture réelle en % ; la définir déplace le volet roulant à cette valeur (manuel, ignore la position maximale) |
 | number *Position maximale* | la commande automatique n'ouvre jamais le volet roulant au-delà |
+| number *Position minimale* | la commande automatique ne ferme jamais le volet roulant au-delà |
 | number *Position de protection contre la chaleur* | position pendant la protection contre la chaleur |
 | number *Position anti-éblouissement* | position pendant la protection anti-éblouissement |
 | number *Éblouissement à partir de* | facteur solaire (%) à partir duquel le soleil est considéré comme vif pour la protection anti-éblouissement |
@@ -43,7 +44,7 @@ Les noms suivent le réglage *Langue* de l'intégration (ou la langue du systèm
 | select *Verrouillage* | *Aucun*, *Maintenir*, *Forcer l'ouverture* ou *Forcer la fermeture* : affiche le verrouillage du volet roulant et permet d'en définir un sans heure de fin ; attribut `until` (heure de fin d'un verrouillage défini avec une durée, vide sinon). Voir [Verrouillage](how-it-works.md#locks) et l'[action](actions.md) |
 | button *Reprendre la commande automatique* | met fin à une pause manuelle ainsi qu'à un verrouillage, et déplace le volet roulant vers la position souhaitée |
 | button *Le soleil a quitté la fenêtre* | enregistre l'endroit où le soleil quitte la fenêtre actuellement comme un point de son [horizon](how-it-works.md#sun-on-the-window) |
-| sensor *Raison* | pourquoi le volet roulant se trouve là où il est : inactif, commande automatique désactivée, commande automatique en pause (tous les volets roulants), manuel, étalonnage en cours, soleil, programme, grasse matinée, tempête, gel, limite de chaleur, limite de froid, hiver, éblouissement, verrouillé, protection anti-enfermement, aération. Attributs `target_position`, `max_position`, `language`, `decision` (ce que chaque règle a proposé, voir [Fonctionnement](how-it-works.md#rules-and-priorities)) |
+| sensor *Raison* | pourquoi le volet roulant se trouve là où il est : inactif, commande automatique désactivée, commande automatique en pause (tous les volets roulants), manuel, étalonnage en cours, soleil, programme, grasse matinée, tempête, gel, limite de chaleur, limite de froid, hiver, éblouissement, verrouillé, protection anti-enfermement, aération. Attributs `target_position`, `max_position`, `min_position`, `moves_since_end`, `reference_run` (une course de référence est en cours), `slat_step` (store vénitien : `pending`, `done` ou `none`), `language`, `decision` (ce que chaque règle a proposé, voir [Fonctionnement](how-it-works.md#rules-and-priorities)) |
 | sensor *Prochaine action* | heure du prochain changement de phase ; attributs `phase`, `position`, `following` (les deux suivants), `overrides`, et avec un capteur de lumière `light_gate` (`off`, `waiting`, `passed`, `fallback`), `light_level` et `light_released` (la [lumière du jour](configuration.md#daylight-gate)) |
 | sensor *Phase* | nuit, fente, jour ou crépuscule |
 | sensor *État* | fermé, fente (espaces ouverts, lame sur l'appui), partiellement ouvert, ouvert ; attributs `opening`, `module_position` |
@@ -53,4 +54,4 @@ Les noms suivent le réglage *Langue* de l'intégration (ou la langue du systèm
 
 Le tracé de décision (decision trace) comprend une ligne *contacts* tant qu'un contact ouvert ou basculé applique un plancher anti-enfermement ou d'aération, ainsi que pendant la minute de maintien après la fermeture.
 
-**Réglages et entités.** *Position maximale*, *Position de protection contre la chaleur*, *Position anti-éblouissement*, *Éblouissement à partir de* et les interrupteurs *Protection contre la chaleur* et *Protection anti-éblouissement* démarrent avec la valeur issue de *Réglages* du volet roulant (*Commande automatique* commence activée). Après avoir modifié l'entité, sa valeur est conservée ; modifier le champ dans *Réglages* par la suite ne l'écrase pas. Exemple : *Position maximale* est à 100 % dans *Réglages* ; vous définissez le nombre à 80 % ; une modification ultérieure dans *Réglages* à 90 % laisse le nombre à 80 %. Définissez-le sur l'entité.
+**Réglages et entités.** *Position maximale*, *Position minimale*, *Position de protection contre la chaleur*, *Position anti-éblouissement*, *Éblouissement à partir de* et les interrupteurs *Protection contre la chaleur* et *Protection anti-éblouissement* démarrent avec la valeur issue de *Réglages* du volet roulant (*Commande automatique* commence activée). Après avoir modifié l'entité, sa valeur est conservée ; modifier le champ dans *Réglages* par la suite ne l'écrase pas. Exemple : *Position maximale* est à 100 % dans *Réglages* ; vous définissez le nombre à 80 % ; une modification ultérieure dans *Réglages* à 90 % laisse le nombre à 80 %. Définissez-le sur l'entité.

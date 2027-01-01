@@ -1,4 +1,4 @@
-<!-- source: 8edfb9a03cc1 -->
+<!-- source: 6161fc708e6a -->
 # Lovelace-kaart {#lovelace-card}
 
 De integratie levert een kaart mee en voegt deze toe aan elk dashboard: er hoeft geen resource te worden toegevoegd. Kies **Smart Shutter** in de kaartenkiezer, of voeg hem toe in YAML.
@@ -40,6 +40,15 @@ Om de kaart in YAML te gebruiken, kopieer je het *apparaat* van het rolluik uit 
 Bij een breedte onder 360 px verhuist de status naar onder de tekening.
 
 ![Slepen](images/card-drag.png) ![Smal, in het Nederlands](images/card-narrow.png)
+
+## Jaloezieën {#venetian-blinds}
+
+Een jaloezie (experimenteel) wordt getekend met losse lamellen, open of dicht: vanuit de kantelstand als de
+cover er een heeft, anders open na de korte beweging die ze opent. De card toont de lamellen; ze bedient ze niet.
+
+| Lamellen open | Lamellen dicht |
+|---|---|
+| ![Open lamellen](images/card-blind-open.png) | ![Dichte lamellen](images/card-blind-closed.png) |
 
 ## Alle rolluiken {#all-shutters}
 

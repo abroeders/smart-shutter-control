@@ -1,4 +1,4 @@
-<!-- source: 41f8077f851d -->
+<!-- source: 6161fc708e6a -->
 # Carte Lovelace {#lovelace-card}
 
 L'intégration fournit une carte et l'ajoute à chaque tableau de bord : aucune ressource à ajouter. Choisissez **Smart Shutter** dans le sélecteur de cartes, ou ajoutez-la en YAML.
@@ -29,6 +29,10 @@ Pour utiliser la carte en YAML, copiez l'*appareil* du volet roulant depuis l'ad
 | ![Été](images/card-view-summer.png) | ![Tempête](images/card-view-storm.png) | ![Nuit](images/card-view-night.png) | ![Neige](images/card-view-snow.png) |
 
 - **Position maximale :** un repère orange à gauche de la fenêtre lorsqu'elle est inférieure à 100 %.
+- **Position minimale :** un repère orange à gauche de la fenêtre lorsqu'elle est supérieure à 0 %.
+
+    ![La position minimale](images/card-minimum.png)
+
 - **Boutons :** Ouvrir, Stop, Fermer.
 - **État :** position, pourquoi le volet roulant se trouve là où il est (soleil, programme, grasse matinée, manuel jusqu'à …, tempête, gel, hiver, porte ouverte, fenêtre basculée), et les deux prochaines actions du programme. **Pourquoi ?** détaille ce que chaque règle a proposé, avec celle qui a tranché en gras : *Protection anti-éblouissement : au plus 40 % (facteur solaire 100 % ≥ 55 %)*, *Protection contre la chaleur : pas chaud (9,5 °C < 22 °C)* (températures selon votre système d'unités, par ex. *49.1 °F < 71.6 °F*), *Contacts de fenêtre et de porte : au moins 100 % (ouvert)*.
 - **Interrupteurs et boutons :** *Automatique* et *Grasse matinée* ; *Reprendre* pendant une pause manuelle ; *Le soleil a quitté la fenêtre* tant que le soleil a abaissé le volet roulant, par protection contre la chaleur ou anti-éblouissement (enregistre un point de l'horizon de la fenêtre).
@@ -36,6 +40,16 @@ Pour utiliser la carte en YAML, copiez l'*appareil* du volet roulant depuis l'ad
 En dessous de 360 px de largeur, l'état se déplace sous l'illustration.
 
 ![Glissement](images/card-drag.png) ![Étroit, en néerlandais](images/card-narrow.png)
+
+## Stores vénitiens {#venetian-blinds}
+
+Un store vénitien (expérimental) est dessiné avec des lamelles séparées, ouvertes ou fermées : d'après la position
+d'inclinaison lorsque le cover en a une, sinon ouvertes après la brève montée qui les ouvre. La carte montre les
+lamelles ; elle ne les commande pas.
+
+| Lamelles ouvertes | Lamelles fermées |
+|---|---|
+| ![Lamelles ouvertes](images/card-blind-open.png) | ![Lamelles fermées](images/card-blind-closed.png) |
 
 ## Tous les volets roulants {#all-shutters}
 

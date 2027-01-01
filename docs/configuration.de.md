@@ -234,10 +234,14 @@ Sprache zeigt Englisch.
 
 ### Einstellungen {#settings}
 
+Das Hinzufügen eines Rollladens und *Einstellungen* haben zwei Seiten. Die erste fragt, um welche Cover-Entität es sich handelt, und nach dem **Typ**; die zweite
+zeigt die Einstellungen, die zu diesem Typ passen.
+
 ![A shutter's Settings](images/ha-config-shutter.png)
 
 | Einstellung | Standard | Auswirkung |
 |---|---|---|
+| Typ | Rollladen | *Rollladen* oder *Jalousie* (experimentell, siehe [Jalousien](#venetian-blinds)) |
 | Rollladen | erforderlich | die Cover-Entität, die den Rollladen bewegt; sie muss eine Position unterstützen |
 | Name | Name der Cover-Entität | der Name des Geräts des Rollladens |
 | Fensterrichtung | erforderlich | Grad: 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen: die Richtung, in die das Glas zeigt (siehe [Beispiele](#window-direction-tilt-and-sun-elevations)) |
@@ -343,6 +347,9 @@ Alle Felder sind optional. Die Kontakte halten den Rollladen von einer offenen T
 | Aussperrschutz-Position | 100 % | solange geöffnet, hält die automatische Steuerung den Rollladen mindestens so hoch |
 | Lüftungsposition | der Spalt | solange gekippt, hält die automatische Steuerung den Rollladen mindestens so hoch (%) |
 
+Stellen Sie bei einer Jalousie die *Lüftungsposition* selbst ein: Bleibt sie leer, gilt der Spalt, den eine Jalousie
+nicht hat.
+
 Wie sich die Positionen verhalten, mit einer Zeitleiste, steht unter [Aussperrschutz und Lüftung](how-it-works.md#lockout-and-ventilation).
 
 ### Horizont {#horizon}
@@ -430,7 +437,7 @@ der Fensterbank anstößt. Dann gilt:
 ### Minimale Position, Nachtposition und Spalt bei Hitze {#minimum-position-night-position-and-the-slit-in-the-heat}
 
 Drei Wege, damit ein Rollladen nicht ganz schließt. Home Assistant zeigt eine Abdeckung nur bei 0 % als
-*geschlossen* an, ein Rollladen mit einem Minimum ist also nie *geschlossen* (siehe [FAQ](faq.md)).
+*geschlossen* an, ein Rollladen mit einem Minimum ist also nie *geschlossen* (siehe [FAQ](faq.md#why-does-the-shutter-never-show-closed)).
 
 **Minimale Position.** `cover.bedroom` hat eine *Minimale Position* von 25 %: Ein Spalt bleibt offen, für etwas
 Licht und für die Katze auf der Fensterbank.

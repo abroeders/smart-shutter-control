@@ -1,4 +1,4 @@
-<!-- source: 3c78a99f3bb3 -->
+<!-- source: 56ddeee7bd0c -->
 # Häufige Fragen und Fehlerbehebung {#faq-and-troubleshooting}
 
 ## Häufig gestellte Fragen {#faq}
@@ -45,6 +45,7 @@ Der Schalter *Ausschlafen* hält den Rollladen in den kommenden Phasen Spalt und
 **Warum öffnet der Rollladen nicht ganz?**
 Überprüfe die *Maximale Position* und die *Offen-Position* des Zeitplans. Die automatische Steuerung fährt nie über die maximale Position hinaus; von Hand ist das möglich.
 
+<a id="why-does-the-shutter-never-show-closed"></a>
 **Warum zeigt der Rollladen nie *geschlossen* an?**
 Mit einer *Minimalen Position* (oder einer *Nachtposition* über 0 % oder *Nacht-Spalt*) hält der Rollladen vor 0 %,
 und Home Assistant zeigt eine Abdeckung nur bei 0 % als *geschlossen* an. Eine Automation, die auf *geschlossen*
@@ -89,19 +90,19 @@ Bei aktiver [Helligkeitsgrenze](configuration.md#daylight-gate) wartet eine Änd
 **Kann ich die Helligkeitsgrenze ohne Lichtsensor nutzen?**
 Nein. Die Tageslichtseiten bieten ihre Einstellungen nur mit einem Lichtsensor an, entweder dem des Basis-Controllers oder einem des Rollladens. Ohne Lichtsensor arbeitet der Zeitplan nach Uhrzeit und Sonne.
 
-### Die Jalousie fährt nach dem Sonnenschutz ein Stück hoch
+### Die Jalousie fährt nach dem Sonnenschutz ein Stück hoch {#the-blind-goes-up-a-little-after-sun-protection}
 
 Das ist *Kurz hochfahren*, das die Lamellen einer Jalousie öffnet. Schalten Sie *Lamellen* aus, wenn sie
 geschlossen bleiben sollen, setzen Sie die Dauer dieser Situation auf 0 oder wählen Sie eine kürzere. Siehe
 [Jalousien](configuration.md#venetian-blinds).
 
-### Die Lamellen öffnen sich an einem dunklen Morgen nicht
+### Die Lamellen öffnen sich an einem dunklen Morgen nicht {#the-slats-do-not-open-on-a-dark-morning}
 
 *Dunkler Morgen* braucht die Helligkeitsgrenze mit einem Lichtsensor, einen Wert über 0 und die Jalousie an der
 Position der Nacht. Nach einer manuellen Bedienung pausiert die Automatik zuerst. Eine kurze Fahrt gibt keinen
 Schritt, nachdem die Jalousie hochgefahren ist.
 
-### Kann ich bei Sturm eine Benachrichtigung bekommen? {#storm-notification}
+### Kann ich bei Sturm eine Benachrichtigung bekommen? {#can-i-get-a-notification-in-a-storm}
 
 Die Integration verschickt selbst keine Nachrichten. Verwende den Sturmsensor des Basis-Controllers in einer
 Automation (deine Entität und Benachrichtigungsaktion heißen eventuell anders):
