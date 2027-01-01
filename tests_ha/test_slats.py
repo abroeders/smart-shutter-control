@@ -40,8 +40,8 @@ def no_waiting(monkeypatch) -> None:
     monkeypatch.setattr(controller_module, "SETTLE", 0.0)
 
 
-async def blind(hass: HomeAssistant, features: int = 15, **extra):
-    at(hass, 100, features)
+async def blind(hass: HomeAssistant, features: int = 15, start: int = 100, **extra):
+    at(hass, start, features)
     entry = await setup_base(hass)
     await add_shutter(hass, entry, LIVING, shutter_type="venetian", **extra)
     calls = mock_moves(hass)
@@ -96,15 +96,16 @@ async def test_tilt_after_glare_protection(hass: HomeAssistant, covers) -> None:
 
 
 async def test_a_dark_morning_opens_the_slats(hass: HomeAssistant, covers, monkeypatch) -> None:
-    entry, controller, calls = await blind(hass, features=TILT, slat_opening_dark=20)
+    # closed since the night: a jump to 0 after the setup would count as a manual move
+    entry, controller, calls = await blind(hass, features=TILT, start=0, slat_opening_dark=20)
     tilts: list[ServiceCall] = []
 
     async def tilt(call: ServiceCall) -> None:
         tilts.append(call)
 
     hass.services.async_register("cover", "set_cover_tilt_position", tilt)
+    controller.arrival.cancel()  # by day the setup sends it up, which never arrives here
     monkeypatch.setattr(controller.schedule, "morning_waiting", lambda now: True)
-    at(hass, 0, TILT)
     await protect(hass, entry, controller, 0, Reason.SCHEDULE)
     await hass.async_block_till_done()
     assert [c.data["tilt_position"] for c in tilts] == [20]
