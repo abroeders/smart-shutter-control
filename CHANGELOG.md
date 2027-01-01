@@ -6,6 +6,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
 
 ## [Unreleased]
 
+## [2027.1.0] - 2027-01-01
+
 ### Added
 - Documentation site in Portuguese, Italian, Simplified Chinese, Korean, Japanese and Thai, so it is now available
   in all eleven languages of the integration (#128).
@@ -603,7 +605,8 @@ and since 2026.11.0 versions follow Home Assistant's scheme: `YEAR.MONTH.N` (bef
   maximum position and sensors for the reason and the next action. No rules yet: nothing moves automatically
   (#2).
 
-[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.4...HEAD
+[Unreleased]: https://github.com/abroeders/smart-shutter-control/compare/2027.1.0...HEAD
+[2027.1.0]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.4...2027.1.0
 [2026.12.4]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.3...2026.12.4
 [2026.12.3]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.2...2026.12.3
 [2026.12.2]: https://github.com/abroeders/smart-shutter-control/compare/2026.12.1...2026.12.2
