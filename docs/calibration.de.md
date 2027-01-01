@@ -1,4 +1,4 @@
-<!-- source: 7494155d7d7f -->
+<!-- source: 45b718bea4ad -->
 # Kalibrieren {#calibration}
 
 ## Warum {#why}
@@ -21,6 +21,9 @@ Nach der Kalibrierung zeigen die Cover-Entität und die Karte der Integration di
 ![Calibrate menu with Assistant and Edit table](images/ha-cal-menu.png)
 
 ## Der Assistent {#the-assistant}
+
+Für eine [Jalousie](configuration.md#venetian-blinds) überspringt der Assistent Schritt 3: Es gibt weder Anhebepunkt
+noch Spalt, und die Tabelle hat keine Spaltfelder.
 
 *Neu konfigurieren → Kalibrieren → Assistent* beim Rollladen. Halte ein Maßband bereit. Die automatische Steuerung dieses Rollladens ist pausiert, während der Assistent läuft. Bei Sturm läuft er nicht.
 

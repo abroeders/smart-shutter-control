@@ -1,4 +1,4 @@
-<!-- source: cd4496938a6e -->
+<!-- source: d6cc6f77f60b -->
 # Aktionen {#actions}
 
 ## `smart_shutter_control.set_lock` {#smart_shutter_controlset_lock}

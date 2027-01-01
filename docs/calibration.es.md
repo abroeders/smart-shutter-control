@@ -1,4 +1,4 @@
-<!-- source: 7494155d7d7f -->
+<!-- source: 45b718bea4ad -->
 # Calibración {#calibration}
 
 ## Por qué {#why}
@@ -21,6 +21,9 @@ Tras la calibración, la entidad cover y la tarjeta de la integración muestran 
 ![Calibrate menu with Assistant and Edit table](images/ha-cal-menu.png)
 
 ## El asistente {#the-assistant}
+
+Para una [veneciana](configuration.md#venetian-blinds), el asistente omite el paso 3: no hay punto de despegue
+ni rendija, y la tabla no tiene campos de rendija.
 
 *Volver a configurar → Calibrar → Asistente* en la persiana. Ten a mano una cinta métrica. El control automático de esa persiana queda en pausa mientras se ejecuta el asistente. No funciona durante una tormenta.
 
@@ -76,6 +79,28 @@ Los valores se comprueban al pulsar *Enviar*:
 | la abertura disminuye | en una dirección la abertura no puede disminuir mientras la posición del módulo aumenta |
 
 Al menos una dirección necesita dos puntos; una dirección con menos puntos usa la otra. Para cada dirección, la abertura no puede disminuir mientras la posición del módulo aumenta. Tras *Enviar* ves el resultado (la posición del módulo para el 50 % y el ajuste por dirección); pulsar *Enviar* de nuevo lo guarda.
+
+## Persianas que nunca llegan a un extremo {#shutters-that-never-reach-an-end}
+
+El módulo solo corrige su estimación de posición en un final de carrera, y la calibración asigna posiciones reales
+a posiciones del módulo: un error en la estimación mueve la persiana esa misma cantidad. Una persiana que visita un
+extremo cada día (cerrada de noche, abierta de día) se mantiene ajustada. Una *Posición mínima* y una *Posición
+máxima* juntas pueden eliminar ambas visitas, por ejemplo 25 % y 80 %. Lo rápido que se desvía un módulo depende del
+módulo; aquí no se mide.
+
+Por eso la integración cuenta por persiana los movimientos sin extremo (`moves_since_end` en los atributos del sensor
+*Motivo*). Tras *Recorrido de referencia tras* movimientos (4 por defecto, 0 = nunca), el siguiente movimiento va
+primero a un extremo y luego a su posición:
+
+| Ajustes | Qué ocurre |
+|---|---|
+| mínimo 0 %, máximo 100 % | nada: la noche cierra del todo cada día, la cuenta se reinicia a diario |
+| mínimo 25 %, máximo 100 % | noche: primero cerrada, mañana: totalmente abierta; ambos extremos cada día. En un día con muchos movimientos de protección contra el calor, el quinto movimiento pasa primero por el extremo más cercano |
+| mínimo 25 %, máximo 80 % | cada noche 80 → 0 → 25 % (primero cerrada), así que la cuenta se reinicia a diario; el extremo abierto nunca se usa |
+| mínimo 25 %, máximo 80 %, contacto de puerta abierto | el extremo cerrado no está permitido y el extremo abierto queda excluido: sin desvío hasta que la puerta se cierre |
+
+Un cover sin soporte de abrir y cerrar hace el mismo desvío con `set_cover_position` 0 o 100; eso no puede demostrar
+que se alcanzó el final de carrera. Un cover que ya indica el extremo que debería visitar no se envía de nuevo allí.
 
 ## El modelo {#the-model}
 

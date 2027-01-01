@@ -1,4 +1,4 @@
-<!-- source: 41f8077f851d -->
+<!-- source: 6161fc708e6a -->
 # Tarjeta de Lovelace {#lovelace-card}
 
 La integración incluye una tarjeta y la añade a cada panel: no es necesario añadir ningún recurso. Elige **Smart Shutter** en el selector de tarjetas, o añádela en YAML.
@@ -29,6 +29,10 @@ Para usar la tarjeta en YAML, copia el *dispositivo* de la persiana desde la dir
 | ![Verano](images/card-view-summer.png) | ![Tormenta](images/card-view-storm.png) | ![Noche](images/card-view-night.png) | ![Nieve](images/card-view-snow.png) |
 
 - **Posición máxima:** una marca naranja a la izquierda de la ventana cuando está por debajo del 100 %.
+- **Posición mínima:** una marca naranja a la izquierda de la ventana cuando está por encima del 0 %.
+
+    ![La posición mínima](images/card-minimum.png)
+
 - **Botones:** Abrir, Parar, Cerrar.
 - **Estado:** posición, por qué la persiana está donde está (sol, horario, dormir más, manual hasta …, tormenta, helada, invierno, puerta abierta, ventana oscilante), y las dos próximas acciones del horario. **¿Por qué?** despliega lo que propuso cada regla, destacando en negrita la que decidió: *Protección contra el deslumbramiento: como máximo 40 % (factor solar 100 % ≥ 55 %)*, *Protección contra el calor: sin calor (9,5 °C < 22 °C)* (temperaturas en tu sistema de unidades, p. ej. *49.1 °F < 71.6 °F*), *Contactos de ventana y puerta: como mínimo 100 % (abierta)*.
 - **Interruptores y botones:** *Automático* y *Dormir más*; *Reanudar* durante una pausa manual; *El sol ha dejado la ventana* mientras el sol bajó la persiana, por protección contra el calor o antideslumbramiento (registra un punto del horizonte de la ventana).
@@ -36,6 +40,16 @@ Para usar la tarjeta en YAML, copia el *dispositivo* de la persiana desde la dir
 Por debajo de 360 px de ancho, el estado pasa a situarse debajo del dibujo.
 
 ![Arrastrar](images/card-drag.png) ![Estrecha, en neerlandés](images/card-narrow.png)
+
+## Persianas venecianas {#venetian-blinds}
+
+Una veneciana (experimental) se dibuja con lamas separadas, abiertas o cerradas: según la posición de inclinación
+cuando el cover la tiene, si no abiertas tras la subida corta que las abre. La tarjeta muestra las lamas; no las
+maneja.
+
+| Lamas abiertas | Lamas cerradas |
+|---|---|
+| ![Lamas abiertas](images/card-blind-open.png) | ![Lamas cerradas](images/card-blind-closed.png) |
 
 ## Todas las persianas {#all-shutters}
 

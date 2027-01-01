@@ -1,4 +1,4 @@
-<!-- source: 116096637106 -->
+<!-- source: 45b718bea4ad -->
 # Kalibreren {#calibration}
 
 ## Waarom {#why}
@@ -21,6 +21,9 @@ Na kalibratie tonen de cover en de kaart van de integratie de **werkelijke** sta
 ![Menu Kalibreren met Assistent en Tabel bewerken](images/ha-cal-menu.png)
 
 ## De assistent {#the-assistant}
+
+Voor een [jaloezie](configuration.md#venetian-blinds) slaat de assistent stap 3 over: er is geen punt van loskomen of
+spleetstand, en de tabel heeft geen spleetvelden.
 
 *Opnieuw configureren → Kalibreren → Assistent* bij het rolluik. Houd een rolmaat bij de hand. De automatische sturing voor dat rolluik staat op pauze zolang de assistent actief is. Hij werkt niet tijdens storm.
 
