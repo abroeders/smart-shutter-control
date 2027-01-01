@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Fonctionnement {#how-it-works}
 
 Chaque minute, et chaque fois qu'une entrée change, l'intégration détermine pour chaque volet roulant où il doit se trouver,
@@ -413,7 +413,7 @@ commande n'ayant jamais démarré le moteur soit également repérée), sans cap
 (180 s si le temps de course n'est pas connu). L'intégration interroge le module sur sa position et accepte une marge de ±2 %. Si le
 volet roulant n'y est pas, la même commande est envoyée **une seconde fois**. Si elle n'aboutit pas non plus, le capteur binaire
 *Bloqué* s'active et un problème de réparation apparaît sous *Paramètres → Réparations* ; tous deux disparaissent dès le prochain mouvement
-qui aboutit. Un déplacement manuel intermédiaire (interrupteur mural, télécommande) annule la vérification. La commande automatique continue normalement :
+qui aboutit. Un déplacement manuel intermédiaire (interrupteur mural, télécommande) annule la vérification. **Arrêter** sur l'entité cover propre à l'intégration l'annule aussi : un déplacement que vous avez arrêté n'est pas renvoyé. La commande automatique continue normalement :
 le blocage n'empêche pas la décision suivante.
 
 ## Tempête {#storm}

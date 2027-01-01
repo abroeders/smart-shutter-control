@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Funktionsweise {#how-it-works}
 
 Jede Minute und immer dann, wenn sich eine Eingabe ändert, bestimmt die Integration für jeden Rollladen, wo er stehen soll,
@@ -414,7 +414,7 @@ ein Befehl bemerkt wird, der den Motor gar nicht erst gestartet hat), ohne Senso
 (180 s, wenn die Laufzeit nicht bekannt ist). Sie fragt das Modul nach seiner Position und akzeptiert ±2 %. Steht der
 Rollladen nicht dort, wird derselbe Befehl **noch einmal** gesendet. Kommt auch dieser nicht an, schaltet der Binärsensor
 *Blockiert* ein und eine Reparaturmeldung erscheint unter *Einstellungen → Reparaturen*; beide verschwinden bei der nächsten Fahrt,
-die ankommt. Eine manuelle Bewegung dazwischen (Wandschalter, Fernbedienung) bricht die Prüfung ab. Die automatische Steuerung läuft ganz normal
+die ankommt. Eine manuelle Bewegung dazwischen (Wandschalter, Fernbedienung) bricht die Prüfung ab. Auch **Stopp** auf der eigenen Cover-Entität der Integration bricht sie ab: Eine gestoppte Fahrt wird nicht erneut gesendet. Die automatische Steuerung läuft ganz normal
 weiter: Blockiert zu sein verhindert die nächste Entscheidung nicht.
 
 ## Sturm {#storm}

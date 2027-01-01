@@ -414,7 +414,8 @@ command that never started the motor is noticed too), without one after 1.5 × t
 (180 s when the travel time is not known). It asks the module for its position and accepts ±2 %. If the
 shutter is not there, the same command is sent **once more**. If that does not arrive either, the binary
 sensor *Stuck* turns on and a repair issue appears under *Settings → Repairs*; both clear at the next move
-that arrives. A manual move in between (wall switch, remote) cancels the check. Automatic control goes on as
+that arrives. A manual move in between (wall switch, remote) or **Stop** on the integration's own cover entity
+cancels the check: a move you stopped is not sent again. Automatic control goes on as
 usual: being stuck does not block the next decision.
 
 ## Storm

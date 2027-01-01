@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Come funziona {#how-it-works}
 
 Ogni minuto, e ogni volta che cambia un ingresso, l'integrazione decide per ogni tapparella dove dovrebbe trovarsi e la muove solo quando questo cambia.
@@ -287,7 +287,7 @@ Quando un contatto si chiude, il limite minimo continua per un minuto, così una
 
 ## Il movimento è arrivato? {#did-the-move-arrive}
 
-Dopo ogni posizione che l'integrazione invia (automatica, o tramite le sue entità), controlla che la tapparella ci sia arrivata: con un sensore di potenza del motore quando il motore si è fermato (al più presto dopo 10 s, così viene notato anche un comando che non ha mai avviato il motore), senza dopo 1,5 × il tempo di corsa + 30 s (180 s quando il tempo di corsa non è noto). Chiede al modulo la sua posizione e accetta ±2 %. Se la tapparella non è lì, lo stesso comando viene inviato **ancora una volta**. Se nemmeno questo arriva, il binary sensor *Bloccata* si accende e compare una segnalazione di riparazione in *Impostazioni → Riparazioni*; entrambi scompaiono al movimento successivo che arriva. Un movimento manuale nel frattempo (interruttore a muro, telecomando) annulla il controllo. Il controllo automatico prosegue come al solito: essere bloccata non impedisce la decisione successiva.
+Dopo ogni posizione che l'integrazione invia (automatica, o tramite le sue entità), controlla che la tapparella ci sia arrivata: con un sensore di potenza del motore quando il motore si è fermato (al più presto dopo 10 s, così viene notato anche un comando che non ha mai avviato il motore), senza dopo 1,5 × il tempo di corsa + 30 s (180 s quando il tempo di corsa non è noto). Chiede al modulo la sua posizione e accetta ±2 %. Se la tapparella non è lì, lo stesso comando viene inviato **ancora una volta**. Se nemmeno questo arriva, il binary sensor *Bloccata* si accende e compare una segnalazione di riparazione in *Impostazioni → Riparazioni*; entrambi scompaiono al movimento successivo che arriva. Un movimento manuale nel frattempo (interruttore a muro, telecomando) annulla il controllo. Lo annulla anche **Ferma** sull'entità cover propria dell'integrazione: un movimento che hai fermato non viene inviato di nuovo. Il controllo automatico prosegue come al solito: essere bloccata non impedisce la decisione successiva.
 
 ## Tempesta {#storm}
 

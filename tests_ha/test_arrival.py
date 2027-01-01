@@ -2,11 +2,13 @@
 
 import time
 
+import pytest
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
+from custom_components.smart_shutter_control.core.arrival import State
 from custom_components.smart_shutter_control.core.model import Decision
 from custom_components.smart_shutter_control.core.rules import RuleChain
 
@@ -193,3 +195,39 @@ async def test_stop_halfway_with_a_power_sensor_pauses(hass: HomeAssistant, cove
     await hass.async_block_till_done()
     assert controller.pause.on and not controller.arrival.active
     assert moves == [50]
+
+
+@pytest.mark.parametrize("retrying", [False, True])
+async def test_stop_cancels_the_pending_command(hass: HomeAssistant, covers, freezer, retrying: bool) -> None:
+    freezer.move_to("2026-11-21 20:00:00+00:00")
+    entry, subentry_id, controller = await prepare(hass)
+    moves: list[int] = []
+    stops: list[str] = []
+
+    async def move(call: ServiceCall) -> None:
+        moves.append(position_of(call))
+
+    async def stop(call: ServiceCall) -> None:
+        stops.append(call.data["entity_id"])
+        hass.states.async_set(LIVING, "open", {"current_position": 70, "supported_features": 15})
+
+    register_moves(hass, move)
+    hass.services.async_register("cover", "stop_cover", stop)
+    controller.chain = RuleChain([])  # only a retry of the arrival check could move it now
+    await controller.async_manual(0)
+    if retrying:
+        freezer.move_to("2026-11-21 20:03:01+00:00")
+        await entry.runtime_data.async_tick()
+        assert controller.arrival.state is State.RETRYING
+    sent = list(moves)
+
+    await controller.async_stop()
+    await hass.async_block_till_done()
+    for moment in ("20:06:02", "20:09:03"):
+        freezer.move_to(f"2026-11-21 {moment}+00:00")
+        await entry.runtime_data.async_tick()
+        await hass.async_block_till_done()
+
+    assert stops and moves == sent
+    assert not controller.arrival.active and not controller.stuck
+    assert ir.async_get(hass).async_get_issue("smart_shutter_control", f"stuck_{subentry_id}") is None

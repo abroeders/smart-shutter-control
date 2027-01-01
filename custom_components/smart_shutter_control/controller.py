@@ -751,6 +751,9 @@ class ShutterController:
 
     async def async_stop(self) -> None:
         self._manual(time.time(), "entity")
+        # stopped on purpose: the command sent before is not a goal any more (#140)
+        self.arrival.cancel()
+        self.memory.forget_sent()
         await self.adapter.async_stop()
 
     def calibration_points(self) -> dict:

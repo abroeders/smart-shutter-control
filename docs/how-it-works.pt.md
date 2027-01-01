@@ -1,4 +1,4 @@
-<!-- source: b3f34d17e62a -->
+<!-- source: 913369877a87 -->
 # Como funciona {#how-it-works}
 
 A cada minuto, e sempre que uma entrada muda, a integração decide para cada estore onde ele deve estar, e
@@ -437,6 +437,7 @@ o mesmo comando é enviado **mais uma vez**. Se também não chegar, o binary se
 um problema de reparação em *Definições → Reparações*; ambos desaparecem no movimento seguinte que chegar ao
 destino. Um movimento manual entretanto (interruptor de parede, comando) cancela a verificação. O controlo
 automático continua como de costume: estar encravado não bloqueia a decisão seguinte.
+**Parar** na entidade cover da própria integração também cancela a verificação: um movimento que parou não volta a ser enviado.
 
 ## Tempestade {#storm}
 
